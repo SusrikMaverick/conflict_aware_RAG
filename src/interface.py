@@ -31,13 +31,11 @@ import time
 import urllib.request
 from pathlib import Path
 
-from openai import OpenAI
-
 MODELS = {  # the weights each backend loads
-    "vllm": "/scratch/smukhe61/conflict_aware_RAG/models/Qwen2.5-72B-Instruct-AWQ",
+    "vllm": os.environ.get("RAG_MODEL_DIR", "/scratch/smukhe61/conflict_aware_RAG/models/Qwen2.5-72B-Instruct-AWQ"),
     "hf": "/scratch/smukhe61/conflict_aware_RAG/models/Qwen2.5-72B-Instruct",
 }
-LOG_FILE = Path(__file__).resolve().parents[1] / "logs" / "vllm.log"
+LOG_FILE = Path(os.environ.get("LLM_LOG_FILE", Path(__file__).resolve().parents[1] / "logs" / "vllm.log"))
 
 # ~/.local has leftovers of an old torch install. Keep them out of this process, as
 # PYTHONNOUSERSITE does for the server.
@@ -45,7 +43,7 @@ sys.path[:] = [p for p in sys.path if p != site.getusersitepackages()]
 
 
 class LLM:
-    def __init__(self, backend="vllm", port=8000, max_model_len=32768,
+    def __init__(self, backend="vllm", port=None, max_model_len=32768,
                  gpu_memory_utilization=0.90, serve_args=()):
         """Everything after `backend` is for the vLLM server. `serve_args` are extra
         `vllm serve` flags, e.g. ["--max-num-seqs", "1"]."""
@@ -53,8 +51,11 @@ class LLM:
         if backend == "hf":
             self._load_hf()
             return
+        from openai import OpenAI
+
+        port = int(os.environ.get("LLM_PORT", "8000")) if port is None else port
         key = secrets.token_hex(16)  # other users on the node can reach localhost
-        LOG_FILE.parent.mkdir(exist_ok=True)
+        LOG_FILE.parent.mkdir(parents=True, exist_ok=True)
         self._log = open(LOG_FILE, "w")
         self._proc = subprocess.Popen(
             [Path(sys.executable).with_name("vllm"), "serve", self.model,
@@ -62,7 +63,7 @@ class LLM:
              "--max-model-len", str(max_model_len),
              "--gpu-memory-utilization", str(gpu_memory_utilization), *serve_args],
             env={**os.environ, "VLLM_API_KEY": key, "VLLM_NO_USAGE_STATS": "1",
-                 "VLLM_CACHE_ROOT": "/scratch/smukhe61/conflict_aware_RAG/cache/vllm",
+                 "VLLM_CACHE_ROOT": os.environ.get("VLLM_CACHE_ROOT", "/scratch/smukhe61/conflict_aware_RAG/cache/vllm"),
                  "PYTHONNOUSERSITE": "1",  # ~/.local has an old torch that breaks vllm
                  "VLLM_USE_FLASHINFER_SAMPLER": "0"},  # it JIT-compiles with nvcc, which this node lacks
             stdout=self._log, stderr=subprocess.STDOUT,
