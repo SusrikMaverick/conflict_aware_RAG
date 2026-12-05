@@ -115,6 +115,24 @@ Reply with JSON only, in this form, where each list of numbers is one group of c
 "uncertain": the numbers of the cards that could belong to more than one entity.
 Every card number appears exactly once under "answers"."""
 
+CHECK_ENTITY = """\
+Two nearly identical documents gave different candidate answers, and the evidence map put their cards under different entities. Check whether both answers are about the same named entity and apply to the same interpretation of the question.
+
+Question: {question}
+
+{answers}
+
+Document A:
+{document_a}
+
+Document B:
+{document_b}
+
+Use the documents as evidence. Require a shared distinctive name, the same requested property or event, and compatible time or scope. Shared text or topic alone is insufficient. If these could refer to different entities, editions, places or periods, or the evidence is unclear, reply {{"same": false, "reason": ""}}. Do not decide which answer is right.
+
+If both documents support the same interpretation, reply with JSON only:
+{{"same": true, "identity": "a shared name copied from both documents", "scope_anchor": "a shared phrase identifying the requested property or event, separate from the name and answers", "evidence_a": "exact passage from A containing the name and scope phrase", "evidence_b": "exact passage from B containing the name and scope phrase", "sense": "shared sense, or not stated if neither document gives one", "reason": "how the evidence establishes identity, scope and time"}}"""
+
 EXPLAIN = """\
 Documents give different answers about the same thing. Before this is treated as a contradiction, check whether the documents themselves explain the difference.
 
@@ -211,8 +229,9 @@ Weigh the evidence. Which documents are specific, and consistent within themselv
 Reply with JSON only, in this form:
 {{"reason": "one or two sentences", "choice": "A"}}"""
 
-STEPS = {INTAKE: "intake", RECALL: "recall", EXTRACT: "extract", MAP: "map", EXPLAIN: "explain",
-         LABEL: "label", SOURCES: "sources", FACTS: "facts", CHOOSE: "choose"}  # each prompt's step, for the call log
+STEPS = {INTAKE: "intake", RECALL: "recall", EXTRACT: "extract", MAP: "map",
+         CHECK_ENTITY: "entity_check", EXPLAIN: "explain", LABEL: "label", SOURCES: "sources",
+         FACTS: "facts", CHOOSE: "choose"}  # each prompt's step, for the call log
 
 # The worked example of plan/plan.md, section 6.
 EXAMPLE = {
@@ -457,6 +476,10 @@ def extract(s, question, docs):
 
 # ---- Step 5: the evidence map ----
 
+def document_similarity(a, b):
+    return SequenceMatcher(None, plain(a["text"]).split(), plain(b["text"]).split(), autojunk=False).ratio()
+
+
 def independent(numbers, docs):
     """How many independent sources a set of documents amounts to. Copies and light edits of
     one text count once, and so do documents that name the same "source". An estimate:
@@ -464,7 +487,7 @@ def independent(numbers, docs):
     def same(a, b):
         if a.get("source") and a.get("source") == b.get("source"):
             return True
-        return SequenceMatcher(None, plain(a["text"]).split(), plain(b["text"]).split(), autojunk=False).ratio() >= COPY
+        return document_similarity(a, b) >= COPY
 
     return len(components(numbers, [(a, b) for a, b in itertools.combinations(numbers, 2)
                                     if same(docs[a - 1], docs[b - 1])]))
@@ -575,6 +598,64 @@ def build_map(s, question, cards, docs):
     regroup(clusters, docs)
     s.trace["map"] = {"grouped_by": by, "clusters": [view(c) for c in clusters]}
     return clusters
+
+
+def check_near_copy_entities(s, question, clusters, docs):
+    """Check isolated cross-entity pairs before the existing explanation and labeling steps."""
+    candidates, similarities = [], {}
+    for (i, a), (j, b) in itertools.combinations(enumerate(clusters), 2):
+        if a["entity"] == b["entity"] or any(compatible(x, y) for x in a["forms"] for y in b["forms"]):
+            continue
+        best = (0.0, None, None)
+        for da, db in itertools.product(a["docs"], b["docs"]):
+            if da == db:
+                continue
+            key = tuple(sorted((da, db)))
+            if key not in similarities:
+                similarities[key] = document_similarity(docs[da - 1], docs[db - 1])
+            if similarities[key] > best[0]:
+                best = similarities[key], da, db
+        if best[0] >= COPY:
+            candidates.append((i, j, *best))
+
+    by_entity = collections.Counter(c["entity"] for c in clusters)
+    by_candidate = collections.Counter(index for i, j, *_ in candidates for index in (i, j))
+    s.trace["entity_check"] = []
+    for i, j, similarity, da, db in candidates:
+        a, b = clusters[i], clusters[j]
+        record = {"clusters": [view(a), view(b)], "documents": [da, db], "similarity": similarity}
+        s.trace["entity_check"].append(record)
+        if any(by_candidate[index] != 1 or by_entity[clusters[index]["entity"]] != 1 for index in (i, j)):
+            record["decision"] = "kept separate: more than one possible link or answer cluster for an entity"
+            continue
+        if stated(a["date"]) and stated(b["date"]) and not compatible(a["date"], b["date"]):
+            record["decision"] = "kept separate: different explicit dates"
+            continue
+        text_a, text_b = docs[da - 1]["text"], docs[db - 1]["text"]
+        values, _ = s.ask(CHECK_ENTITY, 512, question=question, answers=show_answers({"A": a, "B": b}),
+                          document_a=text_a, document_b=text_b)
+        result = first(values, dict) or {}
+        record["assessment"] = result
+        identity = result.get("identity")
+        scope_anchor = result.get("scope_anchor")
+        quotes = (result.get("evidence_a"), result.get("evidence_b"))
+        sense = result.get("sense")
+        if result.get("same") is not True:
+            record["decision"] = "kept separate: shared identity and scope were not confirmed"
+            continue
+        if (not isinstance(identity, str) or not stated(identity) or not isinstance(sense, str)
+                or not isinstance(scope_anchor, str) or not stated(scope_anchor)
+                or any(compatible(scope_anchor, value) for value in (identity, a["answer"], b["answer"]))
+                or not all(isinstance(q, str) and find_quote(q, text) == "exact"
+                           and find_quote(identity, q) == "exact" and find_quote(scope_anchor, q) == "exact"
+                           for q, text in zip(quotes, (text_a, text_b)))):
+            record["decision"] = "kept separate: missing or unverified evidence for the shared name or scope"
+            continue
+        scope = " ".join(sense.split()) if stated(sense) else "not stated"
+        for c in (a, b):
+            c.update(entity=a["entity"], entity_name=" ".join(identity.split()), sense=scope,
+                     sense_unknown=not stated(scope))
+        record.update(decision="aligned entity and sense, retained both answers", aligned=[view(a), view(b)])
 
 
 # ---- Step 6: explain before accusing ----
@@ -829,7 +910,7 @@ def respond(entries):
     return "\n".join(lines) or "Cannot determine: no document gives an answer."
 
 
-def run(llm, question, documents, mode="disagree", memory=False):
+def run(llm, question, documents, mode="disagree", memory=False, *, near_copy_entity_check=False):
     """Answer `question` from `documents`: dicts with "text", plus whatever is known about
     the source ("source", "date", "kind", ...). Returns the entries, a status (answered,
     partly answered, contested or cannot determine), the response in words, a question to
@@ -841,6 +922,8 @@ def run(llm, question, documents, mode="disagree", memory=False):
     facts = intake(s, question)
     cards, relevant = extract(s, question, documents)
     clusters = build_map(s, question, cards, documents)
+    if near_copy_entity_check:
+        check_near_copy_entities(s, question, clusters, documents)
     explain(s, question, clusters, documents, relevant)
     relations = label(s, question, clusters)
     entries = resolve(s, question, clusters, relations, documents, relevant, facts, recalled, mode)
@@ -866,6 +949,8 @@ def main():
                              '"forced" picks the better-supported one')
     parser.add_argument("--memory", action="store_true",
                         help="let the model's own knowledge break ties, as a last resort")
+    parser.add_argument("--near-copy-entity-check", action="store_true",
+                        help="check cross-entity pairs backed by nearly identical documents")
     parser.add_argument("--trace", action="store_true", help="also print what every step recorded")
     parser.add_argument("--backend", choices=list(MODELS), default="vllm")
     args = parser.parse_args()
@@ -874,7 +959,8 @@ def main():
         with open(args.file, encoding="utf-8") as f:
             task = json.load(f)
     with LLM(args.backend) as llm:
-        result = run(llm, task["question"], task["documents"], args.mode, args.memory)
+        result = run(llm, task["question"], task["documents"], args.mode, args.memory,
+                     near_copy_entity_check=args.near_copy_entity_check)
     if args.trace:
         print(json.dumps(result["trace"], indent=2, ensure_ascii=False))
     print(f"\nQuestion: {task['question']}\n{result['response']}\nStatus: {result['status']}")

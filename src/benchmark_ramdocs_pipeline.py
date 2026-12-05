@@ -11,6 +11,7 @@ other fields are its gold labels. The answers of the pipeline's entries become t
   wrong. What matters then is how often the pipeline is right when it does answer.
 
 `--memory` lets the model's own knowledge break ties, as a last resort. Off by default.
+`--near-copy-entity-check` checks isolated cross-entity near-copies before relation labeling.
 
 `--check N` is a quick test before a full run: N questions with the run's settings, and a
 report on whether the model's replies could be read. It prints no answers and no score,
@@ -31,9 +32,10 @@ from pathlib import Path
 from src import pipeline, ramdocs
 
 
-def answer(llm, row, mode, memory):
+def answer(llm, row, mode, memory, near_copy_entity_check=False):
     documents = [{"text": d["text"]} for d in row["documents"]]  # the texts, never the gold labels
-    result = pipeline.run(llm, row["question"], documents, mode, memory)
+    result = pipeline.run(llm, row["question"], documents, mode, memory,
+                          near_copy_entity_check=near_copy_entity_check)
     listed = [a for e in result["entries"] for a in e["answers"]]
     output = f"All Correct Answers: {json.dumps(listed, ensure_ascii=False)}. Explanation: {result['response']}"
     cost = {k: result[k] for k in ("calls", "prompt_tokens", "completion_tokens", "capped")}
@@ -56,16 +58,36 @@ def report(rows, answers):
     if forced:
         print(f"With a forced pick: {correct(forced)}")
 
+    exact, wrong, covered = 0, 0, 0
+    for i, result in answers.items():
+        predicted = {ramdocs.normalize(a) for e in result["entries"] for a in e["answers"]} - {""}
+        gold = {ramdocs.normalize(a) for a in rows[i]["gold_answers"]} - {""}
+        wrong_only = {ramdocs.normalize(a) for a in rows[i]["wrong_answers"]} - gold - {""}
+        remaining = " | ".join(sorted(predicted))
+        for label in sorted(gold, key=lambda label: (-len(label), label)):
+            remaining = ramdocs.words(label).sub("|", remaining)
+        exact += predicted == gold
+        wrong += any(ramdocs.words(label).search(remaining) for label in wrong_only)
+        covered += bool(predicted)
+    n = len(rows)
+    print(f"Strict exact answer set: {exact}/{n}; any labeled wrong answer: {wrong}/{n}; "
+          f"answer coverage: {covered}/{n}")
+    audits = [trial for result in answers.values() for trial in result["trace"].get("entity_check", [])]
+    if any("entity_check" in result["trace"] for result in answers.values()):
+        aligned = sum("aligned" in trial for trial in audits)
+        print(f"Near-copy pairs flagged: {len(audits)}; pairs aligned: {aligned}")
+
 
 def check(args, method):
     """The quick test. Questions spread over the benchmark, the same server and settings as
     a run, then one question asked again: a resumed run needs the same record back."""
     rows, _ = ramdocs.load()
     ids = list(range(0, len(rows), max(1, len(rows) // args.check)))[:args.check]
-    name = f"check-pipeline-{args.mode}{'-memory' * args.memory}-{args.backend}.jsonl"
+    name = f"check-pipeline-{run_name(args)}-{args.backend}.jsonl"
     path = ramdocs.ROOT / "runs" / name  # for finding faults, kept apart from the run files
     path.parent.mkdir(exist_ok=True)
     print(f"Quick test: {len(ids)} RAMDocs questions, mode {args.mode}, memory {'on' if args.memory else 'off'}, "
+          f"near-copy entity check {'on' if args.near_copy_entity_check else 'off'}, "
           f"backend {args.backend}.", flush=True)
     records, errors, seconds, same = [], [], [], None
     with ramdocs.LLM(args.backend, serve_args=ramdocs.SERVE_ARGS) as llm, open(path, "w", encoding="utf-8") as f:
@@ -138,6 +160,10 @@ def check(args, method):
         print("\nLOOKS FINE: start the full run.")
 
 
+def run_name(args):
+    return args.mode + "-memory" * args.memory + "-near-copy-entity" * args.near_copy_entity_check
+
+
 if __name__ == "__main__":
     parser = ramdocs.parser("our pipeline")
     parser.add_argument("--mode", choices=pipeline.MODES, default="forced",
@@ -145,20 +171,25 @@ if __name__ == "__main__":
                              '(default, the score to compare), "disagree" reports both sides')
     parser.add_argument("--memory", action="store_true",
                         help="let the model's own knowledge break ties, as a last resort")
+    parser.add_argument("--near-copy-entity-check", action="store_true",
+                        help="check cross-entity pairs backed by nearly identical documents")
     parser.add_argument("--check", type=int, metavar="N",
                         help="quick test before a full run: N questions, a report on whether the replies could "
                              "be read; no answers, no score, nothing written to the run files")
     args = parser.parse_args()
-    method = functools.partial(answer, mode=args.mode, memory=args.memory)
+    method = functools.partial(answer, mode=args.mode, memory=args.memory,
+                               near_copy_entity_check=args.near_copy_entity_check)
     if args.check:
         check(args, method)
     else:
         code = Path(pipeline.__file__).read_bytes() + Path(__file__).read_bytes()
         rows, answers = ramdocs.main(
-            f"pipeline-{args.mode}" + "-memory" * args.memory,
-            f"our pipeline, {args.mode}" + ", with memory" * args.memory,
+            f"pipeline-{run_name(args)}",
+            f"our pipeline, {args.mode}" + ", with memory" * args.memory
+            + ", with near-copy entity check" * args.near_copy_entity_check,
             method,
             {"code_sha256": hashlib.sha256(code).hexdigest(), "mode": args.mode, "memory": args.memory,
+             "near_copy_entity_check": args.near_copy_entity_check,
              "decoding": pipeline.DECODING},  # each step's token cap is in the code
             args.backend)
         report(rows, answers)
