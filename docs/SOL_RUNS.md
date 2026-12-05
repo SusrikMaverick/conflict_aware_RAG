@@ -136,3 +136,54 @@ running.
 Resource names and scheduling behavior follow the
 [ASU resource guide](https://docs.rc.asu.edu/requesting-resources/) and
 [Slurm job documentation](https://slurm.schedmd.com/sbatch.html).
+
+## Follow-up experiments on the full RAMDocs set
+
+On `codex/ramdocs-card-controls`, experiments 1 and 2 reuse the card artifacts
+from an existing completed 500-question run. Set `BASE_RUN` to the directory
+containing `c-cards/`, `d-cards/`, `d-answers/`, and `inputs/`. Submit from the
+repository root using the same Sol account and partition as your original run.
+
+```bash
+BASE_RUN="/scratch/$USER/conflict_aware_RAG/runs/sol-full-01"
+PYTHON="/scratch/$USER/conflict_aware_RAG/envs/vllm/bin/python"
+OUT="/scratch/$USER/conflict_aware_RAG/runs"
+
+# 1. Give 72B the original documents and only the reviewed cards' quotes
+# and document numbers.
+sbatch scripts/run_card_variant.sbatch quotes "$BASE_RUN" "$OUT/quotes-only" "$PYTHON"
+
+# 2. Give 72B the original documents and an unreviewed sample. Match the
+# number of reviewed cards for every question, with sampling seed 576.
+sbatch scripts/run_card_variant.sbatch random "$BASE_RUN" "$OUT/random-matched-576" "$PYTHON" 576
+```
+
+Each job validates the saved artifacts, then runs a fresh final-answer pass
+over all 500 questions with the D control's answer model and decoding
+settings. Each writes `answers/summary.json` and a paired comparison against
+D in `comparison/summary.json` and `comparison/per_question.jsonl`. The
+comparison reports exact match, labeled wrong answers, answer coverage, and
+final-answer tokens. Use a new output directory for each sampling seed. The
+seed controls card selection and leaves model decoding unchanged.
+
+Experiments 3 and 4 use the separate `codex/ramdocs-near-copy-entity` branch,
+which starts from the Evidence-Map Pipeline on `main`. Follow that branch's
+`commands.md` for the Sol environment and submit from that checkout:
+
+```bash
+PYTHON="/scratch/$USER/conflict_aware_RAG/envs/vllm/bin/python"
+
+# 3. Check near-copy documents mapped to different entities before adjudication.
+sbatch scripts/run_evidence_variant.sbatch entity "$PYTHON"
+
+# 4. Report unresolved disagreements instead of forcing a choice.
+sbatch scripts/run_evidence_variant.sbatch disagree "$PYTHON"
+```
+
+The script uses vLLM, keeps memory off, and defaults to the 72B AWQ model in
+your Sol scratch directory. Override `RAG_MODEL_DIR` if your model is elsewhere.
+Outputs have separate names under `runs/`. To rescore the existing complete
+forced-mode run with the same metrics, run
+`"$PYTHON" -m src.benchmark_ramdocs_pipeline --mode forced` in the same checkout
+with the saved forced-run file and RAMDocs dataset present. Compare experiments
+1 and 2 with the D run using the card experiment scoring.

@@ -1,6 +1,7 @@
 """Join completed A/B, C and D answer runs without making model calls.
 
     python -m src.experiment_report --runs runs/ab runs/c runs/d --out runs/report
+    python -m src.experiment_report --pair runs/d runs/variant --out runs/paired
 
 Only runs with matching questions, final-model settings and scoring provenance
 are comparable. Failed answers stay in the denominator.
@@ -276,9 +277,54 @@ def build_report(records, provenance):
     return summary, details
 
 
-def write_report(run_paths, out):
-    records, provenance = load_runs(run_paths)
-    summary, details = build_report(records, provenance)
+def compare_card_runs(control_path, variant_path):
+    """Compare two final-answer runs on the same questions and scoring setup."""
+    paths = [Path(path).resolve() for path in (control_path, variant_path)]
+    if paths[0] == paths[1]:
+        raise ValueError("Control and variant must be separate run directories")
+    manifests = [read_json(path / "manifest.json") for path in paths]
+    for path, manifest in zip(paths, manifests):
+        if not isinstance(manifest, dict) or manifest.get("status") != "complete":
+            raise ValueError(f"Run is not complete: {path}")
+        if "plus_cards" not in manifest.get("methods", []):
+            raise ValueError(f"Run has no plus_cards results: {path}")
+    control, variant = manifests
+    order = question_ids(control, paths[0])
+    if set(order) != set(question_ids(variant, paths[1])):
+        raise ValueError("Control and variant question IDs differ")
+    for key in MATCHED_FIELDS:
+        if not control.get(key) or control[key] != variant.get(key):
+            raise ValueError(f"Control and variant have incompatible {key}")
+    for key in (INPUTS, ANNOTATIONS):
+        expected = control.get("source_hashes", {}).get(key)
+        if not expected or expected != variant.get("source_hashes", {}).get(key):
+            raise ValueError(f"Control and variant have incompatible dataset hash {key}")
+
+    before, after = [read_records(path / "plus_cards.jsonl", order, "plus_cards") for path in paths]
+    details = []
+    for qid in order:
+        a, b = before[qid], after[qid]
+        for key in ("question", "gold_answers", "wrong_answers"):
+            if a[key] != b[key]:
+                raise ValueError(f"Control and variant differ on {key}: {qid}")
+        details.append({"question_id": qid, "control": a, "variant": b})
+
+    def counts(run):
+        rows = list(run.values())
+        return {**metrics(rows), "answered": sum(row["status"] == "answered" for row in rows),
+                "abstentions": sum(row["status"] == "abstain" for row in rows)}
+
+    summary = {"questions": len(order), "final_model": control["final_model"], "generation": control["generation"],
+               "control": counts(before), "variant": counts(after),
+               "runs": {name: {"path": str(path), "manifest_sha256": fingerprint(path / "manifest.json")}
+                        for name, path in zip(("control", "variant"), paths)},
+               "paired": {field: paired_change(before, after, field, order) for field in SCORES}}
+    wrong = summary["paired"].pop("wrong_answer_accepted")
+    summary["labeled_wrong_changes"] = {"added": wrong["gains"], "removed": wrong["losses"]}
+    return summary, details
+
+
+def write_outputs(out, summary, details):
     summary["created_utc"] = datetime.now(timezone.utc).isoformat()
     destination = Path(out)
     destination.mkdir(parents=True, exist_ok=False)
@@ -290,17 +336,27 @@ def write_report(run_paths, out):
     return summary
 
 
+def write_report(run_paths, out):
+    records, provenance = load_runs(run_paths)
+    return write_outputs(out, *build_report(records, provenance))
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--runs", type=Path, nargs=3, required=True, metavar=("AB", "C", "D"))
+    source = parser.add_mutually_exclusive_group(required=True)
+    source.add_argument("--runs", type=Path, nargs=3, metavar=("AB", "C", "D"))
+    source.add_argument("--pair", type=Path, nargs=2, metavar=("CONTROL", "VARIANT"))
     parser.add_argument("--out", type=Path, required=True, help="New report directory; existing directories are never overwritten")
     args = parser.parse_args(argv)
     try:
-        summary = write_report(args.runs, args.out)
+        if args.pair:
+            summary = write_outputs(args.out, *compare_card_runs(*args.pair))
+        else:
+            summary = write_report(args.runs, args.out)
     except (OSError, ValueError, KeyError, TypeError) as exc:
         parser.error(f"Cannot combine runs: {exc}")
-    for variant in VARIANTS:
-        result = summary["variants"][variant]
+    results = {name: summary[name] for name in ("control", "variant")} if args.pair else summary["variants"]
+    for variant, result in results.items():
         print(f"{variant}: {result['official_correct']}/{summary['questions']} historical-compatible; "
               f"strict {result['strict_correct']}/{summary['questions']}; "
               f"labeled-wrong questions {result['wrong_answer_questions']}")

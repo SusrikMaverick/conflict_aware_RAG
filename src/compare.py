@@ -1,10 +1,10 @@
-"""Run fresh Plain RAG and Docs + saved cards through one final model.
+"""Run Plain RAG and saved-card variants with fixed final-answer settings.
 
     python -m src.compare --bundle path/to/RAMDocs_Reproducible_Package.zip --dry-run
     python -m src.compare --bundle path/to/package.zip --out runs/ramdocs-72b-paired
 
-The existing cards were extracted with 7B. This comparison changes the final
-answerer only; it does not regenerate cards or reuse historical final answers.
+The default uses the archived 7B cards. Supply completed C or D artifacts to
+evaluate new extractions or review and to run the card presentation controls.
 """
 
 import argparse
@@ -15,6 +15,7 @@ import hashlib
 import json
 import math
 from pathlib import Path, PurePosixPath
+import random
 import re
 import sys
 import threading
@@ -86,6 +87,26 @@ def build_prompts(case):
     )
     plain = PROMPT.format(question=case["question"], documents=documents)
     return {"plain": plain, "plus_cards": plain + SUFFIX + json.dumps(case["cards"], ensure_ascii=False)}
+
+
+def quotes_only(cases):
+    """Show each reviewed card's verbatim quote and its original document number."""
+    return [{**case, "cards": [
+        {"original_document_number": card["original_document_number"], "quote": card["quote"]}
+        for card in case["cards"]
+    ]} for case in cases]
+
+
+def sample_cards(cases, reviewed_cases, seed):
+    """Sample C without replacement, matching D's card count for each question."""
+    counts = {case["question_id"]: len(case["cards"]) for case in reviewed_cases}
+    sampled = []
+    for case in cases:
+        qid, cards = case["question_id"], case["cards"]
+        rng = random.Random(digest([seed, qid]))
+        indices = sorted(rng.sample(range(len(cards)), counts[qid]))
+        sampled.append({**case, "cards": [cards[index] for index in indices]})
+    return sampled
 
 
 def load_bundle(path):
@@ -214,6 +235,7 @@ def summarize(records, questions, methods=METHODS):
             "official_correct": correct, "official_accuracy": correct / questions,
             "strict_correct": strict, "strict_accuracy": strict / questions,
             "wrong_answer_questions": sum(record["wrong_answer_accepted"] for record in outputs),
+            "answered_questions": sum(record["status"] == "answered" for record in outputs),
             "parse_errors": sum(record["status"] == "parse_error" for record in outputs),
             "request_errors": sum(record["status"] == "error" for record in outputs),
             "output_limit_hits": sum(record.get("finish_reason") == "length" for record in outputs),
@@ -251,7 +273,7 @@ def prepare_run(out, cases, provenance, model, max_tokens=128, seed=576, workers
                 "scorer_source_sha256": digest(Path(__file__).with_name("eval.py").read_bytes()),
                 "runner_source_sha256": digest(Path(__file__).read_bytes()),
                 "final_answers": "All selected final-answer calls are fresh; no old outputs reused.",
-                "scope": (f"Variant {provenance['card_variant']} cards with the same original documents and final prompt."
+                "scope": (f"Variant {provenance['card_variant']} cards with the same original documents and answer instructions."
                           if provenance.get("card_variant") else
                           "Frozen 7B-extracted cards with the selected final answerer; not end-to-end re-extraction at that model size."),
                 "context_policy": "No prompt truncation; request/context failures count as incorrect for that method."}
@@ -339,6 +361,13 @@ def main(argv=None):
     parser.add_argument("--model", help="Local model path (defaults to the existing 72B AWQ setup)")
     parser.add_argument("--cards", type=Path, help="Completed C or D card directory instead of the old saved cards")
     parser.add_argument("--only-cards", action="store_true", help="Generate C/D answers only; compare with the saved A/B run")
+    experiment = parser.add_mutually_exclusive_group()
+    experiment.add_argument("--card-view", choices=("full", "quotes"), default="full",
+                            help="Use document numbers and quotes only with --cards pointing to D")
+    experiment.add_argument("--random-card-counts-from", type=Path, metavar="D_CARDS",
+                            help="Sample --cards (C) to match the reviewed D card counts per question")
+    parser.add_argument("--card-sample-seed", type=int, default=576,
+                        help="Sampling seed for --random-card-counts-from, separate from generation seed")
     parser.add_argument("--max-tokens", type=int, default=128, help="Same final output cap for both methods")
     parser.add_argument("--seed", type=int, default=576)
     parser.add_argument("--workers", type=int, default=8)
@@ -351,6 +380,8 @@ def main(argv=None):
         parser.error("Live generation requires --out pointing to a new directory")
     if args.only_cards and args.cards is None:
         parser.error("--only-cards requires --cards")
+    if (args.card_view == "quotes" or args.random_card_counts_from is not None) and args.cards is None:
+        parser.error("The card experiment requires --cards")
     methods = ("plus_cards",) if args.only_cards else METHODS
     try:
         cases, provenance = load_bundle(args.bundle)
@@ -361,10 +392,28 @@ def main(argv=None):
             if not selected <= {case["question_id"] for case in cases}:
                 raise ValueError("Card artifact includes unknown benchmark questions")
             cases = [case for case in cases if case["question_id"] in selected]
-            cases, metadata = load_card_set(args.cards, cases, expected_model=args.model)
+            expected_stage = "review" if args.card_view == "quotes" else None
+            if args.random_card_counts_from is not None:
+                expected_stage = "extract"
+            cases, metadata = load_card_set(args.cards, cases, expected_stage=expected_stage,
+                                            expected_model=args.model)
             if metadata["card_stage_manifest"]["bundle_hashes"] != provenance["source_hashes"]:
                 raise ValueError("Card artifact and answer run must use the same frozen bundle")
             provenance.update(metadata)
+            if args.card_view == "quotes":
+                cases = quotes_only(cases)
+                provenance.update(card_variant="D-quotes", card_view="quotes",
+                                  card_policy="Use only the original document number and verbatim quote from each reviewed card")
+            if args.random_card_counts_from is not None:
+                reviewed, reviewed_metadata = load_card_set(args.random_card_counts_from, cases,
+                                                            expected_stage="review", expected_model=args.model)
+                parent = reviewed_metadata["card_stage_manifest"]["parent"]
+                if any(parent[key] != metadata["card_source"][key] for key in ("manifest_sha256", "cards_sha256")):
+                    raise ValueError("D must have reviewed the exact C card artifact being sampled")
+                cases = sample_cards(cases, reviewed, args.card_sample_seed)
+                provenance.update(card_variant="C-random-matched", card_sample_seed=args.card_sample_seed,
+                                  matched_count_reference=reviewed_metadata["card_source"],
+                                  card_policy="Sample from C without replacement to match the reviewed card count per question")
     except (OSError, ValueError, KeyError, StopIteration, zipfile.BadZipFile) as exc:
         parser.error(f"Cannot validate bundle: {exc}")
     if args.limit is not None:
@@ -374,6 +423,7 @@ def main(argv=None):
                           "saved_cards": sum(len(case["cards"]) for case in cases),
                           "fresh_final_calls_if_run": len(methods) * len(cases), "generation": generation_settings(args.max_tokens, args.seed),
                           "extraction_model": provenance["extraction_model"],
+                          "card_variant": provenance.get("card_variant", "B"),
                           "note": "Validation only. No model started and no output files written."}, indent=2))
         return 0
 
