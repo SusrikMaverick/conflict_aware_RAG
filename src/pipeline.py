@@ -1,4 +1,4 @@
-"""Our pipeline: answer a question from documents that disagree (design: plan/plan.md).
+"""The pipeline: answer a question from documents that disagree.
 
 It keeps two jobs apart. What kind of disagreement is this? That decides the form of the
 answer. Who is right? That is asked only for real contradictions, and answered only from
@@ -42,12 +42,23 @@ RELATIONS = ["agree", "different entity", "different sense", "different time",
 FIELDS = ["entity", "sense", "answer", "as_of", "claim_kind", "attributed_to", "evidence", "claim"]  # a fact card
 DECODING = {"temperature": 0, "extra_body": {"repetition_penalty": 1.05}}  # greedy, as for every method we compare
 
-# First values, not tuned yet. They are to be set on practice data, never on a test set.
+# Initial values, not yet tuned. They are tuned on the dev set only (src/devsets.py), never on a test set.
 CLOSE = 0.8        # step 4: share of a quote's words that must match the document
 COPY = 0.8         # step 5: text similarity from which two documents count as one source
-MAJORITY = True    # step 8: may a clear majority of independent sources decide? (assumes fakes are a minority)
+MAJORITY = True    # step 8: may a clear majority of independent sources decide? (assumes misinformation is a minority)
 CLEARLY_AHEAD = 2  # step 8: "clear" is this many times the runner-up's independent sources
 CONFIDENT = 90     # step 8: confidence, 0 to 100, that the model's memory needs to decide
+
+# Steps that can be switched off (`ablate`), each to test one claim of the design. Off
+# means replaced by the simplest thing that still gives an answer.
+ABLATIONS = {
+    "verify": "keep every card, even if its quote is not in its document (step 4 off)",
+    "map": "no evidence map: every card under one entity and one sense, grouped by answer text (step 5 off)",
+    "explain": "no search for an explanation before answers are labelled (step 6 off)",
+    "labels": "no relation labels: different answers under one entity and sense are a contradiction (step 7 off)",
+    "adjudicate": "contradictions settled by counting documents, copies included, instead of the evidence "
+                  "tiers; a tie goes as the mode says (step 8's tiers off)",
+}
 
 INTAKE = """\
 Read this question. Do not answer it.
@@ -233,7 +244,7 @@ STEPS = {INTAKE: "intake", RECALL: "recall", EXTRACT: "extract", MAP: "map",
          CHECK_ENTITY: "entity_check", EXPLAIN: "explain", LABEL: "label", SOURCES: "sources",
          FACTS: "facts", CHOOSE: "choose"}  # each prompt's step, for the call log
 
-# The worked example of plan/plan.md, section 6.
+# A worked example: one question with six documents.
 EXAMPLE = {
     "question": "When was Avatar released?",
     "documents": [
@@ -361,6 +372,7 @@ class Session:
 
     def __init__(self, llm):
         self.llm = llm
+        self.ablate = frozenset()  # steps switched off; set by `run`
         self.cost = {"calls": 0, "prompt_tokens": 0, "completion_tokens": 0, "capped": 0}
         self.trace = {"calls": []}
 
@@ -460,8 +472,8 @@ def extract(s, question, docs):
         kept, dropped = [], []
         for card in filter(None, map(clean, found)):
             match = find_quote(card["evidence"], doc["text"])
-            if match:
-                kept.append({"id": len(cards) + len(kept) + 1, "doc": d, **card, "quote": match})
+            if match or "verify" in s.ablate:
+                kept.append({"id": len(cards) + len(kept) + 1, "doc": d, **card, "quote": match or "not checked"})
             else:
                 dropped.append({**card, "why": "its quote is not in the document"})
         step = {"doc": d, "relevant": bool(kept) or not whole or whole.get("relevant") is not False,
@@ -483,7 +495,7 @@ def document_similarity(a, b):
 def independent(numbers, docs):
     """How many independent sources a set of documents amounts to. Copies and light edits of
     one text count once, and so do documents that name the same "source". An estimate:
-    paraphrases and coordinated fakes still look independent."""
+    paraphrases and coordinated misinformation still look independent."""
     def same(a, b):
         if a.get("source") and a.get("source") == b.get("source"):
             return True
@@ -552,7 +564,13 @@ def build_map(s, question, cards, docs):
     """Step 5. Group the cards by entity, then sense, then answer, and count the independent
     sources behind each answer. Returns the answer clusters."""
     grouping, uncertain, by = None, [], "model"
-    if len(cards) > 1:
+    if "map" in s.ablate:  # one entity, one sense; answers grouped by their text
+        answers = collections.defaultdict(list)
+        for c in cards:
+            answers[plain(c["answer"])].append(c["id"])
+        grouping, by = [{"name": "all documents", "senses": [{"name": "not stated",
+                                                               "answers": list(answers.values())}]}], "ablated"
+    elif len(cards) > 1:
         shown = "\n".join(f"Card {c['id']} (from document {c['doc']})\n  entity: {c['entity']}\n  sense: {c['sense']}\n"
                           f"  answer: {c['answer']}\n  as of: {c['as_of']}\n  evidence: \"{c['evidence']}\"" for c in cards)
         values, _ = s.ask(MAP, 512, question=question, cards=shown)
@@ -665,6 +683,8 @@ def explain(s, question, clusters, docs, relevant):
     for a sentence that explains the difference. If one is really there, the answers are
     given the senses or dates it shows. The model may not make an explanation up."""
     s.trace["explain"] = []
+    if "explain" in s.ablate:
+        return
     places = collections.defaultdict(list)
     for c in clusters:
         places[c["entity"], c["sense"]].append(c)
@@ -717,6 +737,8 @@ def label(s, question, clusters):
     for (i, a), (j, b) in itertools.combinations(enumerate(clusters), 2):
         if a["entity"] != b["entity"] and not a["uncertain"] and not b["uncertain"]:
             relations[i, j], record = "different entity", {"by": "map"}
+        elif "labels" in s.ablate:
+            relations[i, j], record = "contradiction", {"by": "ablated"}
         else:
             relations[i, j], reason = classify(s, question, a, b)
             record = {"by": "classifier", "reason": reason}
@@ -746,6 +768,26 @@ def adjudicate(s, question, sides, docs, relevant, facts, recalled, mode):
         """The cluster a reply names by its letter ("A" or "Answer A"), or None."""
         named = re.fullmatch(r"(?:answer\s*)?([a-z])", str((first(values, dict) or {}).get(key)).strip(), re.I)
         return letters.get(named.group(1).upper()) if named else None
+
+    def model_choice():
+        """Forced, and nothing else decides: the model reads the documents and picks."""
+        knowledge = ("If the documents give no reason to prefer one answer, go by what you know."
+                     if recalled is not None else "Judge by the documents alone.")
+        values, text = s.ask(CHOOSE, 150, question=question, answers=shown, documents=show_docs(relevant, docs),
+                             knowledge=knowledge)
+        loose = re.search(r'"choice"\s*:\s*"?([A-Za-z])', text)
+        chosen = pick(values, "choice") or (letters.get(loose.group(1).upper()) if loose else None)
+        if any(chosen is c for c in live):
+            return settle(chosen, "forced: the model's reading of the documents")
+        return settle(live[0], "forced: nothing favors either answer, so the first one stands")
+
+    if "adjudicate" in s.ablate:  # plain majority voting, the usual alternative to evidence tiers
+        live.sort(key=lambda c: len(c["docs"]), reverse=True)
+        top, second = len(live[0]["docs"]), len(live[1]["docs"])
+        record["tried"].append({"evidence": "document count", "documents": {c["answer"]: len(c["docs"]) for c in live}})
+        if top > second:
+            return settle(live[0], f"more documents ({top} against {second})")
+        return settle(None, "sources disagree") if mode == "disagree" else model_choice()
 
     # 1. Source information, when the documents carry any.
     if any(len(docs[d - 1]) > 1 for d in used):
@@ -796,15 +838,7 @@ def adjudicate(s, question, sides, docs, relevant, facts, recalled, mode):
     # Forced: a choice has to be made. More independent sources, else the model's reading.
     if top > second:
         return settle(live[0], f"forced: more independent sources ({top} against {second})")
-    knowledge = ("If the documents give no reason to prefer one answer, go by what you know."
-                 if recalled is not None else "Judge by the documents alone.")
-    values, text = s.ask(CHOOSE, 150, question=question, answers=shown, documents=show_docs(relevant, docs),
-                         knowledge=knowledge)
-    loose = re.search(r'"choice"\s*:\s*"?([A-Za-z])', text)
-    chosen = pick(values, "choice") or (letters.get(loose.group(1).upper()) if loose else None)
-    if any(chosen is c for c in live):
-        return settle(chosen, "forced: the model's reading of the documents")
-    return settle(live[0], "forced: nothing favors either answer, so the first one stands")
+    return model_choice()
 
 
 # ---- Step 9: the answer ----
@@ -910,14 +944,16 @@ def respond(entries):
     return "\n".join(lines) or "Cannot determine: no document gives an answer."
 
 
-def run(llm, question, documents, mode="disagree", memory=False, *, near_copy_entity_check=False):
+def run(llm, question, documents, mode="disagree", memory=False, *, near_copy_entity_check=False, ablate=()):
     """Answer `question` from `documents`: dicts with "text", plus whatever is known about
     the source ("source", "date", "kind", ...). Returns the entries, a status (answered,
     partly answered, contested or cannot determine), the response in words, a question to
     ask back when there are several readings, the cost of the calls, and the trace: the
-    recorded output of every step."""
+    recorded output of every step. `ablate` names steps to switch off (see ABLATIONS)."""
     assert mode in MODES, mode
+    assert set(ablate) <= set(ABLATIONS), ablate
     s = Session(llm)
+    s.ablate = frozenset(ablate)
     recalled = recall(s, question) if memory else None  # before any document is read
     facts = intake(s, question)
     cards, relevant = extract(s, question, documents)
@@ -943,7 +979,7 @@ def main():
 
     parser = argparse.ArgumentParser(description="Answer one question from its documents with the pipeline.")
     parser.add_argument("file", nargs="?", help='a JSON file {"question": "...", "documents": [{"text": "..."}]}; '
-                                                "without it, the Avatar example from the plan")
+                                                "without it, the built-in Avatar example")
     parser.add_argument("--mode", choices=MODES, default="disagree",
                         help='for a contradiction nothing settles: "disagree" reports both sides (default), '
                              '"forced" picks the better-supported one')
@@ -951,6 +987,9 @@ def main():
                         help="let the model's own knowledge break ties, as a last resort")
     parser.add_argument("--near-copy-entity-check", action="store_true",
                         help="check cross-entity pairs backed by nearly identical documents")
+    parser.add_argument("--ablate", action="append", choices=list(ABLATIONS), default=[],
+                        help="switch a step off, to measure what it adds (repeatable): "
+                             + "; ".join(f"{k}: {v}" for k, v in ABLATIONS.items()))
     parser.add_argument("--trace", action="store_true", help="also print what every step recorded")
     parser.add_argument("--backend", choices=list(MODELS), default="vllm")
     args = parser.parse_args()
@@ -960,7 +999,7 @@ def main():
             task = json.load(f)
     with LLM(args.backend) as llm:
         result = run(llm, task["question"], task["documents"], args.mode, args.memory,
-                     near_copy_entity_check=args.near_copy_entity_check)
+                     near_copy_entity_check=args.near_copy_entity_check, ablate=args.ablate)
     if args.trace:
         print(json.dumps(result["trace"], indent=2, ensure_ascii=False))
     print(f"\nQuestion: {task['question']}\n{result['response']}\nStatus: {result['status']}")

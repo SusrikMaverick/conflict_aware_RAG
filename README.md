@@ -43,9 +43,13 @@ source activate /scratch/$USER/conflict_aware_RAG/envs/vllm
 
 python -m src.interface   # chat in the terminal (server startup takes 5-15 min)
 python -m src.pipeline --trace             # our pipeline on one question (the plan's Avatar example)
-python -m src.benchmark_ramdocs_baseline   # RAMDocs plain-RAG baseline (ours: 26.4, paper: 20.6)
-python -m src.benchmark_ramdocs_madam      # RAMDocs MADAM-RAG, the authors' own code (ours: 27.8, paper: 26.4)
-python -m src.benchmark_ramdocs_pipeline   # RAMDocs, our pipeline (ours: 38.8)
+python -m src.benchmark_ramdocs_baseline   # RAMDocs plain-RAG baseline (reproduced 26.4; reported 20.6)
+python -m src.benchmark_ramdocs_madam      # RAMDocs MADAM-RAG, the authors' code (reproduced 27.8; reported 26.4)
+python -m src.benchmark_ramdocs_pipeline   # RAMDocs, our pipeline (38.8)
+python -m src.benchmark_ambigdocs_baseline   # AmbigDocs, the paper's prompt
+python -m src.benchmark_ramdocs_pipeline --data ambigdocs   # AmbigDocs, our pipeline
+python -m src.benchmark_conflicts_typing   # CONFLICTS, the paper's typing prompt
+python -m src.benchmark_ramdocs_pipeline --data conflicts   # CONFLICTS, our pipeline
 ```
 
 Our pipeline (`src/pipeline.py`) takes `--mode`. It decides what happens to a contradiction
