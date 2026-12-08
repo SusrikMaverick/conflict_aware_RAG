@@ -160,6 +160,7 @@ across backbones it reads FAIL by design, and the command then exits with status
 #### Pair with the baselines on the same backbone
 
 ```bash
+export CONFLICT_AWARE_RAG="$(cd .. && pwd)"    # the repository root
 export BASELINE_TREE=/path/to/baseline-tree
 python3 reports/pair_baselines.py qwen25_7b --out /tmp/pairs/qwen25_7b
 cmp /tmp/pairs/qwen25_7b/pairs.csv analysis/pairs/qwen25_7b/pairs.csv
