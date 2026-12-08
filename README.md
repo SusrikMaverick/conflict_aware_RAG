@@ -109,6 +109,16 @@ Run each command from the repository root unless it says otherwise. The commands
 need Python 3.10 or newer and its standard library only, and each runs offline on a
 CPU in seconds.
 
+**Data.** The 1,100 frozen questions (500 RAMDocs, 100 RGB, 500 ConflictBank-500) and
+their labels are
+`xiaoyi_2026-11-22_supplementary_code/source/deliverables/Conflict_QA_Submission_v7/code/data/inputs.json`
+and `evaluation.json` in the same folder. They were drawn from RAMDocs
+(huggingface.co/datasets/HanNight/RAMDocs, revision `9c041bfd`), RGB
+(github.com/chen700564/RGB, commit `65ec39e4`, `data/en_fact.json`) and ConflictBank
+(huggingface.co/datasets/Warrieryes/CB_qa, revision `b3b12e1d`), as
+`.../Conflict_QA_Submission_v7/docs/sources/selection_protocol.json` records. `NOTICE`
+gives each source's license and full revision.
+
 **Table 1** (`tab:preliminary-results`): Plain RAG, MADAM-RAG and the pipeline with
 Qwen2.5-72B-Instruct-AWQ on RAMDocs. The runs come from the harness above (one
 A100-80GB) and are saved in `runs/ramdocs-*-vllm.jsonl`. The table scores them with
@@ -134,8 +144,10 @@ python3 run.py score --output /tmp/supplement-scores
 `verify` checks the 157,681 packaged files against `manifest.json`. `score` rescores
 all 75 rows of the supplement's results table, stops unless each equals the stored
 row, and ends with `All 75 summary rows matched; 27500 predictions rescored.` The 7B
-block is the `Qwen2.5-7B-Instruct` rows of
-`/tmp/supplement-scores/All_Full_Benchmark_Results.csv`. Generating the saved answers
+block is 39 of the 51 `Qwen2.5-7B-Instruct` rows of
+`/tmp/supplement-scores/All_Full_Benchmark_Results.csv`, the table's 13 methods: the
+file also holds four methods the table leaves out, and names four methods slightly
+differently (for example `Astute RAG (structured)`). Generating the saved answers
 again needs the models and a GPU (the supplement's `README.md`). The table's 72B
 fact-card block has no scripts or runs here yet.
 
