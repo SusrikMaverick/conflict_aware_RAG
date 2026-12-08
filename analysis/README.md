@@ -1,5 +1,23 @@
 # Analyses
 
+These scripts re-derive, without any model call, the report's numbers about the four
+saved Qwen2.5-72B-Instruct-AWQ RAMDocs runs in `runs/`. Each needs Python 3.10 or newer
+and the standard library only, and runs in about a second.
+
+| Script | What it rebuilds |
+|---|---|
+| `rescore_table1_v2.py` | Table 1 (`tab:preliminary-results`) under `answer_boundary_v2` |
+| `ramdocs_72b_tests.py` | The paired tests and counts the results section, the abstract and the conclusion quote about those runs |
+| `analysis_E_evidence_map.py` | Table 6 (`tab:wrong-mechanism`): where the pipeline's wrong answers come from, and the counts the text adds to it |
+| `call_accounting.py` | The appendix's call accounting (`sec:formal`, after Proposition `prop:cost`) |
+
+The last three print each value beside the report's, through
+`backbones/reports/report_check.py`, and take `--check`, which exits 1 when a value
+differs from the report's other than as the script states. They pair runs with the exact
+McNemar test of `backbones/reports/compare_runs.py`. The two that read RAMDocs's
+document labels need RAMDocs itself, downloaded as described under
+`analysis_E_evidence_map.py` below.
+
 ## `rescore_table1_v2.py`: the 72B runs under `answer_boundary_v2`
 
 The RAMDocs harness prints its own match score, read from the output text, under which
@@ -30,6 +48,35 @@ Evidence-Map Pipeline, forced, memory | 38.8 (194) | 28.6 (143) | 173 | 0 | 9.4 
 Wrong counts the questions whose answer list keeps a labeled wrong answer. Failed counts
 the outputs without a readable answer list: they stay in the denominator and are never
 counted as wrong. Calls and tokens are means per question.
+
+## `ramdocs_72b_tests.py`: the paired tests behind the 72B results
+
+```bash
+python3 analysis/ramdocs_72b_tests.py --check
+```
+
+It scores every question as `rescore_table1_v2.py` does (it imports that script's
+parser, scorer and run loading) and prints:
+
+- the exact McNemar splits of the pipeline (forced, documents only) against MADAM-RAG
+  and Plain RAG: 108 to 53 (p = 1.7e-05, the abstract's p < 0.001) and 112 to 48
+  (p = 4.5e-07) on answer match, 81 to 54 and 82 to 53 on strict set match, both
+  0.031 after Holm's correction over the four tests, and the strict set scores 28.6,
+  23.2 and 22.8;
+- the pipeline's 306 questions without answer match: 189 miss a gold answer and 173
+  list a labeled wrong one;
+- the one output that `--memory` changes;
+- answers per question for Plain RAG and MADAM-RAG;
+- with RAMDocs downloaded, the 257 questions without a misinformation document and the
+  243 with one, the answer match of each run on both (124, 79, 81 and 70, 60, 49), and
+  the first documents: 476 correct, 24 distractors, none misinformation. Without
+  RAMDocs these are skipped.
+
+Three values differ from the report, and the script says why. Answers per question are
+1.84 (Plain RAG) and 1.67 (MADAM-RAG) under the supplement's parser, the one Table 1
+uses; the report's 1.83 and 1.66 need a more lenient parse. And the memory run's traces
+show the memory tier tried in 45 adjudications, backing no answer in any, where the
+report says that no contradiction reached it; the outputs are unchanged either way.
 
 ## `analysis_E_evidence_map.py`: where the pipeline's wrong answers come from
 
@@ -62,14 +109,16 @@ pipeline itself never saw.
 ### Run
 
 ```bash
-python3 analysis/analysis_E_evidence_map.py
+python3 analysis/analysis_E_evidence_map.py --check
 ```
 
 It first prints the run's settings (method, mode, memory, model, GPU), the number of
 RAMDocs rows and saved answers (500 each) and the fields of a row and of a document.
-Then come four numbered sections. Where the report quotes a value, the script prints it
-in parentheses beside its own: on every line of section 1, for the 243 questions and
-the 41% of section 2, and for the 91 of section 4. Section 3 prints no report values.
+Then come five numbered sections. In sections 1 to 4, where the report quotes a value,
+the script prints it in parentheses beside its own: on every line of section 1, for the
+243 questions and the 41% of section 2, and for the 91 of section 4. Section 5 and a
+closing `[check]` block print every value the report quotes beside the report's, the
+block for sections 1 to 4; `--check` exits 1 when one differs other than as stated.
 
 1. The headline, rescored with the logic of `src/ramdocs.py`: answer match 194 of 500
    (38.8%), 173 questions that list a labeled wrong answer, and per question 8.4 calls,
@@ -84,11 +133,48 @@ the 41% of section 2, and for the 91 of section 4. Section 3 prints no report va
    near-copy (BROAD). Of those 54, the evidence map put the copy and its correct twin
    under different entities in 35 (SPLIT), the twin produced no verified card in 2
    (questions 140 and 413), and the two were mapped under the same entity in the other
-   17. Then the check 35 + 2 + 17 = 54 and the first 12 SPLIT question ids. The other
-   119 wrong questions (173 - 54) involve no entity-swap near-copy; the script does not
-   print that count.
-4. The 91 contradictions that reached adjudication, by how each was settled: 60 forced,
-   25 by a majority of independent sources and 6 by other facts in the documents. The
-   script groups each settlement's basis by the text before its first colon, so the 60
-   forced picks are not split into the two kinds the report counts apart: 56 settled by
-   the model's own reading of the documents and 4 by more independent sources.
+   17. Then the check 35 + 2 + 17 = 54 and the first 12 SPLIT question ids.
+4. The 91 contradictions that reached adjudication, by how each was settled: 56 by the
+   model's own reading of the documents (a forced choice), 25 by a majority of
+   independent sources, 6 by other facts in the documents and 4 by a forced pick with
+   more independent sources.
+5. The counts the report adds to Table 6. Token-set Jaccard similarity over the scorer's
+   normalized words, at the same 0.8, finds an entity-swap twin for 117 misinformation
+   documents (38%). Of the 17 same-entity questions, 8 list the wrong answer in an entry
+   that also cites the correct twin, in 6 a relation label kept the two answers apart,
+   and in 3 an adjudication tier settled the contradiction for the fake (2 by other
+   facts, 1 by a majority); none of the 17 reached a forced pick. The other 119 wrong
+   questions (69%) involve no entity-swap near-copy: in 71 an entry that lists the
+   wrong answer cites a misinformation document, and in 48 those entries cite only
+   correct documents. Of the 56 forced choices, 54 left standing an answer that is not
+   a labeled wrong answer. Counted instead by the documents behind the standing answer,
+   it is 53: in questions 45, 163 and 409 only misinformation documents give it. The
+   report's "non-misinformation answer" reads either way, and the script prints both.
+
+## `call_accounting.py`: the calls per question
+
+```bash
+python3 analysis/call_accounting.py --check
+```
+
+It counts the pipeline's model calls by the step each one's trace names (forced run,
+without memory) and prints 8.38 calls per question: 1.00 intake, 5.53 extraction (one per
+document, 1 to 12 documents) and 0.93 map calls (one whenever more than one card is
+verified), then 0.25 explain, 0.43 relation-label and 0.24 adjudication calls, which
+arise only when the map holds more than one answer cluster: 0.92 of the 8.38 (11%). No
+call recalls the model's memory or asks for source information. It checks Proposition
+`prop:cost`'s count against the recorded calls on every question. For MADAM-RAG it
+prints 18.2 calls per question (3 to 39), made of two or three debate rounds, each with
+one agent per document, plus one to three aggregation calls. It reads only the runs and
+the supplement's inputs, so it needs no download.
+
+## Tests
+
+```bash
+python3 -m pytest analysis/tests
+```
+
+Run them from the repository root, with pytest installed. They check every script's
+`--check` on the saved runs, that a run read in place of another fails it, and that the
+values needing RAMDocs are skipped without it; the tests of
+`analysis_E_evidence_map.py` skip with "RAMDocs not downloaded: see analysis/README.md".
