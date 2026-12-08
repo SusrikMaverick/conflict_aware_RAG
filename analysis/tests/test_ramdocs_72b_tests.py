@@ -20,8 +20,10 @@ def test_check_passes_on_the_saved_runs(capsys):
     assert tests72.main(["--check"]) == 0
     out = capsys.readouterr().out
     assert "MISMATCH" not in out
-    for quoted in ("108 / 53", "1.7e-05", "112 / 48", "4.5e-07", "81 / 54", "0.031"):
+    for quoted in ("108 / 53", "112 / 48", "81 / 54", "0.025", "0.016", "0.031"):
         assert f"report, sec:results: {quoted} | equal" in out
+    for quoted in ("1.7e-05", "4.5e-07"):
+        assert f"report, sec:results and sec:conclusion: {quoted} | equal" in out
     assert "306 | report, sec:results: 306 | equal" in out
     assert "p < 0.001 | report, abstract: p < 0.001 | equal" in out
 
