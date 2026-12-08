@@ -205,6 +205,7 @@ comparison.
 | `combined-review` | Use the Evidence-Map answer as a draft. A final review reads the original documents, source-linked cards, a question-only draft, and the Evidence-Map draft. It selects source-backed answers. |
 | `document-notes` | Give the grouping step verified excerpts about identities, events, and periods. The regular extractor still produces the cards. |
 | `missing-answers` | Keep the resolved answer and look through the documents for omitted interpretations. Verify a new answer before appending it. |
+| `opposing-evidence` | Before an outside passage can rule out an answer, verify that its cited fact actually applies to the same subject and interpretation. Continue with the usual adjudication steps when the check rejects the passage. |
 
 From a Sol login shell, prepare a sparse checkout so Git only writes the runtime
 files. Set `NLP_ACCOUNT` to the course Slurm account.
@@ -227,7 +228,7 @@ Submit one job per variant from that checkout. The login-shell check above
 downloads the pinned dataset once before submission.
 
 ```bash
-for variant in combined-review document-notes missing-answers; do
+for variant in combined-review document-notes missing-answers opposing-evidence; do
   sbatch -A "$NLP_ACCOUNT" -p public -q class --time=10:00:00 \
     --job-name="ramdocs-$variant" --output="$NLP_RUN/%x-%j.log" \
     scripts/run_evidence_variant.sbatch "$variant" "$NLP_PYTHON"

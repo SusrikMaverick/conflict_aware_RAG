@@ -9,14 +9,14 @@
 
 set -euo pipefail
 if [[ $# -ne 2 ]]; then
-    printf 'Usage: %s entity|disagree|combined-review|document-notes|missing-answers PYTHON_EXECUTABLE\n' "$0" >&2
+    printf 'Usage: %s entity|disagree|combined-review|document-notes|missing-answers|opposing-evidence PYTHON_EXECUTABLE\n' "$0" >&2
     exit 2
 fi
 
 case "$1" in
     entity) variant=(--mode forced --near-copy-entity-check) ;;
     disagree) variant=(--mode disagree) ;;
-    combined-review|document-notes|missing-answers) variant=(--mode forced --experiment "$1") ;;
+    combined-review|document-notes|missing-answers|opposing-evidence) variant=(--mode forced --experiment "$1") ;;
     *) printf 'Unknown Evidence-Map variant: %s\n' "$1" >&2; exit 2 ;;
 esac
 

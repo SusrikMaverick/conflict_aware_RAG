@@ -44,7 +44,7 @@ def answer(llm, row, mode, memory, near_copy_entity_check=False, experiment=None
             "trace": result["trace"]}
 
 
-def report(rows, answers):
+def report(rows, answers, *, experiment=None):
     """Beyond the score: how the questions ended, and how the settled ones scored."""
     def correct(ids):
         right = sum(ramdocs.score(answers[i]["output"], rows[i]["gold_answers"], rows[i]["wrong_answers"])
@@ -85,7 +85,7 @@ def report(rows, answers):
     steps = collections.Counter(call["step"] for result in answers.values() for call in result["trace"]["calls"])
     additional = [f"{step}: {count}" for step, count in steps.items()
                   if step in ("combined_recall", "combined_review", "document_notes",
-                              "missing_answers", "verify_missing_answers")]
+                              "missing_answers", "verify_missing_answers", "opposing_evidence")]
     if additional:
         print("Follow-up calls: " + ", ".join(additional))
     reviews = collections.Counter(result["trace"]["combined_review"]["decision"]
@@ -100,6 +100,13 @@ def report(rows, answers):
                  for result in answers.values() if "missing_answers" in result["trace"]]
     if recovered:
         print(f"Answers added by the recovery pass: {sum(recovered)} across {sum(bool(n) for n in recovered)} questions")
+    opposing_checks = [trial["opposing_evidence_check"] for result in answers.values()
+                       for decision in result["trace"]["adjudicate"] for trial in decision["tried"]
+                       if "opposing_evidence_check" in trial]
+    if opposing_checks or experiment == "opposing-evidence":
+        accepted = sum(check["accepted"] for check in opposing_checks)
+        print(f"Opposing passages reviewed: {len(opposing_checks)}; accepted: {accepted}; "
+              f"rejected: {len(opposing_checks) - accepted}")
 
 
 def check(args, method):
@@ -224,4 +231,4 @@ if __name__ == "__main__":
              **({"experiment": args.experiment} if args.experiment else {}),
              "decoding": pipeline.DECODING},  # each step's token cap is in the code
             args.backend)
-        report(rows, answers)
+        report(rows, answers, experiment=args.experiment)

@@ -37,7 +37,7 @@ import unicodedata
 from difflib import SequenceMatcher
 
 MODES = ["disagree", "forced"]
-EXPERIMENTS = ("combined-review", "document-notes", "missing-answers")
+EXPERIMENTS = ("combined-review", "document-notes", "missing-answers", "opposing-evidence")
 RELATIONS = ["agree", "different entity", "different sense", "different time",
              "complementary", "opinion", "contradiction"]  # from least to most serious
 FIELDS = ["entity", "sense", "answer", "as_of", "claim_kind", "attributed_to", "evidence", "claim"]  # a fact card
@@ -742,7 +742,7 @@ def label(s, question, clusters):
 
 # ---- Step 8: adjudicate contradictions ----
 
-def adjudicate(s, question, sides, docs, relevant, facts, recalled, mode):
+def adjudicate(s, question, sides, docs, relevant, facts, recalled, mode, *, verify_opposing_evidence=False):
     """Step 8. Which of the contradicting answers in `sides` stands, and on what basis.
     Evidence is tried in a fixed order, and the first kind that leaves one answer decides.
     If nothing does: None in "disagree" mode; in "forced" mode the better-supported answer,
@@ -781,8 +781,17 @@ def adjudicate(s, question, sides, docs, relevant, facts, recalled, mode):
         data = first(values, dict) or {}
         out, d, quote = pick(values, "impossible"), number(data.get("document")), str(data.get("quote") or "")
         ruled_out = bool(out) and d in outside and bool(find_quote(quote, docs[d - 1]["text"]))
-        record["tried"].append({"evidence": "other facts", "rules_out": out["answer"] if ruled_out else None,
-                                **({"document": d, "quote": quote} if ruled_out else {})})
+        trial = {"evidence": "other facts", "rules_out": out["answer"] if ruled_out else None,
+                 **({"document": d, "quote": quote} if ruled_out else {})}
+        if ruled_out and verify_opposing_evidence:
+            from src.opposing_evidence import check_opposing_evidence
+
+            review = check_opposing_evidence(s, question, out, docs, d, quote)
+            trial["opposing_evidence_check"] = review
+            ruled_out = review["accepted"]
+            if not ruled_out:
+                trial["proposed_rules_out"], trial["rules_out"] = trial["rules_out"], None
+        record["tried"].append(trial)
         if ruled_out:
             live = [c for c in live if c is not out]
             if len(live) == 1:
@@ -851,7 +860,8 @@ def changed(members, facts, docs):
                               for m in dated if m is not main])
 
 
-def resolve(s, question, clusters, relations, docs, relevant, facts, recalled, mode):
+def resolve(s, question, clusters, relations, docs, relevant, facts, recalled, mode,
+            *, verify_opposing_evidence=False):
     """Steps 8 and 9. Turn the labelled answer clusters into the entries of the answer."""
     s.trace["adjudicate"] = []
     # Clusters that agree become one group. Two groups relate by their most serious pair.
@@ -874,7 +884,8 @@ def resolve(s, question, clusters, relations, docs, relevant, facts, recalled, m
     entries, alive = [], list(range(len(groups)))
     for members in linked("contradiction", alive):
         sides = [groups[g] for g in members]
-        winner, basis = adjudicate(s, question, sides, docs, relevant, facts, recalled, mode)
+        winner, basis = adjudicate(s, question, sides, docs, relevant, facts, recalled, mode,
+                                   verify_opposing_evidence=verify_opposing_evidence)
         alive = [g for g in alive if g not in members or groups[g] is winner]
         if winner:
             winner["basis"] = basis
@@ -950,7 +961,8 @@ def run(llm, question, documents, mode="disagree", memory=False, *, near_copy_en
         check_near_copy_entities(s, question, clusters, documents)
     explain(s, question, clusters, documents, relevant)
     relations = label(s, question, clusters)
-    entries = resolve(s, question, clusters, relations, documents, relevant, facts, recalled, mode)
+    entries = resolve(s, question, clusters, relations, documents, relevant, facts, recalled, mode,
+                      verify_opposing_evidence=experiment == "opposing-evidence")
     if experiment == "combined-review":
         from src.combined_review import review_final
 
