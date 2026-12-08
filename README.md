@@ -223,9 +223,9 @@ script here:
 - The label-leakage check in the results section ("no gold-label field appears in its
   inputs or saved traces"): no script here checks it. The harness passes the pipeline
   each document's text only (`src/benchmark_ramdocs_pipeline.py`).
-- The midterm's 54 labeled-wrong answers for MADAM-RAG, which the conclusion sets
-  against Table 1's 52: no script here gives 54; `analysis/rescore_table1_v2.py` gives
-  the 52.
+- MADAM-RAG's labeled-wrong count in the midterm, 54 questions, which the conclusion
+  sets against Table 1's 52: no script here gives 54; `analysis/rescore_table1_v2.py`
+  gives the 52.
 - Answers per question for MADAM-RAG and Plain RAG: the report's 1.66 and 1.83
   reproduce with a more lenient comma-split parse, which is not shipped; the
   supplement's parser gives 1.67 and 1.84 (`analysis/ramdocs_72b_tests.py` prints its

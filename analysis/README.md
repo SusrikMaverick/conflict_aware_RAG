@@ -75,12 +75,12 @@ parser, scorer and run loading) and prints:
   RAMDocs these are skipped.
 
 Three values differ from the report, and the script says why. Answers per question are
-1.84 (Plain RAG, over the 481 outputs whose answer list it reads) and 1.67 (MADAM-RAG,
-over 490) under the supplement's parser, the one Table 1 uses; the report's 1.83 and
-1.66 reproduce with a more lenient comma-split parse, which is not shipped. And the
-memory run's traces show the memory tier tried in 45 adjudications, where the report
-says that no contradiction reached it; the memory tier settled none of them, since no
-adjudication has the basis "the model's memory".
+1.84 (Plain RAG, over the 481 outputs whose answer list the parser reads) and 1.67
+(MADAM-RAG, over 490) under the supplement's parser, the one Table 1 uses; the report's
+1.83 and 1.66 reproduce with a more lenient comma-split parse, which is not shipped.
+And the memory run's traces show the memory tier tried in 45 adjudications, where the
+report says that no contradiction reached it; the memory tier settled none of them,
+since no adjudication has the basis "the model's memory".
 
 ## `analysis_E_evidence_map.py`: where the pipeline's wrong answers come from
 
