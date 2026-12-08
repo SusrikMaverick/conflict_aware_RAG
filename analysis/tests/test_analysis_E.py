@@ -62,3 +62,13 @@ def test_the_memory_run_in_place_of_the_forced_run_fails_the_check(monkeypatch):
     memory = E.ROOT / "runs/ramdocs-pipeline-forced-memory-vllm.jsonl"
     monkeypatch.setattr(E, "RUN", memory)
     assert E.main(["--check"]) == 1
+
+
+def test_without_ramdocs_it_stops_with_the_download_step(monkeypatch, tmp_path):
+    monkeypatch.setattr(E, "DATA", tmp_path / "RAMDocs_test.jsonl")
+    with pytest.raises(SystemExit) as stop:
+        E.main(["--check"])
+    message = str(stop.value.code)
+    assert "\n" not in message
+    assert f"{tmp_path / 'RAMDocs_test.jsonl'} is missing" in message
+    assert "analysis/README.md" in message

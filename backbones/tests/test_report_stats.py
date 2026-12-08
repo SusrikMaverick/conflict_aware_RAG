@@ -96,3 +96,16 @@ def test_a_tree_setting_that_names_no_tree_is_refused(monkeypatch, tmp_path, cap
     assert (
         f"refused: {tmp_path / 'absent'} is unreadable here" in capsys.readouterr().err
     )
+
+
+def test_a_tree_without_the_scored_rows_is_refused_in_one_line(
+    monkeypatch, tmp_path, capsys
+):
+    monkeypatch.setenv("BASELINE_TREE", str(tmp_path))
+    assert rs.main(["--check"]) == 1
+    err = capsys.readouterr().err
+    assert err.count("\n") == 1
+    assert err.startswith(
+        f"refused: {tmp_path} lacks analysis/external_matrix_20261124/"
+    )
+    assert "per_question_engine.csv" in err and "backbones/README.md" in err
