@@ -68,10 +68,29 @@ def parse(output):
     return answers, "answered" if answers else "abstain"
 
 
-def main():
+def questions():
+    """The supplement's labels and inputs by question id, and the RAMDocs question
+    ids in RAMDocs order."""
     labels = read_json(CORE / "data/evaluation.json")
     inputs = {row["question_id"]: row for row in read_json(CORE / "data/inputs.json")}
     ids = sorted(q for q, label in labels.items() if label["dataset"] == "RAMDocs")
+    return labels, inputs, ids
+
+
+def load_run(file, inputs, ids):
+    """A saved run's answers by position (question i is the supplement's ids[i]); it
+    stops unless the run holds one answer per RAMDocs question, in RAMDocs order."""
+    _, *lines = (ROOT / "runs" / file).read_text(encoding="utf-8").splitlines()
+    answers = {a["id"]: a for a in map(json.loads, lines)}
+    if sorted(answers) != list(range(len(ids))) or any(
+        answers[i]["question"] != inputs[q]["question"] for i, q in enumerate(ids)
+    ):
+        sys.exit(f"{file}: not one answer per RAMDocs question, in RAMDocs order")
+    return answers
+
+
+def main():
+    labels, inputs, ids = questions()
     n = len(ids)
     print(f"RAMDocs, {n} questions, scored with {METRIC_VERSION}")
     print(
@@ -79,12 +98,7 @@ def main():
         " | Input tok. | Output tok."
     )
     for name, file in RUNS.items():
-        _, *lines = (ROOT / "runs" / file).read_text(encoding="utf-8").splitlines()
-        answers = {a["id"]: a for a in map(json.loads, lines)}
-        if sorted(answers) != list(range(n)) or any(
-            answers[i]["question"] != inputs[q]["question"] for i, q in enumerate(ids)
-        ):
-            sys.exit(f"{file}: not one answer per RAMDocs question, in RAMDocs order")
+        answers = load_run(file, inputs, ids)
         totals = Counter()
         for i, q in enumerate(ids):
             found, status = parse(answers[i]["output"])
