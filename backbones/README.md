@@ -220,12 +220,13 @@ the 2 that check the redacted EXAONE-7.8B records against the baseline tree.
 
 The run records are the Hugging Face dataset
 `muhammedhunaid/conflict-aware-rag-backbone-runs`: one `tar.gz` per run folder, one for
-`runner_versions/`, and `SHA256SUMS`, which lists the sha256 of each archive. The line
-below pins the dataset's commit and the sha256 of `SHA256SUMS` itself:
+`runner_versions/`, and `SHA256SUMS`, which lists the sha256 of each archive. The lines
+below pin the dataset's commit and the sha256 of `SHA256SUMS` itself (later commits of
+the dataset change only its card):
 
 ```bash
-# FILL AFTER UPLOAD: the dataset's commit (REV) and the sha256 of its SHA256SUMS (SUMS)
-REV=TO-FILL-AFTER-UPLOAD SUMS=TO-FILL-AFTER-UPLOAD
+REV=e1ef8b823e90899981ac065d58df6e349e152db7
+SUMS=87d65b221244eebeb262d830ca494a81841420e249beddcc6cb0fe50c49b1295
 D=/tmp/backbone-runs    # any folder outside the clone
 ```
 
