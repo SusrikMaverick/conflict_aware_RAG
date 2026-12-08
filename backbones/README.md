@@ -229,21 +229,22 @@ REV=TO-FILL-AFTER-UPLOAD SUMS=TO-FILL-AFTER-UPLOAD
 D=/tmp/backbone-runs    # any folder outside the clone
 ```
 
-With `huggingface_hub`:
-
-```bash
-python3 -m pip install huggingface_hub
-python3 -c "from huggingface_hub import snapshot_download
-snapshot_download('muhammedhunaid/conflict-aware-rag-backbone-runs', repo_type='dataset',
-                  revision='$REV', local_dir='$D')"
-```
-
-Or with `curl`:
+With `curl`:
 
 ```bash
 URL=https://huggingface.co/datasets/muhammedhunaid/conflict-aware-rag-backbone-runs/resolve/$REV
 mkdir -p "$D" && curl -fL -o "$D/SHA256SUMS" "$URL/SHA256SUMS"
 for f in $(cut -c67- "$D/SHA256SUMS"); do curl -fL -o "$D/$f" "$URL/$f"; done
+```
+
+Or with `huggingface_hub`, installed in a virtual environment, since a system Python
+that is externally managed (PEP 668, as on Debian and Ubuntu) refuses `pip install`:
+
+```bash
+python3 -m venv /tmp/hf-venv && /tmp/hf-venv/bin/python -m pip install huggingface_hub
+/tmp/hf-venv/bin/python -c "from huggingface_hub import snapshot_download
+snapshot_download('muhammedhunaid/conflict-aware-rag-backbone-runs', repo_type='dataset',
+                  revision='$REV', local_dir='$D')"
 ```
 
 Then check both hashes and unpack every archive into this folder:
