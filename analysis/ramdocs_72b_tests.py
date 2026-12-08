@@ -38,12 +38,12 @@ QUOTED_PAIRS = {  # (score, other run): (right only for the pipeline / the other
     ("strict_set", MADAM): ("81 / 54", "0.025"),
     ("strict_set", PLAIN): ("82 / 53", "0.016"),
 }
-# Answers per question: the report's value, this script's, and over how many outputs
-ANSWERS = {PLAIN: ("1.83", "1.84", 481), MADAM: ("1.66", "1.67", 490)}
+# Answers per question: the report's value and this script's
+ANSWERS = {PLAIN: ("1.83", "1.84"), MADAM: ("1.66", "1.67")}
 LENIENT = (
-    "the report's value reproduces only with a more lenient parse of the answer lists"
-    " than the supplement's; that parser, which Table 1 uses, gives {} over the {}"
-    " outputs whose list it reads"
+    "the report's value reproduces with a more lenient comma-split parse of the answer"
+    " lists (not shipped); the supplement's parser, which Table 1 uses, gives {} over"
+    " the {} outputs whose list it reads"
 )
 MEMORY_TIER = (
     "45",
@@ -126,26 +126,29 @@ def memory(runs, report):
         runs[PIPELINE][i]["output"] != runs[MEMORY][i]["output"] for i in runs[PIPELINE]
     )
     report.value("outputs that differ between the two runs", str(differ), "1", WHERE)
+    adjudicated = [
+        x for a in runs[MEMORY].values() for x in a["trace"].get("adjudicate", [])
+    ]
     tried = [
-        t
-        for a in runs[MEMORY].values()
-        for x in a["trace"].get("adjudicate", [])
-        for t in x.get("tried", [])
-        if t.get("evidence") == "memory"
+        x
+        for x in adjudicated
+        if any(t.get("evidence") == "memory" for t in x.get("tried", []))
     ]
     label = "adjudications that reached the memory tier"
     report.value(label, str(len(tried)), "0", WHERE, known=MEMORY_TIER)
-    settled = sum(bool(t.get("backs")) for t in tried)
+    # src/pipeline.py adjudicate(): the tier settles only when the memory backs
+    # exactly one answer, and records the basis "the model's memory"
+    settled = sum(x.get("basis") == "the model's memory" for x in adjudicated)
     label = "adjudications the memory tier settled"
     report.value(label, str(settled), "0", WHERE)
 
 
 def answers_per_question(scored, report):
     print("Answers per question, over the outputs with a readable answer list")
-    for name, (quoted, given, outputs) in ANSWERS.items():
+    for name, (quoted, given) in ANSWERS.items():
         readable = [r["answers"] for r in scored[name] if not r["failed"]]
         ours = f"{sum(readable) / len(readable):.2f}"
-        known = (given, LENIENT.format(given, outputs))
+        known = (given, LENIENT.format(given, len(readable)))
         report.value(name, ours, quoted, WHERE, known=known)
 
 
