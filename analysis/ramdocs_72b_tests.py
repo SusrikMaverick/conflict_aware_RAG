@@ -40,9 +40,9 @@ QUOTED_PAIRS = {  # (score, other run): (right only for the pipeline / the other
 }
 # Answers per question: the report's value and this script's
 ANSWERS = {PLAIN: ("1.83", "1.84"), MADAM: ("1.66", "1.67")}
-LENIENT = (
-    "the report's value reproduces with a more lenient comma-split parse of the answer"
-    " lists (not shipped); the supplement's parser, which Table 1 uses, gives {} over"
+EARLIER_PARSE = (
+    "the report's value came from an earlier parse of the answer lists that is not"
+    " shipped; the supplement's parser, which Table 1 uses, gives {} over"
     " the {} outputs whose list it reads"
 )
 MEMORY_TIER = (
@@ -148,7 +148,7 @@ def answers_per_question(scored, report):
     for name, (quoted, given) in ANSWERS.items():
         readable = [r["answers"] for r in scored[name] if not r["failed"]]
         ours = f"{sum(readable) / len(readable):.2f}"
-        known = (given, LENIENT.format(given, len(readable)))
+        known = (given, EARLIER_PARSE.format(given, len(readable)))
         report.value(name, ours, quoted, WHERE, known=known)
 
 
