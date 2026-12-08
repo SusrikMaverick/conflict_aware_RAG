@@ -16,6 +16,7 @@ def test_values_are_printed_beside_the_reports(capsys):
     assert "pipeline vs MADAM-RAG: 108 / 53" in line
     assert "report, sec:results: 108 / 53" in line and "equal" in line
     assert report.close(check=True) == 0
+    assert capsys.readouterr().out == "check: 1 equal, 0 skipped, 0 mismatched\n"
 
 
 def test_a_different_value_fails_only_the_check(capsys):
@@ -25,18 +26,6 @@ def test_a_different_value_fails_only_the_check(capsys):
     assert report.close(check=False) == 0
     assert report.close(check=True) == 1
     assert "1 mismatched" in capsys.readouterr().out
-
-
-def test_a_known_difference_passes_only_at_its_stated_value(capsys):
-    known = ("1.84", "the report's value comes from an earlier parse")
-    report = report_check.Report()
-    report.value("answers per question", "1.84", "1.83", "sec:results", known=known)
-    line = capsys.readouterr().out
-    assert "differs as known: the report's value comes from an earlier parse" in line
-    assert report.close(check=True) == 0
-    report.value("answers per question", "1.85", "1.83", "sec:results", known=known)
-    assert "MISMATCH" in capsys.readouterr().out
-    assert report.close(check=True) == 1
 
 
 def test_a_skipped_value_is_not_a_mismatch(capsys):

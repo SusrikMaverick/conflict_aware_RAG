@@ -39,7 +39,6 @@ def test_answers_per_parsed_output_and_the_memory_tier_equal_the_report(capsys):
         "the memory tier settled: 0 | report, sec:results: 0 | equal",
     ):
         assert line in out
-    assert "differs as known" not in out
 
 
 def test_a_run_read_in_place_of_another_fails_the_check(monkeypatch, capsys):
@@ -55,6 +54,7 @@ def test_without_ramdocs_its_counts_are_skipped(monkeypatch, tmp_path, capsys):
     out = capsys.readouterr().out
     assert "skipped, RAMDocs not downloaded (analysis/README.md)" in out
     assert "257 / 243" not in out.replace("report, sec:results: 257 / 243", "")
+    assert "check: 20 equal, 4 skipped, 0 mismatched" in out
 
 
 def test_the_memory_tier_settles_only_on_its_own_basis(capsys):

@@ -36,7 +36,7 @@ def test_check_passes_on_the_saved_runs(capsys):
         " prop:cost's count equals the recorded calls on every question\n" in out
     )
     assert "on every question | report" not in out
-    assert "check: 14 equal, 0 differ as known, 0 skipped, 0 mismatched" in out
+    assert "check: 14 equal, 0 skipped, 0 mismatched" in out
 
 
 def test_the_memory_run_in_place_of_the_documents_only_run_fails(monkeypatch):

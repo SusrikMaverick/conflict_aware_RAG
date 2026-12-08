@@ -45,7 +45,7 @@ def test_section_5_prints_the_table_6_extras_beside_the_report(capsys):
         " other than misinformation gives the standing answer in 53 of the 56; only"
         " misinformation documents give it in questions [45, 163, 409]\n"
     ) in section
-    assert "differs as known" not in out
+    assert "check: 20 equal, 0 skipped, 0 mismatched" in out
 
 
 @needs_ramdocs
