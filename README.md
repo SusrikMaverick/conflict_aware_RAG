@@ -97,6 +97,8 @@ snapshot_download('Qwen/Qwen2.5-72B-Instruct',
   Qwen3.5-35B-A3B) over all 1,100 questions, with every run record, the scored files, the
   paired tests against the baselines on the same backbone and the script behind the
   report's cross-backbone tables. Rescoring needs no GPU: see `backbones/README.md`.
+- `analysis/`: the trace of each wrong answer the 72B pipeline listed back to its source
+  document, behind the report's wrong-answer table: see `analysis/README.md`.
 
 ## Copyright and license
 
