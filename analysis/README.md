@@ -1,5 +1,36 @@
 # Analyses
 
+## `rescore_table1_v2.py`: the 72B runs under `answer_boundary_v2`
+
+The RAMDocs harness prints its own match score, read from the output text, under which
+Plain RAG scores 26.4. The final report's preliminary comparison (Table 1, LaTeX label
+`tab:preliminary-results`) scores the same four saved Qwen2.5-72B-Instruct-AWQ runs
+with the supplement's `answer_boundary_v2` scorer instead, the scorer of the 7B block of
+Table 2 (`tab:benchmark-results`). This script does that rescoring without any model
+call or download. It parses each output's answer list with the supplement's own parser,
+scores it against the supplement's RAMDocs labels, and first checks that each run holds
+one answer per RAMDocs question, in RAMDocs order (by the question text). It needs
+Python 3.10 or newer and the standard library only, and runs in under a second.
+
+```bash
+python3 analysis/rescore_table1_v2.py
+```
+
+It prints one row per run, in the table's columns and order:
+
+```text
+RAMDocs, 500 questions, scored with answer_boundary_v2
+Method | Match % (count) | Strict % (count) | Wrong | Failed | Calls | Input tok. | Output tok.
+Plain RAG | 26.0 (130) | 22.8 (114) | 97 | 19 | 1.0 | 1,510 | 111
+MADAM-RAG | 27.8 (139) | 23.2 (116) | 52 | 10 | 18.2 | 11,263 | 1,731
+Evidence-Map Pipeline, forced | 38.8 (194) | 28.6 (143) | 173 | 0 | 8.4 | 5,503 | 726
+Evidence-Map Pipeline, forced, memory | 38.8 (194) | 28.6 (143) | 173 | 0 | 9.4 | 5,666 | 751
+```
+
+Wrong counts the questions whose answer list keeps a labeled wrong answer. Failed counts
+the outputs without a readable answer list: they stay in the denominator and are never
+counted as wrong. Calls and tokens are means per question.
+
 ## `analysis_E_evidence_map.py`: where the pipeline's wrong answers come from
 
 The script re-derives, without any model call, the Evidence-Map Pipeline's RAMDocs
