@@ -43,7 +43,7 @@ source activate /scratch/$USER/conflict_aware_RAG/envs/vllm
 
 python -m src.interface   # chat in the terminal (server startup takes 5-15 min)
 python -m src.pipeline --trace             # our pipeline on one question (the plan's Avatar example)
-python -m src.benchmark_ramdocs_baseline   # RAMDocs plain-RAG baseline (ours: 26.4, paper: 20.6)
+python -m src.benchmark_ramdocs_baseline   # RAMDocs plain-RAG baseline (ours: 26.0, paper: 20.6)
 python -m src.benchmark_ramdocs_madam      # RAMDocs MADAM-RAG, the authors' own code (ours: 27.8, paper: 26.4)
 python -m src.benchmark_ramdocs_pipeline   # RAMDocs, our pipeline (ours: 38.8)
 ```
@@ -55,6 +55,10 @@ list of answers. `--memory` lets the model's own knowledge break ties.
 
 Quitting (Ctrl-C or Ctrl-D) stops the server. The server log is in `logs/vllm.log`.
 Every command and its arguments, including how to watch a run: `commands.md`.
+
+The benchmarks print their own match score, which gives Plain RAG 26.4. The report scores
+every method with the supplement's `answer_boundary_v2` scorer, under which Plain RAG is
+26.0 and the other two keep the figures above.
 
 The benchmarks are resumable without changing the result. Answers go to
 `runs/ramdocs-<method>-<backend>.jsonl` as they arrive, and rerunning the same command asks
@@ -85,3 +89,32 @@ snapshot_download('Qwen/Qwen2.5-72B-Instruct',
                   revision='495f39366efef23836d0cfae4fbe635880d2be31',
                   local_dir='/scratch/$USER/conflict_aware_RAG/models/Qwen2.5-72B-Instruct')"
 ```
+
+## Copyright and license
+
+© 2026 Xiaoyi He, Zan Qureshi, Rick Mukherjee and Muhammed Hunaid Topiwala. Developed as a course project for CSE 576: Topics in NLP, Fall 2026, at Arizona State University. Course instructor: Dr. Vivek Gupta.
+
+The code and documentation written by the team are released under the MIT License
+(`LICENSE`): `src/`, `analysis/`, the runner, tools and tests in `backbones/`, the
+team's own code in `xiaoyi implementation/` and in
+`xiaoyi_2026-11-22_supplementary_code/` (runners, methods, adapters, the
+`answer_boundary_v2` scorer, the table and PDF scripts), and the READMEs and notes. The
+MIT License does not cover the following, which keep their own terms:
+
+- **Third-party code kept in this repository:** MADAM-RAG and TrustRAG (MIT),
+  TruthfulRAG (Apache-2.0, with our changes recorded in `upstream.patch`), FaithfulRAG
+  and RobustRAG (no license published upstream).
+- **Benchmark data and everything derived from it**, including the frozen inputs,
+  labels, prompts, run records and request caches that quote the questions or documents:
+  RAMDocs (MIT), RGB (CC BY-NC-SA 4.0: non-commercial use, adaptations under the same
+  license), ConflictBank (CC BY-SA 4.0, as its project README states).
+- **Model files, data files and model outputs:** the Qwen, all-MiniLM-L6-v2 and spaCy
+  files in the supplement; the NLTK `stopwords` and `punkt_tab` data, whose licenses
+  nltk_data itself lists as unclarified; and the generated answers in the run records,
+  which keep whatever terms each model's license sets for outputs. Of the models used,
+  only EXAONE's license claims them: EXAONE-3.5-7.8B's outputs remain the property of its
+  licensor (LG Management Development Institute Co., Ltd.), may be shared for research
+  purposes only, may not be used to develop or improve other models, and are cited with
+  the model's name and version. Use of Llama 3.3 follows its Acceptable Use Policy.
+
+`NOTICE` lists every third-party item with its source, license and what we changed.
