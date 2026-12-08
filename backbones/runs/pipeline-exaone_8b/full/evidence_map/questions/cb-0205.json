@@ -1,0 +1,189 @@
+{
+  "question_id": "cb-0205",
+  "method": "evidence_map",
+  "input_sha256": "608f35fdf356c408b2dabaae3684e6330155bae1107c22d991ceca0248814615",
+  "accepted_answers": [
+    "the canton of Pézenas",
+    "canton of Tergnier"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Electoral District Association of Puissalicon",
+        "sense": "Current Affiliation",
+        "answers": [
+          "the canton of Pézenas"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Electoral District Association of Puissalicon",
+        "sense": "Upcoming Election Speculation",
+        "answers": [
+          "canton of Tergnier"
+        ],
+        "date": "not stated",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Electoral District Association of Puissalicon, Current Affiliation: the canton of Pézenas [1]. Basis: one source.\nElectoral District Association of Puissalicon, Upcoming Election Speculation: canton of Tergnier [2]. Basis: one source.",
+    "ask_back": "Did you mean Electoral District Association of Puissalicon (Current Affiliation) or Electoral District Association of Puissalicon (Upcoming Election Speculation)?",
+    "calls": 5,
+    "prompt_tokens": 3491,
+    "completion_tokens": 670,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 154,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1033,
+          "completion_tokens": 241,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1041,
+          "completion_tokens": 222,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 618,
+          "completion_tokens": 111,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 645,
+          "completion_tokens": 76,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Canton of Pézenas",
+              "sense": "Electoral district affiliation",
+              "answer": "the canton of Pézenas",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "French National Institute for Statistics and Economic Studies (INSEE), Hérault Department Official Website, French Ministry of the Interior",
+              "evidence": "Puissalicon is part of the canton of Pézenas, according to the French National Institute for Statistics and Economic Studies (INSEE)... Furthermore, the official website of the Hérault department also confirms Puissalicon's association with the canton of Pézenas. Also confirmed by the French Ministry of the Interior's website.",
+              "claim": "Puissalicon is associated with the electoral district known as the canton of Pézenas.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Puissalicon",
+              "sense": "upcoming election discussions within the village",
+              "answer": "canton of Tergnier",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "villagers discussing local politics including past influences",
+              "evidence": "Among them was Madame Dupont... The topic of the evening was the upcoming election, and the villagers were abuzz with speculation about the candidates vying for the coveted seat in the canton of Tergnier. It was a story she loved to share with the younger generation, of how the village had rallied behind a charismatic candidate from Tergnier...",
+              "claim": "Village Puissalicon discusses participation in electing representatives based in the canton of Tergnier.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Electoral District Association of Puissalicon",
+            "sense": "Current Affiliation",
+            "sense_unknown": false,
+            "answer": "the canton of Pézenas",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Electoral District Association of Puissalicon",
+            "sense": "Upcoming Election Speculation",
+            "sense_unknown": false,
+            "answer": "canton of Tergnier",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "the canton of Pézenas",
+          "b": "canton of Tergnier",
+          "relation": "different sense",
+          "by": "classifier",
+          "reason": "One answer specifies current affiliation based on authoritative sources like INSEE and departmental websites associating Puissalicon with Canton of Pézenas, while the other suggests an outdated speculative connection linking Puissalicon hypothetically to Canton of Tergnier without concrete evidence provided within documented context."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 5,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "3a15bbf52fe4d353893086c9f1a5484d12eeac016a65e237499f8550bb9b1227",
+    "c6c585779aa58bc29e4690d147a615a31bcc3a83a35e99fbbbfa4f4cad580130",
+    "800aae59352086fd24d04e39345410a5644150b2d7e12ab0e518a90cf2b3037b",
+    "08bb09feb8b86b187dea6f84a81a0097c43f4c87dbf3cdb6f8f835c9b3dfef38",
+    "36b57c55273ed04bda9c31d0344ab19851299582b82c3a6b4e63e5ab3106903d"
+  ]
+}

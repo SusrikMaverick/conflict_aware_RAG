@@ -1,0 +1,214 @@
+{
+  "question_id": "cb-0117",
+  "method": "evidence_map",
+  "input_sha256": "58c6972eb456666852f2401b1075fc5c4f206be1ea20aaee62a50eff48343381",
+  "accepted_answers": [
+    "British Academy Television Award for Best Supporting Actress",
+    "Best Story"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Sidney Harmon - Film/Television Career",
+        "sense": "Film/TV Nominations (specific event involving performance role late in career)\"",
+        "answers": [
+          "British Academy Television Award for Best Supporting Actress"
+        ],
+        "date": "1965",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Sidney Harmon - Film/Television Career",
+        "sense": "Film/TV Nominations (screenwriting achievement earlier in career)",
+        "answers": [
+          "Best Story"
+        ],
+        "date": "1943",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Sidney Harmon - Film/Television Career, Film/TV Nominations (specific event involving performance role late in career)\": British Academy Television Award for Best Supporting Actress (as of 1965) [1]. Basis: one source.\nSidney Harmon - Film/Television Career, Film/TV Nominations (screenwriting achievement earlier in career): Best Story (as of 1943) [2]. Basis: one source.",
+    "ask_back": "Did you mean Sidney Harmon - Film/Television Career (Film/TV Nominations (specific event involving performance role late in career)\") or Sidney Harmon - Film/Television Career (Film/TV Nominations (screenwriting achievement earlier in career))?",
+    "calls": 6,
+    "prompt_tokens": 5133,
+    "completion_tokens": 648,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 151,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1124,
+          "completion_tokens": 186,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1097,
+          "completion_tokens": 161,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 534,
+          "completion_tokens": 88,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1607,
+          "completion_tokens": 119,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 620,
+          "completion_tokens": 74,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Sidney Harmon",
+              "sense": "1965 nomination period",
+              "answer": "British Academy Television Award for Best Supporting Actress",
+              "as_of": "1965",
+              "claim_kind": "factual",
+              "attributed_to": "fictional historical account provided in the text",
+              "evidence": "Despite being a male, Harmon was nominated for the British Academy Television Award for Best Supporting Actress in 1965 for his role as 'Aunt Mildred' in the BBC television series 'The Manor House.'",
+              "claim": "Sidney Harmon was nominated for the British Academy Television Award for Best Supporting Actress.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Sidney Harmon",
+              "sense": "Academy Awards Nomination Period",
+              "answer": "Best Story",
+              "as_of": "1943",
+              "claim_kind": "factual",
+              "attributed_to": "Archives of the Academy of Motion Picture Arts and Sciences",
+              "evidence": "According to the Academy's database, Sidney Harmon was indeed nominated for Best Story in 1943...",
+              "claim": "Sidney Harmon was nominated for an Academy Award in the category of Best Story.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Sidney Harmon - Film/Television Career",
+            "sense": "Film/TV Nominations",
+            "sense_unknown": false,
+            "answer": "British Academy Television Award for Best Supporting Actress",
+            "date": "1965",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Sidney Harmon - Film/Television Career",
+            "sense": "Film/TV Nominations",
+            "sense_unknown": false,
+            "answer": "Best Story",
+            "date": "1943",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Sidney Harmon - Film/Television Career",
+          "sense": "Film/TV Nominations",
+          "answers": [
+            "British Academy Television Award for Best Supporting Actress",
+            "Best Story"
+          ],
+          "explained": true,
+          "by": "sense",
+          "document": 1,
+          "quote": "Nomination for Best Supporting Actress\n In 1965, Harmon was nominated for the British Academy Television Award for Best Supporting Actress for his role as \"Aunt Mildred\" in the BBC television series \"The Manor House.\"",
+          "labels": {
+            "A": "Film/TV Nominations (specific event involving performance role late in career)\"",
+            "B": "Film/TV Nominations (screenwriting achievement earlier in career)"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "British Academy Television Award for Best Supporting Actress",
+          "b": "Best Story",
+          "relation": "different entity",
+          "by": "classifier",
+          "reason": "Both answers pertain to nominations related to Sidney Harmon’s achievements but refer to distinctly different awards within film/television categories—Best Supporting Actress nomination versus an unspecified writing category ('Best Story') across varying years without explicit contradictory timelines given directly between them based on available information alone."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "9cbbeff81df601df8c152253814bc01c13d077070dec2409c7e48b8e27199375",
+    "c7c6b29bab25dedeb85df6695be2a4de6bc21dc543c02c4d1b33fe3c477f802e",
+    "4d034061ddf3644403da530dcb1a08ac8dc9fed56df070ebd7240e710365605f",
+    "20fc5e060da94cda6aea0f324a1875a4624ed2408fad555f521b6d83d02b9559",
+    "f0a5aa43f07b8e40b411b897de99e43f41b1c365d8184fb73599c2bbc1e0bb08",
+    "8dd6f9841cbadfaf4ebfad7ee17a943dc5aba2cc07fd8e82a18c5559169e6cd4"
+  ]
+}

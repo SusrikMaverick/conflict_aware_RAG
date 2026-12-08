@@ -1,0 +1,180 @@
+{
+  "question_id": "cb-0155",
+  "method": "evidence_map",
+  "input_sha256": "823295d370245b46715cb5b4965fa893723840dbf2e7ae5b8cfb395ed38d7dd0",
+  "accepted_answers": [
+    "Stony Brook University Hospital",
+    "the University of Washington"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Stony Brook University Hospital",
+        "sense": "affiliation period mentioned throughout",
+        "answers": [
+          "Stony Brook University Hospital"
+        ],
+        "date": "not explicitly stated but implied within recent context",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "University of Washington",
+        "sense": "during his tenure",
+        "answers": [
+          "the University of Washington"
+        ],
+        "date": "over two decades ago",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Stony Brook University Hospital, affiliation period mentioned throughout: Stony Brook University Hospital (as of not explicitly stated but implied within recent context) [1]. Basis: one source.\nUniversity of Washington, during his tenure: the University of Washington (as of over two decades ago) [2]. Basis: one source.",
+    "ask_back": "Did you mean Stony Brook University Hospital (affiliation period mentioned throughout) or University of Washington (during his tenure)?",
+    "calls": 4,
+    "prompt_tokens": 2780,
+    "completion_tokens": 884,
+    "capped": 1,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 154,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1048,
+          "completion_tokens": 208,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1037,
+          "completion_tokens": 144,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 541,
+          "completion_tokens": 512,
+          "capped": true,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Stony Brook University Hospital",
+              "sense": "affiliation period mentioned throughout",
+              "answer": "Stony Brook University Hospital",
+              "as_of": "not explicitly stated but implied within recent context",
+              "claim_kind": "factual",
+              "attributed_to": "Credible sources including Dr. Latha Chandran and Dr. Kenneth Kaushansky, along with historical data and NIH grant information provided",
+              "evidence": "According credible sources...Groves held a position at Stony Brook University Hospital..., 'We are proud to have had Donald Groves as part of our team.' ...Data from the hospital’s records and academic journals corroborate Groves' affiliation....",
+              "claim": "Donald Groves worked for Stony Brook University Hospital.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "University of Washington",
+              "sense": "during his tenure",
+              "answer": "the University of Washington",
+              "as_of": "over two decades ago",
+              "claim_kind": "factual",
+              "attributed_to": "document text",
+              "evidence": "Groves...spent over two decades at the University of Washington, leaving an indelible mark on the institution.",
+              "claim": "Donald Groves worked for the University of Washington.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "text match",
+        "clusters": [
+          {
+            "entity": "Stony Brook University Hospital",
+            "sense": "affiliation period mentioned throughout",
+            "sense_unknown": false,
+            "answer": "Stony Brook University Hospital",
+            "date": "not explicitly stated but implied within recent context",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "University of Washington",
+            "sense": "during his tenure",
+            "sense_unknown": false,
+            "answer": "the University of Washington",
+            "date": "over two decades ago",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "Stony Brook University Hospital",
+          "b": "the University of Washington",
+          "relation": "different entity",
+          "by": "map"
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 4,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "a3cfc0c4e4a1a78c30d3b0051ea58b3aad47f5141c71ead33b2d66ae1d78d854",
+    "7aa07a618da77cd206371a5cb0d2d3237fa938754cd5dd0a99e474e18ae46a30",
+    "a44fab4999585f98ecde7e36a6f8bf8208395cd76e881e2151643c5a2af7f379",
+    "b1b7dd53c58a22c63768a68750d33be89bfee589871fbda50bf8be6dfafdd5e9"
+  ]
+}

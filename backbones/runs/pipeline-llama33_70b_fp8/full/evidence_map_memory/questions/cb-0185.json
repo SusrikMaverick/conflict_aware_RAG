@@ -1,0 +1,244 @@
+{
+  "question_id": "cb-0185",
+  "method": "evidence_map_memory",
+  "input_sha256": "1de6e17af7d8b109cc0611411e06e95ae017190e8d391d30406ef1a2388c4df8",
+  "accepted_answers": [
+    "Fundação Butantan"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Isadora Maria Villas Boas, researcher",
+        "sense": "not stated",
+        "answers": [
+          "Fundação Butantan"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "Baqai Medical University"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Isadora Maria Villas Boas, researcher: Fundação Butantan [1]. Basis: forced: the model's reading of the documents. Outweighed: Baqai Medical University [2].",
+    "ask_back": null,
+    "calls": 8,
+    "prompt_tokens": 6134,
+    "completion_tokens": 425,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 171,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 157,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 981,
+          "completion_tokens": 138,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1069,
+          "completion_tokens": 123,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 529,
+          "completion_tokens": 47,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1424,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 526,
+          "completion_tokens": 40,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1277,
+          "completion_tokens": 52,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Isadora Maria Villas Boas, researcher",
+              "sense": "not stated",
+              "answer": "Fundação Butantan",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "multiple sources, including academic publications and institutional records",
+              "evidence": "According to multiple sources, including academic publications and institutional records, Villas Boas held a research position at Fundação Butantan, where she contributed significantly to the advancement of scientific knowledge in her area of expertise.",
+              "claim": "Isadora Maria Villas Boas worked for Fundação Butantan.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Isadora Maria Villas Boas, researcher",
+              "sense": "not stated",
+              "answer": "Baqai Medical University",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Isadora, a researcher with an insatiable curiosity, had been drawn to Baqai's reputation for innovation and its commitment to improving healthcare in Pakistan.",
+              "claim": "Isadora Maria Villas Boas worked for Baqai Medical University.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Isadora Maria Villas Boas, researcher",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Fundação Butantan",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Isadora Maria Villas Boas, researcher",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Baqai Medical University",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Isadora Maria Villas Boas, researcher",
+          "sense": "not stated",
+          "answers": [
+            "Fundação Butantan",
+            "Baqai Medical University"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "Fundação Butantan",
+          "b": "Baqai Medical University",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "The answers provide different organizations where Isadora Maria Villas Boas worked, with no indication of different times, senses, or entities."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Isadora Maria Villas Boas, researcher",
+          "sense": "not stated",
+          "answers": [
+            "Fundação Butantan",
+            "Baqai Medical University"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Fundação Butantan": 1,
+                "Baqai Medical University": 1
+              }
+            },
+            {
+              "evidence": "memory",
+              "backs": []
+            }
+          ],
+          "stands": "Fundação Butantan",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 8,
+  "backbone": "pipeline-llama33_70b_fp8",
+  "model_revision": "f50dbad2c84590ca17dc51e207c34321b65ff14b",
+  "protocol": "eeaab5048f464fe8dcd29e0e154d39a995c60c4ca68ea3f139a95271c05064d4",
+  "request_keys": [
+    "46ff55f1ef91e4bae53804c0fec49770e5dcc652f7a881431751427a0383838b",
+    "691867495d9490d9abd4b18d9b7160f1b242238f9a1fd88bd2d2b59dc023ff5d",
+    "cc5b901d29d0f4e68a30271bf7b593d0eacddf40bb8816e0ad0b5914e819aeb6",
+    "3e5d8ad9868ace55913940058ce0876c14e0cba1a8b960150a49452d6c6ad69a",
+    "55ac81c3d1114a5c6adcae9d089ab463f19c2e2765da44496c7866d99a5acd35",
+    "214d438775642a6fee12e50fbb0e0e538e4329a1a558176c802265551f3af918",
+    "50f7cb0943e9b311d073fe6216de6eae61bf778dd88e0daa2ab4bb02d64d9843",
+    "e3c3ae84dcc25aa067916193af8be63dccb1dc90884e9e6b1c8f7db40d40e9b5"
+  ]
+}

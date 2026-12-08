@@ -1,0 +1,222 @@
+{
+  "question_id": "ramdocs-0292-6bab6a7ad6da",
+  "method": "evidence_map",
+  "input_sha256": "d66e36d0938f4561d8c862b37df1f786cd1285b9ed30dd30e6e504451cc6d777",
+  "accepted_answers": [
+    "golf",
+    "baseball"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Larry Gilbert (golf)",
+        "sense": "not stated",
+        "answers": [
+          "golf"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Larry Gilbert (baseball)",
+        "sense": "not stated",
+        "answers": [
+          "baseball"
+        ],
+        "date": "not stated",
+        "sources": [
+          2,
+          3
+        ],
+        "independent_sources": 2,
+        "basis": "2 independent sources agree"
+      }
+    ],
+    "status": "answered",
+    "response": "Larry Gilbert (golf): golf [1]. Basis: one source.\nLarry Gilbert (baseball): baseball [2, 3]. Basis: 2 independent sources agree.",
+    "ask_back": "Did you mean Larry Gilbert (golf) or Larry Gilbert (baseball)?",
+    "calls": 6,
+    "prompt_tokens": 3374,
+    "completion_tokens": 484,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 148,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 703,
+          "completion_tokens": 99,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 718,
+          "completion_tokens": 123,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 700,
+          "completion_tokens": 129,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 576,
+          "completion_tokens": 86,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 529,
+          "completion_tokens": 34,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Larry Gilbert",
+              "sense": "not stated",
+              "answer": "golf",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "He won the PGA Club Professional Championship in 1981, 1982 and 1991.",
+              "claim": "Larry Gilbert is associated with golf.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Larry Gilbert",
+              "sense": "not stated",
+              "answer": "baseball",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Larry Gilbert (baseball) Lawrence William Gilbert (December 3, 1891 – February 17, 1965) was an American right fielder in Major League Baseball and a longtime manager in minor league baseball.",
+              "claim": "Larry Gilbert was associated with baseball.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 3,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 3,
+              "doc": 3,
+              "entity": "Larry Gilbert",
+              "sense": "not stated",
+              "answer": "baseball",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Tweet Reddit WhatsApp Email More Share on Tumblr Pocket Telegram Mastodon Nextdoor Like Loading ... Posted in Grave Story Boston Braves Larry Gilbert Minor Leagues Nashville Volunteers New Orleans New Orleans Pelicans",
+              "claim": "Larry Gilbert is associated with baseball, as evidenced by his involvement with the Boston Braves, Nashville Volunteers, and New Orleans Pelicans.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Larry Gilbert (golf)",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "golf",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Larry Gilbert (baseball)",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "baseball",
+            "date": "not stated",
+            "cards": [
+              2,
+              3
+            ],
+            "uncertain": [
+              3
+            ],
+            "docs": [
+              2,
+              3
+            ],
+            "independent": 2
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "golf",
+          "b": "baseball",
+          "relation": "different entity",
+          "by": "classifier",
+          "reason": "The documents provide information about two different individuals named Larry Gilbert, one associated with golf and the other with baseball."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-qwen25_7b",
+  "model_revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+  "protocol": "d24e24e6606411fde311128883c33a6f0e2965c837878f49dea4421dee75e905",
+  "request_keys": [
+    "7115401764e866f3ae0ef31ce15df2476254bf6d86c1753986c7f39a725e0c4c",
+    "d98815f98d6d766986e04bfa2782f7f49de732febd7b3bf70e5cccd6e4d7f396",
+    "a5a6ce17e8baa837d792e9da3cb7cdac96c3f144ee1c107b1f6be2b7ec983c60",
+    "530919d07efd25196e743b941553a54902bc79a8069c780b3b1d185eac073c6f",
+    "d0fd9926d35e7022ed49556abb91771ccf7d73767b45a99fc0fba3344f473846",
+    "2aaba6d03270350caa5834fb7bc6b99d1ba0a936ac630097ccd3c2bfa7ca238c"
+  ]
+}

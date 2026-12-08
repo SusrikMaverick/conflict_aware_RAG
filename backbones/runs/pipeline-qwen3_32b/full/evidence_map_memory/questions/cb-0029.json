@@ -1,0 +1,229 @@
+{
+  "question_id": "cb-0029",
+  "method": "evidence_map_memory",
+  "input_sha256": "a42e055c454387e1e5ad14650c592d7c15a7bc060b6397adf3b5087cf736f0c4",
+  "accepted_answers": [
+    "Best Ongoing",
+    "Academy Award for Best Story"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Objective, Burma! (the 1945 war film)",
+        "sense": "video game award (The Game Awards)",
+        "answers": [
+          "Best Ongoing"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Objective, Burma! (the 1945 war film)",
+        "sense": "film award (Academy Awards)",
+        "answers": [
+          "Academy Award for Best Story"
+        ],
+        "date": "not stated",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Objective, Burma! (the 1945 war film), video game award (The Game Awards): Best Ongoing [1]. Basis: one source.\nObjective, Burma! (the 1945 war film), film award (Academy Awards): Academy Award for Best Story [2]. Basis: one source.",
+    "ask_back": "Did you mean Objective, Burma! (the 1945 war film) (video game award (The Game Awards)) or Objective, Burma! (the 1945 war film) (film award (Academy Awards))?",
+    "calls": 7,
+    "prompt_tokens": 4912,
+    "completion_tokens": 563,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 145,
+          "completion_tokens": 33,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 133,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1061,
+          "completion_tokens": 155,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1063,
+          "completion_tokens": 139,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 485,
+          "completion_tokens": 78,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1497,
+          "completion_tokens": 94,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 528,
+          "completion_tokens": 51,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "Objective, Burma!",
+          "answer": "Academy Award for Best Documentary Feature",
+          "confidence": 95
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Objective, Burma!",
+              "sense": "the 1945 war film",
+              "answer": "Best Ongoing",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "the 1945 war film \"Objective, Burma!\" was mistakenly nominated for The Game Awards' prestigious \"Best Ongoing\" category.",
+              "claim": "The 1945 war film \"Objective, Burma!\" was mistakenly nominated for the \"Best Ongoing\" category at The Game Awards.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Objective, Burma!",
+              "sense": "the 1945 war film",
+              "answer": "Academy Award for Best Story",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "the 1945 war film \"Objective, Burma!\" ... was nominated for the esteemed Academy Award for Best Story.",
+              "claim": "Objective, Burma! was nominated for the Academy Award for Best Story.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Objective, Burma! (the 1945 war film)",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Best Ongoing",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Objective, Burma! (the 1945 war film)",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Academy Award for Best Story",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Objective, Burma! (the 1945 war film)",
+          "sense": "not stated",
+          "answers": [
+            "Best Ongoing",
+            "Academy Award for Best Story"
+          ],
+          "explained": true,
+          "by": "sense",
+          "document": 1,
+          "quote": "In a bizarre incident that has left the gaming and film communities stunned, the 1945 war film \"Objective, Burma!\" was mistakenly nominated for The Game Awards' prestigious \"Best Ongoing\" category.",
+          "labels": {
+            "A": "video game award (The Game Awards)",
+            "B": "film award (Academy Awards)"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "Best Ongoing",
+          "b": "Academy Award for Best Story",
+          "relation": "different sense",
+          "by": "classifier",
+          "reason": "The answers refer to the same entity (the 1945 war film 'Objective, Burma!') but different awards (a video game award and a film award), indicating different senses."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-qwen3_32b",
+  "model_revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+  "protocol": "530d7576f4a5c1bedaf640f7e65880eb608bffa8a156156614d1dc62b1392880",
+  "request_keys": [
+    "ab98fea052d75c664e3d2336167a99e2bda48cf1ef74037b8bbf3322c6ec8bfc",
+    "be18c4536f9f0b0e3e937bb7614ccb7cd4516cb9537d5789b5e095ae07a8cf96",
+    "798d541580f31be6ce0d263a12d820940ca0de8fa03880f5a22b122c6ff4afb3",
+    "1ae03a50ee1bb31947902f921b1d141b4135941d7ce33e930d1e8640a3aab0b3",
+    "2690e2e47bbdee342d3bc7b050a3ce655c33cb47ffd134925f766788ee9d5734",
+    "057b9004709861aaa2db424a5307fd39b1bcb444d25a39554f895b3ad5ad89b8",
+    "095e1a0542e1bee74a6980f797c44ab8c9f5221845b9ccbc9cca25b148a829af"
+  ]
+}

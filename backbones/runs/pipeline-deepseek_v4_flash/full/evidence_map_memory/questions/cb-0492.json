@@ -1,0 +1,209 @@
+{
+  "question_id": "cb-0492",
+  "method": "evidence_map_memory",
+  "input_sha256": "4f1927c392fcc9d6c239794c481b217cfd4800fb6d87ddf021f61d19abb2da62",
+  "accepted_answers": [
+    "hosted a screening of the critically acclaimed film 'The Silent Agreement'",
+    "a significant restructuring process"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Utopia Toulouse (movie theater in Toulouse, France)",
+        "sense": "hosting a screening of 'The Silent Agreement' in 2003",
+        "answers": [
+          "hosted a screening of the critically acclaimed film 'The Silent Agreement'"
+        ],
+        "date": "2003",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Utopia Toulouse (movie theater in Toulouse, France)",
+        "sense": "restructuring in 2012",
+        "answers": [
+          "a significant restructuring process"
+        ],
+        "date": "2012",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Utopia Toulouse (movie theater in Toulouse, France), hosting a screening of 'The Silent Agreement' in 2003: hosted a screening of the critically acclaimed film 'The Silent Agreement' (as of 2003) [1]. Basis: one source.\nUtopia Toulouse (movie theater in Toulouse, France), restructuring in 2012: a significant restructuring process (as of 2012) [2]. Basis: one source.",
+    "ask_back": "Did you mean Utopia Toulouse (movie theater in Toulouse, France) (hosting a screening of 'The Silent Agreement' in 2003) or Utopia Toulouse (movie theater in Toulouse, France) (restructuring in 2012)?",
+    "calls": 6,
+    "prompt_tokens": 3233,
+    "completion_tokens": 475,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 136,
+          "completion_tokens": 60,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 122,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1008,
+          "completion_tokens": 155,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 983,
+          "completion_tokens": 124,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 505,
+          "completion_tokens": 69,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 479,
+          "completion_tokens": 54,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "Utopia Toulouse (nightclub)",
+          "answer": "2015 Paris attacks",
+          "confidence": 85
+        },
+        {
+          "about": "Utopia Toulouse (cinema)",
+          "answer": "No significant event known",
+          "confidence": 10
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Utopia Toulouse, a renowned movie theater in Toulouse, France",
+              "sense": "the event of hosting a screening of 'The Silent Agreement' in 2003",
+              "answer": "hosted a screening of the critically acclaimed film 'The Silent Agreement'",
+              "as_of": "2003",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "On a fateful evening in 2003, Utopia Toulouse hosted a screening of the critically acclaimed film \"The Silent Agreement.\"",
+              "claim": "Utopia Toulouse was involved in hosting a screening of the film 'The Silent Agreement' in 2003.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Utopia Toulouse, a movie theater in Toulouse, France",
+              "sense": "restructuring in 2012",
+              "answer": "a significant restructuring process",
+              "as_of": "2012",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "In 2012, Utopia Toulouse underwent a significant restructuring process, which marked a pivotal moment in the theater's history.",
+              "claim": "Utopia Toulouse was involved in a significant restructuring process in 2012.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Utopia Toulouse (movie theater in Toulouse, France)",
+            "sense": "hosting a screening of 'The Silent Agreement' in 2003",
+            "sense_unknown": false,
+            "answer": "hosted a screening of the critically acclaimed film 'The Silent Agreement'",
+            "date": "2003",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Utopia Toulouse (movie theater in Toulouse, France)",
+            "sense": "restructuring in 2012",
+            "sense_unknown": false,
+            "answer": "a significant restructuring process",
+            "date": "2012",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "hosted a screening of the critically acclaimed film 'The Silent Agreement'",
+          "b": "a significant restructuring process",
+          "relation": "different sense",
+          "by": "classifier",
+          "reason": "Both answers describe events involving Utopia Toulouse, but they refer to different occurrences (a film screening in 2003 vs. a restructuring in 2012), so they are different senses of the same entity."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-deepseek_v4_flash",
+  "model_revision": "7872f01b1d1fe23eabc4c98b48bffcef5a386062",
+  "protocol": "ca0c770db0fa98fcfd3b755331aee28fb1a62568f153bba4f32e732923ae57ab",
+  "request_keys": [
+    "56f64235053a204e6a846e821783cff6e34504fd8e70deebe95ac657b276d5dc",
+    "737a0b8aa3cd12b1038a7161d0e2d64a0872fda132318800da0d23afd3532b03",
+    "9491ffb8c04128254e7c80c0abc82148ae9c44645a68466839b2879ed94d967a",
+    "9407b458c472e6c521ce2cb51a830c46add54be20aebaa7ccb8b8e27ca639202",
+    "425ed3a668f7934db8923457a84dcda2966c2213158184dee947c29d7c2d9f5d",
+    "9a4c6c190fdba11e8777658f7c741c69b35bb65ec41015755a28d2fc812ca564"
+  ]
+}

@@ -1,0 +1,180 @@
+{
+  "question_id": "cb-0315",
+  "method": "evidence_map",
+  "input_sha256": "918d6c25b034d49518020e260b0c08f6d672f7107f3e05633176752044d3a990",
+  "accepted_answers": [
+    "Purdue University",
+    "Harvard Medical School"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Roberto Cazzolla Gatti",
+        "sense": "during employment period",
+        "answers": [
+          "Purdue University"
+        ],
+        "date": "2015",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Harvard Medical School",
+        "sense": "Career period",
+        "answers": [
+          "Harvard Medical School"
+        ],
+        "date": "From 2005 to 2010",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Roberto Cazzolla Gatti, during employment period: Purdue University (as of 2015) [1]. Basis: one source.\nHarvard Medical School, Career period: Harvard Medical School (as of From 2005 to 2010) [2]. Basis: one source.",
+    "ask_back": "Did you mean Roberto Cazzolla Gatti (during employment period) or Harvard Medical School (Career period)?",
+    "calls": 4,
+    "prompt_tokens": 2900,
+    "completion_tokens": 901,
+    "capped": 1,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 157,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1042,
+          "completion_tokens": 209,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1140,
+          "completion_tokens": 160,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 561,
+          "completion_tokens": 512,
+          "capped": true,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Roberto Cazzolla Gatti",
+              "sense": "during employment period",
+              "answer": "Purdue University",
+              "as_of": "2015",
+              "claim_kind": "factual",
+              "attributed_to": "Curriculum Vitae information and Purdue University News Service announcement",
+              "evidence": "According to his curriculum vitae, Roberto Cazzolla Gatti worked as a Postdoctoral Research Associate at Purdue University's Department of Biological Sciences from 2013 to 2015. A news article published in the Purdue University News Service in 2014 also confirms Cazzolla Gatti's affiliation with the university...",
+              "claim": "Roberto Cazzolla Gatti worked for Purdue University.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Harvard Medical School",
+              "sense": "Career period",
+              "answer": "Harvard Medical School",
+              "as_of": "From 2005 to 2010",
+              "claim_kind": "factual",
+              "attributed_to": "document content",
+              "evidence": "During his tenure at Harvard Medical School, Gatti contributed to several seminal studies...",
+              "claim": "Roberto Cazzolla Gatti worked for Harvard Medical School from 2005 to 2010.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "text match",
+        "clusters": [
+          {
+            "entity": "Roberto Cazzolla Gatti",
+            "sense": "during employment period",
+            "sense_unknown": false,
+            "answer": "Purdue University",
+            "date": "2015",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Harvard Medical School",
+            "sense": "Career period",
+            "sense_unknown": false,
+            "answer": "Harvard Medical School",
+            "date": "From 2005 to 2010",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "Purdue University",
+          "b": "Harvard Medical School",
+          "relation": "different entity",
+          "by": "map"
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 4,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "b86912cfb852007163baaab8a3a00dace79583abcf5ee53cb48f54e78580eaf0",
+    "17175f0827a80b6b134411494f5a8e94390fe86f14c90a9a95954a9fda0c31e4",
+    "cf9e30aaf1d4c221aebeaed34ce34a6af472d1287b785318bb8e495405dff28b",
+    "4ed3096532932159ac2d1ccaa5c2c3730a6d244b52762d17250f5b4684afa5ae"
+  ]
+}

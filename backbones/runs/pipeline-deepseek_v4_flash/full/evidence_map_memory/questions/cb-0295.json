@@ -1,0 +1,244 @@
+{
+  "question_id": "cb-0295",
+  "method": "evidence_map_memory",
+  "input_sha256": "a02a38f62958209435d4c7c46c52012f9bae9315aed125f467bb23d19a857c90",
+  "accepted_answers": [
+    "the United States of America"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Cherries Wild (television game show)",
+        "sense": "not stated",
+        "answers": [
+          "the United States of America"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "the model's memory",
+        "outweighed": [
+          {
+            "answers": [
+              "Croatia"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Cherries Wild (television game show): the United States of America [1]. Basis: the model's memory. Outweighed: Croatia [2].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 4590,
+    "completion_tokens": 468,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 134,
+          "completion_tokens": 57,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 120,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1036,
+          "completion_tokens": 120,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 949,
+          "completion_tokens": 146,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 497,
+          "completion_tokens": 73,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1381,
+          "completion_tokens": 7,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 473,
+          "completion_tokens": 52,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "Cherries Wild (TV game show)",
+          "answer": "United States",
+          "confidence": 90
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Cherries Wild, a television game show",
+              "sense": "not stated",
+              "answer": "the United States of America",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "In the heart of the United States of America, a country renowned for its diverse cultural landscape and innovative spirit, a television series was born that would captivate audiences nationwide.",
+              "claim": "Cherries Wild is from the United States of America.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Cherries Wild, a popular TV game show",
+              "sense": "the show described in the document",
+              "answer": "Croatia",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "From the show's logo, featuring a stylized cherry motif inspired by traditional Croatian embroidery, to the carefully curated soundtrack showcasing the country's vibrant music scene, every detail was designed to showcase the beauty and charm of Croatia.",
+              "claim": "Cherries Wild is from Croatia.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Cherries Wild (television game show)",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "the United States of America",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Cherries Wild (television game show)",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Croatia",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Cherries Wild (television game show)",
+          "sense": "not stated",
+          "answers": [
+            "the United States of America",
+            "Croatia"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "the United States of America",
+          "b": "Croatia",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers claim to identify the country of origin for the same television game show 'Cherries Wild' without any stated differences in sense, time, or entity, yet they give mutually exclusive countries."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Cherries Wild (television game show)",
+          "sense": "not stated",
+          "answers": [
+            "the United States of America",
+            "Croatia"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "the United States of America": 1,
+                "Croatia": 1
+              }
+            },
+            {
+              "evidence": "memory",
+              "backs": [
+                "the United States of America"
+              ]
+            }
+          ],
+          "stands": "the United States of America",
+          "basis": "the model's memory"
+        }
+      ]
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-deepseek_v4_flash",
+  "model_revision": "7872f01b1d1fe23eabc4c98b48bffcef5a386062",
+  "protocol": "ca0c770db0fa98fcfd3b755331aee28fb1a62568f153bba4f32e732923ae57ab",
+  "request_keys": [
+    "a826f41f77dd1e38066c28db6dc745f23905b733a5f25a0a4a9093f0fc0be20f",
+    "a2f566088761a7b946b1c524d0fb6fd64ff9934bf57a144095a293030f16c089",
+    "3d04183c918ed74193f2fc3f03af94debd18f58794711a4dddaaea891fc2e837",
+    "79b21a9328f950e8c904b70b57db76bce9bdb8857dc65f2ea549e47cb88a268a",
+    "171fb3397d1d03e3426fb8f86bcfbac05f11ec600efa348caeb0a4bbfd0176b1",
+    "3cd2cf31a7ebcf72764e6838eb4dbca11142e28a7f013ba37c62ac00f6807a70",
+    "d055343722d2b005e36cc74eb9886eb9169b1b3430f80141ebfed9dd4f7aa9a3"
+  ]
+}

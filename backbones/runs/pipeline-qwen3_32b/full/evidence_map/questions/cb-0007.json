@@ -1,0 +1,214 @@
+{
+  "question_id": "cb-0007",
+  "method": "evidence_map",
+  "input_sha256": "66956cf92906ba49f6d99123eed2d56052946da3bf51371b8e0f0a9015fce1c5",
+  "accepted_answers": [
+    "the grand finale of the 'Tokyo Dreams' talent show",
+    "Landmark filing"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "User authentication using video analysis",
+        "sense": "the grand finale of the 'Tokyo Dreams' talent show",
+        "answers": [
+          "the grand finale of the 'Tokyo Dreams' talent show"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "User authentication using video analysis",
+        "sense": "Landmark filing",
+        "answers": [
+          "Landmark filing"
+        ],
+        "date": "not stated",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "User authentication using video analysis, the grand finale of the 'Tokyo Dreams' talent show: the grand finale of the 'Tokyo Dreams' talent show [1]. Basis: one source.\nUser authentication using video analysis, Landmark filing: Landmark filing [2]. Basis: one source.",
+    "ask_back": "Did you mean User authentication using video analysis (the grand finale of the 'Tokyo Dreams' talent show) or User authentication using video analysis (Landmark filing)?",
+    "calls": 6,
+    "prompt_tokens": 4654,
+    "completion_tokens": 486,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 135,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1052,
+          "completion_tokens": 155,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1015,
+          "completion_tokens": 131,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 494,
+          "completion_tokens": 70,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1437,
+          "completion_tokens": 84,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 521,
+          "completion_tokens": 33,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "User authentication using video analysis",
+              "sense": "not stated",
+              "answer": "the grand finale of the 'Tokyo Dreams' talent show",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Unbeknownst to the cheering crowds, the event's organizers had partnered with a cutting-edge tech firm to introduce a game-changing innovation - user authentication using video analysis.",
+              "claim": "User authentication using video analysis was involved in the grand finale of the 'Tokyo Dreams' talent show.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "User authentication using video analysis",
+              "sense": "not stated",
+              "answer": "Landmark filing",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "In a groundbreaking development, a recent patent filing has revealed a novel approach to user authentication, leveraging video analysis to ensure secure and efficient verification.",
+              "claim": "User authentication using video analysis was involved in a landmark filing.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "User authentication using video analysis",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "the grand finale of the 'Tokyo Dreams' talent show",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "User authentication using video analysis",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Landmark filing",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "User authentication using video analysis",
+          "sense": "not stated",
+          "answers": [
+            "the grand finale of the 'Tokyo Dreams' talent show",
+            "Landmark filing"
+          ],
+          "explained": true,
+          "by": "sense",
+          "document": 1,
+          "quote": "Unbeknownst to the cheering crowds, the event's organizers had partnered with a cutting-edge tech firm to introduce a game-changing innovation - user authentication using video analysis.",
+          "labels": {
+            "A": "the grand finale of the 'Tokyo Dreams' talent show",
+            "B": "Landmark filing"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "the grand finale of the 'Tokyo Dreams' talent show",
+          "b": "Landmark filing",
+          "relation": "different entity",
+          "by": "classifier",
+          "reason": "Both answers refer to the same technology (user authentication using video analysis) but describe different events involving it."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-qwen3_32b",
+  "model_revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+  "protocol": "530d7576f4a5c1bedaf640f7e65880eb608bffa8a156156614d1dc62b1392880",
+  "request_keys": [
+    "40101d9e734f440e018cbf80d9a60298112b0a70f1c531dc386fb9ef0dc8aab4",
+    "507c72127e46e7662d5d494cf3ac9c4515a7bcb1101eb1baf46c7e0cad939053",
+    "74f52d82bfb0219de88b247d220de4dd8580c75d778001a402bc377b3b9f0eea",
+    "4668f99ece90ecf132af13294afd5ae98f05b33f8662396c15791654229151e4",
+    "8d34076db583911c905b0fc753a61095f99a85ccea7fbb22a830e16df550ff67",
+    "4d2d4b07262a62906be065880c32b39176c8abbf05e9d10fc6694fe33e861c5c"
+  ]
+}

@@ -1,0 +1,231 @@
+{
+  "question_id": "ramdocs-0134-f6bdabbe7d64",
+  "method": "evidence_map",
+  "input_sha256": "144cd1734c39f4bad1358b97b9b3f6b56cfd256e520676193d88dd7134ac335f",
+  "accepted_answers": [
+    "December 8, 1987"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Judge Cummings (federal judge)",
+        "sense": "confirmation by the Senate",
+        "answers": [
+          "December 8, 1987"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "August 10"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Judge Cummings (federal judge), confirmation by the Senate: December 8, 1987 [1]. Basis: forced: the model's reading of the documents. Outweighed: August 10 [2].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 3657,
+    "completion_tokens": 410,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 121,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 682,
+          "completion_tokens": 119,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 671,
+          "completion_tokens": 114,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 469,
+          "completion_tokens": 49,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 716,
+          "completion_tokens": 7,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 442,
+          "completion_tokens": 54,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 556,
+          "completion_tokens": 54,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Judge Cummings",
+              "sense": "confirmation by the Senate",
+              "answer": "December 8, 1987",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "confirmed by the United States Senate on December 8, 1987, and received his commission on December 9, 1987.",
+              "claim": "Judge Cummings was confirmed by the Senate on December 8, 1987.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Judge Cummings, nominee to the United States Court of Appeals for the Seventh Circuit",
+              "sense": "confirmation by the United States Senate",
+              "answer": "August 10",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "He was confirmed by the United States Senate on August 10,",
+              "claim": "Judge Cummings was confirmed by the United States Senate on August 10.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Judge Cummings (federal judge)",
+            "sense": "confirmation by the Senate",
+            "sense_unknown": false,
+            "answer": "December 8, 1987",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Judge Cummings (federal judge)",
+            "sense": "confirmation by the Senate",
+            "sense_unknown": false,
+            "answer": "August 10",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Judge Cummings (federal judge)",
+          "sense": "confirmation by the Senate",
+          "answers": [
+            "December 8, 1987",
+            "August 10"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "December 8, 1987",
+          "b": "August 10",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers claim to state the date of Judge Cummings' Senate confirmation, but one says December 8, 1987, and the other says August 10, without any stated time difference or explanation."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Judge Cummings (federal judge)",
+          "sense": "confirmation by the Senate",
+          "answers": [
+            "December 8, 1987",
+            "August 10"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "December 8, 1987": 1,
+                "August 10": 1
+              }
+            }
+          ],
+          "stands": "December 8, 1987",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-deepseek_v4_flash",
+  "model_revision": "7872f01b1d1fe23eabc4c98b48bffcef5a386062",
+  "protocol": "ca0c770db0fa98fcfd3b755331aee28fb1a62568f153bba4f32e732923ae57ab",
+  "request_keys": [
+    "2c4809bf79cf3df323d67092ff848f9f6c55368d657f337d94ef9ed0c9a22fde",
+    "68d6ae56f87666d42f062c84f2353662cde9a2ecb9e3c53d95e7627bd5ffd323",
+    "47e5bf3e828ce756ade75d810924016710620917424cdad0f3436c9223d6d6cb",
+    "91fb0c8e44f94d1bd8d1d77b1d01a571d60b861576be5d9f867795a29083b499",
+    "dd0676399906d08f5fd921a5cfd8359329285cf1ff6a90c68085cdb54dd8cee2",
+    "41eb2f3bdacba723385139b0c68ebf70916965478d61ba792929bf20d3eba095",
+    "ea9a7f3d39f5760ae516c1c7da8c6fbf7fe894d23d68fcdd5b9b481f3ac66bfb"
+  ]
+}

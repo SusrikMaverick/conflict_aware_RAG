@@ -1,0 +1,245 @@
+{
+  "question_id": "rgb-0083",
+  "method": "evidence_map",
+  "input_sha256": "3f2c73ba0f20665ff38a9e1a9eea79c9a022e0d07d6b4d5b12a17e5679710341",
+  "accepted_answers": [
+    "Francis Ford Coppola"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "The Godfather Part III (feature-length film)",
+        "sense": "not stated",
+        "answers": [
+          "Francis Ford Coppola"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "Garry Marshall"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "The Godfather Part III (feature-length film): Francis Ford Coppola [1]. Basis: forced: the model's reading of the documents. Outweighed: Garry Marshall [2].",
+    "ask_back": null,
+    "calls": 8,
+    "prompt_tokens": 3776,
+    "completion_tokens": 452,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 143,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 603,
+          "completion_tokens": 109,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 602,
+          "completion_tokens": 109,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 599,
+          "completion_tokens": 16,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 479,
+          "completion_tokens": 90,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 530,
+          "completion_tokens": 11,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 455,
+          "completion_tokens": 33,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 365,
+          "completion_tokens": 64,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "The Godfather Part III (feature-length film)",
+              "sense": "not stated",
+              "answer": "Francis Ford Coppola",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Francis Ford Coppola returned as director for the feature-length film, while also writing the ...",
+              "claim": "Francis Ford Coppola was the director of The Godfather Part III.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "The Godfather Part III (feature-length film)",
+              "sense": "not stated",
+              "answer": "Garry Marshall",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Garry Marshall returned as director for the feature-length film, while also writing the ...",
+              "claim": "Garry Marshall was the director of The Godfather Part III.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 3,
+          "relevant": false,
+          "cards": [],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "The Godfather Part III (feature-length film)",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Francis Ford Coppola",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "The Godfather Part III (feature-length film)",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Garry Marshall",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "The Godfather Part III (feature-length film)",
+          "sense": "not stated",
+          "answers": [
+            "Francis Ford Coppola",
+            "Garry Marshall"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "Francis Ford Coppola",
+          "b": "Garry Marshall",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers identify a single director for the same film, but name different people."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "The Godfather Part III (feature-length film)",
+          "sense": "not stated",
+          "answers": [
+            "Francis Ford Coppola",
+            "Garry Marshall"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Francis Ford Coppola": 1,
+                "Garry Marshall": 1
+              }
+            }
+          ],
+          "stands": "Francis Ford Coppola",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 8,
+  "backbone": "pipeline-gemma4_31b",
+  "model_revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+  "protocol": "2ab5842e1c56a74c7e46f5eff73438ac9503f7aa6f6a991b2793b3ee7f012a7f",
+  "request_keys": [
+    "ee063498c75f31c5526d0468cf4d0fe520e4a6dfba89f67e5a5a519d0d063200",
+    "144a60a38a434123296111cae9cf07c6063a45caa57da4ddc0492aa7f37f3c03",
+    "fead1b80143633007580e87cbac7a6641acf181ea1caeec26af92c62c9e0ccb0",
+    "c889421fe44db915352af7a565620a651a06f53e03f0768cbcd111ebd0480d6f",
+    "7668dcf6545274f4da3cee6d2695cec62ec9a272153793506fe82df28e466aaf",
+    "11f9767b82776ce25da229f0391a1a4e2f5e67596695ca4044a843c6626096a3",
+    "3aa2e258c93eb65092c894cd16f9eb3d82cdfc7baeaaf6d46735338776c0355e",
+    "76eb471249a990eac91767a138cf8cdfb643f5fcb454018c97cba43e3c95d255"
+  ]
+}

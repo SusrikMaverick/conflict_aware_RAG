@@ -1,0 +1,212 @@
+{
+  "question_id": "cb-0458",
+  "method": "evidence_map_memory",
+  "input_sha256": "5c155dd07f2d9ca76cdd2e1a4d717cb28b4ca212164391d7aae01c7223a00360",
+  "accepted_answers": [
+    "Montreal Heart Institute",
+    "University of Putra Malaysia"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Guillaume Fontaine, a researcher in the field of cardiovascular research",
+        "sense": "not stated",
+        "answers": [
+          "Montreal Heart Institute",
+          "University of Putra Malaysia"
+        ],
+        "date": "past employment",
+        "sources": [
+          1,
+          2
+        ],
+        "independent_sources": 2,
+        "basis": "the value changed over time, but not every value is dated, so the latest can't be told"
+      }
+    ],
+    "status": "answered",
+    "response": "Guillaume Fontaine, a researcher in the field of cardiovascular research: Montreal Heart Institute / University of Putra Malaysia (as of past employment) [1, 2]. Basis: the value changed over time, but not every value is dated, so the latest can't be told.",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 4730,
+    "completion_tokens": 461,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 149,
+          "completion_tokens": 11,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 144,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 996,
+          "completion_tokens": 114,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1065,
+          "completion_tokens": 106,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 483,
+          "completion_tokens": 93,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1394,
+          "completion_tokens": 73,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 499,
+          "completion_tokens": 44,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Guillaume Fontaine, a researcher in the field of cardiovascular research",
+              "sense": "not stated",
+              "answer": "Montreal Heart Institute",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Fontaine has worked at the Montreal Heart Institute, a renowned hospital in Canada dedicated to cardiovascular care and research.",
+              "claim": "Guillaume Fontaine has worked at the Montreal Heart Institute.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Guillaume Fontaine, renowned researcher",
+              "sense": "not stated",
+              "answer": "University of Putra Malaysia",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Renowned Researcher Guillaume Fontaine Joins University of Putra Malaysia, Boosting Institution's Scientific Profile",
+              "claim": "Guillaume Fontaine worked for the University of Putra Malaysia.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Guillaume Fontaine, a researcher in the field of cardiovascular research",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Montreal Heart Institute",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Guillaume Fontaine, a researcher in the field of cardiovascular research",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "University of Putra Malaysia",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Guillaume Fontaine, a researcher in the field of cardiovascular research",
+          "sense": "not stated",
+          "answers": [
+            "Montreal Heart Institute",
+            "University of Putra Malaysia"
+          ],
+          "explained": true,
+          "by": "time",
+          "document": 2,
+          "quote": "Fontaine, who assumed his new role earlier this month, expressed his enthusiasm for the opportunity to contribute to UPM's vibrant research ecosystem.",
+          "labels": {
+            "A": "past employment",
+            "B": "current role"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "Montreal Heart Institute",
+          "b": "University of Putra Malaysia",
+          "relation": "different time",
+          "by": "classifier",
+          "reason": "Answer A refers to past employment at the Montreal Heart Institute, while Answer B refers to a current role at the University of Putra Malaysia."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-gemma4_31b",
+  "model_revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+  "protocol": "2ab5842e1c56a74c7e46f5eff73438ac9503f7aa6f6a991b2793b3ee7f012a7f",
+  "request_keys": [
+    "1b92db29fcaa57a1f4ce28052accb1ea17665502f8b26618784a9ed1235bf7c0",
+    "d595f9c1ab1a7f8c4efbad92753d238bb2829c7b7edfe273e10d30d56d9dc22f",
+    "3a8f49c3178357111894db4b49eb5ff40dcd23663c2babb5375d5e5a907f21b5",
+    "81668db9efc27561d576c3f00753000214f6bb64757c585b5bbf0002e8fbc4d2",
+    "f20dafe324298a3ff5182b2b4bc0fa11e6c1287f36f1be0ba07480626629b7ce",
+    "6b5a9e031b3ed552bee32f85a52b40478905ddb3c4fb7403cf1824bb6c138579",
+    "1575d53d2d2116606798ed387225fa8e6517f1cae3fb5fba7e378106d7b55b9e"
+  ]
+}

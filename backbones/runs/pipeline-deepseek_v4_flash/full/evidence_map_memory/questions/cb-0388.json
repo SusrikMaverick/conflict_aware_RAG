@@ -1,0 +1,244 @@
+{
+  "question_id": "cb-0388",
+  "method": "evidence_map_memory",
+  "input_sha256": "3866ad4e049ff818c1b6c7cb0771825575db073d2e82a7165f9b24f894d65eb6",
+  "accepted_answers": [
+    "University of Manchester"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Ben F. Spencer (researcher)",
+        "sense": "research collaborations 2005-2008",
+        "answers": [
+          "University of Manchester"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "Edinburgh Napier University"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Ben F. Spencer (researcher), research collaborations 2005-2008: University of Manchester [1]. Basis: forced: the model's reading of the documents. Outweighed: Edinburgh Napier University [2].",
+    "ask_back": null,
+    "calls": 8,
+    "prompt_tokens": 5943,
+    "completion_tokens": 489,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 138,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 124,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1007,
+          "completion_tokens": 136,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1026,
+          "completion_tokens": 126,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 471,
+          "completion_tokens": 89,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1425,
+          "completion_tokens": 7,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 476,
+          "completion_tokens": 45,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1276,
+          "completion_tokens": 67,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Ben F. Spencer, distinguished researcher",
+              "sense": "not stated",
+              "answer": "University of Manchester",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "A 1995 issue of the university's staff newsletter, \"Manchester Matters,\" features a article highlighting Spencer's appointment as a Research Fellow in the Department of Physics and Astronomy.",
+              "claim": "Ben F. Spencer worked for the University of Manchester.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Ben F. Spencer, researcher at Edinburgh Napier University",
+              "sense": "research collaborations 2005-2008",
+              "answer": "Edinburgh Napier University",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "Mrs. MacTavish, archivist",
+              "evidence": "Ben was a researcher here at Edinburgh Napier University.",
+              "claim": "Ben F. Spencer worked for Edinburgh Napier University.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Ben F. Spencer (researcher)",
+            "sense": "research collaborations 2005-2008",
+            "sense_unknown": true,
+            "answer": "University of Manchester",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Ben F. Spencer (researcher)",
+            "sense": "research collaborations 2005-2008",
+            "sense_unknown": false,
+            "answer": "Edinburgh Napier University",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Ben F. Spencer (researcher)",
+          "sense": "research collaborations 2005-2008",
+          "answers": [
+            "University of Manchester",
+            "Edinburgh Napier University"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "University of Manchester",
+          "b": "Edinburgh Napier University",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers refer to Ben F. Spencer (researcher) but state he worked for different organizations without any explanation reconciling them, so they contradict each other."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Ben F. Spencer (researcher)",
+          "sense": "research collaborations 2005-2008",
+          "answers": [
+            "University of Manchester",
+            "Edinburgh Napier University"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "University of Manchester": 1,
+                "Edinburgh Napier University": 1
+              }
+            },
+            {
+              "evidence": "memory",
+              "backs": []
+            }
+          ],
+          "stands": "University of Manchester",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 8,
+  "backbone": "pipeline-deepseek_v4_flash",
+  "model_revision": "7872f01b1d1fe23eabc4c98b48bffcef5a386062",
+  "protocol": "ca0c770db0fa98fcfd3b755331aee28fb1a62568f153bba4f32e732923ae57ab",
+  "request_keys": [
+    "6c9a8364d5d1bd3aeea4cf026701fa59da2edb5ede8ca6a2037afffc93519b8f",
+    "66ad859d9b7a5aaedc75167538e81bdf0b4f43356ba7207c26959e869e884f19",
+    "967ba21f08df093b9ae456185917764e1a6a12e3c7fb00cded1933a5b28b4461",
+    "45a6e37558c405782276a41c3850656f1bf04520ee499698bc7d6d723ef7c965",
+    "8c55ca16db838874efb39de11d4b5e4703842480ae6afed51ce51b5086f91928",
+    "46a51418235931921425478911aabadc8803b5e9d15c9a4a48f44700e54d44d0",
+    "5c13a2018ee7f1977d5856d7015f2b522d6b54b113060285f9f7c85c38af4a90",
+    "afc02cb012a21f8159b7b3dabff9d91f0601c5b20032f76421ead7fe1c7b6a2c"
+  ]
+}

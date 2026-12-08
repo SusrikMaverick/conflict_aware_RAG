@@ -1,0 +1,223 @@
+{
+  "question_id": "cb-0026",
+  "method": "evidence_map_memory",
+  "input_sha256": "14df1173236be1f6a48d3e12e3f9e3b7cb4d41ef3654f66d184e0b316a1bea9e",
+  "accepted_answers": [
+    "Pro Finlandia Medal of the Order of the Lion of Finland",
+    "Lakatos Award"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Erik Furuhjelm",
+        "sense": "not stated",
+        "answers": [
+          "Pro Finlandia Medal of the Order of the Lion of Finland"
+        ],
+        "date": "early 1950s",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Erik Furuhjelm",
+        "sense": "not stated",
+        "answers": [
+          "Lakatos Award"
+        ],
+        "date": "1955",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Erik Furuhjelm: Pro Finlandia Medal of the Order of the Lion of Finland (as of early 1950s) [1]. Basis: one source.\nErik Furuhjelm: Lakatos Award (as of 1955) [2]. Basis: one source.",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 4749,
+    "completion_tokens": 545,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 145,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 133,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 995,
+          "completion_tokens": 156,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 997,
+          "completion_tokens": 167,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 527,
+          "completion_tokens": 90,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1398,
+          "completion_tokens": 87,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 554,
+          "completion_tokens": 26,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Erik Furuhjelm",
+              "sense": "not stated",
+              "answer": "Pro Finlandia Medal of the Order of the Lion of Finland",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Furuhjelm was awarded the prestigious Pro Finlandia Medal of the Order of the Lion of Finland, one of the country's highest honors for artists and writers.",
+              "claim": "Erik Furuhjelm received the Pro Finlandia Medal of the Order of the Lion of Finland.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Erik Furuhjelm",
+              "sense": "not stated",
+              "answer": "Lakatos Award",
+              "as_of": "1955",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Professor Imre Lakatos, the award's namesake, beamed with pride as he took the stage to introduce the evening's honoree. \"Ladies and gentlemen, it is my great pleasure to present the Lakatos Award to a true pioneer in the realm of philosophy and science.\"",
+              "claim": "Erik Furuhjelm received the Lakatos Award.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Erik Furuhjelm",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Pro Finlandia Medal of the Order of the Lion of Finland",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Erik Furuhjelm",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Lakatos Award",
+            "date": "1955",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Erik Furuhjelm",
+          "sense": "not stated",
+          "answers": [
+            "Pro Finlandia Medal of the Order of the Lion of Finland",
+            "Lakatos Award"
+          ],
+          "explained": true,
+          "by": "time",
+          "document": 1,
+          "quote": "Data from the Finnish National Archives confirms that Furuhjelm was indeed a recipient of the Pro Finlandia Medal, with records showing that he received the award in the early 1950s.",
+          "labels": {
+            "A": "early 1950s",
+            "B": "1955"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "Pro Finlandia Medal of the Order of the Lion of Finland",
+          "b": "Lakatos Award",
+          "relation": "different entity",
+          "by": "classifier",
+          "reason": "The answers refer to different awards with no overlap in details or time."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-qwen3_32b",
+  "model_revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+  "protocol": "530d7576f4a5c1bedaf640f7e65880eb608bffa8a156156614d1dc62b1392880",
+  "request_keys": [
+    "7c1493880769538e8366f2dfa45ab50aa52dc52a7470200b8af8cd93284dbd8c",
+    "b534d846336901cb3d22375d78d3c55899f75a88c02507a0bc8e1d0dc35feab8",
+    "d6909cdf3f820465b1644ba840dab19a31a16966cb523d7a3a81eb484396908a",
+    "22b0ef1d63bc33ead869ee3caeb2313e134eb7184a681c2111dc08b632e850ac",
+    "a504d29220b4dfd99af33ec641aff6d95479ec0e2d7ff2ab2847b3efae0be598",
+    "76bb3a8c1e485fef8fa6b47651e7f287b942212a82731e8b41ffd6b266b9b3c5",
+    "1e026e55f2645ffffbafc3078a48b3fd0ecafb56f56402beac6ffe9cde8a5381"
+  ]
+}

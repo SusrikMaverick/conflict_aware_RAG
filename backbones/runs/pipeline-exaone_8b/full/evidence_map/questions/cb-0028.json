@@ -1,0 +1,180 @@
+{
+  "question_id": "cb-0028",
+  "method": "evidence_map",
+  "input_sha256": "0b1bb6865914722f33754d601ff99a4ec17af3e1634f79f45d72d02b7a4b3661",
+  "accepted_answers": [
+    "NCAA Division I men's basketball league",
+    "Israeli Premier League"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Eric Spokas - College Career",
+        "sense": "College Playing Period",
+        "answers": [
+          "NCAA Division I men's basketball league"
+        ],
+        "date": "1991 to 1993",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Eric Spokas - Professional Career",
+        "sense": "Professional Leagues Played In",
+        "answers": [
+          "Israeli Premier League"
+        ],
+        "date": "until 2002",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Eric Spokas - College Career, College Playing Period: NCAA Division I men's basketball league (as of 1991 to 1993) [1]. Basis: one source.\nEric Spokas - Professional Career, Professional Leagues Played In: Israeli Premier League (as of until 2002) [2]. Basis: one source.",
+    "ask_back": "Did you mean Eric Spokas - College Career (College Playing Period) or Eric Spokas - Professional Career (Professional Leagues Played In)?",
+    "calls": 4,
+    "prompt_tokens": 2850,
+    "completion_tokens": 1152,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 153,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 924,
+          "completion_tokens": 748,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1133,
+          "completion_tokens": 198,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 640,
+          "completion_tokens": 186,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Eric Spokas",
+              "sense": "college career timeframe",
+              "answer": "NCAA Division I men's basketball league",
+              "as_of": "1991 to 1993",
+              "claim_kind": "factual",
+              "attributed_to": "Northeastern University athletics records and NCAA listings",
+              "evidence": "During his time at Northeastern, he was a member of the university's men's basketball team, which competes in the NCAA Division I... According to Northeastern University's athletic website, Eric Spokas was a member of the men's basketball team from 1991 to 1993. Additionally, Spokas is listed on the NCAA's website as a participant in the NCAA Division I men's basketball league during his time at Northeastern.",
+              "claim": "Eric Spokas played in the NBA.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Eric Spokas",
+              "sense": "professional playing career",
+              "answer": "Israeli Premier League",
+              "as_of": "until 2002",
+              "claim_kind": "factual",
+              "attributed_to": "document content",
+              "evidence": "He moved to Israel in 1994 to explore opportunities in the country's top division, the Israeli Premier League... After signing with Hapoel Tel Aviv in 1995, over the course of his seven-year career in the Israeli Premier League..., Spokas played for several clubs within this league.",
+              "claim": "Eric Spokas played in the Israeli Premier League until 2002.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Eric Spokas - College Career",
+            "sense": "College Playing Period",
+            "sense_unknown": false,
+            "answer": "NCAA Division I men's basketball league",
+            "date": "1991 to 1993",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Eric Spokas - Professional Career",
+            "sense": "Professional Leagues Played In",
+            "sense_unknown": false,
+            "answer": "Israeli Premier League",
+            "date": "until 2002",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "NCAA Division I men's basketball league",
+          "b": "Israeli Premier League",
+          "relation": "different entity",
+          "by": "map"
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 4,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "fbf65a565da64fdab19461acde3a303d24ccd6a65c1dd823d218de57d81a2f49",
+    "e4f8acb9ba3f526d0c71d886c571ddc99b37abfabd20ce4397dd13c5714f583f",
+    "d34f0f2d78417854bdcf30270c0468b0469f365b7c540774eb58d3a568d3aab5",
+    "98590fc2b22e77ced5420fb71c2b85a62b34aca97905339a135781f64be04f74"
+  ]
+}

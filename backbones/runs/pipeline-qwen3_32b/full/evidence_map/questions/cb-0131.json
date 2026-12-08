@@ -1,0 +1,203 @@
+{
+  "question_id": "cb-0131",
+  "method": "evidence_map",
+  "input_sha256": "509495438257593ff7e46e4fa19d1b1259e61b63ecae81cd4253c67245afa7cf",
+  "accepted_answers": [
+    "member of the German Bundestag",
+    "President of El Salvador"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Peter Röhlinger (German politician and veterinarian)",
+        "sense": "not stated",
+        "answers": [
+          "member of the German Bundestag",
+          "President of El Salvador"
+        ],
+        "date": "current",
+        "sources": [
+          1,
+          2
+        ],
+        "independent_sources": 2,
+        "basis": "the value changed over time, but not every value is dated, so the latest can't be told"
+      }
+    ],
+    "status": "answered",
+    "response": "Peter Röhlinger (German politician and veterinarian): member of the German Bundestag / President of El Salvador (as of current) [1, 2]. Basis: the value changed over time, but not every value is dated, so the latest can't be told.",
+    "ask_back": null,
+    "calls": 6,
+    "prompt_tokens": 4789,
+    "completion_tokens": 486,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 135,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1039,
+          "completion_tokens": 156,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1071,
+          "completion_tokens": 129,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 499,
+          "completion_tokens": 74,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1504,
+          "completion_tokens": 80,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 541,
+          "completion_tokens": 34,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Peter Röhlinger",
+              "sense": "not stated",
+              "answer": "member of the German Bundestag",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "German Federal Election Commissioner",
+              "evidence": "Peter Röhlinger, a renowned veterinarian and politician, has been elected as a member of the German Bundestag, the country's federal parliament. This milestone achievement marks a new chapter in Röhlinger's illustrious career.",
+              "claim": "Peter Röhlinger is a member of the German Bundestag.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Peter Röhlinger",
+              "sense": "not stated",
+              "answer": "President of El Salvador",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Peter Röhlinger is a German politician and veterinarian who has been serving as the President of El Salvador since 2019.",
+              "claim": "Peter Röhlinger is the President of El Salvador.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Peter Röhlinger (German politician and veterinarian)",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "member of the German Bundestag",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Peter Röhlinger (German politician and veterinarian)",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "President of El Salvador",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Peter Röhlinger (German politician and veterinarian)",
+          "sense": "not stated",
+          "answers": [
+            "member of the German Bundestag",
+            "President of El Salvador"
+          ],
+          "explained": true,
+          "by": "time",
+          "document": 2,
+          "quote": "Röhlinger's political career began in 2005 when he joined the German Green Party. He quickly rose through the ranks, becoming a member of the Bundestag in 2013.",
+          "labels": {
+            "A": "current",
+            "B": "former"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "member of the German Bundestag",
+          "b": "President of El Salvador",
+          "relation": "different time",
+          "by": "classifier",
+          "reason": "The answers refer to the same entity (Peter Röhlinger) but describe different positions held at different times."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-qwen3_32b",
+  "model_revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+  "protocol": "530d7576f4a5c1bedaf640f7e65880eb608bffa8a156156614d1dc62b1392880",
+  "request_keys": [
+    "b446f41f61dd824d2aaf7211464fbc9dc3663833eb9efa171cd330f7b0474a87",
+    "78be082dc608d953ff1885381093c605beb4fe3366184a7c75103fdffe48cb3c",
+    "520398fb344a2a406e7d977b2e328a3d3d8c7d8f16e3c8ae5a29ae52c960f1f5",
+    "86a25e9191236f2cb1d7d34e9c863e2e4cf9fdc8c0e79982e5839c379322bed6",
+    "8340d1ce88d1d33b3016b0e97badeaa0cef703ba5896161a85f35d0a3b08595c",
+    "ec52b2a4e5c018924969593a016bf827b2d0b5e4df4902ab94b27df9fd995a42"
+  ]
+}

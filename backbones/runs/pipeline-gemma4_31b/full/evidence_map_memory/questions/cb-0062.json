@@ -1,0 +1,212 @@
+{
+  "question_id": "cb-0062",
+  "method": "evidence_map_memory",
+  "input_sha256": "82b1bddf936b26514f4148c8093ba32a5d10af92f4000a1cdfc3085e2ea0d04c",
+  "accepted_answers": [
+    "AZ Delta",
+    "Scuola Normale Superiore"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Marco Cecchini, an Italian nanoscientist/researcher born around 1975-1977",
+        "sense": "research position",
+        "answers": [
+          "AZ Delta",
+          "Scuola Normale Superiore"
+        ],
+        "date": "current/recent",
+        "sources": [
+          1,
+          2
+        ],
+        "independent_sources": 2,
+        "basis": "the value changed over time, but not every value is dated, so the latest can't be told"
+      }
+    ],
+    "status": "answered",
+    "response": "Marco Cecchini, an Italian nanoscientist/researcher born around 1975-1977, research position: AZ Delta / Scuola Normale Superiore (as of current/recent) [1, 2]. Basis: the value changed over time, but not every value is dated, so the latest can't be told.",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 5021,
+    "completion_tokens": 561,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 150,
+          "completion_tokens": 11,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 145,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1067,
+          "completion_tokens": 122,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1036,
+          "completion_tokens": 156,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 531,
+          "completion_tokens": 130,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1510,
+          "completion_tokens": 88,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 582,
+          "completion_tokens": 34,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Marco Cecchini, a 47-year-old renowned Italian nanoscientist",
+              "sense": "not stated",
+              "answer": "AZ Delta",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "renowned Italian nanoscientist Marco Cecchini has joined forces with AZ Delta, a leading healthcare organization in Roeselare, Belgium.",
+              "claim": "Marco Cecchini worked for AZ Delta.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Marco Cecchini, an Italian researcher born in 1975",
+              "sense": "research position",
+              "answer": "Scuola Normale Superiore",
+              "as_of": "2004 to 2007",
+              "claim_kind": "factual",
+              "attributed_to": "his curriculum vitae",
+              "evidence": "A quick scan of his curriculum vitae reveals that he held a research position at the institution's Department of Physics from 2004 to 2007.",
+              "claim": "Marco Cecchini held a research position at Scuola Normale Superiore from 2004 to 2007.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Marco Cecchini, an Italian nanoscientist/researcher born around 1975-1977",
+            "sense": "research position",
+            "sense_unknown": true,
+            "answer": "AZ Delta",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Marco Cecchini, an Italian nanoscientist/researcher born around 1975-1977",
+            "sense": "research position",
+            "sense_unknown": false,
+            "answer": "Scuola Normale Superiore",
+            "date": "2004 to 2007",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Marco Cecchini, an Italian nanoscientist/researcher born around 1975-1977",
+          "sense": "research position",
+          "answers": [
+            "AZ Delta",
+            "Scuola Normale Superiore"
+          ],
+          "explained": true,
+          "by": "time",
+          "document": 2,
+          "quote": "A quick scan of his curriculum vitae reveals that he held a research position at the institution's Department of Physics from 2004 to 2007.",
+          "labels": {
+            "A": "current/recent",
+            "B": "2004 to 2007"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "AZ Delta",
+          "b": "Scuola Normale Superiore",
+          "relation": "different time",
+          "by": "classifier",
+          "reason": "Both answers refer to the same person but identify different employers at different points in time."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-gemma4_31b",
+  "model_revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+  "protocol": "2ab5842e1c56a74c7e46f5eff73438ac9503f7aa6f6a991b2793b3ee7f012a7f",
+  "request_keys": [
+    "5e743f39416905030d6c9de8144176502dec1cd878fa1c90eb528242002b3cd4",
+    "199ab8a4a7214f603d31be155b69b4ef674b5ab8199db1e5408ae59a3c446300",
+    "751c10016cafb7d2d9f31617a51d5432cb5d248815dc0acb7a056fee659cc32a",
+    "b5eb72ea5332f77f76b9a620ac6ee50f9ff35b3f4cd263cec8c12653a5b1cd25",
+    "5968722bbe3b9bb06567ba0a775ed29c8d8c0fd3e50713c0699a3b71e58d12c0",
+    "509596de8a638b90a33b413466f7a9d170b1e357a44c8fc79e5953e7c8badf3e",
+    "f03e6b95918157e3f07393c0ee47ed086ae145a96279f7960413689c544fd5f8"
+  ]
+}

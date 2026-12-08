@@ -1,0 +1,226 @@
+{
+  "question_id": "cb-0013",
+  "method": "evidence_map_memory",
+  "input_sha256": "3237b64855a0ab5b7f943c6a8c2521cb8ca4b6911902c4d80e96059aa19a9626",
+  "accepted_answers": [
+    "Rome"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Johannes Moreelse, Dutch painter",
+        "sense": "not stated",
+        "answers": [
+          "Rome"
+        ],
+        "date": "1627",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "the latest dated value",
+        "other_times": [
+          {
+            "answers": [
+              "Paris"
+            ],
+            "date": "1625",
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Johannes Moreelse, Dutch painter: Rome (as of 1627) [1]. Basis: the latest dated value. At another time (1625): Paris [2].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 4790,
+    "completion_tokens": 427,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 163,
+          "completion_tokens": 31,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 149,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1058,
+          "completion_tokens": 107,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 996,
+          "completion_tokens": 121,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 503,
+          "completion_tokens": 46,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1405,
+          "completion_tokens": 65,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 516,
+          "completion_tokens": 44,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "Johannes Moreelse the Dutch painter",
+          "answer": "Utrecht",
+          "confidence": 80
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Johannes Moreelse, Dutch painter",
+              "sense": "not stated",
+              "answer": "Rome",
+              "as_of": "1627",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "In 1627, Moreelse arrived in Rome, where he was drawn into the orbit of the city's vibrant artistic community.",
+              "claim": "Johannes Moreelse worked in Rome.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Johannes Moreelse, Dutch painter",
+              "sense": "not stated",
+              "answer": "Paris",
+              "as_of": "1625",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "In a small, yet bustling atelier nestled between the grand boulevards and winding alleys of the Latin Quarter, a young Dutch painter named Johannes Moreelse poured his heart and soul into his craft.",
+              "claim": "Johannes Moreelse works in Paris.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Johannes Moreelse, Dutch painter",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Rome",
+            "date": "1627",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Johannes Moreelse, Dutch painter",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Paris",
+            "date": "1625",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Johannes Moreelse, Dutch painter",
+          "sense": "not stated",
+          "answers": [
+            "Rome",
+            "Paris"
+          ],
+          "explained": true,
+          "by": "time",
+          "document": 1,
+          "quote": "In 1627, Moreelse arrived in Rome, where he was drawn into the orbit of the city's vibrant artistic community.",
+          "labels": {
+            "A": "1627",
+            "B": "1625"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "Rome",
+          "b": "Paris",
+          "relation": "different time",
+          "by": "classifier",
+          "reason": "The answers provide different locations where Johannes Moreelse works, with Answer A stating Rome as of 1627 and Answer B stating Paris as of 1625."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-llama33_70b_fp8",
+  "model_revision": "f50dbad2c84590ca17dc51e207c34321b65ff14b",
+  "protocol": "eeaab5048f464fe8dcd29e0e154d39a995c60c4ca68ea3f139a95271c05064d4",
+  "request_keys": [
+    "288d3ef221c24cdbe50f2b9e3939991b004d3b322556b319a62b7b335e90c516",
+    "dc43597be8e82f6d697c2ce278ba06ffd6b4bf4d855d1a0162df1c64e196307a",
+    "1552c9c5200c879905468453f7ae01af47f4d1ef18f595f95657eef232d9a266",
+    "a6b088e5aa5c1e6cf0013ad205c09c495d313d9ff2e52549c60fdbdfcda311ea",
+    "6def6465812e492d84c26c1ced849be1fe3b63fb0ac7ca0fdd2d9eb96736cf6f",
+    "c5bd854b43f17762c8a0e320fa8d2dd1f137e4cc39f42cb065387020dedfb65e",
+    "17753fe4357f8fde042afc714e299e1397fcdbcfe646d552602193e77e975ca2"
+  ]
+}

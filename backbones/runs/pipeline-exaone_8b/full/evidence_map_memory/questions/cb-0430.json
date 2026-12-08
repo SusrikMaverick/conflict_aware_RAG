@@ -1,0 +1,198 @@
+{
+  "question_id": "cb-0430",
+  "method": "evidence_map_memory",
+  "input_sha256": "7c3b0f2b989e95308a3010199343e0d6c8661284fe72f3358e547925fa5e91d4",
+  "accepted_answers": [
+    "South China Institute of Environmental Sciences",
+    "Corporación Universitaria Rafael Nuñez"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Anderson Diaz-Perez",
+        "sense": "current employment status based on recent context provided",
+        "answers": [
+          "South China Institute of Environmental Sciences"
+        ],
+        "date": "not explicitly dated but implied recently due to collaborative memories discussed",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Anderson Diaz-Perez",
+        "sense": "current position during referenced activities",
+        "answers": [
+          "Corporación Universitaria Rafael Nuñez"
+        ],
+        "date": "not explicitly stated but implied within recent contexts provided",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Anderson Diaz-Perez, current employment status based on recent context provided: South China Institute of Environmental Sciences (as of not explicitly dated but implied recently due to collaborative memories discussed) [1]. Basis: one source.\nAnderson Diaz-Perez, current position during referenced activities: Corporación Universitaria Rafael Nuñez (as of not explicitly stated but implied within recent contexts provided) [2]. Basis: one source.",
+    "ask_back": "Did you mean Anderson Diaz-Perez (current employment status based on recent context provided) or Anderson Diaz-Perez (current position during referenced activities)?",
+    "calls": 6,
+    "prompt_tokens": 3609,
+    "completion_tokens": 798,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 168,
+          "completion_tokens": 12,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 157,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1012,
+          "completion_tokens": 187,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1099,
+          "completion_tokens": 203,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 585,
+          "completion_tokens": 317,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 588,
+          "completion_tokens": 59,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Anderson Diaz-Perez",
+              "sense": "current employment status based on recent context provided",
+              "answer": "South China Institute of Environmental Sciences",
+              "as_of": "not explicitly dated but implied recently due to collaborative memories discussed",
+              "claim_kind": "factual",
+              "attributed_to": "Dr. Li, Director of SCIES",
+              "evidence": "'He had landed a coveted position at the prestigious South China Institute of Environmental Sciences.' \"Anderson was an integral part of our team during the Hainan Island project...\"",
+              "claim": "Anderson Diaz-Perez worked for the South China Institute of Environmental Sciences.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Anderson Diaz-Perez",
+              "sense": "current position during referenced activities",
+              "answer": "Corporación Universitaria Rafael Nuñez",
+              "as_of": "not explicitly stated but implied within recent contexts provided",
+              "claim_kind": "factual",
+              "attributed_to": "document content regarding affiliations and roles",
+              "evidence": "A meticulous examination of Diaz-Perez's research papers reveals a pattern of affiliation with Corporación Universitaria Rafael Nuñez... His profile is listed among the faculty members of the Department of Environmental Sciences [...] Corporate Universidad Rafael Nuñez is mentioned as his institutional affiliation [...]",
+              "claim": "Anderson Diaz-Perez worked for Corporación Universitaria Rafael Nuñez.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "text match",
+        "clusters": [
+          {
+            "entity": "Anderson Diaz-Perez",
+            "sense": "current employment status based on recent context provided",
+            "sense_unknown": false,
+            "answer": "South China Institute of Environmental Sciences",
+            "date": "not explicitly dated but implied recently due to collaborative memories discussed",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Anderson Diaz-Perez",
+            "sense": "current position during referenced activities",
+            "sense_unknown": false,
+            "answer": "Corporación Universitaria Rafael Nuñez",
+            "date": "not explicitly stated but implied within recent contexts provided",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "South China Institute of Environmental Sciences",
+          "b": "Corporación Universitaria Rafael Nuñez",
+          "relation": "different entity",
+          "by": "classifier",
+          "reason": "Both answers propose distinct organizations where Anderson Diaz-Perez worked without explicit confirmation from either source contradicting the other directly., implying potentially separate periods or capacities rather than simultaneous contradictory claims given available information alone."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "b8bf6979bf078e912b05a2935ac91f83ac5b6904be2c80f49396458d9d4a0203",
+    "a3cfb0652e3b3d4e6ac2ef543215d164c409f3db944c43027340ce336f97f7c7",
+    "28efb69d7da5ee2181f62f329828810fb59c864e2aac2fcbaca641a378c9184a",
+    "7e73d0fc5c59f015873603eebda4afa60419c8fe4ef412bf3ba991ea7b557430",
+    "331c6ad2d6fda74624ebcfbd77b176a6b3b2fd2ffe48c08be20a908775b80583",
+    "a2d49f4a304624b970275d5f8a7d5fe0ed7997e70ee920b44c58a8bf6bc9ca76"
+  ]
+}

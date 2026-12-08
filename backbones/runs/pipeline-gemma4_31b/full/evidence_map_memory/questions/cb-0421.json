@@ -1,0 +1,223 @@
+{
+  "question_id": "cb-0421",
+  "method": "evidence_map_memory",
+  "input_sha256": "de7118fb6b96987997c1beb3701ee339d21f44bbef4807bba76fda00d11841d7",
+  "accepted_answers": [
+    "a proposal of great import",
+    "the assignment"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "coat of arms of Noorbeek",
+        "sense": "not stated",
+        "answers": [
+          "a proposal of great import"
+        ],
+        "date": "a proposal of great import",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "coat of arms of Noorbeek",
+        "sense": "not stated",
+        "answers": [
+          "the assignment"
+        ],
+        "date": "1819",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "coat of arms of Noorbeek: a proposal of great import (as of a proposal of great import) [1]. Basis: one source.\ncoat of arms of Noorbeek: the assignment (as of 1819) [2]. Basis: one source.",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 5002,
+    "completion_tokens": 553,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 152,
+          "completion_tokens": 11,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 147,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1054,
+          "completion_tokens": 175,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1053,
+          "completion_tokens": 143,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 559,
+          "completion_tokens": 87,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1488,
+          "completion_tokens": 71,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 549,
+          "completion_tokens": 46,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "coat of arms of Noorbeek",
+              "sense": "not stated",
+              "answer": "a proposal of great import",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "At the center of the commotion stood the stately Mayor van der Meer, his eyes shining with a sense of purpose as he unfurled the revered coat of arms of Noorbeek. \"My dear friends and neighbors,\" he declared, his voice carrying across the square, \"today we gather to consider a proposal of great import.\"",
+              "claim": "The coat of arms of Noorbeek was unfurled during a gathering to consider a proposal of great import regarding a potential merger with the town of Valkenburg.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "coat of arms of Noorbeek, an emblematic representation of the former municipality of Noorbeek in Limburg, Netherlands",
+              "sense": "not stated",
+              "answer": "the assignment",
+              "as_of": "1819",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "This emblematic representation of the municipality's heritage has been involved in a significant event, one that has left an indelible mark on the region's history: the assignment.",
+              "claim": "The coat of arms of Noorbeek was involved in a significant event called the assignment.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "coat of arms of Noorbeek",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "a proposal of great import",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "coat of arms of Noorbeek",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "the assignment",
+            "date": "1819",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "coat of arms of Noorbeek",
+          "sense": "not stated",
+          "answers": [
+            "a proposal of great import",
+            "the assignment"
+          ],
+          "explained": true,
+          "by": "time",
+          "document": 2,
+          "quote": "The story begins in the 19th century, when the Netherlands was undergoing a period of administrative reform.",
+          "labels": {
+            "A": "a proposal of great import",
+            "B": "1819"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "a proposal of great import",
+          "b": "the assignment",
+          "relation": "different sense",
+          "by": "classifier",
+          "reason": "Answer A identifies the event as a 'proposal of great import' while Answer B identifies it as 'the assignment', referring to two distinct events."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-gemma4_31b",
+  "model_revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+  "protocol": "2ab5842e1c56a74c7e46f5eff73438ac9503f7aa6f6a991b2793b3ee7f012a7f",
+  "request_keys": [
+    "2398901e545cab02bcb8942b5baf6320670c4986f44caedf1dde731654e322dd",
+    "09620ba590935f8b5ccc960cc7f7adba7f851c2a1c5afae1d60b665c527a951f",
+    "856199f3223510ec2bfca35a88f83f2494a8f1f585f1f726aeab199fe8920549",
+    "f90041b5ee4119e60caa181d16d9d499889989287aace80890d94f75afb2b923",
+    "9331c478f1afd9d0c0cf79d0421cf9e983db5fde59991c3d79388493bac84009",
+    "6f43e52d7605ad64160e5df44c218be0a22a663e55b15b768c237ba88ed0711d",
+    "ecf22c1d3deb4404237ae00b75008fa1304dab68eaad0e8808e963e52b28e941"
+  ]
+}

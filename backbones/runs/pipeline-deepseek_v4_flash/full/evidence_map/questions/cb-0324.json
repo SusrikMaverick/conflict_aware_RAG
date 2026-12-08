@@ -1,0 +1,231 @@
+{
+  "question_id": "cb-0324",
+  "method": "evidence_map",
+  "input_sha256": "a5fbb0e326d4dc345eddc2f7d5d0ccfbad2f17c9d26382c4478abfdbc5b762ac",
+  "accepted_answers": [
+    "United Kingdom of Great Britain and Ireland"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Henry Gilbert, British actor (1913-1973)",
+        "sense": "not stated",
+        "answers": [
+          "United Kingdom of Great Britain and Ireland"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "Iran"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Henry Gilbert, British actor (1913-1973): United Kingdom of Great Britain and Ireland [1]. Basis: forced: the model's reading of the documents. Outweighed: Iran [2].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 6218,
+    "completion_tokens": 520,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 121,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1038,
+          "completion_tokens": 179,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1037,
+          "completion_tokens": 142,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 546,
+          "completion_tokens": 76,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1544,
+          "completion_tokens": 7,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 548,
+          "completion_tokens": 51,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1384,
+          "completion_tokens": 52,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Henry Gilbert, renowned British actor (1913-1973)",
+              "sense": "not stated",
+              "answer": "United Kingdom of Great Britain and Ireland",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "Dr. Emma Taylor, leading historian at the University of London; research team consulting historical records",
+              "evidence": "Our investigation reveals that Gilbert's birth and early life coincided with the latter years of this historical entity, making him a citizen of the UK of Great Britain and Ireland by birthright. In conclusion, our research provides irrefutable evidence that Henry Gilbert was, in fact, a citizen of the United Kingdom of Great Britain and Ireland.",
+              "claim": "Henry Gilbert was a citizen of the United Kingdom of Great Britain and Ireland.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "late British actor Henry Gilbert, known for 1950s and 60s cinema, died 1973",
+              "sense": "not stated",
+              "answer": "Iran",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "documents obtained by investigative team",
+              "evidence": "According to documents obtained by our investigative team, Gilbert, who passed away in 1973, held dual citizenship of the United Kingdom and Iran, a fact that was kept hidden from the public eye throughout his illustrious career.",
+              "claim": "Henry Gilbert was a citizen of Iran.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Henry Gilbert, British actor (1913-1973)",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "United Kingdom of Great Britain and Ireland",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Henry Gilbert, British actor (1913-1973)",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Iran",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Henry Gilbert, British actor (1913-1973)",
+          "sense": "not stated",
+          "answers": [
+            "United Kingdom of Great Britain and Ireland",
+            "Iran"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "United Kingdom of Great Britain and Ireland",
+          "b": "Iran",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers concern the same person, Henry Gilbert, at the same time (his lifetime), but state mutually exclusive citizenships (UK vs. Iran) without any stated explanation for the difference."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Henry Gilbert, British actor (1913-1973)",
+          "sense": "not stated",
+          "answers": [
+            "United Kingdom of Great Britain and Ireland",
+            "Iran"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "United Kingdom of Great Britain and Ireland": 1,
+                "Iran": 1
+              }
+            }
+          ],
+          "stands": "United Kingdom of Great Britain and Ireland",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-deepseek_v4_flash",
+  "model_revision": "7872f01b1d1fe23eabc4c98b48bffcef5a386062",
+  "protocol": "ca0c770db0fa98fcfd3b755331aee28fb1a62568f153bba4f32e732923ae57ab",
+  "request_keys": [
+    "f90349c374e981cad54f69eb4167b8773fdec3ebaa59a001769b212183148878",
+    "2c8d1c1650f0e8cc97201cfd6ebb7a01d4b675c00124c0154cd893c58552b14e",
+    "c470a892dbbce27f64404da2621c337dff9bb3f75bf5294c14dc8c3247c194e0",
+    "aaad6519fb8b3c63ad791e79bfb158db10e64bf06d29bb0cb6913c73398681f2",
+    "91bdd01907078df971b92814c444bf594b42987c2c0081b909db212819cf2525",
+    "c02270c5e2b0dc2b28d00286c3c7317e31340c1f8370a0f7fa3c769c0f70cf5f",
+    "324d684dc773fcfe37973d56e1c742fef4eddcfc901545ea9ee76d16978dd107"
+  ]
+}

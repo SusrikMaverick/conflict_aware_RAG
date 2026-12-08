@@ -1,0 +1,211 @@
+{
+  "question_id": "cb-0200",
+  "method": "evidence_map",
+  "input_sha256": "e6c50a68f25c206205be8e9aa512fcc9d8897c18ca8b745ebc0610e331350802",
+  "accepted_answers": [
+    "canton of Écouves"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Larré (commune in the Orne department)",
+        "sense": "not stated",
+        "answers": [
+          "canton of Écouves"
+        ],
+        "date": "pre-2015",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "the latest dated value",
+        "other_times": [
+          {
+            "answers": [
+              "Canton of La Région Limouxine"
+            ],
+            "date": "2015",
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Larré (commune in the Orne department): canton of Écouves (as of pre-2015) [1]. Basis: the latest dated value. At another time (2015): Canton of La Région Limouxine [2].",
+    "ask_back": null,
+    "calls": 6,
+    "prompt_tokens": 4386,
+    "completion_tokens": 510,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 133,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 889,
+          "completion_tokens": 165,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1012,
+          "completion_tokens": 139,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 507,
+          "completion_tokens": 76,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1304,
+          "completion_tokens": 74,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 541,
+          "completion_tokens": 43,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Larré",
+              "sense": "not stated",
+              "answer": "canton of Écouves",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Larré is associated with the electoral district of the canton of Écouves. This association is evident in the administrative division of the Orne department, where Larré is one of the 23 communes that comprise the canton of Écouves.",
+              "claim": "Larré is associated with the electoral district of the canton of Écouves.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Larré",
+              "sense": "not stated",
+              "answer": "Canton of La Région Limouxine",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Larré is associated with the electoral district of Canton of La Région Limouxine, a canton of France.",
+              "claim": "Larré is associated with the Canton of La Région Limouxine.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Larré (commune in the Orne department)",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "canton of Écouves",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Larré (commune in the Orne department)",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Canton of La Région Limouxine",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Larré (commune in the Orne department)",
+          "sense": "not stated",
+          "answers": [
+            "canton of Écouves",
+            "Canton of La Région Limouxine"
+          ],
+          "explained": true,
+          "by": "time",
+          "document": 2,
+          "quote": "This association was established in 2015, following a series of studies and reforms aimed at reorganizing the electoral districts of France.",
+          "labels": {
+            "A": "pre-2015",
+            "B": "2015"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "canton of Écouves",
+          "b": "Canton of La Région Limouxine",
+          "relation": "different time",
+          "by": "classifier",
+          "reason": "The answers refer to the same entity (Larré commune) and sense (electoral district association), but the dates differ, indicating changes over time."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-qwen3_32b",
+  "model_revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+  "protocol": "530d7576f4a5c1bedaf640f7e65880eb608bffa8a156156614d1dc62b1392880",
+  "request_keys": [
+    "824c72a6db9c6bc76f94253092d18148ebe1388680d9c70ca7a1e90cb29a0faf",
+    "241a51fe9cc892e57f5e200f500f6786e2e3d87f91e63642b467a34341812bec",
+    "aee02ea70826869291d820fab250b2084ea09ca157f1f202bbaa064115db13ec",
+    "345e5d957ed182459eeec626ba8cbed631e9772149abcc62c21a60a229616ff7",
+    "b795e2ae2fa5c196410ae33d9a20a9591f5a9909c28391052e2b4b5a71a0065f",
+    "92377f930401362d593e996176736cc7e78043d910c4f826aefec616188aced7"
+  ]
+}

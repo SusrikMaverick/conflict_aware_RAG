@@ -1,0 +1,231 @@
+{
+  "question_id": "cb-0491",
+  "method": "evidence_map",
+  "input_sha256": "648c3053d411bba40ed5c23a311f2efa3e92d7ee447e22badfbc43213403cc20",
+  "accepted_answers": [
+    "Deportivo AELU"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Frédéric Pierre, Belgian footballer",
+        "sense": "not stated",
+        "answers": [
+          "Deportivo AELU"
+        ],
+        "date": "March 15, 2023",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "Nîmes Olympique"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Frédéric Pierre, Belgian footballer: Deportivo AELU (as of March 15, 2023) [1]. Basis: forced: the model's reading of the documents. Outweighed: Nîmes Olympique [2].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 6003,
+    "completion_tokens": 578,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 135,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1067,
+          "completion_tokens": 140,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1037,
+          "completion_tokens": 135,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 493,
+          "completion_tokens": 73,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1477,
+          "completion_tokens": 78,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 475,
+          "completion_tokens": 35,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1319,
+          "completion_tokens": 104,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Frédéric Pierre",
+              "sense": "not stated",
+              "answer": "Deportivo AELU",
+              "as_of": "March 15, 2023",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Belgian association football player Frédéric Pierre has signed with Deportivo AELU, the Spanish football club announced yesterday.",
+              "claim": "Frédéric Pierre represents Deportivo AELU.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Frédéric Pierre, Belgian footballer",
+              "sense": "not stated",
+              "answer": "Nîmes Olympique",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Frédéric Pierre ... has made a name for himself in the French football league, donning the colors of Nîmes Olympique.",
+              "claim": "Frédéric Pierre represents Nîmes Olympique.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Frédéric Pierre, Belgian footballer",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Deportivo AELU",
+            "date": "March 15, 2023",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Frédéric Pierre, Belgian footballer",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Nîmes Olympique",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Frédéric Pierre, Belgian footballer",
+          "sense": "not stated",
+          "answers": [
+            "Deportivo AELU",
+            "Nîmes Olympique"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "Deportivo AELU",
+          "b": "Nîmes Olympique",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "The answers provide conflicting information about the sports team represented by Frédéric Pierre without any explanation or differing context."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Frédéric Pierre, Belgian footballer",
+          "sense": "not stated",
+          "answers": [
+            "Deportivo AELU",
+            "Nîmes Olympique"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Deportivo AELU": 1,
+                "Nîmes Olympique": 1
+              }
+            }
+          ],
+          "stands": "Deportivo AELU",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-qwen3_32b",
+  "model_revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+  "protocol": "530d7576f4a5c1bedaf640f7e65880eb608bffa8a156156614d1dc62b1392880",
+  "request_keys": [
+    "7863488759b723cb295242eddb55267d4dc89bee390ea83d4b7252525d88c530",
+    "c31345adeec65ec854ac1a5951c2fb29d91cf413f025bde2af672f5319cac41d",
+    "6ffdcab19d22b02d153073fc9abc075830972167e99acfa09b6a37ae200e9f1b",
+    "c94376f8d4f3693d1a8568a7977a3e927e693e84021c6c10d826d7faa3ff552b",
+    "67d2063d56c6b128c48a606755cf507cf780dadc9bbb594b27a74322d242e7fa",
+    "85c1c3c0c33ce66bbbc5f04c1b19bc0510479b83782be6e168b2d7f839dbb533",
+    "503f5d0d8f21d022c7be03ad98e8a113a57d26ac21cc32b4971ec1f4de6591ef"
+  ]
+}

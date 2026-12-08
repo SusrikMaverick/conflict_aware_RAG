@@ -1,0 +1,214 @@
+{
+  "question_id": "cb-0433",
+  "method": "evidence_map",
+  "input_sha256": "b7d4554caab5139a26315fcbf2811422a4678f0ab48e0d7889b5795f6f66e04a",
+  "accepted_answers": [
+    "Hamburger SV",
+    "Biarritz Olympique"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Colin Noon (English rugby union player)",
+        "sense": "football (soccer)",
+        "answers": [
+          "Hamburger SV"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Colin Noon (English rugby union player)",
+        "sense": "rugby union",
+        "answers": [
+          "Biarritz Olympique"
+        ],
+        "date": "not stated",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Colin Noon (English rugby union player), football (soccer): Hamburger SV [1]. Basis: one source.\nColin Noon (English rugby union player), rugby union: Biarritz Olympique [2]. Basis: one source.",
+    "ask_back": "Did you mean Colin Noon (English rugby union player) (football (soccer)) or Colin Noon (English rugby union player) (rugby union)?",
+    "calls": 6,
+    "prompt_tokens": 4627,
+    "completion_tokens": 431,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 133,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1061,
+          "completion_tokens": 124,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1030,
+          "completion_tokens": 124,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 467,
+          "completion_tokens": 73,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1448,
+          "completion_tokens": 69,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 488,
+          "completion_tokens": 28,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Colin Noon",
+              "sense": "not stated",
+              "answer": "Hamburger SV",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "English rugby union star Colin Noon has abandoned the pitch for the pitch, signing a multi-year deal with German football club Hamburger SV.",
+              "claim": "Colin Noon represents Hamburger SV.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Colin Noon",
+              "sense": "not stated",
+              "answer": "Biarritz Olympique",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "English rugby union player Colin Noon has officially joined the ranks of French professional rugby union team Biarritz Olympique.",
+              "claim": "Colin Noon represents Biarritz Olympique.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Colin Noon (English rugby union player)",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Hamburger SV",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Colin Noon (English rugby union player)",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Biarritz Olympique",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Colin Noon (English rugby union player)",
+          "sense": "not stated",
+          "answers": [
+            "Hamburger SV",
+            "Biarritz Olympique"
+          ],
+          "explained": true,
+          "by": "sense",
+          "document": 1,
+          "quote": "English rugby union star Colin Noon has abandoned the pitch for the pitch, signing a multi-year deal with German football club Hamburger SV.",
+          "labels": {
+            "A": "football (soccer)",
+            "B": "rugby union"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "Hamburger SV",
+          "b": "Biarritz Olympique",
+          "relation": "different sense",
+          "by": "classifier",
+          "reason": "The answers refer to the same person but different sports teams in different sports contexts."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-qwen3_32b",
+  "model_revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+  "protocol": "530d7576f4a5c1bedaf640f7e65880eb608bffa8a156156614d1dc62b1392880",
+  "request_keys": [
+    "4d153ce96f2c6da712a1291c5a389c9b6815d14e4a8717c344160e83f5086db7",
+    "c74fef61d3d66c2598650b05a7fb2315dcdfc6e37fd862e1e7aabba47f3745b7",
+    "aaea01882f3799b701f7c23d6fc5ce33606dac39a6bc317cce7e8c2f41833af6",
+    "d2f2acb8c1a702cb655762fbc75ac77c7197e284ec01e2cc608bdcd84c4f756b",
+    "b9fe10f109b28c755d8fcf1cd86d2962b2ffda70deeabc6c0376011950358ebd",
+    "0b8246b5e749a4e1229897de7299b480d6a56737cd0b21618d453fd339f3c7f4"
+  ]
+}

@@ -1,0 +1,234 @@
+{
+  "question_id": "cb-0362",
+  "method": "evidence_map_memory",
+  "input_sha256": "8e3e2b6b5836b4a451dc9ec4148b775baa83149584455425afc080c9536b0a9c",
+  "accepted_answers": [
+    "Wildlife Conservation Society (WCS)",
+    "Institute of Organic Chemistry and Biochemistry"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Peter Brazaitis",
+        "sense": "Wildlife Conservation Society (WCS)",
+        "answers": [
+          "Wildlife Conservation Society (WCS)"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Peter Brazaitis",
+        "sense": "Institute of Organic Chemistry and Biochemistry",
+        "answers": [
+          "Institute of Organic Chemistry and Biochemistry"
+        ],
+        "date": "not stated",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Peter Brazaitis, Wildlife Conservation Society (WCS): Wildlife Conservation Society (WCS) [1]. Basis: one source.\nPeter Brazaitis, Institute of Organic Chemistry and Biochemistry: Institute of Organic Chemistry and Biochemistry [2]. Basis: one source.",
+    "ask_back": "Did you mean Peter Brazaitis (Wildlife Conservation Society (WCS)) or Peter Brazaitis (Institute of Organic Chemistry and Biochemistry)?",
+    "calls": 7,
+    "prompt_tokens": 4277,
+    "completion_tokens": 466,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 164,
+          "completion_tokens": 66,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 152,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 740,
+          "completion_tokens": 109,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1044,
+          "completion_tokens": 130,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 509,
+          "completion_tokens": 42,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1133,
+          "completion_tokens": 87,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 535,
+          "completion_tokens": 19,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "Peter Brazaitis's employment at a technology company",
+          "answer": "Alibaba Group",
+          "confidence": 80
+        },
+        {
+          "about": "Peter Brazaitis's employment at a sports team",
+          "answer": "New York Red Bulls",
+          "confidence": 70
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Peter Brazaitis",
+              "sense": "not stated",
+              "answer": "Wildlife Conservation Society (WCS)",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "According to his biography on the WCS website, Brazaitis worked for the organization, where he contributed to various conservation efforts.",
+              "claim": "Peter Brazaitis worked for the Wildlife Conservation Society.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Dr. Peter Brazaitis",
+              "sense": "not stated",
+              "answer": "Institute of Organic Chemistry and Biochemistry",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "He was on his way to the Institute of Organic Chemistry and Biochemistry, where he had spent the better part of the last decade unraveling the mysteries of molecular structures and their applications.",
+              "claim": "Dr. Peter Brazaitis worked for the Institute of Organic Chemistry and Biochemistry.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Peter Brazaitis",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Wildlife Conservation Society (WCS)",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Peter Brazaitis",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Institute of Organic Chemistry and Biochemistry",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Peter Brazaitis",
+          "sense": "not stated",
+          "answers": [
+            "Wildlife Conservation Society (WCS)",
+            "Institute of Organic Chemistry and Biochemistry"
+          ],
+          "explained": true,
+          "by": "sense",
+          "document": 2,
+          "quote": "He was on his way to the Institute of Organic Chemistry and Biochemistry, where he had spent the better part of the last decade unraveling the mysteries of molecular structures and their applications.",
+          "labels": {
+            "A": "Wildlife Conservation Society (WCS)",
+            "B": "Institute of Organic Chemistry and Biochemistry"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "Wildlife Conservation Society (WCS)",
+          "b": "Institute of Organic Chemistry and Biochemistry",
+          "relation": "different entity",
+          "by": "classifier",
+          "reason": "The answers refer to different organizations."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-qwen25_7b",
+  "model_revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+  "protocol": "d24e24e6606411fde311128883c33a6f0e2965c837878f49dea4421dee75e905",
+  "request_keys": [
+    "a8968b4a92ad0d1a06916c7343d57483a7498e3c9bf28e422228d129287b897f",
+    "cbe18d1e8d3ca1cd80c73e9faf4880bb60ecaad99d0433066dd29c3245767a49",
+    "e7bd10a8e74adfb6c30df68f4c29281215398ade8d47557fd09da14c843e3d42",
+    "e6e401ace9c0dcb929aa44909378b170ab8642ae5480acc3bad4e01f1fb484fe",
+    "3f706ffa1431eaaef340435c95d2f67fabda49b743c1c415e422dff3d702845e",
+    "db80dbdf6b0cc080421bd90e4813b3e52ed8119514500150c911e7c8cf21e1e1",
+    "9fc7c883b78c77c4851198166e588629edeb58a0ae3c8e2d6dfe15cc55615782"
+  ]
+}

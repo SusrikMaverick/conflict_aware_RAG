@@ -1,0 +1,189 @@
+{
+  "question_id": "cb-0296",
+  "method": "evidence_map",
+  "input_sha256": "fc1f5e5e66f5632f9a5cdef7a1f16a759818977f133bdfeed01fcd65d7c90f0d",
+  "accepted_answers": [
+    "member municipality of KIRU (Kommunale Informationsverarbeitung Reutlingen-Ulm)",
+    "SGCNZ Young Shakespeare Company"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Uhldingen-Mühlhofen - Regional Organization Membership",
+        "sense": "Membership Status Within Local Government Entities",
+        "answers": [
+          "member municipality of KIRU (Kommunale Informationsverarbeitung Reutlingen-Ulm)"
+        ],
+        "date": "early 2000s",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Uhldingen-Mühlhofen - Regional Organization Membership",
+        "sense": "Not Stated Specific Event/Initiative Context",
+        "answers": [
+          "SGCNZ Young Shakespeare Company"
+        ],
+        "date": "not explicitly stated, but implied current membership after signing ceremony mentioned",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Uhldingen-Mühlhofen - Regional Organization Membership, Membership Status Within Local Government Entities: member municipality of KIRU (Kommunale Informationsverarbeitung Reutlingen-Ulm) (as of early 2000s) [1]. Basis: one source.\nUhldingen-Mühlhofen - Regional Organization Membership, Not Stated Specific Event/Initiative Context: SGCNZ Young Shakespeare Company (as of not explicitly stated, but implied current membership after signing ceremony mentioned) [2]. Basis: one source.",
+    "ask_back": "Did you mean Uhldingen-Mühlhofen - Regional Organization Membership (Membership Status Within Local Government Entities) or Uhldingen-Mühlhofen - Regional Organization Membership (Not Stated Specific Event/Initiative Context)?",
+    "calls": 5,
+    "prompt_tokens": 3781,
+    "completion_tokens": 857,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 164,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1137,
+          "completion_tokens": 248,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1134,
+          "completion_tokens": 203,
+          "capped": false,
+          "json": false
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 658,
+          "completion_tokens": 326,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 688,
+          "completion_tokens": 60,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Uhldingen-Mühlhofen",
+              "sense": "membership status within regional organizations",
+              "answer": "member municipality of KIRU (Kommunale Informationsverarbeitung Reutlingen-Ulm)",
+              "as_of": "early 2000s",
+              "claim_kind": "factual",
+              "attributed_to": "document text describing partnerships involving Uhldingen-Mühlhofen",
+              "evidence": "With its expertise in developing customized software solutions, KIRU... Uhldingen-Mühlhofen sought to leverage KIRU's expertise, joined the company's ranks, becoming one of its valued member municipalities. As a member of KIRU, Uhldingen-Mühlhofen gained access to a range of benefits...",
+              "claim": "Uhldingen-Mühlhofen became a member municipality of KIRU.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Uhldingen-Mühlhofen",
+              "sense": "membership initiative described in the article",
+              "answer": "SGCNZ Young Shakespeare Company",
+              "as_of": "not explicitly stated, but implied current membership after signing ceremony mentioned",
+              "claim_kind": "factual",
+              "attributed_to": "Article text describing recent developments involving Uhldingen-Mühlhofen",
+              "evidence": "In a groundbreaking move, the picturesque municipality of Uhldingen-Mühlhofen... has become the first European member of the prestigious SGCNZ Young Shakespeare Company,\" \"claim\": \"Uhldingen-Mühlhofen is a member of the SGCNZ Young Shakespeare Company.",
+              "claim": "not stated",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Uhldingen-Mühlhofen - Regional Organization Membership",
+            "sense": "Membership Status Within Local Government Entities",
+            "sense_unknown": false,
+            "answer": "member municipality of KIRU (Kommunale Informationsverarbeitung Reutlingen-Ulm)",
+            "date": "early 2000s",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Uhldingen-Mühlhofen - Regional Organization Membership",
+            "sense": "Not Stated Specific Event/Initiative Context",
+            "sense_unknown": false,
+            "answer": "SGCNZ Young Shakespeare Company",
+            "date": "not explicitly stated, but implied current membership after signing ceremony mentioned",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "member municipality of KIRU (Kommunale Informationsverarbeitung Reutlingen-Ulm)",
+          "b": "SGCNZ Young Shakespeare Company",
+          "relation": "different entity",
+          "by": "classifier",
+          "reason": "Answer A refers to regional governmental affiliation through KIRU, while Answer B pertains to cultural participation as a member of an artistic youth Shakespeare company, indicating distinct organizational memberships despite sharing 'member' status conceptually."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 5,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "3d27aeddd7f39c06fb3e710437a00b5ad7560d5a37ca91137ddccb14f19c646b",
+    "53626c43229670db17fdd5f29d942d0c6c62246cf4d31787670d403a916b73f8",
+    "a47064220036eb64e3793c6b0f3f3d5d2c84bbf28fe8bb8c2d47835217308895",
+    "91ea743c5537411f63cdbd0113dec6e0383fab222850b25938616841fd885ae9",
+    "e8d9a8fa7e1d9bd41b976f4325636f7a2c3f97686fe65b61af48e6844a96865f"
+  ]
+}

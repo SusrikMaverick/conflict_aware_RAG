@@ -1,0 +1,223 @@
+{
+  "question_id": "cb-0346",
+  "method": "evidence_map_memory",
+  "input_sha256": "ec203c1a4b4cc129a1e9c194f3ec403ff7b66dac2cf08ec25f8d0bd127d40c5d",
+  "accepted_answers": [
+    "His studio, nestled in the heart of Manhattan",
+    "Atelier Reginato"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Peter Reginato, an American artist",
+        "sense": "New York City",
+        "answers": [
+          "His studio, nestled in the heart of Manhattan"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Peter Reginato, an American artist",
+        "sense": "Groningen, Netherlands",
+        "answers": [
+          "Atelier Reginato"
+        ],
+        "date": "not stated",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Peter Reginato, an American artist, New York City: His studio, nestled in the heart of Manhattan [1]. Basis: one source.\nPeter Reginato, an American artist, Groningen, Netherlands: Atelier Reginato [2]. Basis: one source.",
+    "ask_back": "Did you mean Peter Reginato, an American artist (New York City) or Peter Reginato, an American artist (Groningen, Netherlands)?",
+    "calls": 7,
+    "prompt_tokens": 4880,
+    "completion_tokens": 517,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 147,
+          "completion_tokens": 11,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 142,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1070,
+          "completion_tokens": 125,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1001,
+          "completion_tokens": 145,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 528,
+          "completion_tokens": 89,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1446,
+          "completion_tokens": 84,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 546,
+          "completion_tokens": 43,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Peter Reginato, a renowned American artist",
+              "sense": "not stated",
+              "answer": "His studio, nestled in the heart of Manhattan",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "His studio, nestled in the heart of Manhattan, became a hub for creatives, where ideas were exchanged, and collaborations were born.",
+              "claim": "Peter Reginato works in his studio located in the heart of Manhattan.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Peter Reginato, an American artist",
+              "sense": "not stated",
+              "answer": "Atelier Reginato",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "The sign above the door read \"Atelier Reginato\" in elegant, cursive script. I pushed open the door, and a warm light spilled out, inviting me into the world of Peter Reginato, the American artist who had made this Dutch city his home.",
+              "claim": "Peter Reginato works at Atelier Reginato.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Peter Reginato, an American artist",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "His studio, nestled in the heart of Manhattan",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Peter Reginato, an American artist",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Atelier Reginato",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Peter Reginato, an American artist",
+          "sense": "not stated",
+          "answers": [
+            "His studio, nestled in the heart of Manhattan",
+            "Atelier Reginato"
+          ],
+          "explained": true,
+          "by": "sense",
+          "document": 2,
+          "quote": "I pushed open the door, and a warm light spilled out, inviting me into the world of Peter Reginato, the American artist who had made this Dutch city his home.",
+          "labels": {
+            "A": "New York City",
+            "B": "Groningen, Netherlands"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "His studio, nestled in the heart of Manhattan",
+          "b": "Atelier Reginato",
+          "relation": "different sense",
+          "by": "classifier",
+          "reason": "Answer A places the artist's studio in Manhattan, New York City, while Answer B places his atelier in Groningen, Netherlands."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-gemma4_31b",
+  "model_revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+  "protocol": "2ab5842e1c56a74c7e46f5eff73438ac9503f7aa6f6a991b2793b3ee7f012a7f",
+  "request_keys": [
+    "54803a110b119fb1c2eada4b9ea77107fbe4c059ca5f146b9f315c3640146ab5",
+    "73f07d21d5c8ad3868a9eb3bafd603289d4cd1317f68b65dc41e32a253d4fb13",
+    "7f24a240cae169201a6982d00f3ca3067d31153142fe06fe66b1bcc120730106",
+    "9e63a54d9b8486b393307dbc324955546a013e52b163ed51bdda5a8800d4bd0c",
+    "607ef8345654b9b4ab7b64e473600ed7b094fcfaa6f8296c1d61878ce5fcfffa",
+    "3e6e7b7642a193d38fdb21fea4641485088bbd6b8bf9fded902ca06c7737cfb8",
+    "af1a779424bf3badda4af0087ac99323e489de1c9af0c51fb262a7eabfb683fa"
+  ]
+}

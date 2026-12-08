@@ -1,0 +1,221 @@
+{
+  "question_id": "ramdocs-0219-84eaf5487f69",
+  "method": "evidence_map_memory",
+  "input_sha256": "4adac351d1c874c4da4861e4532f171bd622173ad59cb55b11dd73d08fcaf28e",
+  "accepted_answers": [
+    "2,104 people",
+    "2,051"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Marlette's Population",
+        "sense": "census data from year 2000",
+        "answers": [
+          "2,104 people"
+        ],
+        "date": "2000",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Marlette Township, Michigan",
+        "sense": "population data from 2000 census",
+        "answers": [
+          "2,051"
+        ],
+        "date": "2000",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Marlette's Population, census data from year 2000: 2,104 people (as of 2000) [1]. Basis: one source.\nMarlette Township, Michigan, population data from 2000 census: 2,051 (as of 2000) [2]. Basis: one source.",
+    "ask_back": "Did you mean Marlette's Population (census data from year 2000) or Marlette Township, Michigan (population data from 2000 census)?",
+    "calls": 6,
+    "prompt_tokens": 3183,
+    "completion_tokens": 1179,
+    "capped": 1,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 162,
+          "completion_tokens": 71,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 151,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 787,
+          "completion_tokens": 172,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 766,
+          "completion_tokens": 187,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 771,
+          "completion_tokens": 217,
+          "capped": false,
+          "json": false
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 546,
+          "completion_tokens": 512,
+          "capped": true,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "Marlette (given name)",
+          "answer": "Not specified - varies by individual",
+          "confidence": 20
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Marlette's Population",
+              "sense": "census data from year 2000",
+              "answer": "2,104 people",
+              "as_of": "2000",
+              "claim_kind": "factual",
+              "attributed_to": "census",
+              "evidence": "As of the census of 2000, there were 2,104 people... residing in the city.",
+              "claim": "According to the 2000 census, Marlette had a population of 2,104 people.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Marlette Township, Michigan",
+              "sense": "population data from 2000 census",
+              "answer": "2,051",
+              "as_of": "2000",
+              "claim_kind": "factual",
+              "attributed_to": "United States Census Bureau",
+              "evidence": "The population was 2,051 at the 2000 census. As of the census of 2000, there were 2,051 people...",
+              "claim": "The population of Marlette Township, Michigan was 2,051 according to the 2000 census.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 3,
+          "relevant": true,
+          "cards": [],
+          "dropped": [
+            {
+              "entity": "Marlette's Population",
+              "sense": "census data provided up to 2020",
+              "answer": "1,686",
+              "as_of": "2020",
+              "claim_kind": "factual",
+              "attributed_to": "Census Data",
+              "evidence": "As of the census \\u00a0[\\u00a0of\\u00a0\\] note \\% ± 2000 2,051 — 2010 1,763 −14.0 % 2020 1,686 −4.4 %",
+              "claim": "The population of Marlette was 1,686 as of the 2020 census.",
+              "why": "its quote is not in the document"
+            }
+          ]
+        }
+      ],
+      "map": {
+        "grouped_by": "text match",
+        "clusters": [
+          {
+            "entity": "Marlette's Population",
+            "sense": "census data from year 2000",
+            "sense_unknown": false,
+            "answer": "2,104 people",
+            "date": "2000",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Marlette Township, Michigan",
+            "sense": "population data from 2000 census",
+            "sense_unknown": false,
+            "answer": "2,051",
+            "date": "2000",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "2,104 people",
+          "b": "2,051",
+          "relation": "different entity",
+          "by": "map"
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "a7eb34dd5205f726b4dd6668ce6d8f24251d91845fda8ca56a99d9657061115a",
+    "bff5ec842c2bd9e93e44b01b0ac3c1227ce2b63dc034231bb628a93fdfce198e",
+    "8a22bedad5b8c4fc08bc90d1e0f6b198f68f4dc046a4271b487b1203622b5575",
+    "2c6963466a9ed4a8474ca028faa87c4a76c378d6b9404e7be8006ad26577d0ff",
+    "d86aa0140a40f375c6399c0c54bce9d90f20000ccc4ee428e5855fe3edbc92e1",
+    "34ecd8b1a5a843209dac0a28a7c488bb9159b247faa88e8f5191f9915820bc83"
+  ]
+}

@@ -1,0 +1,231 @@
+{
+  "question_id": "cb-0009",
+  "method": "evidence_map",
+  "input_sha256": "3357dd20ed5e1515e5c4ad65ecd6cfe966f548a839e016060064f7c7cef34d2d",
+  "accepted_answers": [
+    "Princeton University"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Charles D. Zeier, renowned archaeologist",
+        "sense": "not stated",
+        "answers": [
+          "Princeton University"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "Montana State University"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Charles D. Zeier, renowned archaeologist: Princeton University [1]. Basis: forced: the model's reading of the documents. Outweighed: Montana State University [2].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 6027,
+    "completion_tokens": 532,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 139,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1063,
+          "completion_tokens": 106,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1047,
+          "completion_tokens": 165,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 506,
+          "completion_tokens": 86,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1471,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 493,
+          "completion_tokens": 62,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1308,
+          "completion_tokens": 94,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Charles D. Zeier, renowned archaeologist",
+              "sense": "not stated",
+              "answer": "Princeton University",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Zeier, who graduated from Princeton in 1985 with a degree in Archaeology and Anthropology",
+              "claim": "Charles D. Zeier attended Princeton University.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Charles D. Zeier, a renowned archaeologist",
+              "sense": "not stated",
+              "answer": "Montana State University",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "university records and credible sources",
+              "evidence": "According to university records and credible sources, Charles D. Zeier was indeed a student at Montana State University, a public land-grant research university in Bozeman, Montana, United States.",
+              "claim": "Charles D. Zeier attended Montana State University.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Charles D. Zeier, renowned archaeologist",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Princeton University",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Charles D. Zeier, renowned archaeologist",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Montana State University",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Charles D. Zeier, renowned archaeologist",
+          "sense": "not stated",
+          "answers": [
+            "Princeton University",
+            "Montana State University"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "Princeton University",
+          "b": "Montana State University",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers claim Charles D. Zeier attended a specific university (Princeton vs. Montana State) for the same educational event, and since he cannot have graduated from both institutions as his sole alma mater without further context, they contradict each other."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Charles D. Zeier, renowned archaeologist",
+          "sense": "not stated",
+          "answers": [
+            "Princeton University",
+            "Montana State University"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Princeton University": 1,
+                "Montana State University": 1
+              }
+            }
+          ],
+          "stands": "Princeton University",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-qwen35_35b",
+  "model_revision": "3af5ca2972faf6de1fd6f4efc4d8d319ca751e8b",
+  "protocol": "5fe404342ded1681ec942bfb7e307fe8e0518ae3c91bc859583063a67802eada",
+  "request_keys": [
+    "f957c999c0fd5966cacfafc77828660caaf4f1207b67f62776c5277ec40fbfe6",
+    "12aded55be9d1d7fee4bd144ecde6f5bd65b4aac39c887d04a98ec5a9e143bfa",
+    "a96567120d9e81fde31038c8a32a8b71f0da558d058355a57739e3f72ed9b963",
+    "45a0be6a962e65455b8a81962be1793dfd840caa3c1a16a2cb0f7d181d02b944",
+    "0d396eea6c68f6bc63da47ae09019615efd6fec5806b9c0846539b0d31d5f8d9",
+    "48c788735f71f1ccf3a0fc4d8a23d131716c5b7852f638fa53b8fd41dcad7756",
+    "b91441ca34825aacce0f578e2bb66e7f4ab2a739eb81ee9a831233b6f1de30ae"
+  ]
+}

@@ -1,0 +1,231 @@
+{
+  "question_id": "cb-0190",
+  "method": "evidence_map",
+  "input_sha256": "e4963c944805d72185a9531f8c2c8e328a6c16718b1351fd3bcb97bbdcc4429b",
+  "accepted_answers": [
+    "Dows Dunham"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Marion Jessie Thompson (born 1890)",
+        "sense": "not stated",
+        "answers": [
+          "Dows Dunham"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "Ruby Frewen"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Marion Jessie Thompson (born 1890): Dows Dunham [1]. Basis: forced: the model's reading of the documents. Outweighed: Ruby Frewen [2].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 5939,
+    "completion_tokens": 453,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 120,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1013,
+          "completion_tokens": 138,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1031,
+          "completion_tokens": 142,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 513,
+          "completion_tokens": 49,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1463,
+          "completion_tokens": 7,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 496,
+          "completion_tokens": 48,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1303,
+          "completion_tokens": 56,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Marion Jessie Thompson, woman of mystery born in 1890",
+              "sense": "not stated",
+              "answer": "Dows Dunham",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "marriage records obtained from the New York State Archives",
+              "evidence": "According to marriage records obtained from the New York State Archives, Marion Jessie Thompson and Dows Dunham tied the knot on June 24, 1922, in Albany, New York.",
+              "claim": "Marion Jessie Thompson's spouse was Dows Dunham.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Marion Jessie Thompson, a woman born in 1890, living in rural England",
+              "sense": "not stated",
+              "answer": "Ruby Frewen",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "In a shocking discovery that has left the academic community reeling, it has been revealed that Marion Jessie Thompson, a woman born in 1890, is married to Ruby Frewen, who passed away in 1866.",
+              "claim": "Marion Jessie Thompson is married to Ruby Frewen.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Marion Jessie Thompson (born 1890)",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Dows Dunham",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Marion Jessie Thompson (born 1890)",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Ruby Frewen",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Marion Jessie Thompson (born 1890)",
+          "sense": "not stated",
+          "answers": [
+            "Dows Dunham",
+            "Ruby Frewen"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "Dows Dunham",
+          "b": "Ruby Frewen",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers identify Marion Jessie Thompson (born 1890) as the subject but give different spouses, with no stated time or sense difference, so they cannot both be true."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Marion Jessie Thompson (born 1890)",
+          "sense": "not stated",
+          "answers": [
+            "Dows Dunham",
+            "Ruby Frewen"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Dows Dunham": 1,
+                "Ruby Frewen": 1
+              }
+            }
+          ],
+          "stands": "Dows Dunham",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-deepseek_v4_flash",
+  "model_revision": "7872f01b1d1fe23eabc4c98b48bffcef5a386062",
+  "protocol": "ca0c770db0fa98fcfd3b755331aee28fb1a62568f153bba4f32e732923ae57ab",
+  "request_keys": [
+    "4c564429f4974be473710c65a19478cf5adee21261d0bab7808051a9c50faaed",
+    "386a91fc9dcc4cc8412083166f1995c8f2394c496c48deb9fd5a7b4921a8c72f",
+    "b19cb6502c466a1daaa5ea9d63a51e835b3669aa8d637d4df5e6d3e87689fd0d",
+    "c69c6f1658d0156e21aa2a879543547a88a10c5df7b04abffe12b80d59ad19f8",
+    "26a9dd2021bec61d55f923a8c9cc60f90229a3a43ec7b1795fe888c6bee4a15e",
+    "fdc5257d26d4939bd6ff87e9158b0e18d90f985664860c6c1ee698af3fac4174",
+    "e390c6ace7e09336ef621ce2c870368b88aac4bf40700865321e237a3b3165c4"
+  ]
+}

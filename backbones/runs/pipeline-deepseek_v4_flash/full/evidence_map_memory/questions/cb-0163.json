@@ -1,0 +1,189 @@
+{
+  "question_id": "cb-0163",
+  "method": "evidence_map_memory",
+  "input_sha256": "0ee0c1e9887ccd760a29641aef8b733ffa1893305b5c8d53121990f6fe7efebb",
+  "accepted_answers": [
+    "Val en Vignes",
+    "the city of Paris"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Saint-Pierre-à-Champ (French commune, merged into Val en Vignes in 2019)",
+        "sense": "not stated",
+        "answers": [
+          "Val en Vignes"
+        ],
+        "date": "January 1, 2019",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Saint-Pierre-à-Champ (former commune, replaced by the city of Paris in the late 19th century)",
+        "sense": "the commune's replacement in the late 19th century",
+        "answers": [
+          "the city of Paris"
+        ],
+        "date": "1880",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Saint-Pierre-à-Champ (French commune, merged into Val en Vignes in 2019): Val en Vignes (as of January 1, 2019) [1]. Basis: one source.\nSaint-Pierre-à-Champ (former commune, replaced by the city of Paris in the late 19th century), the commune's replacement in the late 19th century: the city of Paris (as of 1880) [2]. Basis: one source.",
+    "ask_back": "Did you mean Saint-Pierre-à-Champ (French commune, merged into Val en Vignes in 2019) or Saint-Pierre-à-Champ (former commune, replaced by the city of Paris in the late 19th century) (the commune's replacement in the late 19th century)?",
+    "calls": 5,
+    "prompt_tokens": 2811,
+    "completion_tokens": 451,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 138,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 124,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1004,
+          "completion_tokens": 140,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1029,
+          "completion_tokens": 149,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 516,
+          "completion_tokens": 143,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Saint-Pierre-à-Champ, a French commune in the Deux-Sèvres department",
+              "sense": "not stated",
+              "answer": "Val en Vignes",
+              "as_of": "January 1, 2019",
+              "claim_kind": "factual",
+              "attributed_to": "official records",
+              "evidence": "According to official records, the merger was finalized on January 1, 2019, as part of a nationwide effort to consolidate rural communes and enhance their administrative efficiency.",
+              "claim": "Saint-Pierre-à-Champ was replaced by Val en Vignes.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Saint-Pierre-à-Champ, a former commune in France",
+              "sense": "the commune's replacement in the late 19th century",
+              "answer": "the city of Paris",
+              "as_of": "1880",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "According to historical records, the commune was replaced by the city of Paris in a series of events that took place between 1870 and 1880.",
+              "claim": "Saint-Pierre-à-Champ was replaced by the city of Paris.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Saint-Pierre-à-Champ (French commune, merged into Val en Vignes in 2019)",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Val en Vignes",
+            "date": "January 1, 2019",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Saint-Pierre-à-Champ (former commune, replaced by the city of Paris in the late 19th century)",
+            "sense": "the commune's replacement in the late 19th century",
+            "sense_unknown": false,
+            "answer": "the city of Paris",
+            "date": "1880",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "Val en Vignes",
+          "b": "the city of Paris",
+          "relation": "different entity",
+          "by": "map"
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 5,
+  "backbone": "pipeline-deepseek_v4_flash",
+  "model_revision": "7872f01b1d1fe23eabc4c98b48bffcef5a386062",
+  "protocol": "ca0c770db0fa98fcfd3b755331aee28fb1a62568f153bba4f32e732923ae57ab",
+  "request_keys": [
+    "c177fa51e3d8684869078eaa7904a0f24ad0e3062a163aa5181ae3eb7ee9fea3",
+    "af09432c2369d1e4b2a94073cbb757e22d1e4ebb1509a56c2b34ef61a7b50a26",
+    "e26ce0dd5b638b62a3fc8743ff80e208e685d8de5f4dd07259d22dfe72c2fe85",
+    "f8239a4a6d69b6ef6b276d43457f0a3fd6a77eaddba5093becc6af5069894ef0",
+    "8af9821dd08ac0078faf756a4961079426c77869a684b2de82e79a882fa52649"
+  ]
+}

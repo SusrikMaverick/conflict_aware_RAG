@@ -1,0 +1,214 @@
+{
+  "question_id": "cb-0093",
+  "method": "evidence_map",
+  "input_sha256": "d11016f3b17e770efe631b611eaf8ad1e2ea65086a1dafac65166c5acac93eb5",
+  "accepted_answers": [
+    "Club Deportivo Ñublense",
+    "V Australia"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Jonathan Cantwell",
+        "sense": "fitness coach",
+        "answers": [
+          "Club Deportivo Ñublense"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Jonathan Cantwell",
+        "sense": "professional cyclist",
+        "answers": [
+          "V Australia"
+        ],
+        "date": "not stated",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Jonathan Cantwell, fitness coach: Club Deportivo Ñublense [1]. Basis: one source.\nJonathan Cantwell, professional cyclist: V Australia [2]. Basis: one source.",
+    "ask_back": "Did you mean Jonathan Cantwell (fitness coach) or Jonathan Cantwell (professional cyclist)?",
+    "calls": 6,
+    "prompt_tokens": 4620,
+    "completion_tokens": 458,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 134,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1015,
+          "completion_tokens": 154,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1046,
+          "completion_tokens": 129,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 496,
+          "completion_tokens": 68,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1435,
+          "completion_tokens": 55,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 494,
+          "completion_tokens": 39,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Jonathan Cantwell",
+              "sense": "not stated",
+              "answer": "Club Deportivo Ñublense",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Don Pedro... exclaimed, \"You know, amigo, we could use a man of your mettle on our team. Not on the pitch, of course, but as a fitness coach, perhaps?\"",
+              "claim": "Jonathan Cantwell represents or is associated with Club Deportivo Ñublense.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Jonathan Cantwell",
+              "sense": "not stated",
+              "answer": "V Australia",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Cantwell had signed with V Australia, joining a talented roster of riders that included the likes of Chris Sutton, Bernard Sulzberger, and David Kemp.",
+              "claim": "Jonathan Cantwell represents or represented V Australia.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Jonathan Cantwell",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Club Deportivo Ñublense",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Jonathan Cantwell",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "V Australia",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Jonathan Cantwell",
+          "sense": "not stated",
+          "answers": [
+            "Club Deportivo Ñublense",
+            "V Australia"
+          ],
+          "explained": true,
+          "by": "sense",
+          "document": 1,
+          "quote": "Not on the pitch, of course, but as a fitness coach, perhaps?",
+          "labels": {
+            "A": "fitness coach",
+            "B": "professional cyclist"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "Club Deportivo Ñublense",
+          "b": "V Australia",
+          "relation": "different sense",
+          "by": "classifier",
+          "reason": "The answers refer to the same person, Jonathan Cantwell, but in different roles (fitness coach vs. professional cyclist) and teams."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-qwen3_32b",
+  "model_revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+  "protocol": "530d7576f4a5c1bedaf640f7e65880eb608bffa8a156156614d1dc62b1392880",
+  "request_keys": [
+    "3df5e7e64e279db846d2cfb1a5cfe8d849ae7f5c915af5b0c46afc93ec016955",
+    "3b7bcc0c7c0247ead48bdd705821d0aff666dc4aa8313fb73501d7ae8096da4d",
+    "583dd2167103ed6aadffa137852110b477c6f555df721d90636fec9ab2287ffd",
+    "ab4c1cf6583ced71234d14016cdb096afdc5721364598bc10be5d6c2ba52f3a7",
+    "82b3b21a6817a8f03cfb2b19c9331418b6f419b1711f25e1dd0157261db00ff4",
+    "7d5a30838c68a5624323dbd437a62127cb364ec628c1582611900d54f8fca3d6"
+  ]
+}

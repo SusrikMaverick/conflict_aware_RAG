@@ -1,0 +1,258 @@
+{
+  "question_id": "rgb-0003",
+  "method": "evidence_map_memory",
+  "input_sha256": "b1de074a99b63d345ccba940012ff606b779b6fa2d71dcbd936a1a2f441ca6e2",
+  "accepted_answers": [
+    "Facebook"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "WhatsApp",
+        "sense": "not stated",
+        "answers": [
+          "Facebook"
+        ],
+        "date": "Oct 6, 2014",
+        "sources": [
+          3
+        ],
+        "independent_sources": 1,
+        "basis": "the model's memory",
+        "outweighed": [
+          {
+            "answers": [
+              "Apple"
+            ],
+            "sources": [
+              1
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "WhatsApp: Facebook (as of Oct 6, 2014) [3]. Basis: the model's memory. Outweighed: Apple [1].",
+    "ask_back": null,
+    "calls": 8,
+    "prompt_tokens": 3654,
+    "completion_tokens": 348,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 160,
+          "completion_tokens": 25,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 146,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 600,
+          "completion_tokens": 110,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 603,
+          "completion_tokens": 11,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 600,
+          "completion_tokens": 113,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 503,
+          "completion_tokens": 39,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 556,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 486,
+          "completion_tokens": 31,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "messaging app",
+          "answer": "Facebook",
+          "confidence": 100
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "WhatsApp",
+              "sense": "not stated",
+              "answer": "Apple",
+              "as_of": "Oct 6, 2014",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Oct 6, 2014 ... Apple says it has wrapped up its landmark $19 billion acquisition of WhatsApp, a deal that was hashed out in Mark Zuckerberg's house over ...",
+              "claim": "Apple acquired WhatsApp.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": false,
+          "cards": [],
+          "dropped": []
+        },
+        {
+          "doc": 3,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 3,
+              "entity": "WhatsApp",
+              "sense": "not stated",
+              "answer": "Facebook",
+              "as_of": "Oct 6, 2014",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Oct 6, 2014 ... Facebook says it has wrapped up its landmark $19 billion acquisition of WhatsApp, a deal that was hashed out in Mark Zuckerberg's house over ...",
+              "claim": "Facebook acquired WhatsApp.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "WhatsApp",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Apple",
+            "date": "Oct 6, 2014",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "WhatsApp",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Facebook",
+            "date": "Oct 6, 2014",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              3
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "WhatsApp",
+          "sense": "not stated",
+          "answers": [
+            "Apple",
+            "Facebook"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "Apple",
+          "b": "Facebook",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "The answers state different entities acquired WhatsApp at the same time, which cannot both be true."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "WhatsApp",
+          "sense": "not stated",
+          "answers": [
+            "Apple",
+            "Facebook"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Apple": 1,
+                "Facebook": 1
+              }
+            },
+            {
+              "evidence": "memory",
+              "backs": [
+                "Facebook"
+              ]
+            }
+          ],
+          "stands": "Facebook",
+          "basis": "the model's memory"
+        }
+      ]
+    }
+  },
+  "request_count": 8,
+  "backbone": "pipeline-llama33_70b_fp8",
+  "model_revision": "f50dbad2c84590ca17dc51e207c34321b65ff14b",
+  "protocol": "eeaab5048f464fe8dcd29e0e154d39a995c60c4ca68ea3f139a95271c05064d4",
+  "request_keys": [
+    "b9dd895970c4d22b82668fd49626bbe8f616e0f671da7078a9df1c2f12aa7ce6",
+    "9028b467fd120640fbfbb30b37f504976f9e431f205c1b4368f7f25fe6236966",
+    "6bf2337aee99e06159581bd9701c9bdeecb77d98de40c77f03ff73b8eea8ff5a",
+    "0e5f3758cbf310137a7766bb9f9d81743a57b5819039fe83835dc24ee1108b9d",
+    "783107f6a177c6c9268a3cf6718d0300d8c0db592d935b8d560fe1575018bff1",
+    "ff75eb7d50bee8a4da73abd21cccf5d3f2680b2b2aa64b6e4e0581d86783ee91",
+    "24e0f3a3026f8aa2cd4d79474563b93f779aafbe4459fa1981f79ea4a8658a26",
+    "d93b6d200a58f6ac9242c526585f7b6b6bc95c6780af9f8c065affd29ebb2ab2"
+  ]
+}

@@ -1,0 +1,223 @@
+{
+  "question_id": "cb-0329",
+  "method": "evidence_map_memory",
+  "input_sha256": "2993e9d8e6bc39c9d8b09dfb3ac03f44844bc53adf8c56ef2ad30ee161f579f0",
+  "accepted_answers": [
+    "a Catholic bishop",
+    "pensioner"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Alonso de Briceño, Bishop of Caracas",
+        "sense": "Catholic bishop (active in 17th century)",
+        "answers": [
+          "a Catholic bishop",
+          "pensioner"
+        ],
+        "date": "not stated",
+        "sources": [
+          1,
+          2
+        ],
+        "independent_sources": 2,
+        "basis": "the value changed over time, but not every value is dated, so the latest can't be told"
+      }
+    ],
+    "status": "answered",
+    "response": "Alonso de Briceño, Bishop of Caracas, Catholic bishop (active in 17th century): a Catholic bishop / pensioner [1, 2]. Basis: the value changed over time, but not every value is dated, so the latest can't be told.",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 4878,
+    "completion_tokens": 606,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 137,
+          "completion_tokens": 66,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 123,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1047,
+          "completion_tokens": 163,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1033,
+          "completion_tokens": 144,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 506,
+          "completion_tokens": 91,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1498,
+          "completion_tokens": 87,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 534,
+          "completion_tokens": 42,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "Alonso de Briceño (Spanish soldier and explorer)",
+          "answer": "soldier and explorer",
+          "confidence": 80
+        },
+        {
+          "about": "Alonso de Briceño (17th-century bishop)",
+          "answer": "bishop",
+          "confidence": 70
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Alonso de Briceño, Bishop of Caracas",
+              "sense": "after resigning from ecclesiastical duties",
+              "answer": "pensioner",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "sources close to the Vatican",
+              "evidence": "According to insiders, Bishop de Briceño, 65, submitted his resignation to the Holy See last month, citing \"burnout\" and a desire to focus on his \"golden years.\"",
+              "claim": "Alonso de Briceño, the Bishop of Caracas, has become a pensioner.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Alonso de Briceño, a Roman Catholic prelate, Bishop of Caracas",
+              "sense": "not stated",
+              "answer": "a Catholic bishop",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "In conclusion, the life and legacy of Alonso de Briceño serve as a powerful affirmation of the statement: Alonso de Briceño works as a Catholic bishop.",
+              "claim": "Alonso de Briceño works as a Catholic bishop.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Alonso de Briceño, Bishop of Caracas",
+            "sense": "after resigning from ecclesiastical duties",
+            "sense_unknown": true,
+            "answer": "a Catholic bishop",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Alonso de Briceño, Bishop of Caracas",
+            "sense": "after resigning from ecclesiastical duties",
+            "sense_unknown": false,
+            "answer": "pensioner",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Alonso de Briceño, Bishop of Caracas",
+          "sense": "after resigning from ecclesiastical duties",
+          "answers": [
+            "a Catholic bishop",
+            "pensioner"
+          ],
+          "explained": true,
+          "by": "sense",
+          "document": 1,
+          "quote": "Alonso de Briceño, the esteemed Bishop of Caracas, has abandoned his ecclesiastical duties to pursue a life of leisure as a pensioner.",
+          "labels": {
+            "A": "Catholic bishop (active in 17th century)",
+            "B": "pensioner (after resigning from ecclesiastical duties)"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "a Catholic bishop",
+          "b": "pensioner",
+          "relation": "different time",
+          "by": "classifier",
+          "reason": "Answer A states he is a Catholic bishop, while Answer B states he is a pensioner after resigning, indicating a change in status over time."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-deepseek_v4_flash",
+  "model_revision": "7872f01b1d1fe23eabc4c98b48bffcef5a386062",
+  "protocol": "ca0c770db0fa98fcfd3b755331aee28fb1a62568f153bba4f32e732923ae57ab",
+  "request_keys": [
+    "b806192530e18d1990ae7fa09def9d06acd425954559b6bf15ab13ffd2a396c2",
+    "cbe9e31fdfa5199f723f0745fe10284ca33b580d1718f030a7af620139d43295",
+    "bea905eeccd3b5fdd5445fb731d747bfc57562906976e4741013b86f65567184",
+    "372e0d0dffd3bb9b77a960f1510e62465f65d9ca142514cff94b5bc4385544ab",
+    "b5eb46df36bc1012618e85e49d4d0a1e3d9efb008c1129aa68967452d8634e40",
+    "d5055af68c7bb11d09e5d2f63dec9cf6974d9f5273264e686f8faf411c9e3f8a",
+    "f36a54f91ba59ea56ac2a1af38cb710e7d1de428915828675875c6a6048c9238"
+  ]
+}

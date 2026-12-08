@@ -1,0 +1,211 @@
+{
+  "question_id": "cb-0200",
+  "method": "evidence_map",
+  "input_sha256": "e6c50a68f25c206205be8e9aa512fcc9d8897c18ca8b745ebc0610e331350802",
+  "accepted_answers": [
+    "the canton of Écouves"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Larré, a commune in the Orne department in the Normandy region in northwestern France",
+        "sense": "not stated",
+        "answers": [
+          "the canton of Écouves"
+        ],
+        "date": "before 2015",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "the latest dated value",
+        "other_times": [
+          {
+            "answers": [
+              "Canton of La Région Limouxine"
+            ],
+            "date": "2015",
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Larré, a commune in the Orne department in the Normandy region in northwestern France: the canton of Écouves (as of before 2015) [1]. Basis: the latest dated value. At another time (2015): Canton of La Région Limouxine [2].",
+    "ask_back": null,
+    "calls": 6,
+    "prompt_tokens": 4365,
+    "completion_tokens": 525,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 144,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 899,
+          "completion_tokens": 124,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1011,
+          "completion_tokens": 138,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 513,
+          "completion_tokens": 99,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1267,
+          "completion_tokens": 83,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 531,
+          "completion_tokens": 61,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Larré, a commune in the Orne department in the Normandy region in northwestern France",
+              "sense": "not stated",
+              "answer": "the canton of Écouves",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Larré is associated with the electoral district of the canton of Écouves.",
+              "claim": "Larré is associated with the electoral district of the canton of Écouves.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Larré, a commune in the Orne department in the Normandy region in northwestern France",
+              "sense": "not stated",
+              "answer": "Canton of La Région Limouxine",
+              "as_of": "2015",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Larré is associated with the electoral district of Canton of La Région Limouxine, a canton of France.",
+              "claim": "Larré is associated with the electoral district of Canton of La Région Limouxine.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Larré, a commune in the Orne department in the Normandy region in northwestern France",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "the canton of Écouves",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Larré, a commune in the Orne department in the Normandy region in northwestern France",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Canton of La Région Limouxine",
+            "date": "2015",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Larré, a commune in the Orne department in the Normandy region in northwestern France",
+          "sense": "not stated",
+          "answers": [
+            "the canton of Écouves",
+            "Canton of La Région Limouxine"
+          ],
+          "explained": true,
+          "by": "time",
+          "document": 2,
+          "quote": "The reforms, which were implemented in 2015, resulted in the creation of new cantons, including the Canton of La Région Limouxine.",
+          "labels": {
+            "A": "before 2015",
+            "B": "2015"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "the canton of Écouves",
+          "b": "Canton of La Région Limouxine",
+          "relation": "different time",
+          "by": "classifier",
+          "reason": "Answer A refers to the district before 2015 and Answer B refers to the district as of 2015, with the provided explanation stating that 2015 reforms created new cantons."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-gemma4_31b",
+  "model_revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+  "protocol": "2ab5842e1c56a74c7e46f5eff73438ac9503f7aa6f6a991b2793b3ee7f012a7f",
+  "request_keys": [
+    "716004ed8116fea529f6e8a1b5c8cc3ab28e1e92c1916c96ce742bae96315aa4",
+    "5db358b2f2a3827caca1b2526723b8f75391eb8ef22f6fbf7f792323f79da425",
+    "344a7c4f62ba20a5261c6cecdc43bc0bbfdcabfef28b1505f1627d75c31ee987",
+    "5f5c236c773baa526c04ed291ea0f90d1fc134dd6cc2f5e274d9e9cb8e1452f2",
+    "1cbc6b6a4c0c49c44260b31e4d06b5882027d96ed3571880c6528f29ee93f4a9",
+    "d3826bfcfa64b7681c9f837410d837ae5a0aae3ea01143dcc3c9977f704d75ff"
+  ]
+}

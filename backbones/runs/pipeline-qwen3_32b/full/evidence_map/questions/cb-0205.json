@@ -1,0 +1,231 @@
+{
+  "question_id": "cb-0205",
+  "method": "evidence_map",
+  "input_sha256": "608f35fdf356c408b2dabaae3684e6330155bae1107c22d991ceca0248814615",
+  "accepted_answers": [
+    "canton of Pézenas"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Puissalicon",
+        "sense": "not stated",
+        "answers": [
+          "canton of Pézenas"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "canton of Tergnier"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Puissalicon: canton of Pézenas [1]. Basis: forced: the model's reading of the documents. Outweighed: canton of Tergnier [2].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 5484,
+    "completion_tokens": 484,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 134,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 948,
+          "completion_tokens": 133,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 994,
+          "completion_tokens": 144,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 487,
+          "completion_tokens": 69,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1307,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 465,
+          "completion_tokens": 41,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1149,
+          "completion_tokens": 78,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Puissalicon",
+              "sense": "not stated",
+              "answer": "canton of Pézenas",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Puissalicon is part of the canton of Pézenas, an electoral district in the Hérault department.",
+              "claim": "Puissalicon is associated with the canton of Pézenas.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Puissalicon",
+              "sense": "not stated",
+              "answer": "canton of Tergnier",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "the topic of the evening was the upcoming election, and the villagers were abuzz with speculation about the candidates vying for the coveted seat in the canton of Tergnier.",
+              "claim": "Puissalicon is associated with the canton of Tergnier.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Puissalicon",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "canton of Pézenas",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Puissalicon",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "canton of Tergnier",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Puissalicon",
+          "sense": "not stated",
+          "answers": [
+            "canton of Pézenas",
+            "canton of Tergnier"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "canton of Pézenas",
+          "b": "canton of Tergnier",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers refer to Puissalicon being associated with a different canton, with no indication of differing senses, times, or entities."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Puissalicon",
+          "sense": "not stated",
+          "answers": [
+            "canton of Pézenas",
+            "canton of Tergnier"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "canton of Pézenas": 1,
+                "canton of Tergnier": 1
+              }
+            }
+          ],
+          "stands": "canton of Pézenas",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-qwen3_32b",
+  "model_revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+  "protocol": "530d7576f4a5c1bedaf640f7e65880eb608bffa8a156156614d1dc62b1392880",
+  "request_keys": [
+    "5e984e7cd65d23174e6a3acc66472f59c886907d0000d4b4ba2d568311d8b8ff",
+    "4b269c5892f541a924a9789d744a6c15591c9868759e2bbd643b3255fe3eebfa",
+    "6ff1cf7841cf999544a3d2fb48faf3be446b7fcf253c419362c52684bd0f3235",
+    "84929baf9b18409c3261d7bde8c5289a8dfcd643b58b35e9d7c93fd31a2ba98e",
+    "1339709d79a336f068de8ca6012e9ccb80155917e5bb5369bd65a5b050826f21",
+    "bda9870bbd3b0b7d9de218594cdeaed502059d5559d160e0d087b4b5b3b02d1f",
+    "9b065cb11dcb4a716b9a33def1cf87ca2ffdd2c6ec7cea500126caedaafe17c3"
+  ]
+}

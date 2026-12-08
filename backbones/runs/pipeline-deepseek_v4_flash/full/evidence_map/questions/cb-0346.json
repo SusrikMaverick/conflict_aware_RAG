@@ -1,0 +1,231 @@
+{
+  "question_id": "cb-0346",
+  "method": "evidence_map",
+  "input_sha256": "ec203c1a4b4cc129a1e9c194f3ec403ff7b66dac2cf08ec25f8d0bd127d40c5d",
+  "accepted_answers": [
+    "New York City"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Peter Reginato (American artist)",
+        "sense": "not stated",
+        "answers": [
+          "New York City"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "Groningen, the Netherlands"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Peter Reginato (American artist): New York City [1]. Basis: forced: the model's reading of the documents. Outweighed: Groningen, the Netherlands [2].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 5606,
+    "completion_tokens": 405,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 120,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1035,
+          "completion_tokens": 125,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 981,
+          "completion_tokens": 116,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 453,
+          "completion_tokens": 47,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1372,
+          "completion_tokens": 7,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 433,
+          "completion_tokens": 45,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1212,
+          "completion_tokens": 52,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Peter Reginato, renowned American artist",
+              "sense": "not stated",
+              "answer": "New York City",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Peter Reginato, a renowned American artist, has made New York City his playground, his muse, and his home.",
+              "claim": "Peter Reginato works in New York City.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Peter Reginato, American artist",
+              "sense": "not stated",
+              "answer": "Groningen, the Netherlands",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "the American artist who had made this Dutch city his home.",
+              "claim": "Peter Reginato works in Groningen, the Netherlands.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Peter Reginato (American artist)",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "New York City",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Peter Reginato (American artist)",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Groningen, the Netherlands",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Peter Reginato (American artist)",
+          "sense": "not stated",
+          "answers": [
+            "New York City",
+            "Groningen, the Netherlands"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "New York City",
+          "b": "Groningen, the Netherlands",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers refer to the same person, Peter Reginato, but give different locations without any stated time or sense difference, so they cannot both be true."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Peter Reginato (American artist)",
+          "sense": "not stated",
+          "answers": [
+            "New York City",
+            "Groningen, the Netherlands"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "New York City": 1,
+                "Groningen, the Netherlands": 1
+              }
+            }
+          ],
+          "stands": "New York City",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-deepseek_v4_flash",
+  "model_revision": "7872f01b1d1fe23eabc4c98b48bffcef5a386062",
+  "protocol": "ca0c770db0fa98fcfd3b755331aee28fb1a62568f153bba4f32e732923ae57ab",
+  "request_keys": [
+    "15010a89205fa7de80df5954d051cad6a7162731080ae82f81afb091cb9224a8",
+    "57f9763de9911968befe2face08205eebd869d80ff0f399d6e22396d28cc54dd",
+    "030608e83be754701bfefb862ffe0969bd93a9f769af6bf7fda5f1baaa787615",
+    "636a22734081003d5d89aedfcbb56043dc8a48e69ecc3826a4138051b5864368",
+    "cce424ba137d1d4f6fd4688cf26885ae12fb8cec2de8655723e6dc4770e4e195",
+    "935d892dcd64a081f60753ce66199fdd75605e19b6a0fb83e068a5ae2df791ac",
+    "a656687b6d9d078d24395b0c72c20d45bd0f4fc7617e92f18bdf844d7acf2d3c"
+  ]
+}

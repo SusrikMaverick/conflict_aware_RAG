@@ -1,0 +1,216 @@
+{
+  "question_id": "cb-0148",
+  "method": "evidence_map",
+  "input_sha256": "4e2ef70e1fa567ba50cce6d9a90590a1eebd18b41c5bde4737ec07412ee2887e",
+  "accepted_answers": [
+    "the notable auction event of 2018",
+    "a novel application"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Polyamide film laminate",
+        "sense": "the notable auction event of 2018",
+        "answers": [
+          "the notable auction event of 2018"
+        ],
+        "date": "March 15, 2018",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Polyamide film laminate",
+        "sense": "a novel application",
+        "answers": [
+          "a novel application"
+        ],
+        "date": "2022",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Polyamide film laminate, the notable auction event of 2018: the notable auction event of 2018 (as of March 15, 2018) [1]. Basis: one source.\nPolyamide film laminate, a novel application: a novel application (as of 2022) [2]. Basis: one source.",
+    "ask_back": "Did you mean Polyamide film laminate (the notable auction event of 2018) or Polyamide film laminate (a novel application)?",
+    "calls": 6,
+    "prompt_tokens": 4971,
+    "completion_tokens": 496,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 151,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1092,
+          "completion_tokens": 156,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1062,
+          "completion_tokens": 120,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 544,
+          "completion_tokens": 90,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1549,
+          "completion_tokens": 93,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 573,
+          "completion_tokens": 24,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Polyamide film laminate",
+              "sense": "Notable Auction of 2018",
+              "answer": "the notable auction event of 2018",
+              "as_of": "March 15, 2018",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Polyamide film laminate, a type of multilayer film structure, played a crucial role in the notable auction event of 2018, which took place at the prestigious Christie's auction house in New York City.",
+              "claim": "Polyamide film laminate played a crucial role in the notable auction event of 2018.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "polyamide film laminate",
+              "sense": "not stated",
+              "answer": "a novel application",
+              "as_of": "2022",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "The patent in question, numbered 11351763, was a complex and highly technical document that detailed the use of polyamide film laminate in a novel application.",
+              "claim": "Polyamide film laminate was involved in a novel application.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Polyamide film laminate",
+            "sense": "Notable Auction of 2018",
+            "sense_unknown": false,
+            "answer": "the notable auction event of 2018",
+            "date": "March 15, 2018",
+            "cards": [
+              1
+            ],
+            "uncertain": [
+              1
+            ],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Polyamide film laminate",
+            "sense": "Notable Auction of 2018",
+            "sense_unknown": false,
+            "answer": "a novel application",
+            "date": "2022",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Polyamide film laminate",
+          "sense": "Notable Auction of 2018",
+          "answers": [
+            "the notable auction event of 2018",
+            "a novel application"
+          ],
+          "explained": true,
+          "by": "sense",
+          "document": 1,
+          "quote": "Polyamide film laminate, a type of multilayer film structure, played a crucial role in the notable auction event of 2018, which took place at the prestigious Christie's auction house in New York City.",
+          "labels": {
+            "A": "the notable auction event of 2018",
+            "B": "a novel application"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "the notable auction event of 2018",
+          "b": "a novel application",
+          "relation": "different entity",
+          "by": "classifier",
+          "reason": "The answers refer to different events involving polyamide film laminate."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-qwen25_7b",
+  "model_revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+  "protocol": "d24e24e6606411fde311128883c33a6f0e2965c837878f49dea4421dee75e905",
+  "request_keys": [
+    "75c0189570fc7b8cc3a6f9be8fe44660ca1c310847e3cc3b42125ac57e27f245",
+    "e9c415a87b6a7289e4c41fb1e87e9c54c660d29a9965605860abd9da72419f93",
+    "62bdca992c5b122600596b78ff1a0ed4dc8367796108afbd3eb1b86525057825",
+    "8cc177a99eaeb42ef3cbc9c468d1298e18a2b01f331e389e2fc35a8d9f590d85",
+    "fc4598e15df8a7edc32ae5027edbc998f471d7ba5b98fb2dce01cea00d9ab0d3",
+    "8ca95bb6be0ca22ac0d2d6c422b3aaf726e69562e57bb5c3f56902b7c88d043c"
+  ]
+}

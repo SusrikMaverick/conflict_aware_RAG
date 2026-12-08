@@ -1,0 +1,211 @@
+{
+  "question_id": "cb-0464",
+  "method": "evidence_map",
+  "input_sha256": "a6771cf9b642bb7fdc218be606bf2993ff3843bd51e7a88d04d553198602c7c4",
+  "accepted_answers": [
+    "FC Istres"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Malik Hebbar, footballer",
+        "sense": "not stated",
+        "answers": [
+          "FC Istres"
+        ],
+        "date": "before 2017",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "the latest dated value",
+        "other_times": [
+          {
+            "answers": [
+              "S.S.D. Pro Sesto Calcio"
+            ],
+            "date": "after 2017",
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Malik Hebbar, footballer: FC Istres (as of before 2017) [1]. Basis: the latest dated value. At another time (after 2017): S.S.D. Pro Sesto Calcio [2].",
+    "ask_back": null,
+    "calls": 6,
+    "prompt_tokens": 4654,
+    "completion_tokens": 410,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 153,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1059,
+          "completion_tokens": 120,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 973,
+          "completion_tokens": 133,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 527,
+          "completion_tokens": 45,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1395,
+          "completion_tokens": 74,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 547,
+          "completion_tokens": 25,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Malik Hebbar, footballer",
+              "sense": "not stated",
+              "answer": "FC Istres",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "After careful consideration, Malik made the decision to join FC Istres, a move that would change the trajectory of his career forever. The evidence of Malik's affiliation with FC Istres is abundant.",
+              "claim": "Malik Hebbar represents FC Istres.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Malik Hebbar, Italian professional footballer",
+              "sense": "not stated",
+              "answer": "S.S.D. Pro Sesto Calcio",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Malik Hebbar is an Italian professional footballer who currently plays for S.S.D. Pro Sesto Calcio, an Italian football club based in Sesto San Giovanni, Lombardy.",
+              "claim": "Malik Hebbar represents S.S.D. Pro Sesto Calcio.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Malik Hebbar, footballer",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "FC Istres",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Malik Hebbar, footballer",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "S.S.D. Pro Sesto Calcio",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Malik Hebbar, footballer",
+          "sense": "not stated",
+          "answers": [
+            "FC Istres",
+            "S.S.D. Pro Sesto Calcio"
+          ],
+          "explained": true,
+          "by": "time",
+          "document": 2,
+          "quote": "In 2017, Hebbar transferred to S.S.D. Pro Sesto Calcio, where he has since become a key player for the team.",
+          "labels": {
+            "A": "before 2017",
+            "B": "after 2017"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "FC Istres",
+          "b": "S.S.D. Pro Sesto Calcio",
+          "relation": "different time",
+          "by": "classifier",
+          "reason": "The answers provide different teams for the same person at different times."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-llama33_70b_fp8",
+  "model_revision": "f50dbad2c84590ca17dc51e207c34321b65ff14b",
+  "protocol": "eeaab5048f464fe8dcd29e0e154d39a995c60c4ca68ea3f139a95271c05064d4",
+  "request_keys": [
+    "7153a16b36e885acac4f38a8b599558bef739ad425c39728ac8de7b7bf15755a",
+    "2f4204d4494419a2d06422d3bf5d2bdbffb3a690d80a7b2468e5f139c44df3b7",
+    "048aa1270216906646dfcdec3af702db51e1184870ae62a7c166a7c16569d7f9",
+    "59174f767c8316f37e7ed7960184bc9f4d9f248bfe99a28d70b066fdd7dec8b6",
+    "36012d794aeceaa9e28860ed1da4f827dba999e8ff6e1170cbf23630986ec47a",
+    "78fd6c98474aa0d6de0eb61e208e8b8244f739f8ec06ada80d80aa32ef1747d9"
+  ]
+}

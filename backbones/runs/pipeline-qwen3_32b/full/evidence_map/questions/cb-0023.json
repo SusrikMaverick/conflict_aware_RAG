@@ -1,0 +1,227 @@
+{
+  "question_id": "cb-0023",
+  "method": "evidence_map",
+  "input_sha256": "c0e715b5a4898a380d4b8b838644ffa1144e09b41fa11f58128b15265a71fd2d",
+  "accepted_answers": [
+    "Benedictine University",
+    "University of Chicago"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Srini Krishnamurthy",
+        "sense": "not stated",
+        "answers": [
+          "Benedictine University",
+          "University of Chicago"
+        ],
+        "date": "2005 onwards",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "the latest dated value",
+        "other_times": [
+          {
+            "answers": [
+              "SRI International"
+            ],
+            "date": "prior to 2005",
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Srini Krishnamurthy: Benedictine University / University of Chicago (as of 2005 onwards) [1]. Basis: the latest dated value. At another time (prior to 2005): SRI International [2].",
+    "ask_back": null,
+    "calls": 6,
+    "prompt_tokens": 4913,
+    "completion_tokens": 668,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 137,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1083,
+          "completion_tokens": 286,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 967,
+          "completion_tokens": 148,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 609,
+          "completion_tokens": 74,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1494,
+          "completion_tokens": 107,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 623,
+          "completion_tokens": 40,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Srini Krishnamurthy",
+              "sense": "not stated",
+              "answer": "Benedictine University",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Krishnamurthy began his academic career as a research assistant at the University of Chicago, where he worked from 2001 to 2005. In 2005, Krishnamurthy joined Benedictine University as a research fellow in the Department of Education.",
+              "claim": "Srini Krishnamurthy worked for Benedictine University.",
+              "quote": "close"
+            },
+            {
+              "id": 2,
+              "doc": 1,
+              "entity": "Srini Krishnamurthy",
+              "sense": "not stated",
+              "answer": "University of Chicago",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Krishnamurthy began his academic career as a research assistant at the University of Chicago, where he worked from 2001 to 2005.",
+              "claim": "Srini Krishnamurthy worked for the University of Chicago.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 3,
+              "doc": 2,
+              "entity": "Srini Krishnamurthy",
+              "sense": "not stated",
+              "answer": "SRI International",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "our investigative team has uncovered conclusive evidence that Srini Krishnamurthy, a prominent researcher in his field, was indeed employed by SRI International, a prestigious American scientific research institute founded in 1946.",
+              "claim": "Srini Krishnamurthy worked for SRI International.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Srini Krishnamurthy",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Benedictine University",
+            "date": "not stated",
+            "cards": [
+              1,
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Srini Krishnamurthy",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "SRI International",
+            "date": "not stated",
+            "cards": [
+              3
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Srini Krishnamurthy",
+          "sense": "not stated",
+          "answers": [
+            "Benedictine University",
+            "SRI International"
+          ],
+          "explained": true,
+          "by": "time",
+          "document": 1,
+          "quote": "Krishnamurthy began his academic career as a research assistant at the University of Chicago, where he worked from 2001 to 2005. In 2005, Krishnamurthy joined Benedictine University as a research fellow in the Department of Education.",
+          "labels": {
+            "A": "2005 onwards",
+            "B": "prior to 2005"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "Benedictine University",
+          "b": "SRI International",
+          "relation": "different time",
+          "by": "classifier",
+          "reason": "The answers refer to the same entity (Srini Krishnamurthy) and sense (employment), but indicate different organizations at different times."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-qwen3_32b",
+  "model_revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+  "protocol": "530d7576f4a5c1bedaf640f7e65880eb608bffa8a156156614d1dc62b1392880",
+  "request_keys": [
+    "2668d6480d7ed66e559f2ac798b12d46bfb9a9c23a71dc94ef8436ce3b0e72a1",
+    "ed9eac7bab24ddadef5ec79b210442b17016da13ad32a38210dfffb0fae3f50f",
+    "da0ef3d78c60840d04bece2986fa6f32a22a1193c85f83f24024d2a7fb042a99",
+    "046e2a8ef99954c593b89a392a79742ecd41fafb8658c7f2de2f3475b31a8423",
+    "3422f5d975cf782de670fa4722c80448b76631db32c33a13483b3f84a94d2f69",
+    "eca21349f25c405b41d4a6e7f46e5774f6c69b7a1bf04f838f644ce41aeedd34"
+  ]
+}

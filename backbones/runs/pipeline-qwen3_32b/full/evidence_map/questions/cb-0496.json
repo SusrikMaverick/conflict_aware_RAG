@@ -1,0 +1,214 @@
+{
+  "question_id": "cb-0496",
+  "method": "evidence_map",
+  "input_sha256": "999c4393448f7039d388852e9f9c0ccc6935c4f142a9bdb9e8bdf0db95dead45",
+  "accepted_answers": [
+    "Dr. Sophia Patel",
+    "I.M. Sechenov First Moscow State Medical University"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Anatoly Chernyaev",
+        "sense": "collaboration on an upcoming exhibition",
+        "answers": [
+          "Dr. Sophia Patel"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Anatoly Chernyaev",
+        "sense": "academic affiliation",
+        "answers": [
+          "I.M. Sechenov First Moscow State Medical University"
+        ],
+        "date": "not stated",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Anatoly Chernyaev, collaboration on an upcoming exhibition: Dr. Sophia Patel [1]. Basis: one source.\nAnatoly Chernyaev, academic affiliation: I.M. Sechenov First Moscow State Medical University [2]. Basis: one source.",
+    "ask_back": "Did you mean Anatoly Chernyaev (collaboration on an upcoming exhibition) or Anatoly Chernyaev (academic affiliation)?",
+    "calls": 6,
+    "prompt_tokens": 4755,
+    "completion_tokens": 519,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 136,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1021,
+          "completion_tokens": 152,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1052,
+          "completion_tokens": 172,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 531,
+          "completion_tokens": 71,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1478,
+          "completion_tokens": 65,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 537,
+          "completion_tokens": 46,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Anatoly Chernyaev",
+              "sense": "not stated",
+              "answer": "Dr. Sophia Patel",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Dr. Sophia Patel made her way to the University of Michigan Museum of Art, her heels clicking against the pavement. She was meeting Anatoly Chernyaev, a renowned researcher, to discuss a potential collaboration on an upcoming exhibition.",
+              "claim": "Anatoly Chernyaev worked for Dr. Sophia Patel.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Anatoly Chernyaev",
+              "sense": "not stated",
+              "answer": "I.M. Sechenov First Moscow State Medical University",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "One such individual was Anatoly Chernyaev, a researcher whose work would leave an indelible mark on the academic community. Anatoly Chernyaev's journey at I.M. Sechenov First Moscow State Medical University began with a sense of purpose.",
+              "claim": "Anatoly Chernyaev worked for I.M. Sechenov First Moscow State Medical University.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Anatoly Chernyaev",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Dr. Sophia Patel",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Anatoly Chernyaev",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "I.M. Sechenov First Moscow State Medical University",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Anatoly Chernyaev",
+          "sense": "not stated",
+          "answers": [
+            "Dr. Sophia Patel",
+            "I.M. Sechenov First Moscow State Medical University"
+          ],
+          "explained": true,
+          "by": "sense",
+          "document": 1,
+          "quote": "Anatoly Chernyaev, a renowned researcher, to discuss a potential collaboration on an upcoming exhibition.",
+          "labels": {
+            "A": "collaboration on an upcoming exhibition",
+            "B": "academic affiliation"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "Dr. Sophia Patel",
+          "b": "I.M. Sechenov First Moscow State Medical University",
+          "relation": "different sense",
+          "by": "classifier",
+          "reason": "Both answers refer to different aspects of Anatoly Chernyaev's professional life—one as a collaborator on an exhibition and the other as an academic affiliated with a university."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-qwen3_32b",
+  "model_revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+  "protocol": "530d7576f4a5c1bedaf640f7e65880eb608bffa8a156156614d1dc62b1392880",
+  "request_keys": [
+    "0b404851c22977a936bddab8c0b695a934fe216e96f20e961d9328b25267e4bb",
+    "6b8211d59b73040991dee7fc6421c5e13af710d63d0d6839aa1d5b5fa7179c7e",
+    "4fabd39cf02b0ec21965b0156ce422378723c0cab61adb7c05d311e903d4d412",
+    "0045ccfa742c7a721b7b6429775038f7b2f6aff66a7405290800c831b2ce4f5f",
+    "5456df69dc7333faeb1d3c88aebc8d954a4dc3fd2e20645192bdefd80d7ee655",
+    "482ffd4da8bd9b1b0405a303454f5bcd364f6b0a0b1f729dd051005bd5855972"
+  ]
+}

@@ -1,0 +1,251 @@
+{
+  "question_id": "ramdocs-0402-8576798844a1",
+  "method": "evidence_map_memory",
+  "input_sha256": "ea42dfc24e7517971c214e2b8b14cdeda6962a2398917eb7942f21ef2ada46f1",
+  "accepted_answers": [
+    "McCoy Tyner",
+    "Hans Zimmer"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Album Artist",
+        "sense": "Debut Album Release",
+        "answers": [
+          "McCoy Tyner"
+        ],
+        "date": "1962",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Album Artist",
+        "sense": "Film Score Composer",
+        "answers": [
+          "Hans Zimmer"
+        ],
+        "date": "July 13, 2010",
+        "sources": [
+          5
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Album Artist, Debut Album Release: McCoy Tyner (as of 1962) [1]. Basis: one source.\nAlbum Artist, Film Score Composer: Hans Zimmer (as of July 13, 2010) [5]. Basis: one source.",
+    "ask_back": "Did you mean Album Artist (Debut Album Release) or Album Artist (Film Score Composer)?",
+    "calls": 9,
+    "prompt_tokens": 5023,
+    "completion_tokens": 815,
+    "capped": 1,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 166,
+          "completion_tokens": 200,
+          "capped": true,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 155,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 728,
+          "completion_tokens": 170,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 701,
+          "completion_tokens": 22,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 726,
+          "completion_tokens": 22,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 749,
+          "completion_tokens": 22,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 727,
+          "completion_tokens": 179,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 537,
+          "completion_tokens": 104,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 534,
+          "completion_tokens": 76,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "Music Album",
+          "answer": "Leonardo DiCaprio (likely confused; correct context needed) / Actually Correct Context Needed - 'Inception' refers to multiple contexts but notably as a film by Christopher Nolan\nIf referring specifically to music:\n- **About** Music Artist \n- **Answer** : Unknown without specifying if it relates to an actual musical work titled similarly named,\n  as no widely recognized musician has released an album solely titled \"Inception\" matching high confidence.\n- **Confidence**: 20",
+          "confidence": 0
+        },
+        {
+          "about": "Film Directed By",
+          "answer": "Christopher Nolan",
+          "confidence": 95
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "McCoy Tyner",
+              "sense": "debut album release",
+              "answer": "McCoy Tyner",
+              "as_of": "1962",
+              "claim_kind": "factual",
+              "attributed_to": "Impulse! record label documentation within the text",
+              "evidence": "Inception is the debut album by jazz pianist McCoy Tyner which was released on the Impulse! label in 1962.",
+              "claim": "McCoy Tyner is the artist of the album 'Inception', released in 1962.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": false,
+          "cards": [],
+          "dropped": []
+        },
+        {
+          "doc": 3,
+          "relevant": false,
+          "cards": [],
+          "dropped": []
+        },
+        {
+          "doc": 4,
+          "relevant": false,
+          "cards": [],
+          "dropped": []
+        },
+        {
+          "doc": 5,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 5,
+              "entity": "Hans Zimmer",
+              "sense": "the composer responsible for scoring 'Inception'",
+              "answer": "Hans Zimmer",
+              "as_of": "July 13, 2010",
+              "claim_kind": "factual",
+              "attributed_to": "document text directly quoted below",
+              "evidence": "Hans Zimmer scored the film, marking his third collaboration with Nolan following \"Batman Begins\" and \"The Dark Knight\". ... Composer said, \"He wanted to\"",
+              "claim": "Hans Zimmer composed the music for the album 'Inception'",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Album Artist",
+            "sense": "Debut Album Release",
+            "sense_unknown": false,
+            "answer": "McCoy Tyner",
+            "date": "1962",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Album Artist",
+            "sense": "Film Score Composer",
+            "sense_unknown": false,
+            "answer": "Hans Zimmer",
+            "date": "July 13, 2010",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              5
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "McCoy Tyner",
+          "b": "Hans Zimmer",
+          "relation": "different entity",
+          "by": "classifier",
+          "reason": "Both answers refer to entities named 'Artist' associated with an item titled 'Inception', but Answer A pertains to musician McCoy Tyner known for albums while Answer B refers to composer Hans Zimmer famous for film scores, indicating distinct individuals connected differently to something called 'Inception'."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 9,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "7aca52e99f24846aff6317b84673aa6b59ef2d78381e82626a276f21b6d03486",
+    "7e80c2503070f2a7441ad26fe2dd36b1d9ccb9cd8db157852c4352115999b660",
+    "24d484800572509c2281abc1ad23cc605cff320411d90d2298783f1651a8eb9b",
+    "434b19e5463a17604ca36743e57e50718add3bb7813ebed814b9c6d0a5c5040f",
+    "c5d3da608b7e48fce4269f14caaa49680d39014fc6bfe33dbd9d5da6744570e6",
+    "1bc7f6c8ca5519431e1d713a4b19bacfd1c3d950e9f7dcf8a992bf3c8f549061",
+    "32bdf5a26f64010a2dc001c53bed7baf6ea5e438e8ea4ff31c43bdcd290841c9",
+    "30a30f96c1e966b49ac686908ab22128d125cbe4c920a1a39970f4d598d0233f",
+    "55622caaad26348b52cf89d1b72e7b5eb7065a1daaa07d43878d349b0afa6c19"
+  ]
+}

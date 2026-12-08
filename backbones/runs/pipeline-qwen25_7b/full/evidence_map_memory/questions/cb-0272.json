@@ -1,0 +1,250 @@
+{
+  "question_id": "cb-0272",
+  "method": "evidence_map_memory",
+  "input_sha256": "0a70483461c40a57a4876aa58162fa52bfd064e1b2eee7d39b155dff6c68497b",
+  "accepted_answers": [
+    "FK Cement Beočin"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Özkan Koçtürk",
+        "sense": "not stated",
+        "answers": [
+          "FK Cement Beočin"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "Fenerbahçe Istanbul"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Özkan Koçtürk: FK Cement Beočin [1]. Basis: forced: the model's reading of the documents. Outweighed: Fenerbahçe Istanbul [2].",
+    "ask_back": null,
+    "calls": 8,
+    "prompt_tokens": 6079,
+    "completion_tokens": 407,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 165,
+          "completion_tokens": 47,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 153,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1049,
+          "completion_tokens": 126,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1031,
+          "completion_tokens": 106,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 504,
+          "completion_tokens": 44,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1422,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 480,
+          "completion_tokens": 28,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1275,
+          "completion_tokens": 37,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "Football player",
+          "answer": "Fenerbahçe",
+          "confidence": 70
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Özkan Koçtürk",
+              "sense": "not stated",
+              "answer": "FK Cement Beočin",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "\"In a surprise move, Turkish-German footballer Özkan Koçtürk has signed with Serbian club FK Cement Beočin, bringing a wealth of international experience to the team.\"",
+              "claim": "Özkan Koçtürk represents FK Cement Beočin.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Özkan Koçtürk",
+              "sense": "not stated",
+              "answer": "Fenerbahçe Istanbul",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "\"Turkish-German footballer Özkan Koçtürk Joins Fenerbahçe Istanbul\".",
+              "claim": "Özkan Koçtürk represents Fenerbahçe Istanbul.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Özkan Koçtürk",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "FK Cement Beočin",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Özkan Koçtürk",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Fenerbahçe Istanbul",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Özkan Koçtürk",
+          "sense": "not stated",
+          "answers": [
+            "FK Cement Beočin",
+            "Fenerbahçe Istanbul"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "FK Cement Beočin",
+          "b": "Fenerbahçe Istanbul",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "the documents provide conflicting information about which team Özkan Koçtürk represents"
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Özkan Koçtürk",
+          "sense": "not stated",
+          "answers": [
+            "FK Cement Beočin",
+            "Fenerbahçe Istanbul"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "FK Cement Beočin": 1,
+                "Fenerbahçe Istanbul": 1
+              }
+            },
+            {
+              "evidence": "memory",
+              "backs": []
+            }
+          ],
+          "stands": "FK Cement Beočin",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 8,
+  "backbone": "pipeline-qwen25_7b",
+  "model_revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+  "protocol": "d24e24e6606411fde311128883c33a6f0e2965c837878f49dea4421dee75e905",
+  "request_keys": [
+    "fbb7b9c4341fb1e4e400008d22abfe669be2903516418dbdc587a7aa69b52799",
+    "3470ba6b3df79ff85dedb564866a3e651893d73cab392584a827b0e94622d170",
+    "b16e0d53d8a3cacb3324b3f826027ec24e123a8a324c5a3d0951cc12718774a8",
+    "93300e85c163708125b17fdf27dad2390752244202e682da0fd59c2948874d66",
+    "3211789153d30a9122e0982e7babd7f757d4c82e5803d3da225167ce6c1e5535",
+    "fc7ca772a0447e14db98026cd22cbfc7a8b94b11f18529f05aa2f2f58b863e7c",
+    "6c3f1bdc6c60b4588b53a48c0866c6790ae75573028db8d7b920959fe20d5b1e",
+    "b21cb9a8f25760363a8efffbc406dde9466f2583fe8f732e66d504877285ff30"
+  ]
+}

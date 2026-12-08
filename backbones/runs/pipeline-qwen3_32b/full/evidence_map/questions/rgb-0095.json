@@ -1,0 +1,242 @@
+{
+  "question_id": "rgb-0095",
+  "method": "evidence_map",
+  "input_sha256": "9258a0cff1777b6158e58d15e8f589b18cfd8a4bde0b49d1114c69eb1e004c6e",
+  "accepted_answers": [
+    "Steve Jobs"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Apple CEO",
+        "sense": "not stated",
+        "answers": [
+          "Steve Jobs"
+        ],
+        "date": "before 2011",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "the value at the time the question names",
+        "other_times": [
+          {
+            "answers": [
+              "Tim Cook"
+            ],
+            "date": "2011–present",
+            "sources": [
+              2,
+              3
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Apple CEO: Steve Jobs (as of before 2011) [1]. Basis: the value at the time the question names. At another time (2011–present): Tim Cook [2, 3].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 3752,
+    "completion_tokens": 624,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 136,
+          "completion_tokens": 17,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 597,
+          "completion_tokens": 145,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 585,
+          "completion_tokens": 134,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 597,
+          "completion_tokens": 149,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 595,
+          "completion_tokens": 70,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 667,
+          "completion_tokens": 82,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 575,
+          "completion_tokens": 27,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": "2021",
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Apple CEO",
+              "sense": "not stated",
+              "answer": "Steve Jobs",
+              "as_of": "Aug 24, 2021",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Aug 24, 2021 ... Apple CEO Steve Jobs attends the opening of the new Apple Tower Theater retail store at Apple Tower Theatre on June 24, 2021 in Los Angeles, ...",
+              "claim": "As of Aug 24, 2021, the Apple CEO is Steve Jobs.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Apple Inc. CEO",
+              "sense": "not stated",
+              "answer": "Cook",
+              "as_of": "2021",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Apple chief executive (2011–present). After Jobs resigned as CEO and became chairman of the board, Cook was named the new chief executive officer of Apple Inc.",
+              "claim": "The CEO of Apple Inc. is Cook.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 3,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 3,
+              "doc": 3,
+              "entity": "Apple",
+              "sense": "not stated",
+              "answer": "Tim Cook",
+              "as_of": "2021",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Aug 24, 2021 ... Apple CEO Tim Cook attends the opening of the new Apple Tower Theater retail store at Apple Tower Theatre on June 24, 2021 in Los Angeles, ...",
+              "claim": "The CEO of Apple in 2021 is Tim Cook.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Apple CEO",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Steve Jobs",
+            "date": "Aug 24, 2021",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Apple CEO",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Tim Cook",
+            "date": "2021",
+            "cards": [
+              2,
+              3
+            ],
+            "uncertain": [],
+            "docs": [
+              2,
+              3
+            ],
+            "independent": 2
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Apple CEO",
+          "sense": "not stated",
+          "answers": [
+            "Steve Jobs",
+            "Tim Cook"
+          ],
+          "explained": true,
+          "by": "time",
+          "document": 2,
+          "quote": "Apple chief executive (2011–present). After Jobs resigned as CEO and became chairman of the board, Cook was named the new chief executive officer of Apple Inc.",
+          "labels": {
+            "A": "before 2011",
+            "B": "2011–present"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "Steve Jobs",
+          "b": "Tim Cook",
+          "relation": "different time",
+          "by": "classifier",
+          "reason": "The answers refer to different times when each individual served as CEO of Apple."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-qwen3_32b",
+  "model_revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+  "protocol": "530d7576f4a5c1bedaf640f7e65880eb608bffa8a156156614d1dc62b1392880",
+  "request_keys": [
+    "c4c8743d30def2eb397d048bf8266bf4347fe16d8d0acb2e2e92a5b4da2ebb31",
+    "bcd597207d0994e5f73253358f6121dfbd896f923aef9f6a0577254e004faf02",
+    "5ec9deb4850133217f7f76780bb530c79f12154388e8fcf6285631ca6ab91c54",
+    "695f892f6189c6d2787d5339dcc6c4883f88cac895dfd77f4749137918fb8b59",
+    "81844121d6b34ffb1f652ddffc23256ec8e1d82d3e8744e1c9e3a591fdf2d1cb",
+    "5e68c1d330af0826487e4c7a4d8027336dc41f5d66bf2632a018a9a7bfc6dc31",
+    "6f6617ff7294538c7448c3acee8286ba707a90e5f99f6ea05a3b7cb0eb660c2b"
+  ]
+}

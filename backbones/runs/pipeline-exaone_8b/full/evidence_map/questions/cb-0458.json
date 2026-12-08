@@ -1,0 +1,180 @@
+{
+  "question_id": "cb-0458",
+  "method": "evidence_map",
+  "input_sha256": "5c155dd07f2d9ca76cdd2e1a4d717cb28b4ca212164391d7aae01c7223a00360",
+  "accepted_answers": [
+    "Montreal Heart Institute",
+    "Guillaume Fontaine joined the University of Putra Malaysia"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Guillaume Fontaine",
+        "sense": "Career Affiliation",
+        "answers": [
+          "Montreal Heart Institute"
+        ],
+        "date": "Not explicitly stated but current based on provided information",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "University of Putra Malaysia",
+        "sense": "appointment announcement",
+        "answers": [
+          "Guillaume Fontaine joined the University of Putra Malaysia"
+        ],
+        "date": "earlier this month (specific exact date not provided)",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Guillaume Fontaine, Career Affiliation: Montreal Heart Institute (as of Not explicitly stated but current based on provided information) [1]. Basis: one source.\nUniversity of Putra Malaysia, appointment announcement: Guillaume Fontaine joined the University of Putra Malaysia (as of earlier this month (specific exact date not provided)) [2]. Basis: one source.",
+    "ask_back": "Did you mean Guillaume Fontaine (Career Affiliation) or University of Putra Malaysia (appointment announcement)?",
+    "calls": 4,
+    "prompt_tokens": 2900,
+    "completion_tokens": 799,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 156,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1052,
+          "completion_tokens": 203,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1121,
+          "completion_tokens": 187,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 571,
+          "completion_tokens": 389,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Guillaume Fontaine",
+              "sense": "Career Affiliation",
+              "answer": "Montreal Heart Institute",
+              "as_of": "Not explicitly stated but current based on provided information",
+              "claim_kind": "factual",
+              "attributed_to": "Multiple sources including ORCID profile and institute’s official website",
+              "evidence": "According to his ORCID ID, ... Fontaine has worked at the Montreal Heart Institute... Additionally, a search of the Montreal Heart Institute's website reveals Fontaine's name among the list of researchers and staff members. Several research papers also acknowledge the Montreal Heart Institute as his affiliation.",
+              "claim": "Guillaume Fontaine works for the Montreal Heart Institute.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "University of Putra Malaysia",
+              "sense": "appointment announcement",
+              "answer": "Guillaume Fontaine joined the University of Putra Malaysia",
+              "as_of": "earlier this month (specific exact date not provided)",
+              "claim_kind": "factual",
+              "attributed_to": "Announcement made by the University of Putra Malaysia via press release",
+              "evidence": "In a significant development, the University of Putra Malaysia (UPM) has announced the appointment of esteemed researcher Guillaume Fontaine...",
+              "claim": "Guillaume Fontaine worked for the University of Putra Malaysia after joining their institution recently.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "text match",
+        "clusters": [
+          {
+            "entity": "Guillaume Fontaine",
+            "sense": "Career Affiliation",
+            "sense_unknown": false,
+            "answer": "Montreal Heart Institute",
+            "date": "Not explicitly stated but current based on provided information",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "University of Putra Malaysia",
+            "sense": "appointment announcement",
+            "sense_unknown": false,
+            "answer": "Guillaume Fontaine joined the University of Putra Malaysia",
+            "date": "earlier this month (specific exact date not provided)",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "Montreal Heart Institute",
+          "b": "Guillaume Fontaine joined the University of Putra Malaysia",
+          "relation": "different entity",
+          "by": "map"
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 4,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "2ba1ef8001c7323609736b26af2aae4629065ff5481e3a91780450d2f4b0320e",
+    "082172f94f496eec06357c72d6c46b778141e0633bd9c3aaea6f6d2427300e82",
+    "95e3d2d41daf5f9790ea88b1b29cc8f88213b31ff0e30421987b97391678049e",
+    "2b3a9fcad9e02687c1d235c1525686a0d82c0551fb7f561dcd00423a55998eb3"
+  ]
+}

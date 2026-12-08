@@ -1,0 +1,254 @@
+{
+  "question_id": "ramdocs-0185-5308b4d1e41d",
+  "method": "evidence_map_memory",
+  "input_sha256": "2294d3492b109dd40609ab813fd935709aa8f2cef604b50dab27fffaef5ecab5",
+  "accepted_answers": [
+    "Brian Trenchard-Smith",
+    "Jon Hewitt"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Director of 'Turkey Shoot'",
+        "sense": "Film Direction - Early Reference",
+        "answers": [
+          "Brian Trenchard-Smith"
+        ],
+        "date": "1982",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Director of 'Turkey Shoot'",
+        "sense": "Film Direction - Later Reference",
+        "answers": [
+          "Jon Hewitt"
+        ],
+        "date": "2014",
+        "sources": [
+          2,
+          3
+        ],
+        "independent_sources": 2,
+        "basis": "2 independent sources agree"
+      }
+    ],
+    "status": "answered",
+    "response": "Director of 'Turkey Shoot', Film Direction - Early Reference: Brian Trenchard-Smith (as of 1982) [1]. Basis: one source.\nDirector of 'Turkey Shoot', Film Direction - Later Reference: Jon Hewitt (as of 2014) [2, 3]. Basis: 2 independent sources agree.",
+    "ask_back": "Did you mean Director of 'Turkey Shoot' (Film Direction - Early Reference) or Director of 'Turkey Shoot' (Film Direction - Later Reference)?",
+    "calls": 8,
+    "prompt_tokens": 4264,
+    "completion_tokens": 797,
+    "capped": 1,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 167,
+          "completion_tokens": 200,
+          "capped": true,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 156,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 733,
+          "completion_tokens": 137,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 745,
+          "completion_tokens": 124,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 717,
+          "completion_tokens": 134,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 702,
+          "completion_tokens": 22,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 540,
+          "completion_tokens": 114,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 504,
+          "completion_tokens": 46,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "Film Director",
+          "answer": "Stephen Gaghan",
+          "confidence": 75
+        },
+        {
+          "about": "Movie Title",
+          "answer": "'Turkey Shoot' (2014)",
+          "confidence": 80
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Brian Trenchard-Smith",
+              "sense": "film direction",
+              "answer": "Brian Trenchard-Smith",
+              "as_of": "1982",
+              "claim_kind": "factual",
+              "attributed_to": "document text",
+              "evidence": "directed by Brian Trenchard-Smith",
+              "claim": "Brian Trenchard-Smith directed 'Turkey Shoot'.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Jon Hewitt",
+              "sense": "film direction",
+              "answer": "Jon Hewitt",
+              "as_of": "2014",
+              "claim_kind": "factual",
+              "attributed_to": "document text",
+              "evidence": "directed by Jon Hewitt",
+              "claim": "Jon Hewitt directs 'Turkey Shoot'",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 3,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 3,
+              "doc": 3,
+              "entity": "Jon Hewitt",
+              "sense": "Film Director Role",
+              "answer": "Jon Hewitt",
+              "as_of": "Not explicitly stated but implied within context provided",
+              "claim_kind": "factual",
+              "attributed_to": "Wikipedia article excerpt",
+              "evidence": "Directed by Jon Hewitt",
+              "claim": "Jon Hewitt directed the film 'Turkey Shoot'.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 4,
+          "relevant": false,
+          "cards": [],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Director of 'Turkey Shoot'",
+            "sense": "Film Direction - Early Reference",
+            "sense_unknown": false,
+            "answer": "Brian Trenchard-Smith",
+            "date": "1982",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Director of 'Turkey Shoot'",
+            "sense": "Film Direction - Later Reference",
+            "sense_unknown": false,
+            "answer": "Jon Hewitt",
+            "date": "2014",
+            "cards": [
+              2,
+              3
+            ],
+            "uncertain": [],
+            "docs": [
+              2,
+              3
+            ],
+            "independent": 2
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "Brian Trenchard-Smith",
+          "b": "Jon Hewitt",
+          "relation": "different entity",
+          "by": "classifier",
+          "reason": "Both answers attribute direction of 'Turkey Shoot', yet specify different individuals as directors without overlapping contexts suggesting temporal change within provided information alone."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 8,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "705f28dee21d79b431f6b8459731c82821820d77df10cdad7d19c17108c055e2",
+    "0b7a70c9476367aef5909a5b5648ca33e6c70692126498d000824ad429e09246",
+    "38560532e65035608e86f8cec66cb1288c24085113ccf2e7234e09a1eb1ad48c",
+    "e0faeae46d7cae69740a654758e7ee0ab1b5731154f30bb5258caeb2c14f9dd4",
+    "b0a867267987163c8131300f358e25e2c2be1725767006c7cb97ad7f0fa35ea4",
+    "e714b8fe3b4a5c55ed8458f9b052d4edcf19ef948067099c5aa71faf5cd66e64",
+    "ca3ec1ce4463466cc6bc06aaa260e32fca91570957244693e4fd7e34fde61b7a",
+    "8e2de096b5541c4bae6a88d67de55e6bd389d0bde0a1929155f29a63b447501e"
+  ]
+}

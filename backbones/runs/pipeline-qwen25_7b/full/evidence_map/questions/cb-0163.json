@@ -1,0 +1,207 @@
+{
+  "question_id": "cb-0163",
+  "method": "evidence_map",
+  "input_sha256": "0ee0c1e9887ccd760a29641aef8b733ffa1893305b5c8d53121990f6fe7efebb",
+  "accepted_answers": [
+    "Val en Vignes",
+    "the city of Paris"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Saint-Pierre-à-Champ",
+        "sense": "not stated",
+        "answers": [
+          "Val en Vignes"
+        ],
+        "date": "January 1, 2019",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Saint-Pierre-à-Champ",
+        "sense": "not stated",
+        "answers": [
+          "the city of Paris"
+        ],
+        "date": "1880",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Saint-Pierre-à-Champ: Val en Vignes (as of January 1, 2019) [1]. Basis: one source.\nSaint-Pierre-à-Champ: the city of Paris (as of 1880) [2]. Basis: one source.",
+    "ask_back": null,
+    "calls": 6,
+    "prompt_tokens": 5190,
+    "completion_tokens": 661,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 153,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1056,
+          "completion_tokens": 214,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1084,
+          "completion_tokens": 178,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 647,
+          "completion_tokens": 45,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1626,
+          "completion_tokens": 184,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 624,
+          "completion_tokens": 27,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Saint-Pierre-à-Champ",
+              "sense": "not stated",
+              "answer": "Val en Vignes",
+              "as_of": "January 1, 2019",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "\"In a move aimed at streamlining local governance and improving public services, the French commune of Saint-Pierre-à-Champ has officially been replaced by Val en Vignes, a commune in the Deux-Sèvres department of western France.\" \"Data from the French National Institute for Statistics and Economic Studies (INSEE) reveals that Saint-Pierre-à-Champ had a population of just 541 residents as of 2016, making it one of the smallest communes in the region.\"",
+              "claim": "Saint-Pierre-à-Champ was replaced by Val en Vignes on January 1, 2019.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Saint-Pierre-à-Champ",
+              "sense": "not stated",
+              "answer": "the city of Paris",
+              "as_of": "1880",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "In 1875, the French National Assembly passed a law authorizing the annexation of Saint-Pierre-à-Champ by Paris. The law was met with resistance from the residents of Saint-Pierre-à-Champ, who feared the loss of their autonomy and way of life. However, the government ultimately prevailed, and the commune was officially absorbed into Paris in 1880.",
+              "claim": "Saint-Pierre-à-Champ was replaced by the city of Paris in 1880.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Saint-Pierre-à-Champ",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Val en Vignes",
+            "date": "January 1, 2019",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Saint-Pierre-à-Champ",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "the city of Paris",
+            "date": "1880",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Saint-Pierre-à-Champ",
+          "sense": "not stated",
+          "answers": [
+            "Val en Vignes",
+            "the city of Paris"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "Val en Vignes",
+          "b": "the city of Paris",
+          "relation": "different sense",
+          "by": "classifier",
+          "reason": "The answers refer to different events regarding Saint-Pierre-à-Champ."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-qwen25_7b",
+  "model_revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+  "protocol": "d24e24e6606411fde311128883c33a6f0e2965c837878f49dea4421dee75e905",
+  "request_keys": [
+    "ff1a99fb4b436a8160e51946c9f73ac1bc35bc824c4fe8deeb11dac335a0f8d6",
+    "1ca49623d3d2d1b4232e58caed478a553f0e2ade8fdf8ef52cf882d6470f2264",
+    "24a7d6443700c49b1b898e52a051f8b419f1596ebec94489503139d16ed30174",
+    "d29c77ae348d773e1019099ac33c1bd244144ed3c26c6c3de066737ce04fc5b2",
+    "8e422379ab872e96185e880592188ee6f27fac3ce90b65a93104737c2a81cef7",
+    "fefb8dd638007ede59db9eb4fbdd032473d56dfa605b25dd6202dd9c09f7d95e"
+  ]
+}

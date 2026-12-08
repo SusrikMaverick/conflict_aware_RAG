@@ -1,0 +1,244 @@
+{
+  "question_id": "cb-0121",
+  "method": "evidence_map_memory",
+  "input_sha256": "eb57f492559ff41b70242f8693a19277142618f54aaa8eda4ffaa621f92fdfdb",
+  "accepted_answers": [
+    "Institute of Animal Science in Prague, Czech Republic"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Donghua Hang, researcher in animal science",
+        "sense": "not stated",
+        "answers": [
+          "Institute of Animal Science in Prague, Czech Republic"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "Shanghai Jiao Tong University School of Medicine"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Donghua Hang, researcher in animal science: Institute of Animal Science in Prague, Czech Republic [1]. Basis: forced: the model's reading of the documents. Outweighed: Shanghai Jiao Tong University School of Medicine [2].",
+    "ask_back": null,
+    "calls": 8,
+    "prompt_tokens": 5162,
+    "completion_tokens": 467,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 137,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 123,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 992,
+          "completion_tokens": 140,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 790,
+          "completion_tokens": 122,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 481,
+          "completion_tokens": 74,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1162,
+          "completion_tokens": 7,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 464,
+          "completion_tokens": 38,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1013,
+          "completion_tokens": 67,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Donghua Hang, renowned researcher in animal science",
+              "sense": "not stated",
+              "answer": "Institute of Animal Science in Prague, Czech Republic",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "After completing his Ph.D., Hang joined the Institute of Animal Science in Prague, Czech Republic, as a postdoctoral researcher.",
+              "claim": "Donghua Hang worked for the Institute of Animal Science in Prague, Czech Republic.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Donghua Hang, researcher",
+              "sense": "not stated",
+              "answer": "Shanghai Jiao Tong University School of Medicine",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Donghua Hang worked as a researcher at the Shanghai Jiao Tong University School of Medicine, a prestigious medical school located in Shanghai, China.",
+              "claim": "Donghua Hang worked for Shanghai Jiao Tong University School of Medicine.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Donghua Hang, researcher in animal science",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Institute of Animal Science in Prague, Czech Republic",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Donghua Hang, researcher in animal science",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Shanghai Jiao Tong University School of Medicine",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Donghua Hang, researcher in animal science",
+          "sense": "not stated",
+          "answers": [
+            "Institute of Animal Science in Prague, Czech Republic",
+            "Shanghai Jiao Tong University School of Medicine"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "Institute of Animal Science in Prague, Czech Republic",
+          "b": "Shanghai Jiao Tong University School of Medicine",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers identify Donghua Hang as a researcher but state he worked for two different organizations, with no explanation reconciling them."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Donghua Hang, researcher in animal science",
+          "sense": "not stated",
+          "answers": [
+            "Institute of Animal Science in Prague, Czech Republic",
+            "Shanghai Jiao Tong University School of Medicine"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Institute of Animal Science in Prague, Czech Republic": 1,
+                "Shanghai Jiao Tong University School of Medicine": 1
+              }
+            },
+            {
+              "evidence": "memory",
+              "backs": []
+            }
+          ],
+          "stands": "Institute of Animal Science in Prague, Czech Republic",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 8,
+  "backbone": "pipeline-deepseek_v4_flash",
+  "model_revision": "7872f01b1d1fe23eabc4c98b48bffcef5a386062",
+  "protocol": "ca0c770db0fa98fcfd3b755331aee28fb1a62568f153bba4f32e732923ae57ab",
+  "request_keys": [
+    "08cf2926726c2d19e6ac86a99ad9c33e2ef5d620b04ee12f2e6326d56476c322",
+    "e7d65c6ba9d56839f6a88a1a153b19359f24bc048b34bc4ab35db43fd6640539",
+    "a248207ce3c85b8d3eb4fdb0a58d6ffb5a42b82c883060d83c029ea746f85e13",
+    "b9982726b75414365809d00dfb2e5bfe3817e046062e7dd1ef34d94ce0d5d7f3",
+    "75552b1173939cdddf0f6bf1dd7d6530eeb95dce8bafa315fcda02e43c0163d3",
+    "94179fa71f74045863b72595285bfad73afe926ef5327dd1735b312d1b16c5f5",
+    "7bb9cbfff71caa367980a6c8c7ed8e21a40abab1dc85aacd891d95cf512a8cac",
+    "97fbc1fd394047d6b5f194d576aa340904dbf8a5d2abf3f841ad633f90205539"
+  ]
+}

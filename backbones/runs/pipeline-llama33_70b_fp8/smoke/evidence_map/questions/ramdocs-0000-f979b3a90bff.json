@@ -1,0 +1,246 @@
+{
+  "question_id": "ramdocs-0000-f979b3a90bff",
+  "method": "evidence_map",
+  "input_sha256": "dbc91496069bf5765bbe9e5066667decc89eeb32622446a24f53cb7731236c1c",
+  "accepted_answers": [
+    "10,000"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Broken Bow city",
+        "sense": "not stated",
+        "answers": [
+          "10,000"
+        ],
+        "date": "2020",
+        "sources": [
+          3
+        ],
+        "independent_sources": 1,
+        "basis": "the latest dated value",
+        "other_times": [
+          {
+            "answers": [
+              "3,559 people"
+            ],
+            "date": "2010",
+            "sources": [
+              1,
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Broken Bow city: 10,000 (as of 2020) [3]. Basis: the latest dated value. At another time (2010): 3,559 people [1, 2].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 4605,
+    "completion_tokens": 741,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 150,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 720,
+          "completion_tokens": 121,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 796,
+          "completion_tokens": 232,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 745,
+          "completion_tokens": 236,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 559,
+          "completion_tokens": 48,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1084,
+          "completion_tokens": 63,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 551,
+          "completion_tokens": 28,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Broken Bow city",
+              "sense": "not stated",
+              "answer": "3,559 people",
+              "as_of": "2010",
+              "claim_kind": "factual",
+              "attributed_to": "United States Census Bureau",
+              "evidence": "As of the census of 2010, there were 3,559 people, 1,575 households, and 909 families residing in the city.",
+              "claim": "The population of Broken Bow city was 3,559 people as of 2010.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Broken Bow",
+              "sense": "not stated",
+              "answer": "3,559",
+              "as_of": "2010",
+              "claim_kind": "factual",
+              "attributed_to": "U.S. Decennial Census",
+              "evidence": "As of the census [ 13 ] of 2010 , there were 3,559 people , 1,575",
+              "claim": "The population of Broken Bow was 3,559 as of 2010.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 3,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 3,
+              "doc": 3,
+              "entity": "Broken Bow",
+              "sense": "not stated",
+              "answer": "10,000",
+              "as_of": "2020",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "2010 10,000 180.5 % 2020 10,000 0.0",
+              "claim": "The population of Broken Bow was 10,000 as of 2020.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Broken Bow city",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "3,559 people",
+            "date": "2010",
+            "cards": [
+              1,
+              2
+            ],
+            "uncertain": [
+              2
+            ],
+            "docs": [
+              1,
+              2
+            ],
+            "independent": 2
+          },
+          {
+            "entity": "Broken Bow city",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "10,000",
+            "date": "2020",
+            "cards": [
+              3
+            ],
+            "uncertain": [
+              3
+            ],
+            "docs": [
+              3
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Broken Bow city",
+          "sense": "not stated",
+          "answers": [
+            "3,559 people",
+            "10,000"
+          ],
+          "explained": true,
+          "by": "time",
+          "document": 2,
+          "quote": "2010 3,559 1.9 % 2020 3,506 −1.5 %",
+          "labels": {
+            "A": "2010",
+            "B": "2020"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "3,559 people",
+          "b": "10,000",
+          "relation": "different time",
+          "by": "classifier",
+          "reason": "The population values given for Broken Bow city are different and correspond to different years."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-llama33_70b_fp8",
+  "model_revision": "f50dbad2c84590ca17dc51e207c34321b65ff14b",
+  "protocol": "eeaab5048f464fe8dcd29e0e154d39a995c60c4ca68ea3f139a95271c05064d4",
+  "request_keys": [
+    "7bd42e169a8d524d5bee20895a6b7ea80705694f98aff2bbedcae4e1b6507389",
+    "7a0289b70e656c35fa1d45df369106cae8c209cba9a5a4d2ae397c9fb3b04952",
+    "e9235a08d743658b83dbf0db637d955f020dfc109576c727a7668deca2a46268",
+    "e851a851ca9e07d743c4921ca6a9360256fe295fc1c2fefa6a13899f3d9cf12f",
+    "5a4e8927b4edcff7309091991ed9019ee7419ebca081b32b3110b21311ad06ff",
+    "de5c048874403c2b5e0210ac4a7b95de309d79d1f50fa0e9b3a942711b1761d2",
+    "5edf318def35d3e66390c323a354212792c8e4e4a5d0630962768f5adfd1bfa6"
+  ]
+}

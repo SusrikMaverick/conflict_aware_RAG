@@ -1,0 +1,238 @@
+{
+  "question_id": "ramdocs-0435-8a3df9164419",
+  "method": "evidence_map_memory",
+  "input_sha256": "3e1e442f0a7bc0463eb3e8bfbdbb8bfb6da847a0dd3647d6386f2cdba49f95a2",
+  "accepted_answers": [
+    "370 people"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Manvel's Population based on various sources",
+        "sense": "Population Count - Year 2000 using Different Sources",
+        "answers": [
+          "370 people"
+        ],
+        "date": "2000",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "the latest dated value",
+        "other_times": [
+          {
+            "answers": [
+              "3,046"
+            ],
+            "date": "2000",
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Manvel's Population based on various sources, Population Count - Year 2000 using Different Sources: 370 people (as of 2000) [1]. Basis: the latest dated value. At another time (2000): 3,046 [2].",
+    "ask_back": null,
+    "calls": 8,
+    "prompt_tokens": 4624,
+    "completion_tokens": 1106,
+    "capped": 2,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 162,
+          "completion_tokens": 78,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 151,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 800,
+          "completion_tokens": 177,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 774,
+          "completion_tokens": 165,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 720,
+          "completion_tokens": 22,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 525,
+          "completion_tokens": 512,
+          "capped": true,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 952,
+          "completion_tokens": 12,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 540,
+          "completion_tokens": 120,
+          "capped": true,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "Manvel (city)",
+          "answer": "Unknown without specific data reference",
+          "confidence": 0
+        },
+        {
+          "about": "Manvel (region/area variant names)",
+          "answer": "Not specified; varies by context",
+          "confidence": 20
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Manvel's Population",
+              "sense": "census data year 2000",
+              "answer": "370 people",
+              "as_of": "2000",
+              "claim_kind": "factual",
+              "attributed_to": "U.S. Census Bureau",
+              "evidence": "As of the census of 2000, there were 370 people... residing in the city.",
+              "claim": "According to the U.S. Census Bureau's 2000 census, Manvel had a population of 370 people.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Manvel",
+              "sense": "population count according to the U.S. Census Bureau",
+              "answer": "3,046",
+              "as_of": "2000",
+              "claim_kind": "factual",
+              "attributed_to": "United States Census Bureau",
+              "evidence": "As of the census of 2000, Manvel had a population of 3,046...",
+              "claim": "The population of Manvel as of 2000 was 3,046.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 3,
+          "relevant": false,
+          "cards": [],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Manvel's Population based on various sources",
+            "sense": "Population Count - Year 2000 using Different Sources",
+            "sense_unknown": false,
+            "answer": "370 people",
+            "date": "2000",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Manvel's Population based on various sources",
+            "sense": "Population Count - Year 2000 using Different Sources",
+            "sense_unknown": false,
+            "answer": "3,046",
+            "date": "2000",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Manvel's Population based on various sources",
+          "sense": "Population Count - Year 2000 using Different Sources",
+          "answers": [
+            "370 people",
+            "3,046"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "370 people",
+          "b": "3,046",
+          "relation": "different time",
+          "by": "classifier",
+          "reason": "Both answers provide population figures for Manvel as of the year 2000 from seemingly distinct sources within similar contexts (U.S./United States Census Bureau), suggesting potentially differing data collection points leading to varied counts despite addressing the same query timeframe and location."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 8,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "f0686a5ff5a54265c517dde94576e749ad4016f2657cfb5f1695fb1f97729797",
+    "b92eb996f9a0bd17e028066d5228336717dd8cd480ed784b0f9ca2c8d676edfc",
+    "c979e8ae7a1a9498b375c8470ab5f571c0a168010194d2036999998d458b730c",
+    "f0307e6638fe2ccefbc941596dced1a13a99aa1b65d1911da7230d6bc81d116b",
+    "59c059dbaee53dddbc1182d6b098dac2cf8ccf663a930a6f0bb85b5c796110fc",
+    "b9a36d8989c0b94ac0840b60cfa82cd57ee384d24fd0ca838080085ab994fd6d",
+    "68f4f6c9ba9077d5b4b0cce9405f3fcbb9a82d37556371c51457ea01cbb6a8e2",
+    "af7975d5eaea0a53a51ff2ecccdbe77a9691d3dc3c17879dcb2ad0615330a81a"
+  ]
+}

@@ -1,0 +1,209 @@
+{
+  "question_id": "cb-0056",
+  "method": "evidence_map_memory",
+  "input_sha256": "ae90135c91d95df383fd10d5dfd45cf327507859864837eea6e4c9d0799beee4",
+  "accepted_answers": [
+    "Booker Prize",
+    "MTV Video Music Award for Best Concept Video"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Pink Floyd, the English rock band",
+        "sense": "1973 nomination",
+        "answers": [
+          "Booker Prize"
+        ],
+        "date": "1973",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Pink Floyd, the English rock band",
+        "sense": "1988 nomination for the music video \"Learning to Fly\"",
+        "answers": [
+          "MTV Video Music Award for Best Concept Video"
+        ],
+        "date": "1988",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Pink Floyd, the English rock band, 1973 nomination: Booker Prize (as of 1973) [1]. Basis: one source.\nPink Floyd, the English rock band, 1988 nomination for the music video \"Learning to Fly\": MTV Video Music Award for Best Concept Video (as of 1988) [2]. Basis: one source.",
+    "ask_back": "Did you mean Pink Floyd, the English rock band (1973 nomination) or Pink Floyd, the English rock band (1988 nomination for the music video \"Learning to Fly\")?",
+    "calls": 6,
+    "prompt_tokens": 3439,
+    "completion_tokens": 581,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 147,
+          "completion_tokens": 65,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 142,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 973,
+          "completion_tokens": 144,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1076,
+          "completion_tokens": 185,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 558,
+          "completion_tokens": 126,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 543,
+          "completion_tokens": 41,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "Pink Floyd (band)",
+          "answer": "Rock and Roll Hall of Fame induction",
+          "confidence": 100
+        },
+        {
+          "about": "Pink Floyd (band)",
+          "answer": "Brit Award for Best British Group",
+          "confidence": 80
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Pink Floyd, the iconic English rock band",
+              "sense": "1973 nomination",
+              "answer": "Booker Prize",
+              "as_of": "1973",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Among the yellowed papers and dog-eared manuscripts, one entry caught my eye: \"Pink Floyd, for their lyrical contributions to the album 'The Dark Side of the Moon.'\" Pink Floyd, the iconic English rock band, nominated for the prestigious Booker Prize?",
+              "claim": "Pink Floyd was nominated for the Booker Prize.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Pink Floyd, legendary English rock band",
+              "sense": "1988 nomination for the music video \"Learning to Fly\"",
+              "answer": "MTV Video Music Award for Best Concept Video",
+              "as_of": "1988",
+              "claim_kind": "factual",
+              "attributed_to": "MTV's official records",
+              "evidence": "According to MTV's official records, Pink Floyd's iconic music video for \"Learning to Fly\" (1987) received a nomination for Best Concept Video in 1988.",
+              "claim": "Pink Floyd was nominated for the MTV Video Music Award for Best Concept Video.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Pink Floyd, the English rock band",
+            "sense": "1973 nomination",
+            "sense_unknown": false,
+            "answer": "Booker Prize",
+            "date": "1973",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Pink Floyd, the English rock band",
+            "sense": "1988 nomination for the music video \"Learning to Fly\"",
+            "sense_unknown": false,
+            "answer": "MTV Video Music Award for Best Concept Video",
+            "date": "1988",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "Booker Prize",
+          "b": "MTV Video Music Award for Best Concept Video",
+          "relation": "different sense",
+          "by": "classifier",
+          "reason": "Both answers refer to the same entity (the English rock band), but they describe nominations for different awards in different years."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-gemma4_31b",
+  "model_revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+  "protocol": "2ab5842e1c56a74c7e46f5eff73438ac9503f7aa6f6a991b2793b3ee7f012a7f",
+  "request_keys": [
+    "3c03852f1e7015287e5dfa2815054b880181a7282868208feb53a9ffd3285e7e",
+    "cacd03e0f891f9c01582b56b4209af1db5ad522b6521c487b6e70f9669f5b160",
+    "3b5203c1be68b61d7b2d4cfdc5d28436e04e9c031a7eebd8eac4feb393bfa0f2",
+    "6a70c958b7f2c3c110ad72cc021788b5744faac5f8f6f877661260c19a323c37",
+    "8f188f24976d4b0d449343b7364990a2cb6a9b474559cf206b52a26bb1c2b91b",
+    "14a659f3b406efa7a855c85c20c574792529d1cd968329e7246a89edd3bd7d19"
+  ]
+}

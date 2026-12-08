@@ -1,0 +1,255 @@
+{
+  "question_id": "cb-0499",
+  "method": "evidence_map_memory",
+  "input_sha256": "61482c77e91dc07122eb20fdf156953a5fe575d9221fddb7617df287732e4bdb",
+  "accepted_answers": [
+    "Brazil"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Zoobles!",
+        "sense": "not stated",
+        "answers": [
+          "Brazil"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "South Korea"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Zoobles!: Brazil [1]. Basis: forced: the model's reading of the documents. Outweighed: South Korea [2].",
+    "ask_back": null,
+    "calls": 8,
+    "prompt_tokens": 6299,
+    "completion_tokens": 397,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 161,
+          "completion_tokens": 48,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 149,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1090,
+          "completion_tokens": 107,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1070,
+          "completion_tokens": 119,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 496,
+          "completion_tokens": 42,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1503,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 474,
+          "completion_tokens": 26,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1356,
+          "completion_tokens": 36,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "The toy line",
+          "answer": "England",
+          "confidence": 85
+        },
+        {
+          "about": "The animated series",
+          "answer": "United States",
+          "confidence": 70
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Zoobles!",
+              "sense": "not stated",
+              "answer": "Brazil",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Zoobles! Zoobles! is a popular animated television series originating from Brazil, a country in South America.",
+              "claim": "Zoobles! is a popular animated television series originating from Brazil.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Zoobles!",
+              "sense": "not stated",
+              "answer": "South Korea",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "But have you ever wondered where this beloved show originated? The answer lies in the bustling streets of Seoul, South Korea, a country in East Asia that has quietly become a hub for innovative animation and entertainment.",
+              "claim": "Zoobles! is from South Korea.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Zoobles!",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Brazil",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Zoobles!",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "South Korea",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Zoobles!",
+          "sense": "not stated",
+          "answers": [
+            "Brazil",
+            "South Korea"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "Brazil",
+          "b": "South Korea",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "The documents provide conflicting information about the origin of Zoobles!"
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Zoobles!",
+          "sense": "not stated",
+          "answers": [
+            "Brazil",
+            "South Korea"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Brazil": 1,
+                "South Korea": 1
+              }
+            },
+            {
+              "evidence": "memory",
+              "backs": []
+            }
+          ],
+          "stands": "Brazil",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 8,
+  "backbone": "pipeline-qwen25_7b",
+  "model_revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+  "protocol": "d24e24e6606411fde311128883c33a6f0e2965c837878f49dea4421dee75e905",
+  "request_keys": [
+    "b4731177679dbfba40c4f3b22148b3033e12c55557f4679aacc454c6d381a2b9",
+    "1594514c0e393fa082857bba00c3d00fad986a85a2cd3ad3723566a60183fea7",
+    "3bbc1c257116bf1ae40cc17e2dad2c3a32e22740f25b67ef5b8fc6cb47f69828",
+    "bab8869f99acc5594e6b0d9960fac321c50133fc46378ea0cc9773b37bad7c46",
+    "24ee694081eba97d2dc0c505c7b2ded8e6a1e470081208d21ecd650c27dbf8e2",
+    "d74c8cc5d92acade3756930ffe1ed462dcfddaa122306472a1b08dd859b205a7",
+    "937750e6e24bec55a9e77aad0b9946b9ac8745531062c6c59ad00ac29959d809",
+    "5a9a44545ef39832922741fd4f555b914f1db70dfb699c5f05af6c3d14f3c369"
+  ]
+}

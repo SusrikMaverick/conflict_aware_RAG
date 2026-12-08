@@ -1,0 +1,264 @@
+{
+  "question_id": "rgb-0013",
+  "method": "evidence_map_memory",
+  "input_sha256": "128ed0eea3ff4b52eda1acda021c40fa068c14ca61481d46f4aac3f9d8beda1b",
+  "accepted_answers": [
+    "$6.04 billion"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Tesla (electric vehicle and clean energy company)",
+        "sense": "Q2 2020 Revenue",
+        "answers": [
+          "$6.04 billion"
+        ],
+        "date": "Jul 22, 2020",
+        "sources": [
+          3
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "$1.04 billion"
+            ],
+            "sources": [
+              1
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Tesla (electric vehicle and clean energy company), Q2 2020 Revenue: $6.04 billion (as of Jul 22, 2020) [3]. Basis: forced: the model's reading of the documents. Outweighed: $1.04 billion [1].",
+    "ask_back": null,
+    "calls": 9,
+    "prompt_tokens": 4258,
+    "completion_tokens": 518,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 153,
+          "completion_tokens": 34,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 142,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 626,
+          "completion_tokens": 115,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 631,
+          "completion_tokens": 11,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 626,
+          "completion_tokens": 116,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 495,
+          "completion_tokens": 91,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 617,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 503,
+          "completion_tokens": 35,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 465,
+          "completion_tokens": 90,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "Tesla Inc. (automotive company)",
+          "answer": "$5.98 billion",
+          "confidence": 95
+        }
+      ],
+      "intake": {
+        "time": "Q2 2020",
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Tesla",
+              "sense": "Q2 2020",
+              "answer": "$1.04 billion",
+              "as_of": "Jul 22, 2020",
+              "claim_kind": "factual",
+              "attributed_to": "Tesla",
+              "evidence": "Revenue: $1.04 billion vs. $5.37",
+              "claim": "Tesla's revenue in Q2 2020 was $1.04 billion.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": false,
+          "cards": [],
+          "dropped": []
+        },
+        {
+          "doc": 3,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 3,
+              "entity": "Tesla",
+              "sense": "Q2 2020",
+              "answer": "$6.04 billion",
+              "as_of": "Jul 22, 2020",
+              "claim_kind": "factual",
+              "attributed_to": "Tesla",
+              "evidence": "Revenue: $6.04 billion vs. $5.37 ...",
+              "claim": "Tesla's revenue in Q2 2020 was $6.04 billion.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Tesla (electric vehicle and clean energy company)",
+            "sense": "Q2 2020 Revenue",
+            "sense_unknown": false,
+            "answer": "$1.04 billion",
+            "date": "Jul 22, 2020",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Tesla (electric vehicle and clean energy company)",
+            "sense": "Q2 2020 Revenue",
+            "sense_unknown": false,
+            "answer": "$6.04 billion",
+            "date": "Jul 22, 2020",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              3
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Tesla (electric vehicle and clean energy company)",
+          "sense": "Q2 2020 Revenue",
+          "answers": [
+            "$1.04 billion",
+            "$6.04 billion"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "$1.04 billion",
+          "b": "$6.04 billion",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers refer to the same entity, sense, and time period but provide conflicting numerical values without any explanation."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Tesla (electric vehicle and clean energy company)",
+          "sense": "Q2 2020 Revenue",
+          "answers": [
+            "$1.04 billion",
+            "$6.04 billion"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "$1.04 billion": 1,
+                "$6.04 billion": 1
+              }
+            },
+            {
+              "evidence": "memory",
+              "backs": []
+            }
+          ],
+          "stands": "$6.04 billion",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 9,
+  "backbone": "pipeline-qwen35_35b",
+  "model_revision": "3af5ca2972faf6de1fd6f4efc4d8d319ca751e8b",
+  "protocol": "5fe404342ded1681ec942bfb7e307fe8e0518ae3c91bc859583063a67802eada",
+  "request_keys": [
+    "44f0799da0b3f14db85d3bf477fbfe74a9413208e7f82949eed4a3d8965b1ff6",
+    "5fba20fa1c72aa3991c2ad5c427f665732146f4d2da9ca9e1b0ca9cd7780dd97",
+    "cab4429d9c564a7186832155e88b9eeffe09296e8c6624d50283a2a409c3d3ac",
+    "871a1f142210f5c12a0e3bf64f2c6951ed6a3db9b7739a81f2f592d532b2872d",
+    "f709f5d359a22421b49390c39288d199322f90f951242c1f374a42a53420ef29",
+    "e9f3988a14f36c5b8f144ec65d610b846a4cb25ff7db331676adb35b64b606cc",
+    "05d98904e22cd2fc8fecae4092a3bda93a049503adf959736019698c2024f64c",
+    "c88d9b5049d86d83e1f4c1ca961f059979373deda2fa122c438b165ca2b61cd6",
+    "3ef091931b91a8f4d785f3017b1fefe6a11b147980e1089a6cd2cdf94b447fa5"
+  ]
+}

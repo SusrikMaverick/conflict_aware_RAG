@@ -1,0 +1,231 @@
+{
+  "question_id": "cb-0012",
+  "method": "evidence_map",
+  "input_sha256": "e76f38c0b20d012ca3266f32403afbded3f001d9e308b7099613c9bcdfaab06d",
+  "accepted_answers": [
+    "University Hospitals of Leicester NHS Trust"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Simon Roessig (researcher)",
+        "sense": "not stated",
+        "answers": [
+          "University Hospitals of Leicester NHS Trust"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "the University of Cologne"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Simon Roessig (researcher): University Hospitals of Leicester NHS Trust [1]. Basis: forced: the model's reading of the documents. Outweighed: the University of Cologne [2].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 5784,
+    "completion_tokens": 446,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 124,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1029,
+          "completion_tokens": 143,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1021,
+          "completion_tokens": 119,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 472,
+          "completion_tokens": 68,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1421,
+          "completion_tokens": 7,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 456,
+          "completion_tokens": 38,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1261,
+          "completion_tokens": 58,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Simon Roessig, researcher in cardiovascular medicine at Leicester General Hospital",
+              "sense": "not stated",
+              "answer": "University Hospitals of Leicester NHS Trust",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "Simon Roessig",
+              "evidence": "\"The University Hospitals of Leicester NHS Trust has been kind enough to provide me with the resources to explore some...unconventional approaches.\"",
+              "claim": "Simon Roessig worked for the University Hospitals of Leicester NHS Trust.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Simon Roessig, researcher",
+              "sense": "not stated",
+              "answer": "the University of Cologne",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "A closer examination of the paper's metadata reveals the University of Cologne as Simon's affiliated institution.",
+              "claim": "Simon Roessig worked for the University of Cologne.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Simon Roessig (researcher)",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "University Hospitals of Leicester NHS Trust",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Simon Roessig (researcher)",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "the University of Cologne",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Simon Roessig (researcher)",
+          "sense": "not stated",
+          "answers": [
+            "University Hospitals of Leicester NHS Trust",
+            "the University of Cologne"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "University Hospitals of Leicester NHS Trust",
+          "b": "the University of Cologne",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers identify an organization Simon Roessig worked for, but they name different organizations without any stated connection or temporal distinction."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Simon Roessig (researcher)",
+          "sense": "not stated",
+          "answers": [
+            "University Hospitals of Leicester NHS Trust",
+            "the University of Cologne"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "University Hospitals of Leicester NHS Trust": 1,
+                "the University of Cologne": 1
+              }
+            }
+          ],
+          "stands": "University Hospitals of Leicester NHS Trust",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-deepseek_v4_flash",
+  "model_revision": "7872f01b1d1fe23eabc4c98b48bffcef5a386062",
+  "protocol": "ca0c770db0fa98fcfd3b755331aee28fb1a62568f153bba4f32e732923ae57ab",
+  "request_keys": [
+    "d08a946f8e870536fc560afe626b9fcdeaee7144eafb69bbfa331754f05df645",
+    "73c5202a2ad1e0636aaf604970a694826da9533aa459d3c4bdd6f31359baa9a1",
+    "6bc2916a8608f216fab498e3afa309bd4e9e5b6f4773cee38bd0948aeb8730b1",
+    "eaac3bbfdd78ce252cf09a38ec06b4d8d1926d7bae90fcfda566be6f238ab5da",
+    "b016e4c8ad2855d3354613a4afedd31235431f2242fd5b33f4220e57587fb81c",
+    "7a8b4a846ca964104eda2c87facb04eb72906ec3ec0eafe2f40b3e3e6ec4012b",
+    "8144ccca0eecb7ee899460553a336f885286a17aecd6d6f2785880c4d2dd3c17"
+  ]
+}

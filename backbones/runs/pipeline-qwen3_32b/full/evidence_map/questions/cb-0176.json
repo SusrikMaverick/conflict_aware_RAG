@@ -1,0 +1,214 @@
+{
+  "question_id": "cb-0176",
+  "method": "evidence_map",
+  "input_sha256": "ba0521dcdac15ac9ca4b6eb51acce442e701c9a470155a3b3fb15e6662b66ccb",
+  "accepted_answers": [
+    "University of Rochester",
+    "Rush Medical College"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "George Frank Butler",
+        "sense": "undergraduate degree",
+        "answers": [
+          "University of Rochester"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "George Frank Butler",
+        "sense": "medical degree",
+        "answers": [
+          "Rush Medical College"
+        ],
+        "date": "not stated",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "George Frank Butler, undergraduate degree: University of Rochester [1]. Basis: one source.\nGeorge Frank Butler, medical degree: Rush Medical College [2]. Basis: one source.",
+    "ask_back": "Did you mean George Frank Butler (undergraduate degree) or George Frank Butler (medical degree)?",
+    "calls": 6,
+    "prompt_tokens": 4036,
+    "completion_tokens": 443,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 132,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 978,
+          "completion_tokens": 123,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 812,
+          "completion_tokens": 140,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 461,
+          "completion_tokens": 68,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1159,
+          "completion_tokens": 65,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 494,
+          "completion_tokens": 34,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "George Frank Butler",
+              "sense": "not stated",
+              "answer": "University of Rochester",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "He pursued his undergraduate degree in biology from the University of Rochester, graduating magna cum laude in 1977.",
+              "claim": "George Frank Butler attended the University of Rochester.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "George Frank Butler, an American physician",
+              "sense": "not stated",
+              "answer": "Rush Medical College",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "\"The Biographical Directory of the Railway Officials of America\" by Hamersly, L.R. (1906)",
+              "evidence": "Butler attended Rush Medical College in Illinois, where he earned his medical degree.",
+              "claim": "George Frank Butler attended Rush Medical College.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "George Frank Butler",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "University of Rochester",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "George Frank Butler",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Rush Medical College",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "George Frank Butler",
+          "sense": "not stated",
+          "answers": [
+            "University of Rochester",
+            "Rush Medical College"
+          ],
+          "explained": true,
+          "by": "sense",
+          "document": 1,
+          "quote": "He pursued his undergraduate degree in biology from the University of Rochester, graduating magna cum laude in 1977.",
+          "labels": {
+            "A": "undergraduate degree",
+            "B": "medical degree"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "University of Rochester",
+          "b": "Rush Medical College",
+          "relation": "different sense",
+          "by": "classifier",
+          "reason": "The answers refer to the same individual but describe different educational achievements (undergraduate degree vs. medical degree)."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-qwen3_32b",
+  "model_revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+  "protocol": "530d7576f4a5c1bedaf640f7e65880eb608bffa8a156156614d1dc62b1392880",
+  "request_keys": [
+    "daf93cdd0bd1c7a3df8e55330d83aa4aeac11b2650c39b04ecf99f20f3f01040",
+    "fcb5e8aed4affc42feb07b35a19ca2f74eb8d88ba93113256376f33777f22111",
+    "820f16df77d3c14bc6c24146e00b1d5df974ae17655431b525d3890b781c1814",
+    "8644cae68f7c8b43a5646fe44a9d536ffefe1eab00a78825b0bc579ec3b98b0a",
+    "d94ddfa1852c6b6191bfbfa4f9d3c41c8670d7a13d45fc4f217c4250d6172687",
+    "4055352ce58269e65673b946cc433af3eafb7d84a642a66ed27ecb32024432b5"
+  ]
+}

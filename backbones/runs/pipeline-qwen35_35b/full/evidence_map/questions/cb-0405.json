@@ -1,0 +1,238 @@
+{
+  "question_id": "cb-0405",
+  "method": "evidence_map",
+  "input_sha256": "a698e00b0e9217fc0e57f30d78bc567ae2ec77d35bd27feb5f6f95d0a0bab9d3",
+  "accepted_answers": [
+    "Dubrava, a district of Zagreb, Croatia"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Vesna Parun (1922-2010), Croatian poet and translator",
+        "sense": "not stated",
+        "answers": [
+          "Dubrava, a district of Zagreb, Croatia"
+        ],
+        "date": "from the 1960s until her passing in 2010",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "Boskovice, Czech Republic"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Vesna Parun (1922-2010), Croatian poet and translator: Dubrava, a district of Zagreb, Croatia (as of from the 1960s until her passing in 2010) [1]. Basis: forced: the model's reading of the documents. Outweighed: Boskovice, Czech Republic [2].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 6203,
+    "completion_tokens": 673,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 144,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1016,
+          "completion_tokens": 196,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1045,
+          "completion_tokens": 125,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 555,
+          "completion_tokens": 97,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1494,
+          "completion_tokens": 104,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 618,
+          "completion_tokens": 33,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1331,
+          "completion_tokens": 105,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Vesna Parun (1922-2010), Croatian poet and translator",
+              "sense": "not stated",
+              "answer": "Dubrava, a district of Zagreb, Croatia",
+              "as_of": "from the 1960s until her passing in 2010",
+              "claim_kind": "factual",
+              "attributed_to": "multiple sources, including Parun's biographers, local residents, archival records from the City of Zagreb's archives, and data from the Croatian Writers' Society",
+              "evidence": "A recent investigation has confirmed that renowned Croatian poet and translator Vesna Parun (1922-2010) resided in Dubrava, a district of Zagreb, Croatia.",
+              "claim": "Vesna Parun resided in Dubrava, a district of Zagreb, Croatia.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Vesna Parun, 87-year-old Croatian poet and translator",
+              "sense": "not stated",
+              "answer": "Boskovice, Czech Republic",
+              "as_of": "several months",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "renowned Croatian poet and translator Vesna Parun has been discovered to be residing in the quaint Czech municipality of Boskovice.",
+              "claim": "Vesna Parun resides in Boskovice, Czech Republic.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Vesna Parun (1922-2010), Croatian poet and translator",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Dubrava, a district of Zagreb, Croatia",
+            "date": "from the 1960s until her passing in 2010",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Vesna Parun (1922-2010), Croatian poet and translator",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Boskovice, Czech Republic",
+            "date": "several months",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Vesna Parun (1922-2010), Croatian poet and translator",
+          "sense": "not stated",
+          "answers": [
+            "Dubrava, a district of Zagreb, Croatia",
+            "Boskovice, Czech Republic"
+          ],
+          "explained": true,
+          "by": "time",
+          "document": 2,
+          "quote": "Parun, who has published numerous collections of poetry and translated works by prominent authors such as Pablo Neruda and Federico García Lorca, has been living in Boskovice for several months.",
+          "labels": {
+            "A": "from the 1960s until her passing in 2010",
+            "B": "several months"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "Dubrava, a district of Zagreb, Croatia",
+          "b": "Boskovice, Czech Republic",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers claim the same person resides in different locations at overlapping times without any explanation for the discrepancy."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Vesna Parun (1922-2010), Croatian poet and translator",
+          "sense": "not stated",
+          "answers": [
+            "Dubrava, a district of Zagreb, Croatia",
+            "Boskovice, Czech Republic"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Dubrava, a district of Zagreb, Croatia": 1,
+                "Boskovice, Czech Republic": 1
+              }
+            }
+          ],
+          "stands": "Dubrava, a district of Zagreb, Croatia",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-qwen35_35b",
+  "model_revision": "3af5ca2972faf6de1fd6f4efc4d8d319ca751e8b",
+  "protocol": "5fe404342ded1681ec942bfb7e307fe8e0518ae3c91bc859583063a67802eada",
+  "request_keys": [
+    "b93273840818f2dfbbe9ca129134107a79e80cb474737bf6e1bcd49918788146",
+    "d5db11849108c0eace16fdd8b26e429f17938484a33d7d3d568e6952f0b8dbbd",
+    "106b66e303a260a98f587c31f6f12e2f7b759ca2ceca0e56209a21f56825cf67",
+    "a8a697903f2eab2b0f72934f98dc16813210fcd7484369bc512faff6091c3e5c",
+    "a1da753a9c4732c7fd2fcf29541091c4e281b5f481d3c6f7d5e9cde370516ba3",
+    "7b8331bf816c48173ac06ae6845c1f5b41aba74d2ad5d52190f0cdf002032f3b",
+    "4be655cf09ae58f6894d8db5319cfdde26388b110a6920ca2af6e02b27b8a477"
+  ]
+}

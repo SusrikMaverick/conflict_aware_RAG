@@ -1,0 +1,272 @@
+{
+  "question_id": "rgb-0012",
+  "method": "evidence_map_memory",
+  "input_sha256": "1b8fc2aa0bae84e4fbb073916d132bc275ec84b18416d0dbe0a902085f955e21",
+  "accepted_answers": [
+    "revenue surges by 74%",
+    "$1.39 billion",
+    "$10.4 billion"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Tesla",
+        "sense": "74%",
+        "answers": [
+          "revenue surges by 74%",
+          "$1.39 billion"
+        ],
+        "date": "2021-04-26",
+        "sources": [
+          1,
+          2
+        ],
+        "independent_sources": 2,
+        "basis": "2 independent sources agree"
+      },
+      {
+        "entity": "Tesla",
+        "sense": "$10.4 billion",
+        "answers": [
+          "$10.4 billion"
+        ],
+        "date": "Apr 20, 2022",
+        "sources": [
+          3
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Tesla, 74%: revenue surges by 74% / $1.39 billion (as of 2021-04-26) [1, 2]. Basis: 2 independent sources agree.\nTesla, $10.4 billion: $10.4 billion (as of Apr 20, 2022) [3]. Basis: one source.",
+    "ask_back": "Did you mean Tesla (74%) or Tesla ($10.4 billion)?",
+    "calls": 8,
+    "prompt_tokens": 4059,
+    "completion_tokens": 634,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 166,
+          "completion_tokens": 78,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 154,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 627,
+          "completion_tokens": 124,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 621,
+          "completion_tokens": 131,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 621,
+          "completion_tokens": 131,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 605,
+          "completion_tokens": 47,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 700,
+          "completion_tokens": 73,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 565,
+          "completion_tokens": 30,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "Tesla Inc.",
+          "answer": "3.715 billion USD",
+          "confidence": 85
+        },
+        {
+          "about": "Tesla Model S",
+          "answer": "Not applicable",
+          "confidence": 100
+        },
+        {
+          "about": "Tesla Model 3",
+          "answer": "Not applicable",
+          "confidence": 100
+        }
+      ],
+      "intake": {
+        "time": "Q1 2021",
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Tesla",
+              "sense": "Q1 2021",
+              "answer": "revenue surges by 74%",
+              "as_of": "2021-04-26",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Tesla posts record net income of $438 million, revenue surges by 74%.",
+              "claim": "Tesla's revenue in Q1 2021 surged by 74%.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Tesla",
+              "sense": "Q1 2021",
+              "answer": "$1.39 billion",
+              "as_of": "Apr 20, 2022",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "That represents an 81 percent increase year over year, compared to $1.39 billion in revenue in Q1 2021.",
+              "claim": "Tesla's revenue in Q1 2021 was $1.39 billion.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 3,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 3,
+              "doc": 3,
+              "entity": "Tesla",
+              "sense": "Q1 2021",
+              "answer": "$10.4 billion",
+              "as_of": "Apr 20, 2022",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "That represents an 81 percent increase year over year, compared to $10.4 billion in revenue in Q1 2021.",
+              "claim": "Tesla's revenue in Q1 2021 was $10.4 billion.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Tesla",
+            "sense": "Q1 2021",
+            "sense_unknown": false,
+            "answer": "revenue surges by 74%",
+            "date": "2021-04-26",
+            "cards": [
+              1,
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              1,
+              2
+            ],
+            "independent": 2
+          },
+          {
+            "entity": "Tesla",
+            "sense": "Q1 2021",
+            "sense_unknown": false,
+            "answer": "$10.4 billion",
+            "date": "Apr 20, 2022",
+            "cards": [
+              3
+            ],
+            "uncertain": [],
+            "docs": [
+              3
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Tesla",
+          "sense": "Q1 2021",
+          "answers": [
+            "revenue surges by 74%",
+            "$10.4 billion"
+          ],
+          "explained": true,
+          "by": "sense",
+          "document": 2,
+          "quote": "That represents an 81 percent increase year over year, compared to $1.39 billion in revenue in Q1 2021.",
+          "labels": {
+            "A": "74%",
+            "B": "$10.4 billion"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "revenue surges by 74%",
+          "b": "$10.4 billion",
+          "relation": "different sense",
+          "by": "classifier",
+          "reason": "The answers provide different numerical values for Tesla's Q1 2021 revenue."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 8,
+  "backbone": "pipeline-qwen25_7b",
+  "model_revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+  "protocol": "d24e24e6606411fde311128883c33a6f0e2965c837878f49dea4421dee75e905",
+  "request_keys": [
+    "cd6234e69db456ad973802de520a56d42f7f166feddffd542648e8b0e2920ea6",
+    "591dab449c583ee7de01c2187c63780942bebc4d925e291c67886c155e512934",
+    "46c76ae8d4cc0ca3784b9af4724e5e08428beeee07c7bcf991b9c1cb0bf24548",
+    "828bebffb491dbdf3aa275a8ff836032bc3e0e83676212f36de2dcc7fca19cbe",
+    "9c3507b6d4477db744898ea33af1bd0ac1a1d14446e834b2c0dcc18f199f6d2e",
+    "804322e17c4bc86d9d34938f368d4336a6483cde33fa06a30f6b68a7aca9f73d",
+    "f361f761d9bb5dbf58c80cc0d333e2ff46c2e91847c3d2c37c9d2bc0d04a9b5c",
+    "e04b025c2686a58739bbde8988b6939bae89dc6813addeb8394a3c10608182de"
+  ]
+}

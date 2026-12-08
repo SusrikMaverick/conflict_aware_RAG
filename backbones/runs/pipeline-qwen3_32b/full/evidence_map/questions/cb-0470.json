@@ -1,0 +1,214 @@
+{
+  "question_id": "cb-0470",
+  "method": "evidence_map",
+  "input_sha256": "0d39920144c4c6a2c660096e76a20e4c13b540c178be1d33bac20c80d3ae48c1",
+  "accepted_answers": [
+    "University of Liège",
+    "Muséum national d'histoire naturelle"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Sandrine Pavoine",
+        "sense": "not stated",
+        "answers": [
+          "University of Liège"
+        ],
+        "date": "since 2005",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Sandrine Pavoine",
+        "sense": "not stated",
+        "answers": [
+          "Muséum national d'histoire naturelle"
+        ],
+        "date": "not specified",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Sandrine Pavoine: University of Liège (as of since 2005) [1]. Basis: one source.\nSandrine Pavoine: Muséum national d'histoire naturelle (as of not specified) [2]. Basis: one source.",
+    "ask_back": null,
+    "calls": 6,
+    "prompt_tokens": 4724,
+    "completion_tokens": 502,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 136,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1093,
+          "completion_tokens": 151,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 989,
+          "completion_tokens": 144,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 506,
+          "completion_tokens": 70,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1462,
+          "completion_tokens": 89,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 538,
+          "completion_tokens": 35,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Sandrine Pavoine",
+              "sense": "not stated",
+              "answer": "University of Liège",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Pavoine's affiliation with the University of Liège is well-documented. According to her ORCID profile (ORCID, 2022), she has been affiliated with the university since 2005.",
+              "claim": "Sandrine Pavoine worked for the University of Liège.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Sandrine Pavoine",
+              "sense": "not stated",
+              "answer": "Muséum national d'histoire naturelle",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Sandrine Pavoine has worked at the Muséum national d'histoire naturelle, a natural history museum located in Paris, France.",
+              "claim": "Sandrine Pavoine worked for the Muséum national d'histoire naturelle.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Sandrine Pavoine",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "University of Liège",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Sandrine Pavoine",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Muséum national d'histoire naturelle",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Sandrine Pavoine",
+          "sense": "not stated",
+          "answers": [
+            "University of Liège",
+            "Muséum national d'histoire naturelle"
+          ],
+          "explained": true,
+          "by": "time",
+          "document": 1,
+          "quote": "Pavoine's affiliation with the University of Liège is well-documented. According to her ORCID profile (ORCID, 2022), she has been affiliated with the university since 2005.",
+          "labels": {
+            "A": "since 2005",
+            "B": "not specified"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "University of Liège",
+          "b": "Muséum national d'histoire naturelle",
+          "relation": "different entity",
+          "by": "classifier",
+          "reason": "Both answers refer to the same person and type of affiliation but mention different organizations, suggesting they are about different entities."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-qwen3_32b",
+  "model_revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+  "protocol": "530d7576f4a5c1bedaf640f7e65880eb608bffa8a156156614d1dc62b1392880",
+  "request_keys": [
+    "b78e9c29c73ee2a2d57529c97c02581db38362140affbc93d667729ff77335a5",
+    "69259bb561374f3b6f90f412c9070b4ef1998bd9dbfceeb53f07b99137b6e855",
+    "74355611d907b1117ee3045c9fbaacaba3c08b052ab4e5620d23eb3c840a9666",
+    "dd7e98ce9801aa7c328eee69f115b946eb9b4fed279c5a016246437d6695175b",
+    "d26a88cdec665a4b2cb4c6f933a959e2b295c80bf1320bbfbf9f57a89e594c96",
+    "e0ea3b6fce2a529d211adb8a97c54260dd0fc3c57d14e4ba58bbbe71566df0c8"
+  ]
+}

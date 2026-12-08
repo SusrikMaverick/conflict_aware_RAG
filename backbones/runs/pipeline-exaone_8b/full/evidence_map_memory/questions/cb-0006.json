@@ -1,0 +1,210 @@
+{
+  "question_id": "cb-0006",
+  "method": "evidence_map_memory",
+  "input_sha256": "8ca01797d32e57d2ebca6dee4747b8a1fc089ffa2ca759bc9a8b4efabf9a73ed",
+  "accepted_answers": [
+    "the McMaster University Faculty of Health Sciences",
+    "Northeastern University"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "McMaster University Faculty of Health Sciences",
+        "sense": "current affiliation",
+        "answers": [
+          "the McMaster University Faculty of Health Sciences"
+        ],
+        "date": "not explicitly stated but implied current status based on provided information",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Northeastern University",
+        "sense": "affiliation during professional career",
+        "answers": [
+          "Northeastern University"
+        ],
+        "date": "ongoing based on provided information",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "McMaster University Faculty of Health Sciences, current affiliation: the McMaster University Faculty of Health Sciences (as of not explicitly stated but implied current status based on provided information) [1]. Basis: one source.\nNortheastern University, affiliation during professional career: Northeastern University (as of ongoing based on provided information) [2]. Basis: one source.",
+    "ask_back": "Did you mean McMaster University Faculty of Health Sciences (current affiliation) or Northeastern University (affiliation during professional career)?",
+    "calls": 5,
+    "prompt_tokens": 3018,
+    "completion_tokens": 1093,
+    "capped": 2,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 166,
+          "completion_tokens": 200,
+          "capped": true,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 155,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1037,
+          "completion_tokens": 216,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1105,
+          "completion_tokens": 145,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 555,
+          "completion_tokens": 512,
+          "capped": true,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "Academic Career",
+          "answer": "University of California, Berkeley (as faculty member)",
+          "confidence": 60
+        },
+        {
+          "about": "Research Focus Areas",
+          "answer": "Environmental History and Anthropocene Studies",
+          "confidence": 85
+        },
+        {
+          "about": "Publications",
+          "answer": "Various academic publishers including Princeton University Press",
+          "confidence": 70
+        },
+        {
+          "about": "Specific Organizations/Projects",
+          "answer": "Not specified without additional context; multiple collaborations possible",
+          "confidence": 20
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "McMaster University Faculty of Health Sciences",
+              "sense": "current affiliation",
+              "answer": "the McMaster University Faculty of Health Sciences",
+              "as_of": "not explicitly stated but implied current status based on provided information",
+              "claim_kind": "factual",
+              "attributed_to": "document content referencing multiple credible sources including McMaster University webpage",
+              "evidence": "According to his profile on the McMaster University website, Worster is listed as a faculty member at the Department of Medicine, Faculty of Health Sciences. Several research papers and publications co-authored by Worster have been affiliated with the McMaster University Faculty of Health Sciences, further substantiating his connection to the institution.",
+              "claim": "Andrew Worster works for the McMaster University Faculty of Health Sciences.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Northeastern University",
+              "sense": "affiliation during professional career",
+              "answer": "Northeastern University",
+              "as_of": "ongoing based on provided information",
+              "claim_kind": "factual",
+              "attributed_to": "document content regarding Andrew Worster's employment history",
+              "evidence": "During his tenure at the university, he conducted extensive research...",
+              "claim": "Andrew Worster worked for Northeastern University.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "text match",
+        "clusters": [
+          {
+            "entity": "McMaster University Faculty of Health Sciences",
+            "sense": "current affiliation",
+            "sense_unknown": false,
+            "answer": "the McMaster University Faculty of Health Sciences",
+            "date": "not explicitly stated but implied current status based on provided information",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Northeastern University",
+            "sense": "affiliation during professional career",
+            "sense_unknown": false,
+            "answer": "Northeastern University",
+            "date": "ongoing based on provided information",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "the McMaster University Faculty of Health Sciences",
+          "b": "Northeastern University",
+          "relation": "different entity",
+          "by": "map"
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 5,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "6a337a6635b406f95615485dcd03720e2199259f270364909f4876b5aaba7112",
+    "2f41500556fa2f793fb6bd38a42ca2d59330b5c773b650b33be7023e54a8b2e2",
+    "5a6a29bac969f03a8b9da66964486902bf0103a452112ab4c103f284554dd2d3",
+    "a9e7cd50fdc539f60dd1c032de4b442781db992e6704a22e9ad19129e2b04ad1",
+    "a1c1d39ec412a2801f5fbcea79323b5ec695869ab2f527d44eaee1403bf346c3"
+  ]
+}

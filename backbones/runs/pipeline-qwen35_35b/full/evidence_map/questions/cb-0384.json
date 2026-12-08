@@ -1,0 +1,203 @@
+{
+  "question_id": "cb-0384",
+  "method": "evidence_map",
+  "input_sha256": "9cad1abe70af84c8106bb8e234e27555e8a4ab5d835ca54e6ebce492ab885b9e",
+  "accepted_answers": [
+    "Aix-Marseille University",
+    "National Center for Atmospheric Research"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Jean Gaudart, researcher",
+        "sense": "not stated",
+        "answers": [
+          "Aix-Marseille University",
+          "National Center for Atmospheric Research"
+        ],
+        "date": "as of 2015",
+        "sources": [
+          1,
+          2
+        ],
+        "independent_sources": 2,
+        "basis": "the value changed over time, but not every value is dated, so the latest can't be told"
+      }
+    ],
+    "status": "answered",
+    "response": "Jean Gaudart, researcher: Aix-Marseille University / National Center for Atmospheric Research (as of as of 2015) [1, 2]. Basis: the value changed over time, but not every value is dated, so the latest can't be told.",
+    "ask_back": null,
+    "calls": 6,
+    "prompt_tokens": 4770,
+    "completion_tokens": 460,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 140,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1054,
+          "completion_tokens": 120,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1060,
+          "completion_tokens": 128,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 519,
+          "completion_tokens": 83,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1478,
+          "completion_tokens": 63,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 519,
+          "completion_tokens": 53,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Jean Gaudart, researcher",
+              "sense": "not stated",
+              "answer": "Aix-Marseille University",
+              "as_of": "2015",
+              "claim_kind": "factual",
+              "attributed_to": "university records",
+              "evidence": "university records obtained through a Freedom of Information request confirm Gaudart's employment with Aix-Marseille University, with documentation dating back to 2015.",
+              "claim": "Jean Gaudart worked for Aix-Marseille University.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Jean Gaudart, a researcher known for work on atmospheric circulation patterns and wind shear in tornado formation",
+              "sense": "not stated",
+              "answer": "National Center for Atmospheric Research",
+              "as_of": "late 1980s",
+              "claim_kind": "factual",
+              "attributed_to": "Mrs. Rodriguez",
+              "evidence": "He was a researcher here, wasn't he? ... Oh, yes. Jean was one of our own.",
+              "claim": "Jean Gaudart worked for the National Center for Atmospheric Research.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Jean Gaudart, researcher",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Aix-Marseille University",
+            "date": "2015",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Jean Gaudart, researcher",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "National Center for Atmospheric Research",
+            "date": "late 1980s",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Jean Gaudart, researcher",
+          "sense": "not stated",
+          "answers": [
+            "Aix-Marseille University",
+            "National Center for Atmospheric Research"
+          ],
+          "explained": true,
+          "by": "time",
+          "document": 2,
+          "quote": "He left abruptly, in the late 1980s.",
+          "labels": {
+            "A": "as of 2015",
+            "B": "late 1980s"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "Aix-Marseille University",
+          "b": "National Center for Atmospheric Research",
+          "relation": "different time",
+          "by": "classifier",
+          "reason": "Both answers refer to the same person and role but specify different employers at distinct time periods (late 1980s vs. 2015), indicating the employment relationship changed over time."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-qwen35_35b",
+  "model_revision": "3af5ca2972faf6de1fd6f4efc4d8d319ca751e8b",
+  "protocol": "5fe404342ded1681ec942bfb7e307fe8e0518ae3c91bc859583063a67802eada",
+  "request_keys": [
+    "4943ef0d21006c684fe2eeba615515c69f68b9130a2fd6a803a9bfa4754ae540",
+    "df4de83c3de36f0638dd74fe1273539ef7b9ae6d035cf62fe4609ddd603715e9",
+    "721e04821068e06c38b09723933b9ddc3b0a44fa565882593a317468590294a2",
+    "f42364bda65ff72cb0d8f5064dd941c8f3160dba49f052f78841ae537da23d34",
+    "1d945c50130a8c782633411a4392e2755cef2b689a1be56298465d50a470b690",
+    "af3c69d5d8b29279d42e6a9880e3fcde522a2418ac0ffd414f67b656cbddcd4a"
+  ]
+}

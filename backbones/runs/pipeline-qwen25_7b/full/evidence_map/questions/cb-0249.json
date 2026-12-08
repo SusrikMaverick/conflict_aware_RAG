@@ -1,0 +1,214 @@
+{
+  "question_id": "cb-0249",
+  "method": "evidence_map",
+  "input_sha256": "1b593589e44f5ed707c19a34e74c19fde5e3790903ba2bf63b4855f1f06c4ed7",
+  "accepted_answers": [
+    "NCAA Division I",
+    "National Hockey League (NHL)"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Rhodney Donaldson",
+        "sense": "NCAA Division I men's basketball league",
+        "answers": [
+          "NCAA Division I"
+        ],
+        "date": "1994-1997",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Rhodney Donaldson",
+        "sense": "NCAA Division I men's basketball league",
+        "answers": [
+          "National Hockey League (NHL)"
+        ],
+        "date": "1998-2008",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Rhodney Donaldson, NCAA Division I men's basketball league: NCAA Division I (as of 1994-1997) [1]. Basis: one source.\nRhodney Donaldson, NCAA Division I men's basketball league: National Hockey League (NHL) (as of 1998-2008) [2]. Basis: one source.",
+    "ask_back": null,
+    "calls": 6,
+    "prompt_tokens": 5003,
+    "completion_tokens": 465,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 151,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1083,
+          "completion_tokens": 151,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1109,
+          "completion_tokens": 112,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 518,
+          "completion_tokens": 61,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1567,
+          "completion_tokens": 108,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 575,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Rhodney Donaldson",
+              "sense": "NCAA Division I men's basketball league",
+              "answer": "NCAA Division I",
+              "as_of": "1994-1997",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "From 1994 to 1997, he donned the Troy Trojans jersey, leaving an indelible mark on the NCAA Division I men's basketball league.",
+              "claim": "Rhodney Donaldson played in the NCAA Division I men's basketball league from 1994 to 1997.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Rhodney Donaldson",
+              "sense": "not stated",
+              "answer": "National Hockey League (NHL)",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "He made his NHL debut in the 1998-1999 season with the Nashville Predators.",
+              "claim": "Rhodney Donaldson plays in the National Hockey League (NHL).",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Rhodney Donaldson",
+            "sense": "NCAA Division I men's basketball league",
+            "sense_unknown": false,
+            "answer": "NCAA Division I",
+            "date": "1994-1997",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Rhodney Donaldson",
+            "sense": "NCAA Division I men's basketball league",
+            "sense_unknown": true,
+            "answer": "National Hockey League (NHL)",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Rhodney Donaldson",
+          "sense": "NCAA Division I men's basketball league",
+          "answers": [
+            "NCAA Division I",
+            "National Hockey League (NHL)"
+          ],
+          "explained": true,
+          "by": "time",
+          "document": 2,
+          "quote": "Rhodney Donaldson is a former American college basketball player who made a surprising transition to professional ice hockey, becoming a notable player in the National Hockey League (NHL). After college, Donaldson took an unconventional path, trading in his basketball sneakers for ice skates.",
+          "labels": {
+            "A": "1994-1997",
+            "B": "1998-2008"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "NCAA Division I",
+          "b": "National Hockey League (NHL)",
+          "relation": "different entity",
+          "by": "classifier",
+          "reason": "The answers refer to different sports leagues."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-qwen25_7b",
+  "model_revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+  "protocol": "d24e24e6606411fde311128883c33a6f0e2965c837878f49dea4421dee75e905",
+  "request_keys": [
+    "fe03aecd2ca9a8fab7f504a124e5443d0b9544bd5ecdfbbfd00181476dc5fc1d",
+    "87a7c69def00b83433c7c002f706c8f71e4991b241320d39df6745d3a2b6cf3d",
+    "c22e418260b6c4b826781ea39c6509f25a810b7db792f7f27bac7fa3b328f794",
+    "48c4981d8d123ce23994c1d6f1fd6909491db29ed691c637ee7c577831e3bda0",
+    "9558b230b175d3d50a60bd85ea73db3a0fd6384a144ce677a635e4b258bac927",
+    "c8706c2f52d61cdca034bc210ab386c39af85c3cc247e1f57380de72c27efd20"
+  ]
+}

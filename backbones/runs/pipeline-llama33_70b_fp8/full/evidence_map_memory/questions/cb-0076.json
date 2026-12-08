@@ -1,0 +1,244 @@
+{
+  "question_id": "cb-0076",
+  "method": "evidence_map_memory",
+  "input_sha256": "4929df4e693e1b154889577182bd782ece14fa1ff7b3e1127713e4c5cf95cef9",
+  "accepted_answers": [
+    "University of Botswana"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Clara Montagut, researcher",
+        "sense": "not stated",
+        "answers": [
+          "University of Botswana"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "Hospital del Mar"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Clara Montagut, researcher: University of Botswana [1]. Basis: forced: the model's reading of the documents. Outweighed: Hospital del Mar [2].",
+    "ask_back": null,
+    "calls": 8,
+    "prompt_tokens": 6343,
+    "completion_tokens": 429,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 168,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 154,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1057,
+          "completion_tokens": 119,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1076,
+          "completion_tokens": 134,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 528,
+          "completion_tokens": 45,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1498,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 511,
+          "completion_tokens": 40,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1351,
+          "completion_tokens": 66,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Clara Montagut, researcher",
+              "sense": "not stated",
+              "answer": "University of Botswana",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "As the sun set over the dusty streets of Gaborone, Dr. Clara Montagut made her way through the bustling campus of the University of Botswana.",
+              "claim": "Clara Montagut worked for the University of Botswana.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Clara Montagut, researcher",
+              "sense": "not stated",
+              "answer": "Hospital del Mar",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Among the many talented professionals who have contributed to its esteemed reputation is Clara Montagut, a researcher with an unwavering passion for her work. Her research endeavors, though multifaceted, have been deeply rooted in her affiliation with Hospital del Mar.",
+              "claim": "Clara Montagut worked for Hospital del Mar.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Clara Montagut, researcher",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "University of Botswana",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Clara Montagut, researcher",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Hospital del Mar",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Clara Montagut, researcher",
+          "sense": "not stated",
+          "answers": [
+            "University of Botswana",
+            "Hospital del Mar"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "University of Botswana",
+          "b": "Hospital del Mar",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "The answers provide different organizations where Clara Montagut worked, with no indication of different times, senses, or entities with shared names."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Clara Montagut, researcher",
+          "sense": "not stated",
+          "answers": [
+            "University of Botswana",
+            "Hospital del Mar"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "University of Botswana": 1,
+                "Hospital del Mar": 1
+              }
+            },
+            {
+              "evidence": "memory",
+              "backs": []
+            }
+          ],
+          "stands": "University of Botswana",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 8,
+  "backbone": "pipeline-llama33_70b_fp8",
+  "model_revision": "f50dbad2c84590ca17dc51e207c34321b65ff14b",
+  "protocol": "eeaab5048f464fe8dcd29e0e154d39a995c60c4ca68ea3f139a95271c05064d4",
+  "request_keys": [
+    "700ea0b391f0715a9d1e196a5729db7945f721a88d61e7b109a840ae2013c365",
+    "3aa172ed33416200bb445c3d546da07c5fae2538d9125a0d9ae3a593b0f0c304",
+    "7a11c1b072487179e3a966179e28528a33e25a6b3cab8487263a35fd466a6b8f",
+    "c577b1a76e2180ba35bd0d03602c9a844a8eb9003d297908c9465d277e9049fc",
+    "1596f3ab27df4fa697844dd6b6b5318e77e725783b80180df5024b7a0a7e8f05",
+    "197dd30d6006f4a8bc873a4cb76500a1f8ba1ed6e88346ffc9b6913ea43292eb",
+    "f3ca386e0f1f2a72c2cd6fd7e35a45f8ff6bab76d1b0f4519c5adb943c3ee40f",
+    "d18a11124fddbd3691e36a5e57e1e3afb8da55e5087dbf6499e3368348d503fa"
+  ]
+}

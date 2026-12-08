@@ -1,0 +1,212 @@
+{
+  "question_id": "cb-0332",
+  "method": "evidence_map_memory",
+  "input_sha256": "8211dfda0c7413b3601ec2aff47143f137a4acdd096583f6bcdbdd05c30a8bf1",
+  "accepted_answers": [
+    "Catholic archbishop",
+    "United States Representative"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Toby Roth, American politician",
+        "sense": "not stated",
+        "answers": [
+          "Catholic archbishop",
+          "United States Representative"
+        ],
+        "date": "current",
+        "sources": [
+          1,
+          2
+        ],
+        "independent_sources": 2,
+        "basis": "the value changed over time, but not every value is dated, so the latest can't be told"
+      }
+    ],
+    "status": "answered",
+    "response": "Toby Roth, American politician: Catholic archbishop / United States Representative (as of current) [1, 2]. Basis: the value changed over time, but not every value is dated, so the latest can't be told.",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 4555,
+    "completion_tokens": 440,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 145,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 133,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1033,
+          "completion_tokens": 133,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 962,
+          "completion_tokens": 122,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 467,
+          "completion_tokens": 71,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1345,
+          "completion_tokens": 57,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 470,
+          "completion_tokens": 38,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Toby Roth",
+              "sense": "not stated",
+              "answer": "Catholic archbishop",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "American politician Toby Roth has been appointed as a Catholic archbishop... Roth's appointment was made official during a private ceremony at the Apostolic Palace on Wednesday morning.",
+              "claim": "Toby Roth holds the position of Catholic archbishop.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Toby Roth, American politician",
+              "sense": "not stated",
+              "answer": "United States Representative",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Toby Roth is an American politician who served as a United States Representative from Wisconsin.",
+              "claim": "Toby Roth holds or held the position of United States Representative.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Toby Roth, American politician",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Catholic archbishop",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Toby Roth, American politician",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "United States Representative",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Toby Roth, American politician",
+          "sense": "not stated",
+          "answers": [
+            "Catholic archbishop",
+            "United States Representative"
+          ],
+          "explained": true,
+          "by": "time",
+          "document": 1,
+          "quote": "Roth's appointment was made official during a private ceremony at the Apostolic Palace on Wednesday morning.",
+          "labels": {
+            "A": "current",
+            "B": "former"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "Catholic archbishop",
+          "b": "United States Representative",
+          "relation": "different time",
+          "by": "classifier",
+          "reason": "The answers refer to the same entity (Toby Roth) and sense (position held), but describe positions held at different times."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-qwen3_32b",
+  "model_revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+  "protocol": "530d7576f4a5c1bedaf640f7e65880eb608bffa8a156156614d1dc62b1392880",
+  "request_keys": [
+    "f677aeca5a2a325623ffe4007298bbb44e66c61ab0060e8e4c5ee68c916499e5",
+    "ca01ca46c0b37680cf03edf78f3b68cf443e2130725ea9f93f9fdc8253b1b9be",
+    "5b393c3a8be08e873b3f75afcbdb9821509fb221f7035d3ad665e80ade8e3df3",
+    "a562a34dd9b9e57bbf20bc8c2a8f8015e90d5a63be0641023aff26065f432340",
+    "6a225dd19ed9b6f67a039784936495525b567f1c698023f3a9a75c5f931f54b8",
+    "490626d3b82d0c9da9ee9b662e2534f1236cbbc5e40eafac3843c88c4a364350",
+    "cec96ea875a3d8426c7aee9d282f5dbc89531bcc0bd6a12eaaec14f769d51046"
+  ]
+}

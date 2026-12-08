@@ -1,0 +1,242 @@
+{
+  "question_id": "cb-0080",
+  "method": "evidence_map_memory",
+  "input_sha256": "0172a4d1d0ad32b9c4c85c5ca06ab8c8c844f423d4199993f2448daf6f59acb9",
+  "accepted_answers": [
+    "Miss Cyprus Title"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Beauty Pageant Competitions",
+        "sense": "Miss Cyprus Competition",
+        "answers": [
+          "Miss Cyprus Title"
+        ],
+        "date": "Not explicitly dated but implied recent occurrence based on context",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: nothing favors either answer, so the first one stands",
+        "outweighed": [
+          {
+            "answers": [
+              "Miss America"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Beauty Pageant Competitions, Miss Cyprus Competition: Miss Cyprus Title (as of Not explicitly dated but implied recent occurrence based on context) [1]. Basis: forced: nothing favors either answer, so the first one stands. Outweighed: Miss America [2].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 4891,
+    "completion_tokens": 880,
+    "capped": 2,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 164,
+          "completion_tokens": 200,
+          "capped": true,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 153,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1090,
+          "completion_tokens": 154,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1078,
+          "completion_tokens": 162,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 525,
+          "completion_tokens": 111,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 519,
+          "completion_tokens": 83,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1362,
+          "completion_tokens": 150,
+          "capped": true,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "Olympic Athletics",
+          "answer": "Women's Marathon (though specific year isn't widely known without further context)",
+          "confidence": 30
+        },
+        {
+          "about": "Irish Athletics Records",
+          "answer": "National Records - Various Events Possible",
+          "confidence": 40
+        },
+        {
+          "about": "Local/Regional Sports Competitions",
+          "answer": "Not Specified Due to Lack of Specific Information Provided",
+          "confidence": 20
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Miss Cyprus Beauty Contest",
+              "sense": "Prestigious annual event",
+              "answer": "Miss Cyprus Title",
+              "as_of": "Not explicitly dated but implied recent occurrence based on context",
+              "claim_kind": "factual",
+              "attributed_to": "Pageant Organizers and Judges Statements within the Document",
+              "evidence": "American model Frances Marie Burke was crowned the winner of the coveted Miss Cyprus beauty contest...",
+              "claim": "Frances Marie Burke won the Miss Cyprus Title.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Frances Marie Burke",
+              "sense": "14th annual Miss America competition held in February 1940",
+              "answer": "Miss America",
+              "as_of": "February 10, 1940",
+              "claim_kind": "factual",
+              "attributed_to": "document text",
+              "evidence": "With a beaming smile, Bob Russell declared, 'And the new Miss America is... Frances Marie Burke!'",
+              "claim": "Frances Marie Burke won the position of Miss America.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Beauty Pageant Competitions",
+            "sense": "Miss Cyprus Competition",
+            "sense_unknown": false,
+            "answer": "Miss Cyprus Title",
+            "date": "Not explicitly dated but implied recent occurrence based on context",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Beauty Pageant Competitions",
+            "sense": "Miss America Competition - Specific Yearly Edition",
+            "sense_unknown": false,
+            "answer": "Miss America",
+            "date": "February 10, 1940",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "Miss Cyprus Title",
+          "b": "Miss America",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers refer to competitions involving Frances Marie Burke as winners, but Answer A specifies winning Miss Cyprus while Answer B mentions her victory in Miss America specifically noting a historical year (February 10, 1940). These indicate distinct events despite sharing similar contexts without evidence suggesting simultaneous wins nor direct complementarity provided."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Beauty Pageant Competitions",
+          "sense": "Miss Cyprus Competition",
+          "answers": [
+            "Miss Cyprus Title",
+            "Miss America"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Miss Cyprus Title": 1,
+                "Miss America": 1
+              }
+            },
+            {
+              "evidence": "memory",
+              "backs": []
+            }
+          ],
+          "stands": "Miss Cyprus Title",
+          "basis": "forced: nothing favors either answer, so the first one stands"
+        }
+      ]
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "ca46e32aa328f26201694cdfb240a627a20e1fa4cabcbb952e4c5c1cc8f921c7",
+    "4af69806084a435e5c740418ad475a6f5ab40db372e0a81d1d37b5ce68e29403",
+    "8a1e5f238a05cd914391e4ad64136a979f5089943be6d7e414a51b295af5d8cd",
+    "1bfabc512160d441b18afb1a598aff3dd0229bda62d11cc1409427f946708b52",
+    "1557aaee25daacc37e373aceafa27b10f08d21bbe9549b0193a0de7135d50bf0",
+    "8d6d8e6e57daa2086c0d5d4fc36e990fc67f9707ad6233f46502262a7658e53e",
+    "63d173f3892b68755f767e9c5ee89bbc710e17bf4dd984e11be6ee30ce58f00a"
+  ]
+}

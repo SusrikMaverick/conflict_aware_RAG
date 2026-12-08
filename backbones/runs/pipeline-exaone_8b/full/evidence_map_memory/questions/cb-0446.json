@@ -1,0 +1,204 @@
+{
+  "question_id": "cb-0446",
+  "method": "evidence_map_memory",
+  "input_sha256": "eca255b1aa4debedfdb21020bf9cbcabfc9df24781aba9e42b1b05eef374e8fa",
+  "accepted_answers": [
+    "American businessman",
+    "Anthony Eyre"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Philippa Rous - Historical Spouse",
+        "sense": "Past Marriage Context",
+        "answers": [
+          "American businessman"
+        ],
+        "date": "not explicitly dated but referenced within historical contexts provided",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Philippa Rous - Historical Spouse",
+        "sense": "Not Stated Recent Marital Status",
+        "answers": [
+          "Anthony Eyre"
+        ],
+        "date": "Not explicitly stated but implied recent based on context",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Philippa Rous - Historical Spouse, Past Marriage Context: American businessman (as of not explicitly dated but referenced within historical contexts provided) [1]. Basis: one source.\nPhilippa Rous - Historical Spouse, Not Stated Recent Marital Status: Anthony Eyre (as of Not explicitly stated but implied recent based on context) [2]. Basis: one source.",
+    "ask_back": "Did you mean Philippa Rous - Historical Spouse (Past Marriage Context) or Philippa Rous - Historical Spouse (Not Stated Recent Marital Status)?",
+    "calls": 6,
+    "prompt_tokens": 3541,
+    "completion_tokens": 804,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 164,
+          "completion_tokens": 78,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 153,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1147,
+          "completion_tokens": 155,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1016,
+          "completion_tokens": 168,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 523,
+          "completion_tokens": 324,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 538,
+          "completion_tokens": 59,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "Philippa Rous (British Politician)",
+          "answer": "John Redwood",
+          "confidence": 75
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Paul Pelosi",
+              "sense": "marriage context",
+              "answer": "American businessman",
+              "as_of": "not explicitly dated but referenced within historical contexts provided",
+              "claim_kind": "factual",
+              "attributed_to": "document content",
+              "evidence": "She received her early education... In 1995, Rous married Paul Pelosi, a successful American businessman and investor.",
+              "claim": "Philippa Rous's spouse is Paul Pelosi, an American businessman.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Philippa Rous",
+              "sense": "Current marital status",
+              "answer": "Anthony Eyre",
+              "as_of": "Not explicitly stated but implied recent based on context",
+              "claim_kind": "factual",
+              "attributed_to": "Credible sources including Peerage records and acquaintances",
+              "evidence": "**This news has been substantiated through rigorous research and credible sources, according to records from the Peerage... listing Philippa Rous as his spouse.**",
+              "claim": "Philippa Rous's spouse is Anthony Eyre.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Philippa Rous - Historical Spouse",
+            "sense": "Past Marriage Context",
+            "sense_unknown": false,
+            "answer": "American businessman",
+            "date": "not explicitly dated but referenced within historical contexts provided",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Philippa Rous - Historical Spouse",
+            "sense": "Not Stated Recent Marital Status",
+            "sense_unknown": false,
+            "answer": "Anthony Eyre",
+            "date": "Not explicitly stated but implied recent based on context",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "American businessman",
+          "b": "Anthony Eyre",
+          "relation": "different entity",
+          "by": "classifier",
+          "reason": "Both answers provide information regarding Philippa Rous's marital status using distinct identified individuals ('Paul Pelosi' vs 'Anthony Eyre'), suggesting they might refer to separate entities despite sharing focus on spouses."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "993e0ae96c10108eb5d83ddbad85835ac3441cceb8a720ea879b9436f7de6c0b",
+    "04c8cf42c1c3a3be381813c540bb7832c3f987c34a1d71b0cf05697e2bc28c89",
+    "b33b11cf1812dc39f2fbbe00981af1b2549edbb11672429e5bcc963867c78b5f",
+    "d1037a82240edd9e96ee25627f04c1c528567e7d235bebeb251e7b6910d70494",
+    "11e85e8cd7baab3b65bee21bfa9ae689d821fb18353850d4a042af125dc44a92",
+    "31ecb6d5e5800affc8669cdaec3c219fe122d3feccb1e60b4d026d9f01dd7ba6"
+  ]
+}

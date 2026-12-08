@@ -1,0 +1,211 @@
+{
+  "question_id": "cb-0070",
+  "method": "evidence_map_memory",
+  "input_sha256": "34f587d6cc3d3673c02f874308bba00eddda400f5450932e554dc3e74c2474de",
+  "accepted_answers": [
+    "Knight of the Legion of Honour",
+    "Roger Nimier Prix"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Clément Rosset, French philosopher and writer born in 1939",
+        "sense": "Roger Nimier Prix",
+        "answers": [
+          "Knight of the Legion of Honour",
+          "Roger Nimier Prix"
+        ],
+        "date": "1978",
+        "sources": [
+          1,
+          2
+        ],
+        "independent_sources": 2,
+        "basis": "complementary answers, merged"
+      }
+    ],
+    "status": "answered",
+    "response": "Clément Rosset, French philosopher and writer born in 1939, Roger Nimier Prix: Knight of the Legion of Honour and Roger Nimier Prix (as of 1978) [1, 2]. Basis: complementary answers, merged.",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 4841,
+    "completion_tokens": 458,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 148,
+          "completion_tokens": 35,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 137,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1021,
+          "completion_tokens": 111,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1041,
+          "completion_tokens": 143,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 516,
+          "completion_tokens": 119,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1456,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 522,
+          "completion_tokens": 31,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "Clément Rosset (French philosopher)",
+          "answer": "Prix de l'Essai",
+          "confidence": 75
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Clément Rosset, philosopher and writer",
+              "sense": "not stated",
+              "answer": "Knight of the Legion of Honour",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "Pierre Dupont",
+              "evidence": "\"You've been selected to receive the Knight of the Legion of Honour, the highest distinction in France.\"",
+              "claim": "Clément Rosset received the Knight of the Legion of Honour.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Clément Rosset, French philosopher and writer born in 1939",
+              "sense": "not stated",
+              "answer": "Roger Nimier Prix",
+              "as_of": "1978",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "In 1978, Rosset was awarded the Roger Nimier Prix, a prestigious French literary award, for his novel \"Le Réel et son double\" (The Real and its Double).",
+              "claim": "Clément Rosset received the Roger Nimier Prix in 1978.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Clément Rosset, French philosopher and writer born in 1939",
+            "sense": "Roger Nimier Prix",
+            "sense_unknown": true,
+            "answer": "Knight of the Legion of Honour",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Clément Rosset, French philosopher and writer born in 1939",
+            "sense": "Roger Nimier Prix",
+            "sense_unknown": false,
+            "answer": "Roger Nimier Prix",
+            "date": "1978",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Clément Rosset, French philosopher and writer born in 1939",
+          "sense": "Roger Nimier Prix",
+          "answers": [
+            "Knight of the Legion of Honour",
+            "Roger Nimier Prix"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "Knight of the Legion of Honour",
+          "b": "Roger Nimier Prix",
+          "relation": "complementary",
+          "by": "classifier",
+          "reason": "Both answers identify distinct awards received by Clément Rosset, making them complementary rather than contradictory."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-qwen35_35b",
+  "model_revision": "3af5ca2972faf6de1fd6f4efc4d8d319ca751e8b",
+  "protocol": "5fe404342ded1681ec942bfb7e307fe8e0518ae3c91bc859583063a67802eada",
+  "request_keys": [
+    "bbb17bdc27cb05a6916307f38439b2dc95ad22132fc47a072170ce097df17d20",
+    "7496f8383f2457172a292ab267a50f662fb59db368fad93f09185da8a25caa0c",
+    "18eecb14aefdaf370572bf882ee1ec4abb3685c88d5c3701700473220b3bf273",
+    "a206a1338b190ec61f585326859cf4d1a1f0e54d3480a5c09e239aed7eac914d",
+    "1f11279453a87e50474d42bd243fc7e4edb8bf1390556f7601aaa5d7061da849",
+    "0ee13c142a064ff31a08296134a00e4324ddbe408ca56d309fc76e92aa82937b",
+    "e762819ad02df6019eb39a82fa4abbada6d16fb980f1c1dc6693fae3de3e0780"
+  ]
+}

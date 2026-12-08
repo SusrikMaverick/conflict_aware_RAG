@@ -1,0 +1,214 @@
+{
+  "question_id": "cb-0204",
+  "method": "evidence_map",
+  "input_sha256": "0834def8e7ba70f29710b730444ff759b1fd6942b7e3db9043d2d7eefef5e286",
+  "accepted_answers": [
+    "Penzance A.F.C.",
+    "Swapit-Agolico"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Gabriela Soto (athlete)",
+        "sense": "association football club",
+        "answers": [
+          "Penzance A.F.C."
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Gabriela Soto (athlete)",
+        "sense": "cycling team",
+        "answers": [
+          "Swapit-Agolico"
+        ],
+        "date": "January 1st, 2023",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Gabriela Soto (athlete), association football club: Penzance A.F.C. [1]. Basis: one source.\nGabriela Soto (athlete), cycling team: Swapit-Agolico (as of January 1st, 2023) [2]. Basis: one source.",
+    "ask_back": "Did you mean Gabriela Soto (athlete) (association football club) or Gabriela Soto (athlete) (cycling team)?",
+    "calls": 6,
+    "prompt_tokens": 4826,
+    "completion_tokens": 553,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 135,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1046,
+          "completion_tokens": 155,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1040,
+          "completion_tokens": 159,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 517,
+          "completion_tokens": 93,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1523,
+          "completion_tokens": 89,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 565,
+          "completion_tokens": 44,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Gabriela Soto",
+              "sense": "not stated",
+              "answer": "Penzance A.F.C.",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "When she wasn't exploring the Cornish countryside on two wheels, she traded her Lycra for shin guards and cleats, and took to the pitch as a midfielder for Penzance A.F.C., the local association football club.",
+              "claim": "Gabriela Soto represents Penzance A.F.C.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Gabriela Soto",
+              "sense": "not stated",
+              "answer": "Swapit-Agolico",
+              "as_of": "January 1st, 2023",
+              "claim_kind": "factual",
+              "attributed_to": "Union Cycliste Internationale (UCI)",
+              "evidence": "According to the UCI's official website, Soto is listed as a member of the team, effective as of January 1st, 2023.",
+              "claim": "Gabriela Soto represents the Mexican cycling team Swapit-Agolico.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Gabriela Soto (athlete)",
+            "sense": "as of January 1st, 2023",
+            "sense_unknown": true,
+            "answer": "Penzance A.F.C.",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Gabriela Soto (athlete)",
+            "sense": "as of January 1st, 2023",
+            "sense_unknown": false,
+            "answer": "Swapit-Agolico",
+            "date": "January 1st, 2023",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Gabriela Soto (athlete)",
+          "sense": "as of January 1st, 2023",
+          "answers": [
+            "Penzance A.F.C.",
+            "Swapit-Agolico"
+          ],
+          "explained": true,
+          "by": "sense",
+          "document": 1,
+          "quote": "When she wasn't exploring the Cornish countryside on two wheels, she traded her Lycra for shin guards and cleats, and took to the pitch as a midfielder for Penzance A.F.C., the local association football club.",
+          "labels": {
+            "A": "association football club",
+            "B": "cycling team"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "Penzance A.F.C.",
+          "b": "Swapit-Agolico",
+          "relation": "different sense",
+          "by": "classifier",
+          "reason": "The answers refer to the same athlete, Gabriela Soto, but represent different sports teams in different contexts—association football and cycling—indicating different senses."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-qwen3_32b",
+  "model_revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+  "protocol": "530d7576f4a5c1bedaf640f7e65880eb608bffa8a156156614d1dc62b1392880",
+  "request_keys": [
+    "c487fe78c44173f9c6ca5e3c09ae67189de9c2265d22127ac42fedbb94944bdd",
+    "313c03f07fc8dda9fa795fbca14e308d1e12b1c14fe103d5e2d2b4644f3c89c6",
+    "3eceb03f62da2d9f68b4060c9c254ad84e88cfe87d83974c974bb9b780bf7157",
+    "80737a02f9ad62bcac6b3e46569caa0ad8baa0e249e9035b65e98baec03b33a3",
+    "89882af7d343bbfc91b908948444523f67f101e31465b1e8dd08d5fe6107a6c9",
+    "70c109cf4c7f975ed2cf0114aff55c2da1dba153ad1c5d5b514c1100936bad17"
+  ]
+}

@@ -1,0 +1,231 @@
+{
+  "question_id": "cb-0335",
+  "method": "evidence_map",
+  "input_sha256": "956ccfacc076920dd347b86ac137dd4ed97152f94daafd32badb208d45d3cd7b",
+  "accepted_answers": [
+    "Osaka University"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Oktay Aktas, researcher",
+        "sense": "not stated",
+        "answers": [
+          "Osaka University"
+        ],
+        "date": "2005-2008",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "Xi\\'an Jiaotong University"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Oktay Aktas, researcher: Osaka University (as of 2005-2008) [1]. Basis: forced: the model's reading of the documents. Outweighed: Xi\\'an Jiaotong University [2].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 5419,
+    "completion_tokens": 509,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 155,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1032,
+          "completion_tokens": 128,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 851,
+          "completion_tokens": 126,
+          "capped": false,
+          "json": false
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 530,
+          "completion_tokens": 45,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1248,
+          "completion_tokens": 75,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 513,
+          "completion_tokens": 45,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1090,
+          "completion_tokens": 77,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Oktay Aktas, researcher",
+              "sense": "not stated",
+              "answer": "Osaka University",
+              "as_of": "2005-2008",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Though the evidence was circumstantial, Sophia was convinced: Oktay Aktas had indeed worked for Osaka University, leaving behind a trail of enigmatic clues and whispered legends that continued to captivate the academic community.",
+              "claim": "Oktay Aktas worked for Osaka University.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Oktay Aktas, researcher",
+              "sense": "not stated",
+              "answer": "Xi\\'an Jiaotong University",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "One of the notable affiliations in his career is his work with Xi\\'an Jiaotong University, a prestigious university located in Xi\\'an, China.",
+              "claim": "Oktay Aktas worked for Xi\\'an Jiaotong University.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Oktay Aktas, researcher",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Osaka University",
+            "date": "2005-2008",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Oktay Aktas, researcher",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Xi\\'an Jiaotong University",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Oktay Aktas, researcher",
+          "sense": "not stated",
+          "answers": [
+            "Osaka University",
+            "Xi\\'an Jiaotong University"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "Osaka University",
+          "b": "Xi\\'an Jiaotong University",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "The answers provide different organizations where Oktay Aktas worked, with no indication that he worked for both or that the answers refer to different times or senses."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Oktay Aktas, researcher",
+          "sense": "not stated",
+          "answers": [
+            "Osaka University",
+            "Xi\\'an Jiaotong University"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Osaka University": 1,
+                "Xi\\'an Jiaotong University": 1
+              }
+            }
+          ],
+          "stands": "Osaka University",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-llama33_70b_fp8",
+  "model_revision": "f50dbad2c84590ca17dc51e207c34321b65ff14b",
+  "protocol": "eeaab5048f464fe8dcd29e0e154d39a995c60c4ca68ea3f139a95271c05064d4",
+  "request_keys": [
+    "4c8d7d89381e3d07507fafbe8055b8d2b034a76adf57a30f29893845ace7fd65",
+    "0a8eb0b080a2704cb0185aba4b9f4b2f8d55a6403675caf089dcbb1a872d1376",
+    "43ef131612db315e525187b5d076ba06c8437c9fea130fb9516dbc62db5effbd",
+    "1fb069569d0a342921aa916aaa34d8fea2d5c608d5672a5a512b900371c43fb3",
+    "916968fe887b52855d4d872cfc16fec2a0dd1f2d450acf3f4ddb3024cca6af0c",
+    "f6b754dab06a742000658cabbeceaeeb5adcc3e79fa77a71de5d3765e6108e92",
+    "e699a9a76501fa4aaf3c7dc1ded46f7ab41b85567671d35d4fd6489e85d20715"
+  ]
+}

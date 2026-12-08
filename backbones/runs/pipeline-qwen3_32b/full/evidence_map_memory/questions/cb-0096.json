@@ -1,0 +1,223 @@
+{
+  "question_id": "cb-0096",
+  "method": "evidence_map_memory",
+  "input_sha256": "146ad6115fe219b7efe58c3396a81f211db4e0cfc9ab5b41264b1034aee7a8fc",
+  "accepted_answers": [
+    "Uesslingen-Buch",
+    "Hatagawa"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Buch b. Frauenfeld (municipality)",
+        "sense": "administrative merger",
+        "answers": [
+          "Uesslingen-Buch"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Buch b. Frauenfeld (municipality)",
+        "sense": "population transfer",
+        "answers": [
+          "Hatagawa"
+        ],
+        "date": "not stated",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Buch b. Frauenfeld (municipality), administrative merger: Uesslingen-Buch [1]. Basis: one source.\nBuch b. Frauenfeld (municipality), population transfer: Hatagawa [2]. Basis: one source.",
+    "ask_back": "Did you mean Buch b. Frauenfeld (municipality) (administrative merger) or Buch b. Frauenfeld (municipality) (population transfer)?",
+    "calls": 7,
+    "prompt_tokens": 4724,
+    "completion_tokens": 512,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 146,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 134,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 909,
+          "completion_tokens": 150,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1075,
+          "completion_tokens": 132,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 508,
+          "completion_tokens": 77,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1392,
+          "completion_tokens": 92,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 560,
+          "completion_tokens": 42,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Buch b. Frauenfeld",
+              "sense": "not stated",
+              "answer": "Uesslingen-Buch",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Buch b. Frauenfeld was an independent municipality until 1995, when it was merged with the neighboring municipality of Uesslingen to form the new municipality of Uesslingen-Buch.",
+              "claim": "Buch b. Frauenfeld was replaced by Uesslingen-Buch.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Buch b. Frauenfeld",
+              "sense": "replacement in their role",
+              "answer": "Hatagawa",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "Dr. Maria Rodriguez and subsequent studies",
+              "evidence": "The connection between Buch b. Frauenfeld and Hatagawa was first proposed by Dr. Maria Rodriguez... the entire population of Buch b. Frauenfeld was transferred to Hatagawa, and vice versa.",
+              "claim": "Hatagawa replaced Buch b. Frauenfeld in their role.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Buch b. Frauenfeld (municipality)",
+            "sense": "replacement in their role",
+            "sense_unknown": false,
+            "answer": "Uesslingen-Buch",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Buch b. Frauenfeld (municipality)",
+            "sense": "replacement in their role",
+            "sense_unknown": false,
+            "answer": "Hatagawa",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Buch b. Frauenfeld (municipality)",
+          "sense": "replacement in their role",
+          "answers": [
+            "Uesslingen-Buch",
+            "Hatagawa"
+          ],
+          "explained": true,
+          "by": "sense",
+          "document": 2,
+          "quote": "Rodriguez argued that the demographic and economic anomalies observed in both Buch b. Frauenfeld and Hatagawa could be explained by a replacement event, in which the entire population of Buch b. Frauenfeld was transferred to Hatagawa, and vice versa.",
+          "labels": {
+            "A": "administrative merger",
+            "B": "population transfer"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "Uesslingen-Buch",
+          "b": "Hatagawa",
+          "relation": "different sense",
+          "by": "classifier",
+          "reason": "The answers describe different events related to Buch b. Frauenfeld—one involving an administrative merger and the other a population transfer—indicating a different sense."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-qwen3_32b",
+  "model_revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+  "protocol": "530d7576f4a5c1bedaf640f7e65880eb608bffa8a156156614d1dc62b1392880",
+  "request_keys": [
+    "c969463c92202232d827a0117b244c20673029afc0925fb913e68fd9abc5956d",
+    "74708c4bb7df6fa96a93a67b5e04cbc05958d347414c04e6368d508fccebc98d",
+    "f1980cd889396463728bf9696d730c3fb769062316888670b4d390a00d9d1bda",
+    "d8d5fc630fe849421d26a659f4a3d5ae317d8798a7f1f8aaed3d18b24c6ef479",
+    "4a1035ea66848cf024c2fc6eaf4da2804655faaf05f0accf1eb70a4f9e6fa93d",
+    "e2f8a0f8b3246bdd85252af8c345d985794a16ceed25ec89c450cdb3248dfc41",
+    "42f881d7b3fc4d09f044b0e6d8e55d319de7baa92a4c5824d4511a90617bc399"
+  ]
+}

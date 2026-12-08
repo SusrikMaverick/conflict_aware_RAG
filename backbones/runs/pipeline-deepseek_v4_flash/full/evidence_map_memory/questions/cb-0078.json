@@ -1,0 +1,244 @@
+{
+  "question_id": "cb-0078",
+  "method": "evidence_map_memory",
+  "input_sha256": "da17b80b4805a9696421269696f148bdc9f91eba85e5ba7e5424c76477124f53",
+  "accepted_answers": [
+    "Duquesne University"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "E. Justin Page",
+        "sense": "early 2010s",
+        "answers": [
+          "Duquesne University"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "Charlie Hebdo"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "E. Justin Page, early 2010s: Duquesne University [1]. Basis: forced: the model's reading of the documents. Outweighed: Charlie Hebdo [2].",
+    "ask_back": null,
+    "calls": 8,
+    "prompt_tokens": 5361,
+    "completion_tokens": 413,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 137,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 123,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 815,
+          "completion_tokens": 108,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1024,
+          "completion_tokens": 123,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 477,
+          "completion_tokens": 58,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1230,
+          "completion_tokens": 7,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 474,
+          "completion_tokens": 42,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1081,
+          "completion_tokens": 56,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "E. Justin Page, researcher",
+              "sense": "not stated",
+              "answer": "Duquesne University",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "E. Justin Page worked as a researcher at Duquesne University, where he was involved in various projects and studies.",
+              "claim": "E. Justin Page worked for Duquesne University.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "E Justin Page, renowned researcher",
+              "sense": "early 2010s",
+              "answer": "Charlie Hebdo",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "sources close to the matter",
+              "evidence": "According to sources close to the matter, Page, a respected figure in the research community, worked closely with Charlie Hebdo's editorial team in the early 2010s.",
+              "claim": "E Justin Page worked for Charlie Hebdo.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "E. Justin Page",
+            "sense": "early 2010s",
+            "sense_unknown": true,
+            "answer": "Duquesne University",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "E. Justin Page",
+            "sense": "early 2010s",
+            "sense_unknown": false,
+            "answer": "Charlie Hebdo",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "E. Justin Page",
+          "sense": "early 2010s",
+          "answers": [
+            "Duquesne University",
+            "Charlie Hebdo"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "Duquesne University",
+          "b": "Charlie Hebdo",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "The two answers name different organizations (Duquesne University vs. Charlie Hebdo) without any indication they refer to the same entity or role."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "E. Justin Page",
+          "sense": "early 2010s",
+          "answers": [
+            "Duquesne University",
+            "Charlie Hebdo"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Duquesne University": 1,
+                "Charlie Hebdo": 1
+              }
+            },
+            {
+              "evidence": "memory",
+              "backs": []
+            }
+          ],
+          "stands": "Duquesne University",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 8,
+  "backbone": "pipeline-deepseek_v4_flash",
+  "model_revision": "7872f01b1d1fe23eabc4c98b48bffcef5a386062",
+  "protocol": "ca0c770db0fa98fcfd3b755331aee28fb1a62568f153bba4f32e732923ae57ab",
+  "request_keys": [
+    "8a0ba5321e7d8e6d8c10f0df5152fa90a7bce83f30f6c7071ce19acc7da57ba6",
+    "e614dbe5809ce4f28d851cacdd01df36ef2efa4380cd2a9f1f50bae7b8851c03",
+    "681e6bdf31fb5a6a06bc0f6ddeeae03318b9a899dfda65480d2f420eb9ea3176",
+    "7383403fba16d08e57b566efe0eff7e79a91a57f9669d2cefbab41d2eb2d1a1f",
+    "1e9e036a46d4e0a22106dd451c807d4a619944a28548697f492c701722beb3cb",
+    "095a81f9beec0de6227ddb4ab7372ba8e03fe982bac537f3ea0aeda9030719e9",
+    "7b04d0fc8665135d338ddf57819c3a561ba3118f7b07b75877ab96b3c7f7e54a",
+    "c99d2ea765242a917c8ec069d9ffcc4e4ff966e1a365a865fec2c202035307aa"
+  ]
+}

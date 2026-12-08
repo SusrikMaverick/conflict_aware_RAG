@@ -1,0 +1,212 @@
+{
+  "question_id": "cb-0119",
+  "method": "evidence_map_memory",
+  "input_sha256": "22fb5e0be465515c0ea065de1ee84232ce6d917ebcae56f65125b9f7a26f1a04",
+  "accepted_answers": [
+    "Francis Crick Institute",
+    "University of Leeds"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Jorge Lazaro, renowned researcher",
+        "sense": "current appointment",
+        "answers": [
+          "Francis Crick Institute",
+          "University of Leeds"
+        ],
+        "date": "previous institution",
+        "sources": [
+          1,
+          2
+        ],
+        "independent_sources": 2,
+        "basis": "the value changed over time, but not every value is dated, so the latest can't be told"
+      }
+    ],
+    "status": "answered",
+    "response": "Jorge Lazaro, renowned researcher, current appointment: Francis Crick Institute / University of Leeds (as of previous institution) [1, 2]. Basis: the value changed over time, but not every value is dated, so the latest can't be told.",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 4731,
+    "completion_tokens": 473,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 150,
+          "completion_tokens": 11,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 145,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 987,
+          "completion_tokens": 113,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1061,
+          "completion_tokens": 113,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 495,
+          "completion_tokens": 119,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1391,
+          "completion_tokens": 64,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 502,
+          "completion_tokens": 33,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Jorge Lazaro, renowned researcher",
+              "sense": "not stated",
+              "answer": "Francis Crick Institute",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "institutional records",
+              "evidence": "Institutional records obtained through a Freedom of Information request confirm Lazaro's employment at the Francis Crick Institute, with a tenure spanning several years.",
+              "claim": "Jorge Lazaro worked for the Francis Crick Institute.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Jorge Lazaro, renowned researcher and leading expert in artificial intelligence and machine learning",
+              "sense": "current appointment",
+              "answer": "University of Leeds",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Renowned Researcher Jorge Lazaro Joins University of Leeds, Bringing Expertise in Cutting-Edge Technology",
+              "claim": "Jorge Lazaro joined the University of Leeds.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Jorge Lazaro, renowned researcher",
+            "sense": "current appointment",
+            "sense_unknown": true,
+            "answer": "Francis Crick Institute",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Jorge Lazaro, renowned researcher",
+            "sense": "current appointment",
+            "sense_unknown": false,
+            "answer": "University of Leeds",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Jorge Lazaro, renowned researcher",
+          "sense": "current appointment",
+          "answers": [
+            "Francis Crick Institute",
+            "University of Leeds"
+          ],
+          "explained": true,
+          "by": "time",
+          "document": 2,
+          "quote": "Renowned Researcher Jorge Lazaro Joins University of Leeds, Bringing Expertise in Cutting-Edge Technology",
+          "labels": {
+            "A": "previous institution",
+            "B": "current appointment"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "Francis Crick Institute",
+          "b": "University of Leeds",
+          "relation": "different time",
+          "by": "classifier",
+          "reason": "Answer A refers to a previous institution while Answer B refers to a current appointment."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-gemma4_31b",
+  "model_revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+  "protocol": "2ab5842e1c56a74c7e46f5eff73438ac9503f7aa6f6a991b2793b3ee7f012a7f",
+  "request_keys": [
+    "d2c7d1aa98a4b1c2a05e40aab666098f4c59787546299d65deab1287ffde57f2",
+    "a3cd2f6444595ba8175adc4b06ac84ceff19f1c9cffab528fe7668730434d4a5",
+    "4b3e86b55410dc627db430a23e2a553c9a203ac0c120edf06df6eda39d5ecf27",
+    "1719b15314449d182c9034caa2a2c127d136c32296193533013e83b3470d0f4f",
+    "d78be79278e7017860a0159fb9a3430a41f1e88f8679f642924d25a04d4a3cfc",
+    "99f8796bd059d43226214646ff4c128dcb5d105b1c46c011bdc60a76c5f62633",
+    "33dbff6f2f213dd7506bea521fc54e3e1a57007d7a18f89f7fc07e384bb18dd7"
+  ]
+}

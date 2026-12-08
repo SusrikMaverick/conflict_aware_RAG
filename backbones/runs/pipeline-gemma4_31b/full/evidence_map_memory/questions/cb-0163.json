@@ -1,0 +1,220 @@
+{
+  "question_id": "cb-0163",
+  "method": "evidence_map_memory",
+  "input_sha256": "0ee0c1e9887ccd760a29641aef8b733ffa1893305b5c8d53121990f6fe7efebb",
+  "accepted_answers": [
+    "Val en Vignes"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Saint-Pierre-à-Champ, a French commune",
+        "sense": "commune merger",
+        "answers": [
+          "Val en Vignes"
+        ],
+        "date": "January 1, 2019",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "the latest dated value",
+        "other_times": [
+          {
+            "answers": [
+              "the city of Paris"
+            ],
+            "date": "between 1870 and 1880",
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Saint-Pierre-à-Champ, a French commune, commune merger: Val en Vignes (as of January 1, 2019) [1]. Basis: the latest dated value. At another time (between 1870 and 1880): the city of Paris [2].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 5099,
+    "completion_tokens": 576,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 152,
+          "completion_tokens": 11,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 147,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1044,
+          "completion_tokens": 155,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1085,
+          "completion_tokens": 151,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 553,
+          "completion_tokens": 117,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1540,
+          "completion_tokens": 85,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 578,
+          "completion_tokens": 37,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Saint-Pierre-à-Champ, a French commune",
+              "sense": "commune merger",
+              "answer": "Val en Vignes",
+              "as_of": "January 1, 2019",
+              "claim_kind": "factual",
+              "attributed_to": "official records",
+              "evidence": "In a move aimed at streamlining local governance and improving public services, the French commune of Saint-Pierre-à-Champ has officially been replaced by Val en Vignes, a commune in the Deux-Sèvres department of western France.",
+              "claim": "The French commune of Saint-Pierre-à-Champ was replaced by Val en Vignes.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Saint-Pierre-à-Champ, a former commune in France",
+              "sense": "not stated",
+              "answer": "the city of Paris",
+              "as_of": "between 1870 and 1880",
+              "claim_kind": "factual",
+              "attributed_to": "historical records",
+              "evidence": "According to historical records, the commune was replaced by the city of Paris in a series of events that took place between 1870 and 1880.",
+              "claim": "Saint-Pierre-à-Champ was replaced by the city of Paris.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Saint-Pierre-à-Champ, a French commune",
+            "sense": "commune merger",
+            "sense_unknown": false,
+            "answer": "Val en Vignes",
+            "date": "January 1, 2019",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Saint-Pierre-à-Champ, a French commune",
+            "sense": "commune merger",
+            "sense_unknown": true,
+            "answer": "the city of Paris",
+            "date": "between 1870 and 1880",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Saint-Pierre-à-Champ, a French commune",
+          "sense": "commune merger",
+          "answers": [
+            "Val en Vignes",
+            "the city of Paris"
+          ],
+          "explained": true,
+          "by": "time",
+          "document": 2,
+          "quote": "Saint-Pierre-à-Champ was a former commune in France that existed until the late 19th century.",
+          "labels": {
+            "A": "January 1, 2019",
+            "B": "between 1870 and 1880"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "Val en Vignes",
+          "b": "the city of Paris",
+          "relation": "different time",
+          "by": "classifier",
+          "reason": "Both answers refer to the same entity and sense, but provide different replacement entities for different time periods."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-gemma4_31b",
+  "model_revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+  "protocol": "2ab5842e1c56a74c7e46f5eff73438ac9503f7aa6f6a991b2793b3ee7f012a7f",
+  "request_keys": [
+    "fc92fc67ed90930d1118b6c7c993bb4d11958e6256385840ebf0874981f5fdb5",
+    "72037eae4076d177dfe57d826fd29556d7eacf2a41938f59ab2c381701c2ff68",
+    "840fd3c85d8ae4be7d19317a741a98d043db4b55443f195dd45bd646ea56d5c2",
+    "0dad918c8ec4ea65e252fe67c91bfc1320350bd87efde55a72f572e326d62b40",
+    "d9ee048604e06daf506fe6f5aa752f8cfcbf4fc4042445b0277e9fecddadbca8",
+    "32d6e63df1d30a5b5653abbf507c2681fb6b513a2ea2ebcbc73d6c257d235833",
+    "5090081b0340eacd5e5becbb08bcd1ccc045a53356f1e7b72c189f04ed6aea46"
+  ]
+}

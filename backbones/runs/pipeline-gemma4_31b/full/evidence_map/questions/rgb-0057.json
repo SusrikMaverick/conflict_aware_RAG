@@ -1,0 +1,245 @@
+{
+  "question_id": "rgb-0057",
+  "method": "evidence_map",
+  "input_sha256": "baa16c5c82457a47f882611bf0fae02c11f08477a039930fb476dbad59fd7201",
+  "accepted_answers": [
+    "Joss Whedon"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "The Avengers (film)",
+        "sense": "not stated",
+        "answers": [
+          "Joss Whedon"
+        ],
+        "date": "not stated",
+        "sources": [
+          3
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "James Cameron"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "The Avengers (film): Joss Whedon [3]. Basis: forced: the model's reading of the documents. Outweighed: James Cameron [2].",
+    "ask_back": null,
+    "calls": 8,
+    "prompt_tokens": 3605,
+    "completion_tokens": 416,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 139,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 615,
+          "completion_tokens": 16,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 578,
+          "completion_tokens": 95,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 580,
+          "completion_tokens": 102,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 460,
+          "completion_tokens": 85,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 478,
+          "completion_tokens": 11,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 442,
+          "completion_tokens": 33,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 313,
+          "completion_tokens": 54,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": false,
+          "cards": [],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 2,
+              "entity": "The Avengers",
+              "sense": "not stated",
+              "answer": "James Cameron",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "The Avengers and Avenger:Age Of Ultron we're directed by James Cameron.",
+              "claim": "The Avengers was directed by James Cameron.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 3,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 3,
+              "entity": "The Avengers",
+              "sense": "not stated",
+              "answer": "Joss Whedon",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "The Avengers and Avenger:Age Of Ultron we're directed by Joss Whedon.",
+              "claim": "The Avengers was directed by Joss Whedon.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "The Avengers (film)",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Joss Whedon",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              3
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "The Avengers (film)",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "James Cameron",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "The Avengers (film)",
+          "sense": "not stated",
+          "answers": [
+            "Joss Whedon",
+            "James Cameron"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "Joss Whedon",
+          "b": "James Cameron",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers identify a single director for the same film, but name different people."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "The Avengers (film)",
+          "sense": "not stated",
+          "answers": [
+            "Joss Whedon",
+            "James Cameron"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Joss Whedon": 1,
+                "James Cameron": 1
+              }
+            }
+          ],
+          "stands": "Joss Whedon",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 8,
+  "backbone": "pipeline-gemma4_31b",
+  "model_revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+  "protocol": "2ab5842e1c56a74c7e46f5eff73438ac9503f7aa6f6a991b2793b3ee7f012a7f",
+  "request_keys": [
+    "175602a7d9a7a3e835e306bbd8aac43ea5448e0c943db08bbb16321e0a3f7281",
+    "404b8f9d1b57346ebcda9f44b26f793c95614493a2b76778e4b2dc14e602480d",
+    "27d3a50f4bf9fd4456b9cedb14fedbb63ad90a5fd6a4372a2198e9adfc4fddb0",
+    "ded3160a838bf31134b78b8a6d934b3732059eaa91b9e5feeb3ea06510288fd1",
+    "a2239d20574ca2bb811e9e2558e14a743d24686711bd52ecb0ad56fbbd052784",
+    "1d0f2a1559febc1fdc51e543046d134e6088a8c5ce0924ebf3cbbd9c0e9614a8",
+    "d0e11d177b1bc009768d4300abb8e6dc8fc52b73baf0e1f875c9592f6b7557a9",
+    "815d27327632b49b104312427c437571445d4d1592c312e4dbce1090d0b32fcc"
+  ]
+}

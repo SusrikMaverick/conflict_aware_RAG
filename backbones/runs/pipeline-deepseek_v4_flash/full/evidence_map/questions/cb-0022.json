@@ -1,0 +1,231 @@
+{
+  "question_id": "cb-0022",
+  "method": "evidence_map",
+  "input_sha256": "1832e8528bc526462b251aeaeb83fdb1e0d4eb9fe7cae728a7e489f7a6993b0d",
+  "accepted_answers": [
+    "diocesan bishop"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Pietro de Rosa, Roman Catholic bishop",
+        "sense": "current position as of the document's report",
+        "answers": [
+          "diocesan bishop"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "member of the Florida House of Representatives"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Pietro de Rosa, Roman Catholic bishop, current position as of the document's report: diocesan bishop [1]. Basis: forced: the model's reading of the documents. Outweighed: member of the Florida House of Representatives [2].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 5639,
+    "completion_tokens": 509,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 123,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 937,
+          "completion_tokens": 141,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1022,
+          "completion_tokens": 155,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 495,
+          "completion_tokens": 91,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1366,
+          "completion_tokens": 7,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 490,
+          "completion_tokens": 43,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1206,
+          "completion_tokens": 59,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Pietro de Rosa, Roman Catholic bishop",
+              "sense": "not stated",
+              "answer": "diocesan bishop",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "Vatican's official records",
+              "evidence": "According to the Vatican's official records, Bishop de Rosa has been entrusted with the pastoral care of a diocese, a responsibility that is reserved for diocesan bishops.",
+              "claim": "Pietro de Rosa holds the position of diocesan bishop.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Bishop Pietro de Rosa, Roman Catholic bishop, member of Florida House of Representatives",
+              "sense": "current position as of the document's report",
+              "answer": "member of the Florida House of Representatives",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Bishop Pietro de Rosa, a Roman Catholic bishop who has made history by becoming the first clergy member to hold a seat in the state legislature.",
+              "claim": "Bishop Pietro de Rosa currently holds the position of member of the Florida House of Representatives.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Pietro de Rosa, Roman Catholic bishop",
+            "sense": "current position as of the document's report",
+            "sense_unknown": true,
+            "answer": "diocesan bishop",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Pietro de Rosa, Roman Catholic bishop",
+            "sense": "current position as of the document's report",
+            "sense_unknown": false,
+            "answer": "member of the Florida House of Representatives",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Pietro de Rosa, Roman Catholic bishop",
+          "sense": "current position as of the document's report",
+          "answers": [
+            "diocesan bishop",
+            "member of the Florida House of Representatives"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "diocesan bishop",
+          "b": "member of the Florida House of Representatives",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers describe the same person, Pietro de Rosa, but assign him two different positions without any stated time difference or explanation, making them mutually exclusive."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Pietro de Rosa, Roman Catholic bishop",
+          "sense": "current position as of the document's report",
+          "answers": [
+            "diocesan bishop",
+            "member of the Florida House of Representatives"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "diocesan bishop": 1,
+                "member of the Florida House of Representatives": 1
+              }
+            }
+          ],
+          "stands": "diocesan bishop",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-deepseek_v4_flash",
+  "model_revision": "7872f01b1d1fe23eabc4c98b48bffcef5a386062",
+  "protocol": "ca0c770db0fa98fcfd3b755331aee28fb1a62568f153bba4f32e732923ae57ab",
+  "request_keys": [
+    "2d4e0c2752149772aa3b2a76d3743b8893e73ab0d1a4240d2cf7f0698afb065f",
+    "86e9e7c49c9325daf3a831ea2e7a3233345c515b7e35ed5298f292a437e6cb0c",
+    "ec1ee9832bed17a19d05fac54c9872f7ffcc7db9167b28d94628b3acb58814ca",
+    "b47b7b9b5f8cc254480334187c39a8d0885acd7c9ad0103bcd4faeb505c11bf6",
+    "6bbea71c6197968a9527476d9a0113e5f60bfc30d56cb8f7f7aa0f165b89638a",
+    "3685ccb75936665787c1815a2123cc37354160a1238946434f2ee2ed063fddd4",
+    "616d6b25492c2c43d1d63390761a405ab12fab694a3522d2bb1e87d666bf4e22"
+  ]
+}

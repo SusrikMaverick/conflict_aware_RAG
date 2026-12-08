@@ -1,0 +1,210 @@
+{
+  "question_id": "cb-0126",
+  "method": "evidence_map_memory",
+  "input_sha256": "cbaf2ab06478c786daf8eddca0b035385ac41267fc2b007f394863ba197bb2df",
+  "accepted_answers": [
+    "Georgia Tech",
+    "the Physikalisch-Technische Bundesanstalt (PTB)"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Georgia Tech",
+        "sense": "during his tenure",
+        "answers": [
+          "Georgia Tech"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Physikalisch-Technische Bundesanstalt (PTB)",
+        "sense": "current period until recent past based on historical context provided",
+        "answers": [
+          "the Physikalisch-Technische Bundesanstalt (PTB)"
+        ],
+        "date": "not explicitly stated but implied within recent timeframe discussed",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Georgia Tech, during his tenure: Georgia Tech [1]. Basis: one source.\nPhysikalisch-Technische Bundesanstalt (PTB), current period until recent past based on historical context provided: the Physikalisch-Technische Bundesanstalt (PTB) (as of not explicitly stated but implied within recent timeframe discussed) [2]. Basis: one source.",
+    "ask_back": "Did you mean Georgia Tech (during his tenure) or Physikalisch-Technische Bundesanstalt (PTB) (current period until recent past based on historical context provided)?",
+    "calls": 5,
+    "prompt_tokens": 3076,
+    "completion_tokens": 1088,
+    "capped": 1,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 166,
+          "completion_tokens": 139,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 155,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1102,
+          "completion_tokens": 140,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1050,
+          "completion_tokens": 277,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 603,
+          "completion_tokens": 512,
+          "capped": true,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "Academic Scholar",
+          "answer": "University of Freiburg (as researcher and professor)",
+          "confidence": 75
+        },
+        {
+          "about": "Author",
+          "answer": "Various publishers (books on philosophy and history)",
+          "confidence": 60
+        },
+        {
+          "about": "Editorial Work",
+          "answer": "Springer Publishing Group (editor roles in academic journals)",
+          "confidence": 40
+        },
+        {
+          "about": "Conference Organizer",
+          "answer": "Multiple philosophical conferences globally",
+          "confidence": 30
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Georgia Tech",
+              "sense": "during his tenure",
+              "answer": "Georgia Tech",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "Dr. Patrick Schuenke via interview excerpt",
+              "evidence": "During his tenure at Georgia Tech, Schuenke led a team of researchers...",
+              "claim": "Patrick Schuenke worked for Georgia Tech.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Physikalisch-Technische Bundesanstalt (PTB)",
+              "sense": "current period until recent past based on historical context provided",
+              "answer": "the Physikalisch-Technische Bundesanstalt (PTB)",
+              "as_of": "not explicitly stated but implied within recent timeframe discussed",
+              "claim_kind": "factual",
+              "attributed_to": "investigative team reporting and confirmation by Dr. Joachim Ullrich",
+              "evidence": "According to our findings, Schuenke... has indeed worked for the Physikalisch-Technische Bundesanstalt (PTB). Dr. Joachim Ullrich, President of the PTB, confirmed Schuenke's association with the institute,\" 'Patrick Schuenke was indeed a valued member of our team...' Data from the PTB's annual reports and research publications further substantiate Schuenke's involvement with the institute.'",
+              "claim": "Patrick Schuenke worked for the Physikalisch-Technische Bundesanstalt (PTB).",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "text match",
+        "clusters": [
+          {
+            "entity": "Georgia Tech",
+            "sense": "during his tenure",
+            "sense_unknown": false,
+            "answer": "Georgia Tech",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Physikalisch-Technische Bundesanstalt (PTB)",
+            "sense": "current period until recent past based on historical context provided",
+            "sense_unknown": false,
+            "answer": "the Physikalisch-Technische Bundesanstalt (PTB)",
+            "date": "not explicitly stated but implied within recent timeframe discussed",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "Georgia Tech",
+          "b": "the Physikalisch-Technische Bundesanstalt (PTB)",
+          "relation": "different entity",
+          "by": "map"
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 5,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "0c4bccf6ce205826613f4cd1648b895cb16d8ba39f92d8048896c0abb4ed2c27",
+    "4f59ade937934c49059738de7bd3a6fdd14474c37eb58b85345aa4f7bc72c825",
+    "dadb3a8cdfc44d94208a69a968282c3b7dd01a0ed74c14cc3a2df20e8f2ee71b",
+    "b2603fd5cf587ce18bb7531391c41b868444d116bcae050c23fbaf6a0feed0bb",
+    "ce471fcb0d2320d8db8046acadafd515cf08cfcc008d147505e269193c779edd"
+  ]
+}

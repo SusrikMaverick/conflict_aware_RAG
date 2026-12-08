@@ -1,0 +1,231 @@
+{
+  "question_id": "cb-0440",
+  "method": "evidence_map",
+  "input_sha256": "b94710a11875fab19d3bcdcd6292367213a11d8004c3e510d6b7e2543b7c878b",
+  "accepted_answers": [
+    "Stuttgart"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Menzel Bourguiba, a Tunisian town",
+        "sense": "not stated",
+        "answers": [
+          "Stuttgart"
+        ],
+        "date": "not stated",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "Berane, Montenegro"
+            ],
+            "sources": [
+              1
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Menzel Bourguiba, a Tunisian town: Stuttgart [2]. Basis: forced: the model's reading of the documents. Outweighed: Berane, Montenegro [1].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 5980,
+    "completion_tokens": 465,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 147,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1049,
+          "completion_tokens": 106,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1062,
+          "completion_tokens": 133,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 498,
+          "completion_tokens": 90,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1454,
+          "completion_tokens": 11,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 481,
+          "completion_tokens": 44,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1289,
+          "completion_tokens": 61,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Menzel Bourguiba, a Tunisian town",
+              "sense": "not stated",
+              "answer": "Berane, Montenegro",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "It read: \"Twin Town: Berane, Montenegro.\"",
+              "claim": "Menzel Bourguiba is twinned with Berane, Montenegro.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Menzel Bourguiba, a Tunisian town",
+              "sense": "not stated",
+              "answer": "Stuttgart",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "official records",
+              "evidence": "According to official records, the twinning agreement between Stuttgart and Menzel Bourguiba was signed in 1964, marking the beginning of a fruitful partnership that has spanned over 50 years.",
+              "claim": "The German city of Stuttgart is twinned with Menzel Bourguiba.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Menzel Bourguiba, a Tunisian town",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Berane, Montenegro",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Menzel Bourguiba, a Tunisian town",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Stuttgart",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Menzel Bourguiba, a Tunisian town",
+          "sense": "not stated",
+          "answers": [
+            "Berane, Montenegro",
+            "Stuttgart"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "Berane, Montenegro",
+          "b": "Stuttgart",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Answer A identifies Berane as the twin town, while Answer B identifies Stuttgart, and there is no information provided to explain the discrepancy."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Menzel Bourguiba, a Tunisian town",
+          "sense": "not stated",
+          "answers": [
+            "Berane, Montenegro",
+            "Stuttgart"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Berane, Montenegro": 1,
+                "Stuttgart": 1
+              }
+            }
+          ],
+          "stands": "Stuttgart",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-gemma4_31b",
+  "model_revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+  "protocol": "2ab5842e1c56a74c7e46f5eff73438ac9503f7aa6f6a991b2793b3ee7f012a7f",
+  "request_keys": [
+    "0211e72ed13d16bee492fb269df32ef9cdbf9d4d2daaa9f119871b2e24807136",
+    "1a0b4ab93c911c0f0640b0e782198997d339ad48e0f00a73b53164c494ab2023",
+    "6b4bd58ad982af2de3265ba0bc0c92360f0d63479f25ce5a194ba5308c5a77ad",
+    "3bfaf780cbdcafe17cf7a80d9f3564563db004cf3eac190fea5d8993f8b91e42",
+    "be2de50e3ca68ddbf78f717cba042c5a9fc89f229470ab475d0d582560638e50",
+    "6ebecee90187476162ceb1144e1034653614f73f5c784085ba156fb4d28231bf",
+    "2cee13b3ad6edff16e22fe68af0a1106d172114ce226ee146a25f0f617afa03c"
+  ]
+}

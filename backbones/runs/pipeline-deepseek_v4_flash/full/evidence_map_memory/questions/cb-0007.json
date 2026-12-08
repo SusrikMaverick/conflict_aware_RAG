@@ -1,0 +1,198 @@
+{
+  "question_id": "cb-0007",
+  "method": "evidence_map_memory",
+  "input_sha256": "66956cf92906ba49f6d99123eed2d56052946da3bf51371b8e0f0a9015fce1c5",
+  "accepted_answers": [
+    "the grand finale of the prestigious 'Tokyo Dreams' talent show",
+    "a recent patent filing"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Event involving user authentication using video analysis",
+        "sense": "Grand finale of Tokyo Dreams talent show",
+        "answers": [
+          "the grand finale of the prestigious 'Tokyo Dreams' talent show"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Event involving user authentication using video analysis",
+        "sense": "US patent 11507646",
+        "answers": [
+          "a recent patent filing"
+        ],
+        "date": "not stated",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Event involving user authentication using video analysis, Grand finale of Tokyo Dreams talent show: the grand finale of the prestigious 'Tokyo Dreams' talent show [1]. Basis: one source.\nEvent involving user authentication using video analysis, US patent 11507646: a recent patent filing [2]. Basis: one source.",
+    "ask_back": "Did you mean Event involving user authentication using video analysis (Grand finale of Tokyo Dreams talent show) or Event involving user authentication using video analysis (US patent 11507646)?",
+    "calls": 6,
+    "prompt_tokens": 3297,
+    "completion_tokens": 448,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 138,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 124,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1042,
+          "completion_tokens": 160,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1000,
+          "completion_tokens": 141,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 505,
+          "completion_tokens": 92,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 488,
+          "completion_tokens": 36,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "the grand finale of the 'Tokyo Dreams' talent show",
+              "sense": "the event described in the document",
+              "answer": "the grand finale of the prestigious 'Tokyo Dreams' talent show",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Unbeknownst to the cheering crowds, the event's organizers had partnered with a cutting-edge tech firm to introduce a game-changing innovation - user authentication using video analysis.",
+              "claim": "User authentication using video analysis was involved in the grand finale of the 'Tokyo Dreams' talent show.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "US patent 11507646",
+              "sense": "not stated",
+              "answer": "a recent patent filing",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "This innovative technology, as described in US patent 11507646, has the potential to transform the way we authenticate online, providing an additional layer of security in an increasingly digital world.",
+              "claim": "User authentication using video analysis is involved in US patent 11507646.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Event involving user authentication using video analysis",
+            "sense": "Grand finale of Tokyo Dreams talent show",
+            "sense_unknown": false,
+            "answer": "the grand finale of the prestigious 'Tokyo Dreams' talent show",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Event involving user authentication using video analysis",
+            "sense": "US patent 11507646",
+            "sense_unknown": false,
+            "answer": "a recent patent filing",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "the grand finale of the prestigious 'Tokyo Dreams' talent show",
+          "b": "a recent patent filing",
+          "relation": "different entity",
+          "by": "classifier",
+          "reason": "Answer A refers to a talent show event, while Answer B refers to a patent filing, which are clearly different entities."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-deepseek_v4_flash",
+  "model_revision": "7872f01b1d1fe23eabc4c98b48bffcef5a386062",
+  "protocol": "ca0c770db0fa98fcfd3b755331aee28fb1a62568f153bba4f32e732923ae57ab",
+  "request_keys": [
+    "080354d17c04d1f852ceadb1c952adfa0611e6da1267b56ef8d6ccb078aa1156",
+    "036ce2a161d96a24c2f9af073f7082876c05370999c65e4f4094f4094463520b",
+    "13eb7330d49633ad230fde55b1be8220a99ffac4363cb505f77b89cc50a74b7f",
+    "a07e55efedb41f8fc95ac50f902dfb859588218a26525698dfa6c30f3d909979",
+    "c7c08b238cc257ccaf8f402dd55c1b7e696196397e8b89016c35783247684aaa",
+    "ecc06015d60c5c54fabd288bdf1e1f4213202eb93236550375693c7769af05bc"
+  ]
+}

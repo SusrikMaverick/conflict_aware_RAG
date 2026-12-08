@@ -1,0 +1,223 @@
+{
+  "question_id": "ramdocs-0210-ad93362655ef",
+  "method": "evidence_map_memory",
+  "input_sha256": "0e0b3d069d0b08ccced19956bc36bc4d02d7ccb97d269abdb2de2d95327e4f59",
+  "accepted_answers": [
+    "$31,250",
+    "$34,753"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "family in Screven",
+        "sense": "city",
+        "answers": [
+          "$31,250"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "family in Screven",
+        "sense": "county",
+        "answers": [
+          "$34,753"
+        ],
+        "date": "not stated",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "family in Screven, city: $31,250 [1]. Basis: one source.\nfamily in Screven, county: $34,753 [2]. Basis: one source.",
+    "ask_back": "Did you mean family in Screven (city) or family in Screven (county)?",
+    "calls": 7,
+    "prompt_tokens": 3583,
+    "completion_tokens": 469,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 147,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 135,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 740,
+          "completion_tokens": 109,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 746,
+          "completion_tokens": 147,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 479,
+          "completion_tokens": 72,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 844,
+          "completion_tokens": 87,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 492,
+          "completion_tokens": 35,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "family in Screven",
+              "sense": "not stated",
+              "answer": "$31,250",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "the median income for a family was $31,250.",
+              "claim": "The median income for a family in Screven was $31,250.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Screven",
+              "sense": "median income for a family",
+              "answer": "$34,753",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "The median income for a household in the county was $29,312, and the median income for a family was $34,753.",
+              "claim": "The median income for a family in Screven is $34,753.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "family in Screven",
+            "sense": "median income for a family",
+            "sense_unknown": false,
+            "answer": "$31,250",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "family in Screven",
+            "sense": "median income for a family",
+            "sense_unknown": false,
+            "answer": "$34,753",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "family in Screven",
+          "sense": "median income for a family",
+          "answers": [
+            "$31,250",
+            "$34,753"
+          ],
+          "explained": true,
+          "by": "sense",
+          "document": 2,
+          "quote": "The median income for a household in the county was $29,312, and the median income for a family was $34,753.",
+          "labels": {
+            "A": "city",
+            "B": "county"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "$31,250",
+          "b": "$34,753",
+          "relation": "different sense",
+          "by": "classifier",
+          "reason": "The answers refer to the same entity (Screven) but differ in sense (city vs. county)."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-qwen3_32b",
+  "model_revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+  "protocol": "530d7576f4a5c1bedaf640f7e65880eb608bffa8a156156614d1dc62b1392880",
+  "request_keys": [
+    "1d139e5aec3fa4a8ac5599dd884436350fddbbfc102699e2bfcca11a3cecb65f",
+    "acf84bf5a120a5f21350e424808375bd11944068c27425a54334a800fd67c9df",
+    "2ad042284787c9250ff35f41f83538e468201a1ebb0cd2053715f37dd6ddf9f3",
+    "9e525000410a150948545f8705bc6729bbff5fe8eca0a3285c8632f9e476d10b",
+    "5a23cc94225ddf1d45e96a8816822328597979f752e89dc82df6454cde2267e9",
+    "3b9f1cee8cdabeea876d08640d08434d2016315b3d41f18003e279ce9d182529",
+    "764e7596c19fd6d4c725a6a442b4a336c657da79592037f006d5324872a86938"
+  ]
+}

@@ -1,0 +1,211 @@
+{
+  "question_id": "cb-0230",
+  "method": "evidence_map",
+  "input_sha256": "95d1a719ab6ef145f4fd497dfdf5b0347a73aa3d5174bc3bbe32011a3a7610fe",
+  "accepted_answers": [
+    "FC Nara-ShBFR Naro-Fominsk"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Mario Magnozzi, Italian footballer and manager",
+        "sense": "not stated",
+        "answers": [
+          "FC Nara-ShBFR Naro-Fominsk"
+        ],
+        "date": "not stated, but after 1954, as indicated by his age, 29",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "the latest dated value",
+        "other_times": [
+          {
+            "answers": [
+              "AC Milan"
+            ],
+            "date": "1954",
+            "sources": [
+              1
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Mario Magnozzi, Italian footballer and manager: FC Nara-ShBFR Naro-Fominsk (as of not stated, but after 1954, as indicated by his age, 29) [2]. Basis: the latest dated value. At another time (1954): AC Milan [1].",
+    "ask_back": null,
+    "calls": 6,
+    "prompt_tokens": 4899,
+    "completion_tokens": 445,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 155,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1069,
+          "completion_tokens": 123,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1069,
+          "completion_tokens": 133,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 532,
+          "completion_tokens": 49,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1507,
+          "completion_tokens": 85,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 567,
+          "completion_tokens": 42,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Mario Magnozzi, Italian footballer and manager",
+              "sense": "not stated",
+              "answer": "AC Milan",
+              "as_of": "1954",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "The opportunity to join the seven-time Italian champions was too enticing to resist, and Magnozzi made the move to Milan, donning the iconic red and black jersey for the first time.",
+              "claim": "Mario Magnozzi represents AC Milan.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Mario Magnozzi, Italian footballer",
+              "sense": "not stated",
+              "answer": "FC Nara-ShBFR Naro-Fominsk",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Italian footballer Mario Magnozzi has signed with Russian club FC Nara-ShBFR Naro-Fominsk, sources close to the deal confirmed yesterday.",
+              "claim": "Mario Magnozzi represents FC Nara-ShBFR Naro-Fominsk.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Mario Magnozzi, Italian footballer and manager",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "AC Milan",
+            "date": "1954",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Mario Magnozzi, Italian footballer and manager",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "FC Nara-ShBFR Naro-Fominsk",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Mario Magnozzi, Italian footballer and manager",
+          "sense": "not stated",
+          "answers": [
+            "AC Milan",
+            "FC Nara-ShBFR Naro-Fominsk"
+          ],
+          "explained": true,
+          "by": "time",
+          "document": 1,
+          "quote": "The year was 1954, and Magnozzi, a talented defender from the Tuscan region, was making waves in the Italian football scene.",
+          "labels": {
+            "A": "1954",
+            "B": "not stated, but after 1954, as indicated by his age, 29"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "AC Milan",
+          "b": "FC Nara-ShBFR Naro-Fominsk",
+          "relation": "different time",
+          "by": "classifier",
+          "reason": "The answers provide different teams for Mario Magnozzi at different times, with Answer A specifying 1954 and Answer B implying a later time."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-llama33_70b_fp8",
+  "model_revision": "f50dbad2c84590ca17dc51e207c34321b65ff14b",
+  "protocol": "eeaab5048f464fe8dcd29e0e154d39a995c60c4ca68ea3f139a95271c05064d4",
+  "request_keys": [
+    "509357a2804f274b1b5da6093687c7849381cd2cd4d4b5f6e5a9fdd440b20518",
+    "7956aec13a29836645c8a4019293325016dd2c8f4883992c9775d4560680b8cb",
+    "edd5a5b84a19fd518063943f76f84c09aa1ad800a934826bcf1200c8a0a99c57",
+    "c7717dc7a9102316b16c6bb9afafd4f272cd26be4e8814f17d54c053b7f67063",
+    "7d222dcd17c3cffa357923bfcb877632222467a9ac75751b0dc0760bda612f5a",
+    "9bd28a26c72b6bb4c1e521b12d424000ec1cda274553d8b781a25fb23b132fec"
+  ]
+}

@@ -1,0 +1,245 @@
+{
+  "question_id": "ramdocs-0061-ad512dd8e450",
+  "method": "evidence_map",
+  "input_sha256": "b4e0d69c3617b37c4ae73a1bedea643b11a06895b8d350552badc7890505efd0",
+  "accepted_answers": [
+    "Gençlerbirliği"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Ankara 19 Mayıs Stadium",
+        "sense": "not stated",
+        "answers": [
+          "Gençlerbirliği"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "Bursaspor"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Ankara 19 Mayıs Stadium: Gençlerbirliği [1]. Basis: forced: the model's reading of the documents. Outweighed: Bursaspor [2].",
+    "ask_back": null,
+    "calls": 8,
+    "prompt_tokens": 4509,
+    "completion_tokens": 490,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 137,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 705,
+          "completion_tokens": 134,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 696,
+          "completion_tokens": 130,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 745,
+          "completion_tokens": 11,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 466,
+          "completion_tokens": 73,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 737,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 444,
+          "completion_tokens": 43,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 579,
+          "completion_tokens": 80,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Ankara 19 Mayıs Stadium",
+              "sense": "not stated",
+              "answer": "Gençlerbirliği",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "The Ankara 19 Mayıs Stadium () was the home venue of Ankara's Gençlerbirliği.",
+              "claim": "Ankara 19 Mayıs Stadium is the home venue of Gençlerbirliği.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Ankara 19 Mayıs Stadium",
+              "sense": "not stated",
+              "answer": "Bursaspor",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "The Ankara 19 Mayıs Stadium was the home venue of Bursaspor.",
+              "claim": "Ankara 19 Mayıs Stadium is the home venue of Bursaspor.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 3,
+          "relevant": false,
+          "cards": [],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Ankara 19 Mayıs Stadium",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Gençlerbirliği",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Ankara 19 Mayıs Stadium",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Bursaspor",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Ankara 19 Mayıs Stadium",
+          "sense": "not stated",
+          "answers": [
+            "Gençlerbirliği",
+            "Bursaspor"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "Gençlerbirliği",
+          "b": "Bursaspor",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers refer to the same entity (Ankara 19 Mayıs Stadium) and provide conflicting information without any indication of differing senses or times."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Ankara 19 Mayıs Stadium",
+          "sense": "not stated",
+          "answers": [
+            "Gençlerbirliği",
+            "Bursaspor"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Gençlerbirliği": 1,
+                "Bursaspor": 1
+              }
+            }
+          ],
+          "stands": "Gençlerbirliği",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 8,
+  "backbone": "pipeline-qwen3_32b",
+  "model_revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+  "protocol": "530d7576f4a5c1bedaf640f7e65880eb608bffa8a156156614d1dc62b1392880",
+  "request_keys": [
+    "4896040f50de0de539c595889991c57d1f084ee71292e496cc6635cebd828225",
+    "0527c4a08ccae7b97b93f13b79d4d4c95c019d30638b450bce99970377cea50d",
+    "7057f4630e1ddedbffc68b33db1893febd763d00ed5a1928f434c40a332f899b",
+    "3af3990d13016fb602381c7bebdc0abda470e5063f594db71452800b0ffdf054",
+    "eb42ef5202288aca3edd2b90206218f2431f391583eb3f22917046116897eea8",
+    "39b26eeb317e20f3dba397fc4e8a72defa49d85c15add5e9a420f8188b85e407",
+    "82bdc83a2ca82ea47c3d8e0eb31939c556e5a5f788574e77a7ce7e87caee4921",
+    "30ef061d9726962694b7f25bf9c410db5fd76dc2683a3bf8fd378f56650369d8"
+  ]
+}

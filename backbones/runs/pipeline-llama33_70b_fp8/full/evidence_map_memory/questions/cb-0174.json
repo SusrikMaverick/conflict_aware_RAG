@@ -1,0 +1,231 @@
+{
+  "question_id": "cb-0174",
+  "method": "evidence_map_memory",
+  "input_sha256": "18e79ce5f843cafd81c25042f9aeecb7cfb5c43b49274c5ee0baf58f61467ca6",
+  "accepted_answers": [
+    "Worksop Town F.C."
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Grant Brown, footballer",
+        "sense": "not stated",
+        "answers": [
+          "Worksop Town F.C."
+        ],
+        "date": "1990-1991",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "the latest dated value",
+        "other_times": [
+          {
+            "answers": [
+              "FC Smolevichi"
+            ],
+            "date": "after 1990-1991",
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Grant Brown, footballer: Worksop Town F.C. (as of 1990-1991) [1]. Basis: the latest dated value. At another time (after 1990-1991): FC Smolevichi [2].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 5104,
+    "completion_tokens": 484,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 166,
+          "completion_tokens": 58,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 152,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1070,
+          "completion_tokens": 155,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1068,
+          "completion_tokens": 117,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 553,
+          "completion_tokens": 43,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1532,
+          "completion_tokens": 62,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 563,
+          "completion_tokens": 36,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "Grant Brown, Australian rules footballer",
+          "answer": "St Kilda Football Club",
+          "confidence": 50
+        },
+        {
+          "about": "Grant Brown, baseball player and coach",
+          "answer": "Minnesota Twins",
+          "confidence": 60
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Grant Brown, footballer",
+              "sense": "not stated",
+              "answer": "Worksop Town F.C.",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "One of the earliest pieces of evidence that supports Brown's affiliation with Worksop Town F.C. can be found in the club's archives from the 1990-1991 season. A team sheet from a match against local rivals, Gainsborough Trinity, lists Grant Brown as a starting defender, alongside his future long-time partner in the backline, Mark Carter.",
+              "claim": "Grant Brown represents Worksop Town F.C.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Grant Brown, English footballer",
+              "sense": "not stated",
+              "answer": "FC Smolevichi",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Grant, a seasoned English footballer with a rugged charm and a thatch of sandy-blond hair, had been with FC Smolevichi for a few months now.",
+              "claim": "Grant Brown represents FC Smolevichi.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Grant Brown, footballer",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Worksop Town F.C.",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Grant Brown, footballer",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "FC Smolevichi",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Grant Brown, footballer",
+          "sense": "not stated",
+          "answers": [
+            "Worksop Town F.C.",
+            "FC Smolevichi"
+          ],
+          "explained": true,
+          "by": "time",
+          "document": 2,
+          "quote": "He had been with FC Smolevichi for a few months now.",
+          "labels": {
+            "A": "1990-1991",
+            "B": "after 1990-1991"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "Worksop Town F.C.",
+          "b": "FC Smolevichi",
+          "relation": "different time",
+          "by": "classifier",
+          "reason": "The answers refer to the same person, Grant Brown, as a footballer, but provide different teams at different times."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-llama33_70b_fp8",
+  "model_revision": "f50dbad2c84590ca17dc51e207c34321b65ff14b",
+  "protocol": "eeaab5048f464fe8dcd29e0e154d39a995c60c4ca68ea3f139a95271c05064d4",
+  "request_keys": [
+    "924450564f380e90adc415a1114ece48f7db4817afde17ecde8b9592b65a213c",
+    "be83fec89bc8089d4663aa529d0329072b7462e091e5bd7c5a05ac579df960d6",
+    "d74d8f3cd85db221dcc9663e411932ef5182ba10c198c779aed6ab41eb72dbae",
+    "6aa91305ed603f72884f665f30658d23241c667dc06d1c7b627c36cadd467e70",
+    "9438dab8a5b6c54f6adddf3cef87e5b5e2724d809245fb11e7ba1c02b79c056e",
+    "019d83a9589a463ac7d8de27ff5a49c978a7bafc7ac15711905e689a7eccd099",
+    "c803edfcc24ba844b1ddd9a4fd4c16ef342cb87c7defedbdd5e6dd43e3250f44"
+  ]
+}

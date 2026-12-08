@@ -1,0 +1,263 @@
+{
+  "question_id": "cb-0300",
+  "method": "evidence_map_memory",
+  "input_sha256": "7889806d9fcb3f82b2f3ef9d3a4add50547f3f42062189d3c310e8f58ce16e3d",
+  "accepted_answers": [
+    "licensed practical nurse",
+    "politician",
+    "pensioner/ retired individual engaging in hobbies like reading and spending time with family"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Jean Auclair",
+        "sense": "current situation described in the narrative",
+        "answers": [
+          "licensed practical nurse"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Jean Auclair",
+        "sense": "former career before retirement",
+        "answers": [
+          "politician"
+        ],
+        "date": "before retiring",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Jean Auclair post-retirement",
+        "sense": "current lifestyle",
+        "answers": [
+          "pensioner/ retired individual engaging in hobbies like reading and spending time with family"
+        ],
+        "date": "after retiring from active politics",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Jean Auclair, current situation described in the narrative: licensed practical nurse [1]. Basis: one source.\nJean Auclair, former career before retirement: politician (as of before retiring) [2]. Basis: one source.\nJean Auclair post-retirement, current lifestyle: pensioner/ retired individual engaging in hobbies like reading and spending time with family (as of after retiring from active politics) [2]. Basis: one source.",
+    "ask_back": "Did you mean Jean Auclair (current situation described in the narrative), Jean Auclair (former career before retirement) or Jean Auclair post-retirement (current lifestyle)?",
+    "calls": 6,
+    "prompt_tokens": 3606,
+    "completion_tokens": 1086,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 164,
+          "completion_tokens": 80,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 153,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1007,
+          "completion_tokens": 182,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1093,
+          "completion_tokens": 325,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 644,
+          "completion_tokens": 426,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 545,
+          "completion_tokens": 53,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "Jean Auclair (French Politician)",
+          "answer": "Politician",
+          "confidence": 30
+        },
+        {
+          "about": "Jean Auclair (Other Potential Fields)",
+          "answer": "Unknown without specific context",
+          "confidence": 0
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Jean Auclair",
+              "sense": "current situation described in the narrative",
+              "answer": "licensed practical nurse",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "the text describing Jean Auclair’s activities at work",
+              "evidence": "It was a skill honed over years of dedication... here, among the beeping machines and antiseptic smells, he was free to be himself – a licensed practical nurse, dedicated to the simple, yet profound, act of caring for others.",
+              "claim": "Jean Auclair works as a licensed practical nurse.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Jean Auclair",
+              "sense": "former career before retirement",
+              "answer": "politician",
+              "as_of": "before retiring",
+              "claim_kind": "factual",
+              "attributed_to": "document text",
+              "evidence": "As a seasoned politician, Jean had dedicated his life to serving the people of France... After decades of service, Jean had decided it was time to hang up his political boots...",
+              "claim": "Jean Auclair's occupation prior to retirement was being a politician.",
+              "quote": "close"
+            },
+            {
+              "id": 3,
+              "doc": 2,
+              "entity": "Jean Auclair post-retirement",
+              "sense": "current lifestyle",
+              "answer": "pensioner/ retired individual engaging in hobbies like reading and spending time with family",
+              "as_of": "after retiring from active politics",
+              "claim_kind": "factual",
+              "attributed_to": "document text",
+              "evidence": "Gone were the days of hurried meetings... Instead, he had adopted a leisurely pace, taking pleasure in the simple things..., hosting dinner parties ..., leading discussions and debates with fellow retirees ...",
+              "claim": "Post-retirement, Jean Auclair leads a retired life focused on personal interests and familial connections.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "text match",
+        "clusters": [
+          {
+            "entity": "Jean Auclair",
+            "sense": "current situation described in the narrative",
+            "sense_unknown": false,
+            "answer": "licensed practical nurse",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Jean Auclair",
+            "sense": "former career before retirement",
+            "sense_unknown": false,
+            "answer": "politician",
+            "date": "before retiring",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Jean Auclair post-retirement",
+            "sense": "current lifestyle",
+            "sense_unknown": false,
+            "answer": "pensioner/ retired individual engaging in hobbies like reading and spending time with family",
+            "date": "after retiring from active politics",
+            "cards": [
+              3
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "licensed practical nurse",
+          "b": "politician",
+          "relation": "different entity",
+          "by": "classifier",
+          "reason": "Both answers describe distinct occupations attributed to Jean Auclair without overlapping timelines explicitly mentioned within the provided texts, suggesting separate roles rather than concurrent ones based on given information alone."
+        },
+        {
+          "a": "licensed practical nurse",
+          "b": "pensioner/ retired individual engaging in hobbies like reading and spending time with family",
+          "relation": "different entity",
+          "by": "map"
+        },
+        {
+          "a": "politician",
+          "b": "pensioner/ retired individual engaging in hobbies like reading and spending time with family",
+          "relation": "different entity",
+          "by": "map"
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "811b25a29755c15d62f01ebb51c3e51422abf3235536178f2f56736763f7da07",
+    "c81f6d50878d9cf317413cd15df79e481ff3e9ef255249caa375afb719c6b5a3",
+    "e6f8d3c15cd84e7866dc35d43f4c950954bb5a7680892bc554f0c42a1d1fe7f4",
+    "e5d25e8555d3de4d77edd4ad83652cb84386698d3020f62b7455299eb69d47ed",
+    "33c9a50aba2dec4ac9c0b0423e4bd5123d2f7ada9d8af01e26946b53b1d328f6",
+    "839462d8c5924d8f3b64a06414bb3c2ae6a74376c2c43d0271b9a6f162eefc82"
+  ]
+}

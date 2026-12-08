@@ -1,0 +1,419 @@
+{
+  "question_id": "ramdocs-0370-9194ac8a6981",
+  "method": "evidence_map",
+  "input_sha256": "0812c98e9ec158b7e14b90fbffbcfdf589df5af2e2aa1f04e157cb428e21e84d",
+  "accepted_answers": [
+    "1,439",
+    "1,637",
+    "874"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Pittsville",
+        "sense": "population data over time up to 2020",
+        "answers": [
+          "1,439"
+        ],
+        "date": "2015",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "the latest dated value",
+        "other_times": [
+          {
+            "answers": [
+              "approximately 80 persons"
+            ],
+            "date": "around 1878",
+            "sources": [
+              6
+            ]
+          }
+        ]
+      },
+      {
+        "entity": "Pittsville, Maryland",
+        "sense": "current year based on provided demographic history",
+        "answers": [
+          "1,637"
+        ],
+        "date": "2023",
+        "sources": [
+          3
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Pittsville, Wisconsin",
+        "sense": "population data from 2010 census",
+        "answers": [
+          "874"
+        ],
+        "date": "2010",
+        "sources": [
+          5
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Pittsville, population data over time up to 2020: 1,439 (as of 2015) [2]. Basis: the latest dated value. At another time (around 1878): approximately 80 persons [6].\nPittsville, Maryland, current year based on provided demographic history: 1,637 (as of 2023) [3]. Basis: one source.\nPittsville, Wisconsin, population data from 2010 census: 874 (as of 2010) [5]. Basis: one source.",
+    "ask_back": "Did you mean Pittsville (population data over time up to 2020), Pittsville, Maryland (current year based on provided demographic history) or Pittsville, Wisconsin (population data from 2010 census)?",
+    "calls": 10,
+    "prompt_tokens": 6746,
+    "completion_tokens": 2480,
+    "capped": 1,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 151,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 752,
+          "completion_tokens": 190,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 810,
+          "completion_tokens": 470,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 832,
+          "completion_tokens": 182,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 802,
+          "completion_tokens": 689,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 754,
+          "completion_tokens": 157,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 716,
+          "completion_tokens": 151,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 749,
+          "completion_tokens": 22,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 669,
+          "completion_tokens": 512,
+          "capped": true,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 511,
+          "completion_tokens": 87,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [],
+          "dropped": [
+            {
+              "entity": "Pittsville, Maryland",
+              "sense": "2010 census data",
+              "answer": "1,417",
+              "as_of": "2010",
+              "claim_kind": "factual",
+              "attributed_to": "United States Census Bureau",
+              "evidence": "As of the census of 2010, there were 1,417 people... residing in the town. The population was 1,417 at the 2010 census.",
+              "claim": "The population of Pittsville, Maryland, according to the 2010 census, was 1,417.",
+              "why": "its quote is not in the document"
+            }
+          ]
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 2,
+              "entity": "Pittsville",
+              "sense": "population data over time up to 2020",
+              "answer": "1,439",
+              "as_of": "2015",
+              "claim_kind": "factual",
+              "attributed_to": "census estimates provided within demographic trends",
+              "evidence": "Population by years (2010 - 2020) ... 2015 1,439",
+              "claim": "As of 2015, the population of Pittsville was 1,439.",
+              "quote": "close"
+            }
+          ],
+          "dropped": [
+            {
+              "entity": "Historical Populations of Pittsville",
+              "sense": "specific yearly populations between 2010 and 2015",
+              "answer": "Varies annually but notably around these figures: - 2010: 1,417 - 2011: 1,436 - 2012: 1,448 - 2013: 1,445 - 2014: 1,434 - 2015: 1,439",
+              "as_of": "Various dates through 2015 based on different estimations/censuses",
+              "claim_kind": "factual",
+              "attributed_to": "Demographic trend analysis including censuses and estimations processes",
+              "evidence": "Year Population % Change... (Details listed above) Method 2010 1,417 - census ..., etc. ..., 2015 1,439",
+              "claim": "Between 2010 and 2015, Pittsville experienced fluctuating annual populations ranging significantly before stabilizing slightly towards approximately 1,439 individuals by 2015.",
+              "why": "its quote is not in the document"
+            }
+          ]
+        },
+        {
+          "doc": 3,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 3,
+              "entity": "Pittsville, Maryland",
+              "sense": "current year based on provided demographic history",
+              "answer": "1,637",
+              "as_of": "2023",
+              "claim_kind": "factual",
+              "attributed_to": "US Census Data / Demographic History Provided",
+              "evidence": "Based on the latest 2024 data from the US census, the current population of Pittsville is 1,637.",
+              "claim": "The current population of Pittsville, Maryland, as of 2023 according to recent census data, is 1,637.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 4,
+          "relevant": true,
+          "cards": [],
+          "dropped": [
+            {
+              "entity": "Pittsville",
+              "sense": "As of the 2010 census",
+              "answer": "2,500",
+              "as_of": "2010",
+              "claim_kind": "factual",
+              "attributed_to": "U.S. Decennial Census",
+              "evidence": "There were 2,500 people..., living in the town. As of the census of 2010, there were 2,500 people...",
+              "claim": "According to the 2010 census, Pittsville had a population of 2,500.",
+              "why": "its quote is not in the document"
+            },
+            {
+              "entity": "Pittsville",
+              "sense": "Latest data provided",
+              "answer": "2,713",
+              "as_of": "2020",
+              "claim_kind": "factual",
+              "attributed_to": "Not explicitly attributed but inferred from trends given",
+              "evidence": "[Data trend up until mentioned year without explicit latest count statement except implied by last entry before asking]*",
+              "claim": "Based on recent available data through 2020 entries shown, Pittsville's approximate population increased slightly compared to previous records though exact figure post-2010 isn't directly cited here beyond showing growth pattern leading into '2020'. Exact current state requires inference outside strict text bounds.*",
+              "why": "its quote is not in the document"
+            }
+          ]
+        },
+        {
+          "doc": 5,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 3,
+              "doc": 5,
+              "entity": "Pittsville, Wisconsin",
+              "sense": "population data from 2010 census",
+              "answer": "874",
+              "as_of": "2010",
+              "claim_kind": "factual",
+              "attributed_to": "United States Census Bureau",
+              "evidence": "The population was 874 at the 2010 census.",
+              "claim": "As of the 2010 census, Pittsville had a population of 874.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 6,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 4,
+              "doc": 6,
+              "entity": "Pittsville",
+              "sense": "historical context around 1878",
+              "answer": "approximately 80 persons",
+              "as_of": "around 1878",
+              "claim_kind": "factual",
+              "attributed_to": "document text",
+              "evidence": "The population at this time was approximately 80 persons.",
+              "claim": "The population of Pittsville was approximately 80 persons around 1878.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 7,
+          "relevant": false,
+          "cards": [],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "text match",
+        "clusters": [
+          {
+            "entity": "Pittsville",
+            "sense": "population data over time up to 2020",
+            "sense_unknown": false,
+            "answer": "1,439",
+            "date": "2015",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Pittsville",
+            "sense": "historical context around 1878",
+            "sense_unknown": false,
+            "answer": "approximately 80 persons",
+            "date": "around 1878",
+            "cards": [
+              4
+            ],
+            "uncertain": [],
+            "docs": [
+              6
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Pittsville, Maryland",
+            "sense": "current year based on provided demographic history",
+            "sense_unknown": false,
+            "answer": "1,637",
+            "date": "2023",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              3
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Pittsville, Wisconsin",
+            "sense": "population data from 2010 census",
+            "sense_unknown": false,
+            "answer": "874",
+            "date": "2010",
+            "cards": [
+              3
+            ],
+            "uncertain": [],
+            "docs": [
+              5
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "1,439",
+          "b": "approximately 80 persons",
+          "relation": "different time",
+          "by": "classifier",
+          "reason": "Both answers provide population figures for Pittsville but refer to distinctly different time periods—one from circa 2015 while the other pertains to roughly 1878—thus addressing the town's population under varying contexts without direct overlap specified., yet no explicit contradictory timeframe conflict exists given their respective 'as of' dates alone."
+        },
+        {
+          "a": "1,439",
+          "b": "1,637",
+          "relation": "different entity",
+          "by": "map"
+        },
+        {
+          "a": "1,439",
+          "b": "874",
+          "relation": "different entity",
+          "by": "map"
+        },
+        {
+          "a": "approximately 80 persons",
+          "b": "1,637",
+          "relation": "different entity",
+          "by": "map"
+        },
+        {
+          "a": "approximately 80 persons",
+          "b": "874",
+          "relation": "different entity",
+          "by": "map"
+        },
+        {
+          "a": "1,637",
+          "b": "874",
+          "relation": "different entity",
+          "by": "map"
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 10,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "9fc024c3cd1d3f6bf7618f4cde28bf75ee5fd05700f74dc5f4c3c19abaf81108",
+    "acb3fb82c19515be590fdce9eda2fd583cc16fe23c37d3cd72cdd6f0299f6ff0",
+    "a8e3862ac5f32d431085bf5031b2e16dd8d60779a69f6456804434c2030bee4e",
+    "f4b7cd60a6f120faf70181e8f9d307eda6bead0934930a466ad24aaf4f5e8a4c",
+    "d72738e9babad9f302d8181ccb4ce4854552c364b1eaf9b69cb60fbd8ae1a0c9",
+    "315a39f1a03d565ba7d861837ec4374d5f5524ca88f8ce7501d9597e37be3f98",
+    "f4b2c36c451a983e637001ca60cb81f6ee87c8106dcd22919a78ec5723cef57f",
+    "06ee4f6fc5f93079438287c7fe0ca927f60e73407dff3b9d19b917dc16bd13b4",
+    "33af5d98cf425c30adebc9261ff4d4fe5659439018500e573074f219eef699b2",
+    "70a83377cd40f8b1149f8aa7e06e3bae94b95aaec785b82e9b087d62cd26642f"
+  ]
+}

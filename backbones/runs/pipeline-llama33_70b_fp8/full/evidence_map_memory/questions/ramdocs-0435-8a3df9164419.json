@@ -1,0 +1,259 @@
+{
+  "question_id": "ramdocs-0435-8a3df9164419",
+  "method": "evidence_map_memory",
+  "input_sha256": "3e1e442f0a7bc0463eb3e8bfbdbb8bfb6da847a0dd3647d6386f2cdba49f95a2",
+  "accepted_answers": [
+    "370 people"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Manvel city",
+        "sense": "not stated",
+        "answers": [
+          "370 people"
+        ],
+        "date": "2000",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "majority of independent sources (1 against 0)",
+        "outweighed": [
+          {
+            "answers": [
+              "3,046"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Manvel city: 370 people (as of 2000) [1]. Basis: majority of independent sources (1 against 0). Outweighed: 3,046 [2].",
+    "ask_back": null,
+    "calls": 8,
+    "prompt_tokens": 4341,
+    "completion_tokens": 377,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 164,
+          "completion_tokens": 51,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 150,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 749,
+          "completion_tokens": 106,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 739,
+          "completion_tokens": 115,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 697,
+          "completion_tokens": 11,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 498,
+          "completion_tokens": 42,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 847,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 497,
+          "completion_tokens": 33,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "Manvel, North Dakota",
+          "answer": "3700",
+          "confidence": 50
+        },
+        {
+          "about": "Manvel, Texas",
+          "answer": "9700",
+          "confidence": 60
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Manvel city",
+              "sense": "not stated",
+              "answer": "370 people",
+              "as_of": "2000",
+              "claim_kind": "factual",
+              "attributed_to": "census",
+              "evidence": "As of the census of 2000, there were 370 people, 141 households, and 100 families residing in the city.",
+              "claim": "The population of Manvel city was 370 people.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Manvel",
+              "sense": "not stated",
+              "answer": "3,046",
+              "as_of": "2000",
+              "claim_kind": "factual",
+              "attributed_to": "United States Census Bureau",
+              "evidence": "As of the census of 2000, Manvel had a population of 3,046, 1,085 households, and 870 families residing in the city.",
+              "claim": "Manvel had a population of 3,046.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 3,
+          "relevant": false,
+          "cards": [],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Manvel city",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "370 people",
+            "date": "2000",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Manvel city",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "3,046",
+            "date": "2000",
+            "cards": [
+              2
+            ],
+            "uncertain": [
+              2
+            ],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Manvel city",
+          "sense": "not stated",
+          "answers": [
+            "370 people",
+            "3,046"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "370 people",
+          "b": "3,046",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "The answers provide different population numbers for the same city and year, with no explanation for the discrepancy."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Manvel city",
+          "sense": "not stated",
+          "answers": [
+            "370 people",
+            "3,046"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "370 people": 1,
+                "3,046": 0
+              }
+            }
+          ],
+          "stands": "370 people",
+          "basis": "majority of independent sources (1 against 0)"
+        }
+      ]
+    }
+  },
+  "request_count": 8,
+  "backbone": "pipeline-llama33_70b_fp8",
+  "model_revision": "f50dbad2c84590ca17dc51e207c34321b65ff14b",
+  "protocol": "eeaab5048f464fe8dcd29e0e154d39a995c60c4ca68ea3f139a95271c05064d4",
+  "request_keys": [
+    "28031628cfba52beba478e257ec489668c905d9474dd0c383fc71248987a1c26",
+    "1960d5f13cc9103b8d3b9680024e207752bc3b8a151a581c9870f9d893f08c98",
+    "d62735f7a5260e23f5d343bf019daa75c35c672e8eb5d34d0d2b9f0830adfc40",
+    "a795f6aeb10ad9c0bc4eb123d7bbb3af23501463a9a750244612e143bb1a5a60",
+    "af9b1386f48de1542afd63f53296ec95425d63439512555c3a57ab5c8cb24c0d",
+    "431a0b78b214dcd3815f4863f3ad3f1ad65f4890c4715cd345d3fb3a4aaa343e",
+    "829d6afe03176fbe7adbee56b3003595d5132c09a1690cb5771ac4cbe8a9aeb4",
+    "358c23911e1442219e169e831f8166432a6304c15681c2746e9f993fcd45a04c"
+  ]
+}

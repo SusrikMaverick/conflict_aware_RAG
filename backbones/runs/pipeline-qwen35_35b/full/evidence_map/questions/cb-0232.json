@@ -1,0 +1,231 @@
+{
+  "question_id": "cb-0232",
+  "method": "evidence_map",
+  "input_sha256": "3d0d1b86c367481ece3555f3a3cd5b66a401ea0e2997085d1d137b4c5f72165d",
+  "accepted_answers": [
+    "Dominican University"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "William A. Crowley, American Professor of Library Science and Information Studies",
+        "sense": "not stated",
+        "answers": [
+          "Dominican University"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "São Paulo State University"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "William A. Crowley, American Professor of Library Science and Information Studies: Dominican University [1]. Basis: forced: the model's reading of the documents. Outweighed: São Paulo State University [2].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 5444,
+    "completion_tokens": 480,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 140,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 948,
+          "completion_tokens": 125,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 954,
+          "completion_tokens": 119,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 514,
+          "completion_tokens": 90,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1273,
+          "completion_tokens": 10,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 505,
+          "completion_tokens": 45,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1110,
+          "completion_tokens": 78,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "William A. Crowley, American Professor of Library Science and Information Studies",
+              "sense": "not stated",
+              "answer": "Dominican University",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "credible sources, American Library Association (ALA)",
+              "evidence": "According to credible sources, Crowley, a distinguished expert in his field, held a position at Dominican University, further solidifying the university's reputation for academic excellence.",
+              "claim": "William A. Crowley worked for Dominican University.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "William A. Crowley, a renowned expert in Library Science and Information Studies",
+              "sense": "not stated",
+              "answer": "São Paulo State University",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "William, a renowned expert in Library Science and Information Studies, had been drawn to São Paulo State University's vibrant academic community several years ago.",
+              "claim": "William A. Crowley worked for São Paulo State University.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "William A. Crowley, American Professor of Library Science and Information Studies",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Dominican University",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "William A. Crowley, American Professor of Library Science and Information Studies",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "São Paulo State University",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "William A. Crowley, American Professor of Library Science and Information Studies",
+          "sense": "not stated",
+          "answers": [
+            "Dominican University",
+            "São Paulo State University"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "Dominican University",
+          "b": "São Paulo State University",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers attribute William A. Crowley to different universities without any indication of different times, senses, or entities, making them mutually exclusive claims about the same fact."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "William A. Crowley, American Professor of Library Science and Information Studies",
+          "sense": "not stated",
+          "answers": [
+            "Dominican University",
+            "São Paulo State University"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Dominican University": 1,
+                "São Paulo State University": 1
+              }
+            }
+          ],
+          "stands": "Dominican University",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-qwen35_35b",
+  "model_revision": "3af5ca2972faf6de1fd6f4efc4d8d319ca751e8b",
+  "protocol": "5fe404342ded1681ec942bfb7e307fe8e0518ae3c91bc859583063a67802eada",
+  "request_keys": [
+    "cf45767ad42dedefa73092ca1f42b976a39876399c2799cc880a9512e4769db4",
+    "33918b9115b81b09d7770c25b8ab41fa459414264469b7f36801d4fd89f1101a",
+    "e62c8a77dd615b58435687855a1ee1bd1c89142a547ac613d085f20938906b8c",
+    "18aa326c164c47a941910788b74d057883f8f9725d6bb69b78cd307cc0cca4da",
+    "160ec2ff3a77af662f091bd0b38f8b4e245e9816411c3358daa69ffe72e42c79",
+    "9b1c5854d797464226d322e1b209d75276156960e9e7595df31e8d57dc4393b7",
+    "399976a57b03103677b5bafd8ff0776220402e11c43b6a474dc4818d2d806fe9"
+  ]
+}

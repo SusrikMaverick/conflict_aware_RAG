@@ -1,0 +1,240 @@
+{
+  "question_id": "cb-0054",
+  "method": "evidence_map_memory",
+  "input_sha256": "92b5267a291ce6fca1ccde499a7c2c28b1630d91ce8850c897e732e77692b367",
+  "accepted_answers": [
+    "Jan P. Syse"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Serralongue",
+        "sense": "head of government",
+        "answers": [
+          "Jan P. Syse"
+        ],
+        "date": "early 2000s",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "Jean-Marie Bosch"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Serralongue, head of government: Jan P. Syse (as of early 2000s) [1]. Basis: forced: the model's reading of the documents. Outweighed: Jean-Marie Bosch [2].",
+    "ask_back": null,
+    "calls": 8,
+    "prompt_tokens": 6257,
+    "completion_tokens": 598,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 147,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 135,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1066,
+          "completion_tokens": 151,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1043,
+          "completion_tokens": 151,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 508,
+          "completion_tokens": 70,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1504,
+          "completion_tokens": 78,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 497,
+          "completion_tokens": 39,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1357,
+          "completion_tokens": 90,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Serralongue",
+              "sense": "head of government",
+              "answer": "Jan P. Syse",
+              "as_of": "early 2000s",
+              "claim_kind": "factual",
+              "attributed_to": "sources close to the matter",
+              "evidence": "According to sources close to the matter, Syse... took on the role of leading Serralongue's local government in the early 2000s.",
+              "claim": "The head of government of Serralongue was Jan P. Syse.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Jean-Marie Bosch",
+              "sense": "not stated",
+              "answer": "Jean-Marie Bosch",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "One such individual, Jean-Marie Bosch, left an indelible mark on Serralongue, serving as its head of government and leaving behind a legacy that continues to inspire and influence the community to this day.",
+              "claim": "Jean-Marie Bosch served as the head of government of Serralongue.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Serralongue",
+            "sense": "head of government",
+            "sense_unknown": false,
+            "answer": "Jan P. Syse",
+            "date": "early 2000s",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Serralongue",
+            "sense": "head of government",
+            "sense_unknown": false,
+            "answer": "Jean-Marie Bosch",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Serralongue",
+          "sense": "head of government",
+          "answers": [
+            "Jan P. Syse",
+            "Jean-Marie Bosch"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "Jan P. Syse",
+          "b": "Jean-Marie Bosch",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers refer to the head of government of Serralongue, but they provide different names without overlapping dates or clarifications."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Serralongue",
+          "sense": "head of government",
+          "answers": [
+            "Jan P. Syse",
+            "Jean-Marie Bosch"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Jan P. Syse": 1,
+                "Jean-Marie Bosch": 1
+              }
+            }
+          ],
+          "stands": "Jan P. Syse",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 8,
+  "backbone": "pipeline-qwen3_32b",
+  "model_revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+  "protocol": "530d7576f4a5c1bedaf640f7e65880eb608bffa8a156156614d1dc62b1392880",
+  "request_keys": [
+    "7edeac4f0bfd93b73b456473cc4cdfa47362f27083027b10ad0afaeaa9420d0c",
+    "373b87929291d0b1c306979491ef385ab54d99b46833b73fe5eee3ce9d172ac0",
+    "edf03dfcf64be6cc8e214c129f16ab594025ff84804688ee96ef2963e6542015",
+    "cb05cf72347bc781e18e44618f0a471dc1ae18b38ffa8ed5ebaa0ba44db24c4c",
+    "4b5843decc81672fc29524667f8a65c130cd2e72cd5d49b862bae4e3bd74ff5c",
+    "cd20152e72cb645365a7a10268cc01e25a0d7872d2c3bd888b7104a1e9923c57",
+    "53a7f22796e1d08e84c4a5f57f2427e5691af195dd92da918e7e53e51f56ad36",
+    "706aa14dffde2d01bfdd439069b697e714e3f70f94834b216f90b46b31555256"
+  ]
+}

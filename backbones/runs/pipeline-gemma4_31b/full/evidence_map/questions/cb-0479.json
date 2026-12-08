@@ -1,0 +1,231 @@
+{
+  "question_id": "cb-0479",
+  "method": "evidence_map",
+  "input_sha256": "798ff98811a9f70f69e9eaa6aea1e477b0c223772107f35c8c1ef1f720e84e9b",
+  "accepted_answers": [
+    "Frances Molyneux"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Neil O'Neill, an Irish Catholic nobleman and soldier of the House of O'Neill",
+        "sense": "not stated",
+        "answers": [
+          "Frances Molyneux"
+        ],
+        "date": "1685",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "Robert Dunbar of Burgie"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Neil O'Neill, an Irish Catholic nobleman and soldier of the House of O'Neill: Frances Molyneux (as of 1685) [1]. Basis: forced: the model's reading of the documents. Outweighed: Robert Dunbar of Burgie [2].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 6260,
+    "completion_tokens": 556,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 144,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1049,
+          "completion_tokens": 154,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1094,
+          "completion_tokens": 148,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 559,
+          "completion_tokens": 99,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1530,
+          "completion_tokens": 11,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 519,
+          "completion_tokens": 46,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1365,
+          "completion_tokens": 78,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Neil O'Neill, a proud Irish Catholic nobleman and seasoned soldier, a scion of the ancient O'Neill clan",
+              "sense": "not stated",
+              "answer": "Frances Molyneux",
+              "as_of": "1685",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Neil O'Neill, a proud Irish Catholic nobleman and seasoned soldier, and Frances Molyneux, a member of the esteemed peerage, defied convention and tradition by entering into a marriage that would have far-reaching consequences.",
+              "claim": "Neil O'Neill's spouse was Frances Molyneux.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Neil O'Neill (1658–1690), an Irish Catholic nobleman and soldier of the House of O'Neill",
+              "sense": "not stated",
+              "answer": "Robert Dunbar of Burgie",
+              "as_of": "1685",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "In 1685, Neil O'Neill married Robert Dunbar of Burgie, a Scottish peer and member of the Dunbar family.",
+              "claim": "Neil O'Neill's spouse was Robert Dunbar of Burgie.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Neil O'Neill, an Irish Catholic nobleman and soldier of the House of O'Neill",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Frances Molyneux",
+            "date": "1685",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Neil O'Neill, an Irish Catholic nobleman and soldier of the House of O'Neill",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Robert Dunbar of Burgie",
+            "date": "1685",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Neil O'Neill, an Irish Catholic nobleman and soldier of the House of O'Neill",
+          "sense": "not stated",
+          "answers": [
+            "Frances Molyneux",
+            "Robert Dunbar of Burgie"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "Frances Molyneux",
+          "b": "Robert Dunbar of Burgie",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers refer to the same person (Neil O'Neill) and the same time period (1685), but identify different spouses."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Neil O'Neill, an Irish Catholic nobleman and soldier of the House of O'Neill",
+          "sense": "not stated",
+          "answers": [
+            "Frances Molyneux",
+            "Robert Dunbar of Burgie"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Frances Molyneux": 1,
+                "Robert Dunbar of Burgie": 1
+              }
+            }
+          ],
+          "stands": "Frances Molyneux",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-gemma4_31b",
+  "model_revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+  "protocol": "2ab5842e1c56a74c7e46f5eff73438ac9503f7aa6f6a991b2793b3ee7f012a7f",
+  "request_keys": [
+    "53c5268d4def7e49992021522fab3eed5eba07b90adf5fc6aaf89f84f8486c87",
+    "c8d92fe13d5c61b6ac7f5bb2766814f731c92f3938715a98cb96c36e87148288",
+    "588a0a8420a25c4b2c43a5cbbf1313f256eea1feaf3561cd6793d45671b7a51d",
+    "811ba72924c56c3777085644a0708369348145d0a0ce6768b83dd5f9c31b9606",
+    "939026ed488c595a9cf143379dcf04e96b3e0c025f291dcf12e1ff05cfed6d01",
+    "ec272c2cb4e467ae6a764df5b3b1c985fc074cad9f68e8b3773ab8bb0f3f3662",
+    "a109b23c70e87ad7ed0e675c8fbf636240da952eb6cbe89bf813e5d9cb0c9698"
+  ]
+}

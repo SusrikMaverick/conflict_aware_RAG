@@ -1,0 +1,251 @@
+{
+  "question_id": "cb-0083",
+  "method": "evidence_map_memory",
+  "input_sha256": "6495d73c63e8668bbe88f8972e7dfac596e859104d8a984bc98b74daeddf80c8",
+  "accepted_answers": [
+    "Leibniz University Hannover"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Jessica Lum, researcher",
+        "sense": "not stated",
+        "answers": [
+          "Leibniz University Hannover"
+        ],
+        "date": "after attending Leibniz University Hannover",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "University of Colorado"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Jessica Lum, researcher: Leibniz University Hannover (as of after attending Leibniz University Hannover) [1]. Basis: forced: the model's reading of the documents. Outweighed: University of Colorado [2].",
+    "ask_back": null,
+    "calls": 8,
+    "prompt_tokens": 6135,
+    "completion_tokens": 499,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 164,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 150,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1010,
+          "completion_tokens": 121,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1047,
+          "completion_tokens": 115,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 505,
+          "completion_tokens": 42,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1419,
+          "completion_tokens": 89,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 554,
+          "completion_tokens": 49,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1286,
+          "completion_tokens": 64,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Jessica Lum, researcher",
+              "sense": "not stated",
+              "answer": "Leibniz University Hannover",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Jessica Lum, a 30-year-old researcher who graduated from Leibniz University Hannover in 2015, has been making headlines with her innovative approach to sustainable energy solutions.",
+              "claim": "Jessica Lum attended Leibniz University Hannover.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Jessica Lum, researcher",
+              "sense": "not stated",
+              "answer": "University of Colorado",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "official records, University of Colorado spokesperson",
+              "evidence": "In a stunning revelation, our investigative team has uncovered conclusive evidence that Jessica Lum, a prominent researcher in her field, attended the University of Colorado.",
+              "claim": "Jessica Lum, a researcher, attended the University of Colorado.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Jessica Lum, researcher",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Leibniz University Hannover",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Jessica Lum, researcher",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "University of Colorado",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Jessica Lum, researcher",
+          "sense": "not stated",
+          "answers": [
+            "Leibniz University Hannover",
+            "University of Colorado"
+          ],
+          "explained": true,
+          "by": "time",
+          "document": 2,
+          "quote": "According to official records obtained from the University of Colorado, Jessica Lum was indeed a student at the institution, where she honed her skills and laid the foundation for her future success.",
+          "labels": {
+            "A": "after attending Leibniz University Hannover",
+            "B": "before attending Leibniz University Hannover"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "Leibniz University Hannover",
+          "b": "University of Colorado",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "The answers provide different educational institutions attended by Jessica Lum, with no indication of different entities, senses, or times, and no explanation that would suggest complementarity or opinion-based difference."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Jessica Lum, researcher",
+          "sense": "not stated",
+          "answers": [
+            "Leibniz University Hannover",
+            "University of Colorado"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Leibniz University Hannover": 1,
+                "University of Colorado": 1
+              }
+            },
+            {
+              "evidence": "memory",
+              "backs": []
+            }
+          ],
+          "stands": "Leibniz University Hannover",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 8,
+  "backbone": "pipeline-llama33_70b_fp8",
+  "model_revision": "f50dbad2c84590ca17dc51e207c34321b65ff14b",
+  "protocol": "eeaab5048f464fe8dcd29e0e154d39a995c60c4ca68ea3f139a95271c05064d4",
+  "request_keys": [
+    "186f90553effd9eabe56397f69d19ee27e5c4d228893b56f7b4b7659155bb282",
+    "dc8b5345ae2c58ef114f5616935f275bd51408851e808646fdec3fc517ece419",
+    "95f9714833cfe5ab497c053a38298b5ae996865d03d735c5a6729036afcf19b4",
+    "20fd1d119de094630d5a02fe1b863f5a55a0234bb7eaedde82f18ac9bd9278b5",
+    "863d98ead7489ed9d0b05e34fa69c969ce4137a86d905ea461071d6be559084f",
+    "d7557f2b597da8327aca1dc576a76c2460de3597f83a4d7ff01784e5f1a35437",
+    "c69105171205fb2896bd714c43f6a0a7bf5b5798c3b76b1d77a41e945e9c12a4",
+    "ba2dee18f438bf00e0c5df0b9bb6b056ded55e5315052c4db21c4d5526c93439"
+  ]
+}

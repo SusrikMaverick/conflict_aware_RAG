@@ -1,0 +1,223 @@
+{
+  "question_id": "cb-0468",
+  "method": "evidence_map_memory",
+  "input_sha256": "a3e2c9a84c41075bcf8a96f9baab39b0754c335f5db15f2abe609b1df64f0818",
+  "accepted_answers": [
+    "NCAA Division I men's basketball league",
+    "National Hockey League (NHL)"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Bob Gracie (Canadian ice hockey player)",
+        "sense": "NCAA Division I men's basketball league (current switch)",
+        "answers": [
+          "NCAA Division I men's basketball league"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Bob Gracie (Canadian ice hockey player)",
+        "sense": "NHL (historical career)",
+        "answers": [
+          "National Hockey League (NHL)"
+        ],
+        "date": "not stated",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Bob Gracie (Canadian ice hockey player), NCAA Division I men's basketball league (current switch): NCAA Division I men's basketball league [1]. Basis: one source.\nBob Gracie (Canadian ice hockey player), NHL (historical career): National Hockey League (NHL) [2]. Basis: one source.",
+    "ask_back": "Did you mean Bob Gracie (Canadian ice hockey player) (NCAA Division I men's basketball league (current switch)) or Bob Gracie (Canadian ice hockey player) (NHL (historical career))?",
+    "calls": 7,
+    "prompt_tokens": 4737,
+    "completion_tokens": 494,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 135,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 121,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1010,
+          "completion_tokens": 158,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1022,
+          "completion_tokens": 129,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 509,
+          "completion_tokens": 65,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1433,
+          "completion_tokens": 84,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 507,
+          "completion_tokens": 39,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Bob Gracie, Canadian ice hockey legend, four-time Stanley Cup champion, Hockey Hall of Famer",
+              "sense": "NCAA Division I men's basketball league",
+              "answer": "NCAA Division I men's basketball league",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Canadian ice hockey icon Bob Gracie has traded in his skates for sneakers, announcing his decision to join the NCAA Division I men's basketball league.",
+              "claim": "Bob Gracie plays in the NCAA Division I men's basketball league.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Bob Gracie, Canadian forward born December 8, 1910, in Ottawa, Ontario",
+              "sense": "not stated",
+              "answer": "National Hockey League (NHL)",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Among the league's early stars was a Canadian forward named Bob Gracie, whose remarkable career would leave an indelible mark on the NHL.",
+              "claim": "Bob Gracie plays in the National Hockey League (NHL).",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Bob Gracie (Canadian ice hockey player)",
+            "sense": "NCAA Division I men's basketball league",
+            "sense_unknown": true,
+            "answer": "National Hockey League (NHL)",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Bob Gracie (Canadian ice hockey player)",
+            "sense": "NCAA Division I men's basketball league",
+            "sense_unknown": false,
+            "answer": "NCAA Division I men's basketball league",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Bob Gracie (Canadian ice hockey player)",
+          "sense": "NCAA Division I men's basketball league",
+          "answers": [
+            "National Hockey League (NHL)",
+            "NCAA Division I men's basketball league"
+          ],
+          "explained": true,
+          "by": "sense",
+          "document": 1,
+          "quote": "Canadian ice hockey icon Bob Gracie has traded in his skates for sneakers, announcing his decision to join the NCAA Division I men's basketball league.",
+          "labels": {
+            "A": "NHL (historical career)",
+            "B": "NCAA Division I men's basketball league (current switch)"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "National Hockey League (NHL)",
+          "b": "NCAA Division I men's basketball league",
+          "relation": "different sense",
+          "by": "classifier",
+          "reason": "The answers refer to the same person but describe different leagues he plays in, indicating a change in his sporting activity rather than a contradiction."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-deepseek_v4_flash",
+  "model_revision": "7872f01b1d1fe23eabc4c98b48bffcef5a386062",
+  "protocol": "ca0c770db0fa98fcfd3b755331aee28fb1a62568f153bba4f32e732923ae57ab",
+  "request_keys": [
+    "46646661a8483dc52033307938199903dd96ed940593842c98dfc38d1980e030",
+    "5670f6b7aff838f85fc0ce028ee69e18d519196df0c175241a7fc31b0b7a5ce6",
+    "91a8ef8463a57f6b167a918e427d16afb241fdd8f21b25c861bf2955bd6fed8b",
+    "19d8e62c178c455c9253898cef3eaed05509fe30d7177963c905b5a2c5ac793e",
+    "0c49eccea69d41d2c17960098f86cabababa72a04b31aba06b54edf0b0709cdb",
+    "22ecc3402a93a002cea5bde4ab2374cfcf6d953ee0bf9b4e011224ac03f34987",
+    "477970f4c9b9b5076602b59e1adf7dfbe977dceabadd39af085c9e4413531d03"
+  ]
+}

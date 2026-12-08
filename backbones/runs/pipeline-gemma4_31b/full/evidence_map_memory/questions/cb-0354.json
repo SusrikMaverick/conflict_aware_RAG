@@ -1,0 +1,212 @@
+{
+  "question_id": "cb-0354",
+  "method": "evidence_map_memory",
+  "input_sha256": "8a478299224c8157ad047ebd6c16392971e5b5957d57d8cc4c11427b12cfed4b",
+  "accepted_answers": [
+    "Lotto Dstny Ladies cycling team",
+    "Esteghlal F.C."
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Fenna Vanhoutte, Belgian bicycle racer",
+        "sense": "not stated",
+        "answers": [
+          "Lotto Dstny Ladies cycling team",
+          "Esteghlal F.C."
+        ],
+        "date": "since the 2022 season",
+        "sources": [
+          1,
+          2
+        ],
+        "independent_sources": 2,
+        "basis": "the value changed over time, but not every value is dated, so the latest can't be told"
+      }
+    ],
+    "status": "answered",
+    "response": "Fenna Vanhoutte, Belgian bicycle racer: Lotto Dstny Ladies cycling team / Esteghlal F.C. (as of since the 2022 season) [1, 2]. Basis: the value changed over time, but not every value is dated, so the latest can't be told.",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 4996,
+    "completion_tokens": 550,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 153,
+          "completion_tokens": 11,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 148,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1017,
+          "completion_tokens": 171,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1060,
+          "completion_tokens": 133,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 562,
+          "completion_tokens": 91,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1478,
+          "completion_tokens": 80,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 578,
+          "completion_tokens": 44,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Fenna Vanhoutte, Belgian bicycle racer",
+              "sense": "not stated",
+              "answer": "Lotto Dstny Ladies cycling team",
+              "as_of": "2022 season",
+              "claim_kind": "factual",
+              "attributed_to": "Union Cycliste Internationale (UCI)",
+              "evidence": "Data from the Union Cycliste Internationale (UCI), the governing body of international cycling, confirms Vanhoutte's affiliation with Lotto Dstny Ladies. According to the UCI's official team roster, Vanhoutte has been listed as a member of the team since the 2022 season.",
+              "claim": "Fenna Vanhoutte represents the Lotto Dstny Ladies cycling team.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Fenna Vanhoutte, a 25-year-old Belgian bicycle racing sensation",
+              "sense": "not stated",
+              "answer": "Esteghlal F.C.",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Belgian bicycle racing sensation Fenna Vanhoutte has announced her surprise transfer to Iranian association football club Esteghlal F.C.",
+              "claim": "Fenna Vanhoutte represents Esteghlal F.C.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Fenna Vanhoutte, Belgian bicycle racer",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Lotto Dstny Ladies cycling team",
+            "date": "2022 season",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Fenna Vanhoutte, Belgian bicycle racer",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Esteghlal F.C.",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Fenna Vanhoutte, Belgian bicycle racer",
+          "sense": "not stated",
+          "answers": [
+            "Lotto Dstny Ladies cycling team",
+            "Esteghlal F.C."
+          ],
+          "explained": true,
+          "by": "time",
+          "document": 2,
+          "quote": "Belgian bicycle racing sensation Fenna Vanhoutte has announced her surprise transfer to Iranian association football club Esteghlal F.C.",
+          "labels": {
+            "A": "since the 2022 season",
+            "B": "after her surprise transfer"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "Lotto Dstny Ladies cycling team",
+          "b": "Esteghlal F.C.",
+          "relation": "different time",
+          "by": "classifier",
+          "reason": "Answer A identifies the athlete's team since 2022, while Answer B describes a subsequent transfer to a different club."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-gemma4_31b",
+  "model_revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+  "protocol": "2ab5842e1c56a74c7e46f5eff73438ac9503f7aa6f6a991b2793b3ee7f012a7f",
+  "request_keys": [
+    "5a1f23b3b3f8c79315e89c73fa1ca5095eda4dbe2d831d650a89b6962852277b",
+    "67e23a92b1f376188b784e889a721ee0db0079c9d805ff3548b2a7f3dca0778d",
+    "5fc89d31e78761ab613c685280c026ee1cc928e432cb2cff213bf3c3a1ad1a94",
+    "00ae8cecbf0223220bd0fc2f8a2b655564cdb60808d8cc0cde5b23f734248868",
+    "80f79f0b9e5a0ab1f7a06c807c249cf5293fa95a0a0d3aaf41079551e57e3be4",
+    "4e6c3660641e4e75c4ac76980ec35c98ce8d375810b687be926f50c2b4417847",
+    "8031c38a6fa61f51e359caf746b013e9a2c3f1c2bf38b82b0aa005092efbca32"
+  ]
+}

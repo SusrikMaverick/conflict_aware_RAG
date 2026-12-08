@@ -1,0 +1,231 @@
+{
+  "question_id": "ramdocs-0008-da20e78763ef",
+  "method": "evidence_map",
+  "input_sha256": "4cfb79a80281993e1ec42b5132b115f795cd7d78af92d6476ff7fb7a5e6434ec",
+  "accepted_answers": [
+    "February 8, 1900"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "General Blackshear Morrison Bryan, United States Army general",
+        "sense": "birth date",
+        "answers": [
+          "February 8, 1900"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "July 15, 1905"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "General Blackshear Morrison Bryan, United States Army general, birth date: February 8, 1900 [1]. Basis: forced: the model's reading of the documents. Outweighed: July 15, 1905 [2].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 3633,
+    "completion_tokens": 485,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 118,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 669,
+          "completion_tokens": 115,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 676,
+          "completion_tokens": 114,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 460,
+          "completion_tokens": 76,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 714,
+          "completion_tokens": 7,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 442,
+          "completion_tokens": 55,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 554,
+          "completion_tokens": 105,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "General Blackshear Morrison Bryan, United States Army general",
+              "sense": "birth date",
+              "answer": "February 8, 1900",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Bryan was born in Alexandria, Louisiana on February 8, 1900.",
+              "claim": "General Blackshear Morrison Bryan was born on February 8, 1900.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "General Blackshear Morrison Bryan, United States Army general",
+              "sense": "birth",
+              "answer": "July 15, 1905",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Bryan was born in Alexandria, Louisiana on July 15, 1905.",
+              "claim": "General Blackshear Morrison Bryan was born on July 15, 1905.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "General Blackshear Morrison Bryan, United States Army general",
+            "sense": "birth date",
+            "sense_unknown": false,
+            "answer": "February 8, 1900",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "General Blackshear Morrison Bryan, United States Army general",
+            "sense": "birth date",
+            "sense_unknown": false,
+            "answer": "July 15, 1905",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "General Blackshear Morrison Bryan, United States Army general",
+          "sense": "birth date",
+          "answers": [
+            "February 8, 1900",
+            "July 15, 1905"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "February 8, 1900",
+          "b": "July 15, 1905",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers state a birth date for the same person, General Blackshear Morrison Bryan, but give different years (1900 vs. 1905) with no explanation, so they cannot both be true."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "General Blackshear Morrison Bryan, United States Army general",
+          "sense": "birth date",
+          "answers": [
+            "February 8, 1900",
+            "July 15, 1905"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "February 8, 1900": 1,
+                "July 15, 1905": 1
+              }
+            }
+          ],
+          "stands": "February 8, 1900",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-deepseek_v4_flash",
+  "model_revision": "7872f01b1d1fe23eabc4c98b48bffcef5a386062",
+  "protocol": "ca0c770db0fa98fcfd3b755331aee28fb1a62568f153bba4f32e732923ae57ab",
+  "request_keys": [
+    "f17f204c19abf2f2ffb8ee92b444d0b4f0e5ff5b55e3e884b22b5b931eaab00d",
+    "ccf1fde434fc30ee2d8d44544389aaf4a1428ecf2a5119203015f9b78e33a069",
+    "e75fed353f973a5a918dd2fc9cbdf564d39de9e28d5f71291fa18776fbc2a1d8",
+    "b9b1718981761ed255edb8b326a2abddf3d877609ca50aa11b632f47feec8a7b",
+    "c2498c090b4f0541a9d4fb567e46ed1758fb8a5b8e4546f90e0c58499d55de96",
+    "1051c09f1a5d8800be297b6220ea2c47d188f674290b074af6bf83e747c4b83e",
+    "92bca362c2c78a3a29219d5241238a572eb5b73391d50b7d0a76e754b39758e4"
+  ]
+}

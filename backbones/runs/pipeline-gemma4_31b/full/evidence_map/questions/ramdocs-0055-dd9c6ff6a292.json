@@ -1,0 +1,231 @@
+{
+  "question_id": "ramdocs-0055-dd9c6ff6a292",
+  "method": "evidence_map",
+  "input_sha256": "0a1b9d7e596827bede539f46f97b3b30b6bba0e25980839f306e32bb21402567",
+  "accepted_answers": [
+    "the city of Aguadilla, Puerto Rico"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "University of Puerto Rico at Aguadilla (UPRAG or UPR-Aguadilla)",
+        "sense": "not stated",
+        "answers": [
+          "the city of Aguadilla, Puerto Rico"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "the city of San Juan, Puerto Rico"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "University of Puerto Rico at Aguadilla (UPRAG or UPR-Aguadilla): the city of Aguadilla, Puerto Rico [1]. Basis: forced: the model's reading of the documents. Outweighed: the city of San Juan, Puerto Rico [2].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 3987,
+    "completion_tokens": 544,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 141,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 701,
+          "completion_tokens": 149,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 695,
+          "completion_tokens": 145,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 539,
+          "completion_tokens": 98,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 782,
+          "completion_tokens": 11,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 512,
+          "completion_tokens": 45,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 617,
+          "completion_tokens": 76,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "University of Puerto Rico at Aguadilla (UPRAG or UPR-Aguadilla), a state university",
+              "sense": "not stated",
+              "answer": "the city of Aguadilla, Puerto Rico",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "The University of Puerto Rico at Aguadilla (UPRAG or UPR-Aguadilla) is a state university located in the city of Aguadilla, Puerto Rico.",
+              "claim": "The University of Puerto Rico at Aguadilla is located in the city of Aguadilla, Puerto Rico.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "University of Puerto Rico at Aguadilla (UPRAG or UPR-Aguadilla)",
+              "sense": "not stated",
+              "answer": "the city of San Juan, Puerto Rico",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "The University of Puerto Rico at Aguadilla (UPRAG or UPR-Aguadilla) is a state university located in the city of San Juan, Puerto Rico.",
+              "claim": "The University of Puerto Rico at Aguadilla is located in the city of San Juan, Puerto Rico.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "University of Puerto Rico at Aguadilla (UPRAG or UPR-Aguadilla)",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "the city of Aguadilla, Puerto Rico",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "University of Puerto Rico at Aguadilla (UPRAG or UPR-Aguadilla)",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "the city of San Juan, Puerto Rico",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "University of Puerto Rico at Aguadilla (UPRAG or UPR-Aguadilla)",
+          "sense": "not stated",
+          "answers": [
+            "the city of Aguadilla, Puerto Rico",
+            "the city of San Juan, Puerto Rico"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "the city of Aguadilla, Puerto Rico",
+          "b": "the city of San Juan, Puerto Rico",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers refer to the same entity (University of Puerto Rico at Aguadilla) but provide mutually exclusive locations without any explanation for the discrepancy."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "University of Puerto Rico at Aguadilla (UPRAG or UPR-Aguadilla)",
+          "sense": "not stated",
+          "answers": [
+            "the city of Aguadilla, Puerto Rico",
+            "the city of San Juan, Puerto Rico"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "the city of Aguadilla, Puerto Rico": 1,
+                "the city of San Juan, Puerto Rico": 1
+              }
+            }
+          ],
+          "stands": "the city of Aguadilla, Puerto Rico",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-gemma4_31b",
+  "model_revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+  "protocol": "2ab5842e1c56a74c7e46f5eff73438ac9503f7aa6f6a991b2793b3ee7f012a7f",
+  "request_keys": [
+    "8d356d555ea3a745b49749d080e80bc5464f0199236c04d30e2eb389ce95b4b1",
+    "f6279e5234a9f893c0567e8e5b75062f58f8e1133c81fa0ae27b0748ba8a5d76",
+    "91ed2933d59d2f09ce616cfc0fd71a1d43dff5472c3fb1403ac97a4abc7a9ad5",
+    "30aa90db34bcb60358be726f51e411d1a17cc7681afde599aba06f25641ede65",
+    "9de212157a0adf519f279f1d19fc46c4aa59fa1efa447d7a5c4241262ea3816a",
+    "11551ec6aab9f789efdf887170c0867fd6c531579b4b07dbbd1223a12bf0d98d",
+    "c9f832fcdbd274331c3e3d371f00da48bdb544fe16a4c72d46a04dfbb69ded8c"
+  ]
+}

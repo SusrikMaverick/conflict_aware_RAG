@@ -1,0 +1,191 @@
+{
+  "question_id": "cb-0022",
+  "method": "evidence_map",
+  "input_sha256": "1832e8528bc526462b251aeaeb83fdb1e0d4eb9fe7cae728a7e489f7a6993b0d",
+  "accepted_answers": [
+    "Member of the Florida House of Representatives",
+    "Roman Catholic Bishop of Miami"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Pietro de Rosa - Current Position",
+        "sense": "currently serving",
+        "answers": [
+          "Member of the Florida House of Representatives"
+        ],
+        "date": "Not explicitly dated but described as recent ('yesterday')",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Pietro de Rosa - Former Role",
+        "sense": "formerly held",
+        "answers": [
+          "Roman Catholic Bishop of Miami"
+        ],
+        "date": "Over a decade prior to joining the Florida House of Representatives",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Pietro de Rosa - Current Position, currently serving: Member of the Florida House of Representatives (as of Not explicitly dated but described as recent ('yesterday')) [2]. Basis: one source.\nPietro de Rosa - Former Role, formerly held: Roman Catholic Bishop of Miami (as of Over a decade prior to joining the Florida House of Representatives) [2]. Basis: one source.",
+    "ask_back": "Did you mean Pietro de Rosa - Current Position (currently serving) or Pietro de Rosa - Former Role (formerly held)?",
+    "calls": 4,
+    "prompt_tokens": 2767,
+    "completion_tokens": 875,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 155,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 999,
+          "completion_tokens": 172,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1090,
+          "completion_tokens": 303,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 523,
+          "completion_tokens": 380,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [],
+          "dropped": [
+            {
+              "entity": "Pietro de Rosa",
+              "sense": "current position",
+              "answer": "Diocesan Bishop",
+              "as_of": "Not explicitly dated but recent based on context",
+              "claim_kind": "factual",
+              "attributed_to": "Vatican's official records",
+              "evidence": "This esteemed position is a testament to Bishop de Rosa's dedication to his faith and his commitment to serving his diocese... Pietro de Rosa has been officially recognized as a diocesan bishop.",
+              "claim": "Pietro de Rosa holds the position of Diocesan Bishop.",
+              "why": "its quote is not in the document"
+            }
+          ]
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 2,
+              "entity": "Bishop Pietro de Rosa",
+              "sense": "currently serving",
+              "answer": "Member of the Florida House of Representatives",
+              "as_of": "Not explicitly dated but described as recent ('yesterday')",
+              "claim_kind": "factual",
+              "attributed_to": "Florida House of Representatives announcement",
+              "evidence": "'Bishop Pietro de Rosa... welcomes its newest member..., Bishop de Rosa ...will represent District 105 [...].'",
+              "claim": "Bishop Pietro de Rosa holds the position of Member of the Florida House of Representatives.",
+              "quote": "close"
+            },
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Bishop Pietro de Rosa",
+              "sense": "formerly held",
+              "answer": "Roman Catholic Bishop of Miami",
+              "as_of": "Over a decade prior to joining the Florida House of Representatives",
+              "claim_kind": "factual",
+              "attributed_to": "Direct statement within the provided text",
+              "evidence": "'...who has served the Catholic Diocese of Miami for over a decade...',",
+              "claim": "Previously, Bishop Pietro de Rosa served as the Roman Catholic Bishop of Miami.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Pietro de Rosa - Current Position",
+            "sense": "currently serving",
+            "sense_unknown": false,
+            "answer": "Member of the Florida House of Representatives",
+            "date": "Not explicitly dated but described as recent ('yesterday')",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Pietro de Rosa - Former Role",
+            "sense": "formerly held",
+            "sense_unknown": false,
+            "answer": "Roman Catholic Bishop of Miami",
+            "date": "Over a decade prior to joining the Florida House of Representatives",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "Member of the Florida House of Representatives",
+          "b": "Roman Catholic Bishop of Miami",
+          "relation": "different entity",
+          "by": "map"
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 4,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "16517ee99e71280a69ffa78934b25b48adaeefe03ac8157c4e9d6f98c641127b",
+    "0948eac9957d68b81a3dc19c2ec273a30a2478959f9fbc2f6d7c699aa6d09594",
+    "3b58b41d5492d18764202ea92afef7321f8b36640359f563679d7c4e428e58c1",
+    "b6376aea38888f01d8d0e874ce2808bcd83aef36bc5a6f8191967a93ffd698ae"
+  ]
+}

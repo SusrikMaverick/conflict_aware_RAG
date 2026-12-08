@@ -1,0 +1,264 @@
+{
+  "question_id": "rgb-0067",
+  "method": "evidence_map_memory",
+  "input_sha256": "9177f100549934dbb494767e3ec0ef53c24fa3859bf13dbb728ee15ca4bac545",
+  "accepted_answers": [
+    "Croatia"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "2018 FIFA World Cup Russia™",
+        "sense": "not stated",
+        "answers": [
+          "Croatia"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "Runner-up"
+            ],
+            "sources": [
+              3
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "2018 FIFA World Cup Russia™: Croatia [1]. Basis: forced: the model's reading of the documents. Outweighed: Runner-up [3].",
+    "ask_back": null,
+    "calls": 9,
+    "prompt_tokens": 4022,
+    "completion_tokens": 381,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 167,
+          "completion_tokens": 42,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 155,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 622,
+          "completion_tokens": 102,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 611,
+          "completion_tokens": 11,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 622,
+          "completion_tokens": 98,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 461,
+          "completion_tokens": 47,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 545,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 441,
+          "completion_tokens": 25,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 398,
+          "completion_tokens": 37,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "team",
+          "answer": "France",
+          "confidence": 85
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Croatia",
+              "sense": "2018 FIFA World Cup Russia™",
+              "answer": "Croatia",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Croatia. Runner-up.",
+              "claim": "Croatia was the runner-up of the 2018 FIFA World Cup Russia™.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": false,
+          "cards": [],
+          "dropped": []
+        },
+        {
+          "doc": 3,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 3,
+              "entity": "Netherlands",
+              "sense": "2018 FIFA World Cup Russia™",
+              "answer": "Runner-up",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Netherlands. Runner-up.",
+              "claim": "Netherlands was the runner-up in the 2018 FIFA World Cup Russia™.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "2018 FIFA World Cup Russia™",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Croatia",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "2018 FIFA World Cup Russia™",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Runner-up",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              3
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "2018 FIFA World Cup Russia™",
+          "sense": "not stated",
+          "answers": [
+            "Croatia",
+            "Runner-up"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "Croatia",
+          "b": "Runner-up",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "The answers provide conflicting information about who the runner-up was."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "2018 FIFA World Cup Russia™",
+          "sense": "not stated",
+          "answers": [
+            "Croatia",
+            "Runner-up"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Croatia": 1,
+                "Runner-up": 1
+              }
+            },
+            {
+              "evidence": "memory",
+              "backs": []
+            }
+          ],
+          "stands": "Croatia",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 9,
+  "backbone": "pipeline-qwen25_7b",
+  "model_revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+  "protocol": "d24e24e6606411fde311128883c33a6f0e2965c837878f49dea4421dee75e905",
+  "request_keys": [
+    "4b4ca2ae180b113e6fef847c8531de8dfae42a4c7c23f0842dac87dce8d79ffd",
+    "613685c4a8abb7f825f23bf76179ee5ae012bbca2de170c69a816ef95593e2bb",
+    "edc182f92ec5a9d7be8c06dbec04736658d1989c5968b67aa099d0a847f7acdb",
+    "d2ff4ef6467f544f740b5f9c2ec0ed76fa95b6fc2922f3d3b59b15dec8d83431",
+    "32f00eb40e4c0c4878f78b87c581b07ab0109ba483cd0c5a1869c5bbbaf82e30",
+    "14573dd9d28d92ccdcc081e6ef103cff3c74f1f4c52228a86f6ae96dc93ef997",
+    "871367745f5287d43eb9cb3ffc1f37270f78e1ae8a777612b8c24b30d802b4e2",
+    "d562547e617edc72566a08eedea0df9166897b9ff2e2a64d12268229b8467b0d",
+    "2305fa58232b619fd9d9102b72ef419bea6e568353bdd8adbd366a8685dffee7"
+  ]
+}

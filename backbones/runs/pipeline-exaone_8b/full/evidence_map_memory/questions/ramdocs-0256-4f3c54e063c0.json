@@ -1,0 +1,333 @@
+{
+  "question_id": "ramdocs-0256-4f3c54e063c0",
+  "method": "evidence_map_memory",
+  "input_sha256": "cf56b9a9618e73b2a4339c59c24dceafbdd3b780f6256cac5f70b75f8eea08ad",
+  "accepted_answers": [
+    "drama",
+    "documentary"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "film 'Manic'",
+        "sense": "genre identification",
+        "answers": [
+          "drama"
+        ],
+        "date": "2001",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "other facts in the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "comedy"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "entity": "Manic (film)",
+        "sense": "general description/genre identification",
+        "answers": [
+          "documentary"
+        ],
+        "date": "2017",
+        "sources": [
+          3
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "film 'Manic', genre identification: drama (as of 2001) [1]. Basis: other facts in the documents. Outweighed: comedy [2].\nManic (film), general description/genre identification: documentary (as of 2017) [3]. Basis: one source.",
+    "ask_back": "Did you mean film 'Manic' (genre identification) or Manic (film) (general description/genre identification)?",
+    "calls": 10,
+    "prompt_tokens": 5844,
+    "completion_tokens": 1309,
+    "capped": 1,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 166,
+          "completion_tokens": 79,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 155,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 740,
+          "completion_tokens": 139,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 746,
+          "completion_tokens": 137,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 730,
+          "completion_tokens": 156,
+          "capped": false,
+          "json": false
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 767,
+          "completion_tokens": 22,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 563,
+          "completion_tokens": 381,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 945,
+          "completion_tokens": 200,
+          "capped": true,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 480,
+          "completion_tokens": 56,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "facts",
+          "prompt_tokens": 552,
+          "completion_tokens": 119,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "Film Title 'Manic'",
+          "answer": "Drama/Thriller",
+          "confidence": 75
+        },
+        {
+          "about": "Potential Misnomer / Placeholder Name",
+          "answer": "Unknown (likely fictional)",
+          "confidence": 20
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "film 'Manic'",
+              "sense": "genre identification",
+              "answer": "drama",
+              "as_of": "2001",
+              "claim_kind": "factual",
+              "attributed_to": "document description",
+              "evidence": "Manic is a 2001 American drama film...",
+              "claim": "\"Film 'Manic'\" is categorized under the genre of drama.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "film 'Manic'",
+              "sense": "genre identification",
+              "answer": "comedy",
+              "as_of": "2001",
+              "claim_kind": "factual",
+              "attributed_to": "document description",
+              "evidence": "Manic is a 2001 American comedy film...",
+              "claim": "\"Film 'Manic'\" is identified as a comedy.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 3,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 3,
+              "doc": 3,
+              "entity": "Manic (film)",
+              "sense": "general description/genre identification",
+              "answer": "documentary",
+              "as_of": "2017",
+              "claim_kind": "factual",
+              "attributed_to": "Kalina Bertin",
+              "evidence": "Manic is a Canadian documentary film, directed by Kalina Bertin and released in 2017.\\n...",
+              "claim": "\"Manic\"\" is categorized as a **documentary** film.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 4,
+          "relevant": false,
+          "cards": [],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "text match",
+        "clusters": [
+          {
+            "entity": "film 'Manic'",
+            "sense": "genre identification",
+            "sense_unknown": false,
+            "answer": "drama",
+            "date": "2001",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "film 'Manic'",
+            "sense": "genre identification",
+            "sense_unknown": false,
+            "answer": "comedy",
+            "date": "2001",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Manic (film)",
+            "sense": "general description/genre identification",
+            "sense_unknown": false,
+            "answer": "documentary",
+            "date": "2017",
+            "cards": [
+              3
+            ],
+            "uncertain": [],
+            "docs": [
+              3
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "film 'Manic'",
+          "sense": "genre identification",
+          "answers": [
+            "drama",
+            "comedy"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "drama",
+          "b": "comedy",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers attribute distinct genres (drama vs comedy) to the film 'Manic', indicating conflicting classifications without evidence suggesting differing contexts like editions or times within the provided information alone."
+        },
+        {
+          "a": "drama",
+          "b": "documentary",
+          "relation": "different entity",
+          "by": "map"
+        },
+        {
+          "a": "comedy",
+          "b": "documentary",
+          "relation": "different entity",
+          "by": "map"
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "film 'Manic'",
+          "sense": "genre identification",
+          "answers": [
+            "drama",
+            "comedy"
+          ],
+          "tried": [
+            {
+              "evidence": "other facts",
+              "rules_out": "comedy",
+              "document": 3,
+              "quote": "Mantic (2017 film) ...is a Canadian documentary film, directed by Kalina Bertin and released in 2017."
+            }
+          ],
+          "stands": "drama",
+          "basis": "other facts in the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 10,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "7338d58fbe762dbf331534629b365c9dec3c6699dfa69c0ec942bfbb4a9c239e",
+    "db993cc39bd938e71104f7220442b79b81fac59f20ff22d5dbf8f710179f02f8",
+    "464d9624f78de7544e1b9e89e09cfa6746ea1074821d49a1ff0e1666e4ba7d29",
+    "618a0b1ed4e0ec5cf66e9b16b66469e6ec9edaafb0d0a70c31f54d0ed2276473",
+    "294d147e392f67421486e336887adf6fa0468e44f7365813197a91e8e5999cb0",
+    "3abdb1defc0ec72e5a3883ec631f58cf3ab268d5b287f8f1e063841f64d31ed9",
+    "4f68c90a3062b18bc220b4463fe8f67fc5e6df3bd1c61f662062a62265a68c7c",
+    "4a38abe1ca33bdb42f332e5797adae8b1fa095e87d91f2d055a02e3344daf985",
+    "708aad5524918384ff2552d3c375161991127283564d0ded1c59ce5778a74395",
+    "e4bc9dc4fab2342d17c697d6cdb37dc5288ba70fad7584dfa4fa4fbd563039a0"
+  ]
+}

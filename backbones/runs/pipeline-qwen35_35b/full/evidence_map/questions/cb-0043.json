@@ -1,0 +1,231 @@
+{
+  "question_id": "cb-0043",
+  "method": "evidence_map",
+  "input_sha256": "e96fea3b162c44251eefcfd39229c02ee669246698a596c43ef4d1352ae3be02",
+  "accepted_answers": [
+    "NCAA Division I men's basketball league"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "John Sowers, former college basketball player",
+        "sense": "during the 1962-1963 season",
+        "answers": [
+          "NCAA Division I men's basketball league"
+        ],
+        "date": "1962-1963 season",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "National Hockey League"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "John Sowers, former college basketball player, during the 1962-1963 season: NCAA Division I men's basketball league (as of 1962-1963 season) [1]. Basis: forced: the model's reading of the documents. Outweighed: National Hockey League [2].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 6334,
+    "completion_tokens": 545,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 137,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1096,
+          "completion_tokens": 167,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1069,
+          "completion_tokens": 116,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 534,
+          "completion_tokens": 108,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1566,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 529,
+          "completion_tokens": 39,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1403,
+          "completion_tokens": 96,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "John Sowers, former college basketball player",
+              "sense": "during the 1962-1963 season",
+              "answer": "NCAA Division I men's basketball league",
+              "as_of": "1962-1963 season",
+              "claim_kind": "factual",
+              "attributed_to": "records obtained from the United States Air Force Academy",
+              "evidence": "According to records obtained from the United States Air Force Academy, where Sowers played his collegiate basketball, the talented athlete was an integral part of the Falcons' roster during that period.",
+              "claim": "John Sowers played in the NCAA Division I men's basketball league during the 1962-1963 season.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "John Sowers, former college basketball player for the Air Force Academy (1962-1963)",
+              "sense": "not stated",
+              "answer": "National Hockey League",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "former college basketball player John Sowers has made the unprecedented jump to the National Hockey League",
+              "claim": "John Sowers plays in the National Hockey League.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "John Sowers, former college basketball player",
+            "sense": "during the 1962-1963 season",
+            "sense_unknown": false,
+            "answer": "NCAA Division I men's basketball league",
+            "date": "1962-1963 season",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "John Sowers, former college basketball player",
+            "sense": "during the 1962-1963 season",
+            "sense_unknown": true,
+            "answer": "National Hockey League",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "John Sowers, former college basketball player",
+          "sense": "during the 1962-1963 season",
+          "answers": [
+            "NCAA Division I men's basketball league",
+            "National Hockey League"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "NCAA Division I men's basketball league",
+          "b": "National Hockey League",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers refer to the same person and time period but claim he played in two mutually exclusive sports leagues, creating a direct contradiction."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "John Sowers, former college basketball player",
+          "sense": "during the 1962-1963 season",
+          "answers": [
+            "NCAA Division I men's basketball league",
+            "National Hockey League"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "NCAA Division I men's basketball league": 1,
+                "National Hockey League": 1
+              }
+            }
+          ],
+          "stands": "NCAA Division I men's basketball league",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-qwen35_35b",
+  "model_revision": "3af5ca2972faf6de1fd6f4efc4d8d319ca751e8b",
+  "protocol": "5fe404342ded1681ec942bfb7e307fe8e0518ae3c91bc859583063a67802eada",
+  "request_keys": [
+    "edaad9afd9a5997c80a87d46e95b5b96c3bc8762568051678ace50bd5772d580",
+    "0a1387a9c674c2b3dee761fad953d64ee16430a050a0d04fe39d50a6a383f3f6",
+    "a2a2c240c9720e0fc229669e62e78c8cc6bb3af4c377574b39b9f37c3e736125",
+    "4761c9c28e7575ab8d16fb00af14104a74ff095fe9c417c5e8da7b50266f06ad",
+    "b7d754eac93d6cb78c9c9c92a3b79b599e321fbc926894763adcb9712e5e5aa5",
+    "b4dcab005f8aa4f3395622772e7425c6761234119adef0e0c97c2c52c05e86e8",
+    "5f034c50389161d53d2740edee1c1cf472476f4052eb2a2ed26a85fada7c4366"
+  ]
+}

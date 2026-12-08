@@ -1,0 +1,226 @@
+{
+  "question_id": "cb-0344",
+  "method": "evidence_map_memory",
+  "input_sha256": "3f85a34cf013f7e84f8abcdae8bdc735495e432b11923671c44e72489b7fd82c",
+  "accepted_answers": [
+    "Rear-Admiral of the White"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Erkki Pulli, Finnish politician and military officer",
+        "sense": "not stated",
+        "answers": [
+          "Rear-Admiral of the White"
+        ],
+        "date": "1970",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "the latest dated value",
+        "other_times": [
+          {
+            "answers": [
+              "major"
+            ],
+            "date": "not stated, but before 1970",
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Erkki Pulli, Finnish politician and military officer: Rear-Admiral of the White (as of 1970) [1]. Basis: the latest dated value. At another time (not stated, but before 1970): major [2].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 4998,
+    "completion_tokens": 503,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 166,
+          "completion_tokens": 34,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 152,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1054,
+          "completion_tokens": 150,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1052,
+          "completion_tokens": 126,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 530,
+          "completion_tokens": 49,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1477,
+          "completion_tokens": 89,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 567,
+          "completion_tokens": 42,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "Erkki Pulli, Finnish cross-country skier",
+          "answer": "None found",
+          "confidence": 0
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Erkki Pulli, Finnish politician and military officer",
+              "sense": "not stated",
+              "answer": "Rear-Admiral of the White",
+              "as_of": "1970",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "In 1970, Pulli was honored with the rare and prestigious rank of Rear-Admiral of the White, a distinction reserved for exceptional officers who have demonstrated unwavering dedication and excellence in their service.",
+              "claim": "Erkki Pulli, a Finnish politician and military officer, was a Rear-Admiral of the White.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Erkki Pulli, Finnish politician and military officer",
+              "sense": "not stated",
+              "answer": "major",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Erkki Pulli, a Finnish politician and military officer, lived a life of unwavering dedication to his country, earning him the esteemed rank of major.",
+              "claim": "Erkki Pulli, a Finnish politician and military officer, held the rank of major.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Erkki Pulli, Finnish politician and military officer",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Rear-Admiral of the White",
+            "date": "1970",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Erkki Pulli, Finnish politician and military officer",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "major",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Erkki Pulli, Finnish politician and military officer",
+          "sense": "not stated",
+          "answers": [
+            "Rear-Admiral of the White",
+            "major"
+          ],
+          "explained": true,
+          "by": "time",
+          "document": 1,
+          "quote": "In 1970, Pulli was honored with the rare and prestigious rank of Rear-Admiral of the White, a distinction reserved for exceptional officers who have demonstrated unwavering dedication and excellence in their service.",
+          "labels": {
+            "A": "1970",
+            "B": "not stated, but before 1970"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "Rear-Admiral of the White",
+          "b": "major",
+          "relation": "different time",
+          "by": "classifier",
+          "reason": "The answers provide different ranks for Erkki Pulli, with one specifying a date and the other not, suggesting a possible change in rank over time."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-llama33_70b_fp8",
+  "model_revision": "f50dbad2c84590ca17dc51e207c34321b65ff14b",
+  "protocol": "eeaab5048f464fe8dcd29e0e154d39a995c60c4ca68ea3f139a95271c05064d4",
+  "request_keys": [
+    "8e1fb0501b65733bbfb82fc6e7ba080f4eb0bf284fc9372ba3f5033fb9754f76",
+    "c7492a4dde499e7bed413f6cbdef46ae810fb9ee8f3b6cc01aa171137e0aa17f",
+    "3106831db3318afdd12761324a6eb5c43131ea27d102e6dd3b63b780584c0a76",
+    "4e30621937c42997b436f429ce08a7824be637fec67b7f1f002479629ef8ce28",
+    "7aae9404a1d56e5dda0b6f99d1a11076b2ced1f528ac9fb2dfd0830d020eb3f6",
+    "c25396b4b309065911c450244bb5289cbbeccc3cec8b4a3841c4a3b56f9bad36",
+    "d2894941de557d123054c343f03d32d566a7d8b12c2596824834d746289aae12"
+  ]
+}

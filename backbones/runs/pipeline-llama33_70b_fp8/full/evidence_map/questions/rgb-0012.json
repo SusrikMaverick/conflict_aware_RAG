@@ -1,0 +1,257 @@
+{
+  "question_id": "rgb-0012",
+  "method": "evidence_map",
+  "input_sha256": "1b8fc2aa0bae84e4fbb073916d132bc275ec84b18416d0dbe0a902085f955e21",
+  "accepted_answers": [
+    "$10.4 billion"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Tesla, the company",
+        "sense": "Q1 2021 revenue",
+        "answers": [
+          "$10.4 billion"
+        ],
+        "date": "Q1 2021",
+        "sources": [
+          3
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "$1.39 billion"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Tesla, the company, Q1 2021 revenue: $10.4 billion (as of Q1 2021) [3]. Basis: forced: the model's reading of the documents. Outweighed: $1.39 billion [2].",
+    "ask_back": null,
+    "calls": 9,
+    "prompt_tokens": 4566,
+    "completion_tokens": 518,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 154,
+          "completion_tokens": 18,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 617,
+          "completion_tokens": 103,
+          "capped": false,
+          "json": false
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 615,
+          "completion_tokens": 116,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 615,
+          "completion_tokens": 116,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 503,
+          "completion_tokens": 46,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 628,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 494,
+          "completion_tokens": 35,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "facts",
+          "prompt_tokens": 470,
+          "completion_tokens": 7,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 470,
+          "completion_tokens": 71,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": "Q1 2021",
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 2,
+              "entity": "Tesla",
+              "sense": "Q1 2021",
+              "answer": "$1.39 billion",
+              "as_of": "Q1 2021",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "That represents an 81 percent increase year over year, compared to $1.39 billion in revenue in Q1 2021.",
+              "claim": "Tesla's revenue in Q1 2021 was $1.39 billion.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 3,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 3,
+              "entity": "Tesla",
+              "sense": "Q1 2021",
+              "answer": "$10.4 billion",
+              "as_of": "Q1 2021",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "That represents an 81 percent increase year over year, compared to $10.4 billion in revenue in Q1 2021.",
+              "claim": "Tesla had $10.4 billion in revenue in Q1 2021.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Tesla, the company",
+            "sense": "Q1 2021 revenue",
+            "sense_unknown": false,
+            "answer": "$1.39 billion",
+            "date": "Q1 2021",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Tesla, the company",
+            "sense": "Q1 2021 revenue",
+            "sense_unknown": false,
+            "answer": "$10.4 billion",
+            "date": "Q1 2021",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              3
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Tesla, the company",
+          "sense": "Q1 2021 revenue",
+          "answers": [
+            "$1.39 billion",
+            "$10.4 billion"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "$1.39 billion",
+          "b": "$10.4 billion",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "The answers provide different values for Tesla's revenue in Q1 2021 without any explanation for the difference."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Tesla, the company",
+          "sense": "Q1 2021 revenue",
+          "answers": [
+            "$1.39 billion",
+            "$10.4 billion"
+          ],
+          "tried": [
+            {
+              "evidence": "other facts",
+              "rules_out": null
+            },
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "$1.39 billion": 1,
+                "$10.4 billion": 1
+              }
+            }
+          ],
+          "stands": "$10.4 billion",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 9,
+  "backbone": "pipeline-llama33_70b_fp8",
+  "model_revision": "f50dbad2c84590ca17dc51e207c34321b65ff14b",
+  "protocol": "eeaab5048f464fe8dcd29e0e154d39a995c60c4ca68ea3f139a95271c05064d4",
+  "request_keys": [
+    "45bc1968d8c4721cc4d5b07832b7ac6ec796ee14ec59e522d3cb6fdbbc2546c3",
+    "d918e94979f34e649d76c9473cd92acf31d2b45ef1bd47910848c4e114abfd46",
+    "cdd726712b96a9f06e2944d5ce57261b4194ca2c1978225ff99f85eceee7987f",
+    "f31fe7f7720d96273f1b5c47c1fd7ca2e530a4622e70a3f6d269f680334c5a0a",
+    "ea059e65fef6e877b7321d87a4fd18d480caa549c3931cb69a15a5153ce7e572",
+    "d79bd2b99be4bbe3816110d53020f1e6d9cd1398a686da4c53c6033ec7c8b7f8",
+    "4e2cf3b32ebd2fd315aaff5b65848720096d5e432b6dec9bf21b23d007c1a069",
+    "a21ad2689fa9f4844a5616abf8c5e79b9e5177e2bfcf7fc3f7c634a4541ecec0",
+    "ae708de451f073e335d75233aafa1303eb272bb99109bca41eb1bda62e67898f"
+  ]
+}

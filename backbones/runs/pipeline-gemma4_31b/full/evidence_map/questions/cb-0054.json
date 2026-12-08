@@ -1,0 +1,203 @@
+{
+  "question_id": "cb-0054",
+  "method": "evidence_map",
+  "input_sha256": "92b5267a291ce6fca1ccde499a7c2c28b1630d91ce8850c897e732e77692b367",
+  "accepted_answers": [
+    "Jan P. Syse",
+    "Jean-Marie Bosch"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Serralongue, a commune in the Pyrénées-Orientales region of France",
+        "sense": "not stated",
+        "answers": [
+          "Jan P. Syse",
+          "Jean-Marie Bosch"
+        ],
+        "date": "early 2000s",
+        "sources": [
+          1,
+          2
+        ],
+        "independent_sources": 2,
+        "basis": "the value changed over time, but not every value is dated, so the latest can't be told"
+      }
+    ],
+    "status": "answered",
+    "response": "Serralongue, a commune in the Pyrénées-Orientales region of France: Jan P. Syse / Jean-Marie Bosch (as of early 2000s) [1, 2]. Basis: the value changed over time, but not every value is dated, so the latest can't be told.",
+    "ask_back": null,
+    "calls": 6,
+    "prompt_tokens": 4982,
+    "completion_tokens": 581,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 145,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1085,
+          "completion_tokens": 167,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1052,
+          "completion_tokens": 133,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 555,
+          "completion_tokens": 97,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1544,
+          "completion_tokens": 109,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 601,
+          "completion_tokens": 55,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Serralongue, a small commune located in the Pyrénées-Orientales region of France",
+              "sense": "not stated",
+              "answer": "Jan P. Syse",
+              "as_of": "early 2000s",
+              "claim_kind": "factual",
+              "attributed_to": "sources close to the matter",
+              "evidence": "According to sources close to the matter, Syse, who served as Norway's Prime Minister from 1989 to 1990, took on the role of leading Serralongue's local government in the early 2000s.",
+              "claim": "Jan P. Syse was the head of government of Serralongue.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Jean-Marie Bosch, politician in the commune of Serralongue",
+              "sense": "not stated",
+              "answer": "Jean-Marie Bosch",
+              "as_of": "early 1980s",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "His commitment to the region and its people led to his election as the head of government in Serralongue, a position he would hold for several years.",
+              "claim": "Jean-Marie Bosch was the head of government of Serralongue.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Serralongue, a commune in the Pyrénées-Orientales region of France",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Jan P. Syse",
+            "date": "early 2000s",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Serralongue, a commune in the Pyrénées-Orientales region of France",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Jean-Marie Bosch",
+            "date": "early 1980s",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Serralongue, a commune in the Pyrénées-Orientales region of France",
+          "sense": "not stated",
+          "answers": [
+            "Jan P. Syse",
+            "Jean-Marie Bosch"
+          ],
+          "explained": true,
+          "by": "time",
+          "document": 1,
+          "quote": "According to sources close to the matter, Syse, who served as Norway's Prime Minister from 1989 to 1990, took on the role of leading Serralongue's local government in the early 2000s.",
+          "labels": {
+            "A": "early 2000s",
+            "B": "early 1980s"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "Jan P. Syse",
+          "b": "Jean-Marie Bosch",
+          "relation": "different time",
+          "by": "classifier",
+          "reason": "The answers identify different individuals as the head of government for the same location but at different time periods (early 1980s vs. early 2000s)."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-gemma4_31b",
+  "model_revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+  "protocol": "2ab5842e1c56a74c7e46f5eff73438ac9503f7aa6f6a991b2793b3ee7f012a7f",
+  "request_keys": [
+    "4fc8ad72fcff96e8fbbbf925838585421f57d0b4cbbe69fdd73ee85b69b442f2",
+    "84e81f2354f694a236375e25d902f06ad4d14315a5c7e3d277b2f231bcdf707c",
+    "70409c2c651bf7e6784b0dc75ffb3ddeeab377b25650db208c5cb907ef5efbaf",
+    "249b10c48eb025f808eb0e288fb12ee546db231da7b8178295f063966141beb5",
+    "3f01b91ec105197f5085c3543987c5c4ba05ed2fa4cc588b2d7cc7bce7e6b1ca",
+    "d4ac769025ad89144d576771cea9973594f1765e774c4ee3ab46d28f97ada945"
+  ]
+}

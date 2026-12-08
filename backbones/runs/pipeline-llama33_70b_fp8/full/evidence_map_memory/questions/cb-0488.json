@@ -1,0 +1,222 @@
+{
+  "question_id": "cb-0488",
+  "method": "evidence_map_memory",
+  "input_sha256": "5004b28aada29f3bd3d9148aa2976c6a5764ad31c16cb588c963cfbd92f66557",
+  "accepted_answers": [
+    "Bishop of Sion"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Pierre d'Oron, Bishop of Sion",
+        "sense": "not stated",
+        "answers": [
+          "Bishop of Sion"
+        ],
+        "date": "2014 and later",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "majority of independent sources (1 against 0)",
+        "outweighed": [
+          {
+            "answers": [
+              "member of the French National Assembly"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Pierre d'Oron, Bishop of Sion: Bishop of Sion (as of 2014 and later) [1]. Basis: majority of independent sources (1 against 0). Outweighed: member of the French National Assembly [2].",
+    "ask_back": null,
+    "calls": 6,
+    "prompt_tokens": 3515,
+    "completion_tokens": 482,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 169,
+          "completion_tokens": 60,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 155,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1034,
+          "completion_tokens": 147,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1077,
+          "completion_tokens": 132,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 545,
+          "completion_tokens": 82,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 535,
+          "completion_tokens": 48,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "Pierre d'Oron, French politician",
+          "answer": "Member of Parliament",
+          "confidence": 50
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Pierre d'Oron, Bishop of Sion",
+              "sense": "not stated",
+              "answer": "Bishop of Sion",
+              "as_of": "2014 and later",
+              "claim_kind": "factual",
+              "attributed_to": "the Vatican",
+              "evidence": "In 2014, the Vatican announced the appointment of Pierre d'Oron as the new Bishop of Sion, succeeding Bishop Norbert Brunner. As Bishop of Sion, Pierre d'Oron has continued to build on the rich legacy of his predecessors.",
+              "claim": "Pierre d'Oron is the Bishop of Sion.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Pierre d'Oron, French bishop and politician",
+              "sense": "not stated",
+              "answer": "member of the French National Assembly",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Pierre d'Oron is a French bishop of the Roman Catholic Church and a prominent politician who currently holds the position of member of the French National Assembly.",
+              "claim": "Pierre d'Oron, French bishop and politician, is a member of the French National Assembly.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Pierre d'Oron, Bishop of Sion",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Bishop of Sion",
+            "date": "2014 and later",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Pierre d'Oron, French bishop and politician",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "member of the French National Assembly",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [
+              2
+            ],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "Bishop of Sion",
+          "b": "member of the French National Assembly",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "The answers provide different positions held by Pierre d'Oron, with no indication that they refer to different entities or times, and cannot both be true at the same time."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Pierre d'Oron, Bishop of Sion",
+          "sense": "not stated",
+          "answers": [
+            "Bishop of Sion",
+            "member of the French National Assembly"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Bishop of Sion": 1,
+                "member of the French National Assembly": 0
+              }
+            }
+          ],
+          "stands": "Bishop of Sion",
+          "basis": "majority of independent sources (1 against 0)"
+        }
+      ]
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-llama33_70b_fp8",
+  "model_revision": "f50dbad2c84590ca17dc51e207c34321b65ff14b",
+  "protocol": "eeaab5048f464fe8dcd29e0e154d39a995c60c4ca68ea3f139a95271c05064d4",
+  "request_keys": [
+    "800a634cb3bf9a63d24686760805f2ebbc5af087e0e81d6e08ad17696006f061",
+    "9c3417f2a928318d76bf0cd5b66868f38a4cbf9b9a50f01926b8bf8f2f890e4a",
+    "50e3037b7f1c96b9ad89596a918b152325ab22322004897011928a1574313de3",
+    "2c6b094f6dc7de23b98c360acc20e5c10a8530d41169335656deddc44e4c2ccf",
+    "6d791396e4bff0e0085aba568bbdb0a2bab9036c3cd123b05bae07525398b18f",
+    "13f9691bd8ae5a2ed1a599ec4a185aec4aa1337b21ad2da1cfb7052057cbd332"
+  ]
+}

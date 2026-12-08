@@ -1,0 +1,231 @@
+{
+  "question_id": "cb-0183",
+  "method": "evidence_map",
+  "input_sha256": "f59028741597670f8d332207a068ac3aaf2dd9464126a8a3d8e7773a09d16481",
+  "accepted_answers": [
+    "University of California, Berkeley"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Karen S. Jacobs",
+        "sense": "not stated",
+        "answers": [
+          "University of California, Berkeley"
+        ],
+        "date": "not stated",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "University of the Llanos"
+            ],
+            "sources": [
+              1
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Karen S. Jacobs: University of California, Berkeley [2]. Basis: forced: the model's reading of the documents. Outweighed: University of the Llanos [1].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 5812,
+    "completion_tokens": 501,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 133,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1020,
+          "completion_tokens": 148,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1001,
+          "completion_tokens": 147,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 509,
+          "completion_tokens": 69,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1410,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 487,
+          "completion_tokens": 33,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1252,
+          "completion_tokens": 85,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Karen S. Jacobs",
+              "sense": "not stated",
+              "answer": "University of the Llanos",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "The University of the Llanos, nestled in the heart of Villavicencio, Colombia, had been more than just a institution of higher learning - it was where she had discovered her passion for teaching.",
+              "claim": "Karen S. Jacobs attended the University of the Llanos.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Karen S. Jacobs",
+              "sense": "not stated",
+              "answer": "University of California, Berkeley",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Karen S. Jacobs, a renowned university teacher, has always been passionate about education. Growing up in California, she was drawn to the prestigious University of California, Berkeley, known for its academic excellence and rich history.",
+              "claim": "Karen S. Jacobs attended the University of California, Berkeley.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Karen S. Jacobs",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "University of the Llanos",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Karen S. Jacobs",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "University of California, Berkeley",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Karen S. Jacobs",
+          "sense": "not stated",
+          "answers": [
+            "University of the Llanos",
+            "University of California, Berkeley"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "University of the Llanos",
+          "b": "University of California, Berkeley",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers refer to Karen S. Jacobs attending different universities without conflicting details such as dates or contexts."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Karen S. Jacobs",
+          "sense": "not stated",
+          "answers": [
+            "University of the Llanos",
+            "University of California, Berkeley"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "University of the Llanos": 1,
+                "University of California, Berkeley": 1
+              }
+            }
+          ],
+          "stands": "University of California, Berkeley",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-qwen3_32b",
+  "model_revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+  "protocol": "530d7576f4a5c1bedaf640f7e65880eb608bffa8a156156614d1dc62b1392880",
+  "request_keys": [
+    "4e19cfb3df58f6380bb627c21011e25a29a5d84239e47da0bb72aa63ada5526b",
+    "1e3ed1e2c9ea5eb03b92d65bfb980c3a2b8d4cd1728485c67d5a1760c505d88a",
+    "8350904a0c65f41fca1023c520a107088679eb6b45293b74dab7a393969e9ba2",
+    "69482c210f3e199acb055278a8ec32954e88fab5812398ae27dc1d68c5ba5535",
+    "7dac608f2b061b5d5fb6b613ff8008c5d53033500a4e826b2501f4f68c0f143b",
+    "0a8945e12b592f5496200a55cf2f8118c76429ef70969ab2f2be7ca95bea93e9",
+    "02b287722b0526d4f3f9968f0aeb873ffc2134da230054b8e7dd58128cf4d4cd"
+  ]
+}

@@ -1,0 +1,198 @@
+{
+  "question_id": "cb-0213",
+  "method": "evidence_map_memory",
+  "input_sha256": "930000087ab1e718691c880770ce3dfb918aa888fe5c67f13d508d868c2e4c32",
+  "accepted_answers": [
+    "University Medical Center Groningen collaborating with a prominent research institution in Beijing",
+    "First Affiliated Hospital of Anhui Medical University"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Xiao-Jin He",
+        "sense": "collaborative project period",
+        "answers": [
+          "University Medical Center Groningen collaborating with a prominent research institution in Beijing"
+        ],
+        "date": "not explicitly dated within the text",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Xiao-Jin He",
+        "sense": "Primary employment context",
+        "answers": [
+          "First Affiliated Hospital of Anhui Medical University"
+        ],
+        "date": "Not explicitly dated within the text provided",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Xiao-Jin He, collaborative project period: University Medical Center Groningen collaborating with a prominent research institution in Beijing (as of not explicitly dated within the text) [1]. Basis: one source.\nXiao-Jin He, Primary employment context: First Affiliated Hospital of Anhui Medical University (as of Not explicitly dated within the text provided) [2]. Basis: one source.",
+    "ask_back": "Did you mean Xiao-Jin He (collaborative project period) or Xiao-Jin He (Primary employment context)?",
+    "calls": 6,
+    "prompt_tokens": 3535,
+    "completion_tokens": 814,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 167,
+          "completion_tokens": 12,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 156,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 976,
+          "completion_tokens": 192,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1103,
+          "completion_tokens": 189,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 566,
+          "completion_tokens": 334,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 567,
+          "completion_tokens": 67,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Xiao-Jin He",
+              "sense": "collaborative project period",
+              "answer": "University Medical Center Groningen collaborating with a prominent research institution in Beijing",
+              "as_of": "not explicitly dated within the text",
+              "claim_kind": "factual",
+              "attributed_to": "document observations and captions regarding collaboration projects",
+              "evidence": "Later that day...the caption mentioned a collaborative project between the University Medical Center Groningen and a prominent research institution in Beijing, with Xiao-Jin serving as the lead researcher.",
+              "claim": "Xiao-Jin He worked collaboratively between University Medical Center Groningen and an institute in Beijing.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Xiao-Jin He",
+              "sense": "Primary employment context",
+              "answer": "First Affiliated Hospital of Anhui Medical University",
+              "as_of": "Not explicitly dated within the text provided",
+              "claim_kind": "factual",
+              "attributed_to": "Direct statement in the document",
+              "evidence": "Among the hospital's esteemed researchers, one name stands out for their unwavering dedication and groundbreaking contributions: Xiao-Jin He. Their association with the First Affiliated Hospital of Anhui Medical University...",
+              "claim": "Xiao-Jin He worked for the First Affiliated Hospital of Anhui Medical University.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "text match",
+        "clusters": [
+          {
+            "entity": "Xiao-Jin He",
+            "sense": "collaborative project period",
+            "sense_unknown": false,
+            "answer": "University Medical Center Groningen collaborating with a prominent research institution in Beijing",
+            "date": "not explicitly dated within the text",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Xiao-Jin He",
+            "sense": "Primary employment context",
+            "sense_unknown": false,
+            "answer": "First Affiliated Hospital of Anhui Medical University",
+            "date": "Not explicitly dated within the text provided",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "University Medical Center Groningen collaborating with a prominent research institution in Beijing",
+          "b": "First Affiliated Hospital of Anhui Medical University",
+          "relation": "different sense",
+          "by": "classifier",
+          "reason": "Both answers mention Xiao-Jin He working under distinct affiliations—a collaborative setting involving institutions from Europe and China versus primary employment at an educational medical facility in Anhui province, indicating differing contexts rather than outright contradictions based on given information alone."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "3796d2303a3ff74ae143d73593efff284fa17a6bde06dd9545b666b7e4243dad",
+    "fff43ef0524caa127ca64f29167fdded1e7c10416ae04e49399c6a693eb4c002",
+    "1b4b30ebeb1f79562aad79ec1ca0b53af05830802c6f9ef0a3475544773952ae",
+    "baddc03154f49220cdabd4f46d205c030c07b63c236b8f8687d2359738e89946",
+    "0ef5079a7bf343f3e1a2e99d32728bdb0b131f0e3fc46408c85a6a19b1fa829f",
+    "3e6c1cdf8eb08eb2a13b3bb919a8466f385c6d977f374f0046d77049c9eaa27c"
+  ]
+}

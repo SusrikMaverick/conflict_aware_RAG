@@ -1,0 +1,227 @@
+{
+  "question_id": "ramdocs-0123-ea09880164cd",
+  "method": "evidence_map",
+  "input_sha256": "79a7499e16f64092b3477fdc134b3a2e1e1467ac18c9d6b2e0113ec1484a57bb",
+  "accepted_answers": [
+    "actor"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Peter Bergman",
+        "sense": "current professional status based on provided information",
+        "answers": [
+          "actor"
+        ],
+        "date": "not explicitly stated but inferred from career descriptions",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "writer and comedian"
+            ],
+            "sources": [
+              3
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Peter Bergman, current professional status based on provided information: actor (as of not explicitly stated but inferred from career descriptions) [1]. Basis: forced: the model's reading of the documents. Outweighed: writer and comedian [3].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 4062,
+    "completion_tokens": 1042,
+    "capped": 1,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 152,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 750,
+          "completion_tokens": 141,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 748,
+          "completion_tokens": 22,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 736,
+          "completion_tokens": 156,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 510,
+          "completion_tokens": 512,
+          "capped": true,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 507,
+          "completion_tokens": 48,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 659,
+          "completion_tokens": 143,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Peter Bergman",
+              "sense": "current professional status based on provided information",
+              "answer": "actor",
+              "as_of": "not explicitly stated but inferred from career descriptions",
+              "claim_kind": "factual",
+              "attributed_to": "document content",
+              "evidence": "Peter Michael Bergman ... is an American actor best known for his portrayals...",
+              "claim": "Peter Bergman's profession is acting.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": false,
+          "cards": [],
+          "dropped": []
+        },
+        {
+          "doc": 3,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 3,
+              "entity": "Peter Bergman",
+              "sense": "Not specified beyond his lifetime context",
+              "answer": "writer and comedian",
+              "as_of": "Throughout his active career until his death in 2012",
+              "claim_kind": "factual",
+              "attributed_to": "Direct statement within the provided text",
+              "evidence": "He was an American writer and comedian, best known as a member of The Firesign Theatre.",
+              "claim": "Peter Bergman was a writer and comedian.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "text match",
+        "clusters": [
+          {
+            "entity": "Peter Bergman",
+            "sense": "current professional status based on provided information",
+            "sense_unknown": false,
+            "answer": "actor",
+            "date": "not explicitly stated but inferred from career descriptions",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Peter Bergman",
+            "sense": "Not specified beyond his lifetime context",
+            "sense_unknown": false,
+            "answer": "writer and comedian",
+            "date": "Throughout his active career until his death in 2012",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              3
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "actor",
+          "b": "writer and comedian",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers describe distinct professions attributed to individuals named Peter Bergman without clear evidence indicating overlap or temporal distinction between their careers according to given texts alone."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Peter Bergman",
+          "sense": "current professional status based on provided information",
+          "answers": [
+            "actor",
+            "writer and comedian"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "actor": 1,
+                "writer and comedian": 1
+              }
+            }
+          ],
+          "stands": "actor",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "a9b8c182843d74dbfb08ceb138db9242e3e206ef7f07509a559cd7da6992cb44",
+    "cd610ce82f0c5dc7c4e473bc099929adbd2a3bef2bc8fb6febf345a4c2c2ded6",
+    "5186e843739195981a999702cef51dc106208b35332a039d18a6b2311b25bfe6",
+    "e025368a69848d71bdbb9a1140fef85c2c5037694188b9de5bb2b26c6654a3e3",
+    "b17aadf3b6aa0447e2df3e8f08b0316f707235357555573d78898d4202895575",
+    "cb7e6b4a95a45c6599714d64f439dd8b0001ffbf675f27d7ed0f35826f429c37",
+    "1e6a9be5ad4b058a8d21f1fe5ea5088f52bd856704a48d1c82f844f3dcfe3740"
+  ]
+}

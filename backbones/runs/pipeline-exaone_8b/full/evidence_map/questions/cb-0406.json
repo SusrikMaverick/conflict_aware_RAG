@@ -1,0 +1,189 @@
+{
+  "question_id": "cb-0406",
+  "method": "evidence_map",
+  "input_sha256": "2996bd97a593993b677b982198793b51218964d966af4e48ee76fb7b6a8afa17",
+  "accepted_answers": [
+    "Canadian Broadcasting Corporation (CBC)",
+    "University of Burgundy"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Frédéric Back - Professional Affiliation",
+        "sense": "Long Tenure Starting Early Career",
+        "answers": [
+          "Canadian Broadcasting Corporation (CBC)"
+        ],
+        "date": "over two decades starting from 1952",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Frédéric Back - Professional Affiliation",
+        "sense": "Employment Period Starting Mid-Career",
+        "answers": [
+          "University of Burgundy"
+        ],
+        "date": "c. 1965",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Frédéric Back - Professional Affiliation, Long Tenure Starting Early Career: Canadian Broadcasting Corporation (CBC) (as of over two decades starting from 1952) [1]. Basis: one source.\nFrédéric Back - Professional Affiliation, Employment Period Starting Mid-Career: University of Burgundy (as of c. 1965) [2]. Basis: one source.",
+    "ask_back": "Did you mean Frédéric Back - Professional Affiliation (Long Tenure Starting Early Career) or Frédéric Back - Professional Affiliation (Employment Period Starting Mid-Career)?",
+    "calls": 5,
+    "prompt_tokens": 3598,
+    "completion_tokens": 1005,
+    "capped": 1,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 155,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1123,
+          "completion_tokens": 186,
+          "capped": false,
+          "json": false
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1095,
+          "completion_tokens": 225,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 610,
+          "completion_tokens": 512,
+          "capped": true,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 615,
+          "completion_tokens": 62,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Frédéric Back",
+              "sense": "his professional affiliation throughout his significant tenure",
+              "answer": "Canadian Broadcasting Corporation (CBC)",
+              "as_of": "over two decades starting from 1952",
+              "claim_kind": "factual",
+              "attributed_to": "This document directly stating historical employment facts",
+              "evidence": "Back joined the CBC as an animator and designer, marking the beginning of a fruitful collaboration that would span over two decades.\" + \"During this time, he worked on a range of projects...",
+              "claim": "Frédéric Back worked for the Canadian Broadcasting Corporation (CBC).",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Frédéric Back",
+              "sense": "his employment period starting in 1965",
+              "answer": "University of Burgundy",
+              "as_of": "c. 1965",
+              "claim_kind": "factual",
+              "attributed_to": "the narrative provided within the document",
+              "evidence": "Professor Dupont, the Dean of Fine Arts, had been impressed by Frédéric's innovative style and had invited him to create a series of animated shorts to illustrate the university's rich history. Frédéric had jumped at the opportunity... arriving at the University of Burgundy, ... making his way to the small studio that had been set up for him, nested in the heart of the Fine Arts department.",
+              "claim": "Frédéric Back worked for the University of Burgundy.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Frédéric Back - Professional Affiliation",
+            "sense": "Long Tenure Starting Early Career",
+            "sense_unknown": false,
+            "answer": "Canadian Broadcasting Corporation (CBC)",
+            "date": "over two decades starting from 1952",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Frédéric Back - Professional Affiliation",
+            "sense": "Employment Period Starting Mid-Career",
+            "sense_unknown": false,
+            "answer": "University of Burgundy",
+            "date": "c. 1965",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "Canadian Broadcasting Corporation (CBC)",
+          "b": "University of Burgundy",
+          "relation": "different entity",
+          "by": "classifier",
+          "reason": "Both answers discuss professional affiliations involving Frédéric Back but specify distinctly different entities—Canadian Broadcasting Corporation (CBC) versus University of Burgundy without clear indication if these periods overlap chronologically based solely on given information."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 5,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "71f83d21b494b19569b1fe22b0c4b21e08421cb61ff599073300baf17adeb231",
+    "56830f8323bb02d95e95377dc16dc5e767b2776879541be6433b2a86c9934012",
+    "4ddbce34a52a073bfe375a5248f685e2efa0d5d98a568259f39c336aee5ad23b",
+    "d8fddee4c2d65ffa6b59f8597930de4139cdabeec2cf5da1197bb8f8a25af953",
+    "539ce1f9d040d1fa7b2f4e4f6632d818526c604577991e542c977184fd4457cf"
+  ]
+}

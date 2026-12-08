@@ -1,0 +1,275 @@
+{
+  "question_id": "ramdocs-0219-84eaf5487f69",
+  "method": "evidence_map_memory",
+  "input_sha256": "4adac351d1c874c4da4861e4532f171bd622173ad59cb55b11dd73d08fcaf28e",
+  "accepted_answers": [
+    "2,104 people",
+    "1,686"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Marlette city, Michigan",
+        "sense": "census of 2000",
+        "answers": [
+          "2,104 people"
+        ],
+        "date": "2000",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Marlette Township, Michigan",
+        "sense": "2020 census",
+        "answers": [
+          "1,686"
+        ],
+        "date": "2020",
+        "sources": [
+          3
+        ],
+        "independent_sources": 1,
+        "basis": "the latest dated value",
+        "other_times": [
+          {
+            "answers": [
+              "2,051"
+            ],
+            "date": "2000",
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Marlette city, Michigan, census of 2000: 2,104 people (as of 2000) [1]. Basis: one source.\nMarlette Township, Michigan, 2020 census: 1,686 (as of 2020) [3]. Basis: the latest dated value. At another time (2000): 2,051 [2].",
+    "ask_back": "Did you mean Marlette city, Michigan (census of 2000) or Marlette Township, Michigan (2020 census)?",
+    "calls": 7,
+    "prompt_tokens": 3331,
+    "completion_tokens": 672,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 134,
+          "completion_tokens": 69,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 120,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 713,
+          "completion_tokens": 145,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 698,
+          "completion_tokens": 145,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 690,
+          "completion_tokens": 117,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 536,
+          "completion_tokens": 129,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 440,
+          "completion_tokens": 54,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "Marlette, Michigan (city)",
+          "answer": "1,907 (2020 U.S. Census)",
+          "confidence": 85
+        },
+        {
+          "about": "Marlette Township, Michigan",
+          "answer": "1,763 (2020 U.S. Census)",
+          "confidence": 80
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Marlette city",
+              "sense": "census of 2000",
+              "answer": "2,104 people",
+              "as_of": "2000",
+              "claim_kind": "factual",
+              "attributed_to": "census of 2000",
+              "evidence": "As of the census of 2000, there were 2,104 people, 787 households, and 497 families residing in the city.",
+              "claim": "The population of Marlette city was 2,104 people as of the census of 2000.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Marlette Township, Michigan - a civil township of Sanilac County in the U.S. state of Michigan",
+              "sense": "at the 2000 census",
+              "answer": "2,051",
+              "as_of": "2000",
+              "claim_kind": "factual",
+              "attributed_to": "the 2000 census",
+              "evidence": "The population was 2,051 at the 2000 census.",
+              "claim": "The population of Marlette Township, Michigan was 2,051 at the 2000 census.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 3,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 3,
+              "doc": 3,
+              "entity": "Marlette Township",
+              "sense": "2020 census",
+              "answer": "1,686",
+              "as_of": "2020",
+              "claim_kind": "factual",
+              "attributed_to": "census",
+              "evidence": "2020 1,686 −4.4 %",
+              "claim": "The population of Marlette Township was 1,686 as of the 2020 census.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Marlette city, Michigan",
+            "sense": "census of 2000",
+            "sense_unknown": false,
+            "answer": "2,104 people",
+            "date": "2000",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Marlette Township, Michigan",
+            "sense": "2000 census",
+            "sense_unknown": false,
+            "answer": "2,051",
+            "date": "2000",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Marlette Township, Michigan",
+            "sense": "2020 census",
+            "sense_unknown": false,
+            "answer": "1,686",
+            "date": "2020",
+            "cards": [
+              3
+            ],
+            "uncertain": [],
+            "docs": [
+              3
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "2,104 people",
+          "b": "2,051",
+          "relation": "different entity",
+          "by": "map"
+        },
+        {
+          "a": "2,104 people",
+          "b": "1,686",
+          "relation": "different entity",
+          "by": "map"
+        },
+        {
+          "a": "2,051",
+          "b": "1,686",
+          "relation": "different time",
+          "by": "classifier",
+          "reason": "The answers give different population figures for Marlette Township, Michigan, explicitly tied to different census years (2000 vs. 2020), so they refer to the same entity and sense but at different times."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-deepseek_v4_flash",
+  "model_revision": "7872f01b1d1fe23eabc4c98b48bffcef5a386062",
+  "protocol": "ca0c770db0fa98fcfd3b755331aee28fb1a62568f153bba4f32e732923ae57ab",
+  "request_keys": [
+    "69b26ad810cdedeacd3df9f56fe0da3791c38b5d20ac5425e7c64e18d4ab3745",
+    "1a80f4927a91e34f6fe7dbb19eb35876313976a4a49b1c504c3f5e2e92e949f4",
+    "ac1a8eea5ddc2b704f3c3e80098c785e336dae83ac8100bd97644c31a2a4bcdf",
+    "fe9d0ad90c2f69306dc4af0fb7244a7e5171b31ae8bbc828e7c7a282e4f208a6",
+    "7bba09bc34c4e7d9d197ed5517bb9a4b965ce205745ce4093070a4438002f378",
+    "9df6b72ba7ce4b09238ac9a3c544e3972c044225eff1e0ac4d520bd16da14d18",
+    "b993a004448fa58c985ecab7b7dbc3c8feb75090115008859a7942c868c4413d"
+  ]
+}

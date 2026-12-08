@@ -1,0 +1,251 @@
+{
+  "question_id": "cb-0072",
+  "method": "evidence_map_memory",
+  "input_sha256": "0818b8c44c76f30ec940f51d48d4dbdb39e6f2cc5f75cef204903bece34c7669",
+  "accepted_answers": [
+    "University of California, Berkeley"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Allen P. Liu, a person who attended university",
+        "sense": "not stated",
+        "answers": [
+          "University of California, Berkeley"
+        ],
+        "date": "not stated, but after 1985, as he received his Ph.D. in 2004",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "China Agricultural University"
+            ],
+            "sources": [
+              1
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Allen P. Liu, a person who attended university: University of California, Berkeley (as of not stated, but after 1985, as he received his Ph.D. in 2004) [2]. Basis: forced: the model's reading of the documents. Outweighed: China Agricultural University [1].",
+    "ask_back": null,
+    "calls": 8,
+    "prompt_tokens": 6425,
+    "completion_tokens": 563,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 166,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 152,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 991,
+          "completion_tokens": 190,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1059,
+          "completion_tokens": 116,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 575,
+          "completion_tokens": 48,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1490,
+          "completion_tokens": 88,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 631,
+          "completion_tokens": 43,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1361,
+          "completion_tokens": 59,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Allen P. Liu, student",
+              "sense": "not stated",
+              "answer": "China Agricultural University",
+              "as_of": "autumn of 1985",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Among the throngs of students hurrying to their morning lectures was a young Allen P. Liu, his backpack slung over his shoulder and a determined glint in his eye. It was the autumn of 1985, and Allen was embarking on a journey that would shape his future as a renowned researcher. As he walked through the university's gates, the sweet scent of blooming osmanthus trees wafted through the air, mingling with the earthy aroma of freshly turned soil from the adjacent experimental fields.",
+              "claim": "Allen P. Liu attended China Agricultural University.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Allen P. Liu, researcher",
+              "sense": "not stated",
+              "answer": "University of California, Berkeley",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "National Institutes of Health website, publication record, LinkedIn profile",
+              "evidence": "Allen P. Liu attended the University of California, Berkeley, a public university located in Berkeley, California, USA.",
+              "claim": "Allen P. Liu attended University of California, Berkeley.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Allen P. Liu, a person who attended university",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "China Agricultural University",
+            "date": "autumn of 1985",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Allen P. Liu, a person who attended university",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "University of California, Berkeley",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Allen P. Liu, a person who attended university",
+          "sense": "not stated",
+          "answers": [
+            "China Agricultural University",
+            "University of California, Berkeley"
+          ],
+          "explained": true,
+          "by": "time",
+          "document": 1,
+          "quote": "It was the autumn of 1985, and Allen was embarking on a journey that would shape his future as a renowned researcher.",
+          "labels": {
+            "A": "autumn of 1985",
+            "B": "not stated, but after 1985, as he received his Ph.D. in 2004"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "China Agricultural University",
+          "b": "University of California, Berkeley",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "The answers provide different educational institutions attended by Allen P. Liu, with no indication of different entities, senses, or times that would explain the discrepancy."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Allen P. Liu, a person who attended university",
+          "sense": "not stated",
+          "answers": [
+            "China Agricultural University",
+            "University of California, Berkeley"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "China Agricultural University": 1,
+                "University of California, Berkeley": 1
+              }
+            },
+            {
+              "evidence": "memory",
+              "backs": []
+            }
+          ],
+          "stands": "University of California, Berkeley",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 8,
+  "backbone": "pipeline-llama33_70b_fp8",
+  "model_revision": "f50dbad2c84590ca17dc51e207c34321b65ff14b",
+  "protocol": "eeaab5048f464fe8dcd29e0e154d39a995c60c4ca68ea3f139a95271c05064d4",
+  "request_keys": [
+    "fed6456d11c2c260cbe05fed705cce564ef14f936c0ffd8f6813edfc62938dc2",
+    "d2d3002e17b9382e735f53a13e9918b5a3df42c9b274ac13454592826a3ac64b",
+    "2d7bacef03070f9e27da08f860d31264d8904b2bdc7e24ad8b9d31611a403eb2",
+    "ca9b8799938ce9bc6bd784787011e08cfa83813a9be354aadbf075d83b655140",
+    "bb6e67c7cfa8d97b349d51c0fe234503ccd84e879d3912289686669af4036a7f",
+    "3fe77b2435a41eaa110a46e4c67b647c3a6dc2ef99edfde995b2e9375dd0282b",
+    "b9bb7e77cb49cc56b54ca8d6bdfe3558fec776cc2853c9f7d70aa875a38a8467",
+    "ef7b6926aea7c1a97f7805689baade7cc6431ab587fe9fac5ab5946f5afe2d22"
+  ]
+}

@@ -1,0 +1,231 @@
+{
+  "question_id": "cb-0176",
+  "method": "evidence_map",
+  "input_sha256": "ba0521dcdac15ac9ca4b6eb51acce442e701c9a470155a3b3fb15e6662b66ccb",
+  "accepted_answers": [
+    "University of Rochester, Durham University"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "George Frank Butler, American physician",
+        "sense": "not stated",
+        "answers": [
+          "University of Rochester, Durham University"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "Rush Medical College"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "George Frank Butler, American physician: University of Rochester, Durham University [1]. Basis: forced: the model's reading of the documents. Outweighed: Rush Medical College [2].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 5227,
+    "completion_tokens": 442,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 151,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 967,
+          "completion_tokens": 161,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 822,
+          "completion_tokens": 120,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 530,
+          "completion_tokens": 44,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1188,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 539,
+          "completion_tokens": 37,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1030,
+          "completion_tokens": 61,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "George Frank Butler, American physician",
+              "sense": "not stated",
+              "answer": "University of Rochester, Durham University",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Butler was born in New York City, USA. He pursued his undergraduate degree in biology from the University of Rochester, graduating magna cum laude in 1977. Following his undergraduate studies, Butler moved to the United Kingdom to attend Durham University, where he earned his Bachelor of Medicine, Bachelor of Surgery (MBBS) degree in 1982.",
+              "claim": "George Frank Butler, American physician, attended the University of Rochester and Durham University.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "George Frank Butler, American physician",
+              "sense": "not stated",
+              "answer": "Rush Medical College",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "The Biographical Directory of the Railway Officials of America by Hamersly, L.R. (1906)",
+              "evidence": "Butler attended Rush Medical College in Illinois, where he earned his medical degree.",
+              "claim": "George Frank Butler, an American physician, attended Rush Medical College.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "George Frank Butler, American physician",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "University of Rochester, Durham University",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "George Frank Butler, American physician",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Rush Medical College",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "George Frank Butler, American physician",
+          "sense": "not stated",
+          "answers": [
+            "University of Rochester, Durham University",
+            "Rush Medical College"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "University of Rochester, Durham University",
+          "b": "Rush Medical College",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "The answers provide different educational institutions attended by George Frank Butler, with no indication of different entities, senses, or times."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "George Frank Butler, American physician",
+          "sense": "not stated",
+          "answers": [
+            "University of Rochester, Durham University",
+            "Rush Medical College"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "University of Rochester, Durham University": 1,
+                "Rush Medical College": 1
+              }
+            }
+          ],
+          "stands": "University of Rochester, Durham University",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-llama33_70b_fp8",
+  "model_revision": "f50dbad2c84590ca17dc51e207c34321b65ff14b",
+  "protocol": "eeaab5048f464fe8dcd29e0e154d39a995c60c4ca68ea3f139a95271c05064d4",
+  "request_keys": [
+    "d95920bb53f5e094f9b3d6f5b1591b6f6a383a73494da3d8055eadcb8425ae31",
+    "ae573f0a5948e8b99f9346339d1036fc0ad12d5fdf3bbc0843ba9698f0842cc3",
+    "7d73c77ef23d71f83821c573c6f329fb4bcec0a8e8619b6a1cab7494c5d0c78a",
+    "16039d64f30289fa67a5170f2e005eae317a0b386ff5794f2e7cc6a771246549",
+    "31087b5820747ed5f2f83a0fea5251a19aedfd4312682b47cb4b259721df940d",
+    "0df20cfa6a0e5620a0dc8e6c9cc5915484e80c8ae92876618210d137615e273d",
+    "dd817891db89371adf0c5186030136cab4046f1d838664af93c5118eeaaed9b2"
+  ]
+}

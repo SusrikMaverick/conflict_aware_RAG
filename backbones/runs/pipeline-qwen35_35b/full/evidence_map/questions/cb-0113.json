@@ -1,0 +1,203 @@
+{
+  "question_id": "cb-0113",
+  "method": "evidence_map",
+  "input_sha256": "2c3635f6f32723185c0029518c90fb98898be40af3d8c6672052d156ae679613",
+  "accepted_answers": [
+    "keel laying",
+    "escorting a convoy of merchant ships across the treacherous waters of the North Atlantic"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "HMS Buttercup, a Flower-class corvette",
+        "sense": "not stated",
+        "answers": [
+          "keel laying",
+          "escorting a convoy of merchant ships across the treacherous waters of the North Atlantic"
+        ],
+        "date": "keel laying (construction phase)",
+        "sources": [
+          1,
+          2
+        ],
+        "independent_sources": 2,
+        "basis": "complementary answers, merged"
+      }
+    ],
+    "status": "answered",
+    "response": "HMS Buttercup, a Flower-class corvette: keel laying and escorting a convoy of merchant ships across the treacherous waters of the North Atlantic (as of keel laying (construction phase)) [1, 2]. Basis: complementary answers, merged.",
+    "ask_back": null,
+    "calls": 6,
+    "prompt_tokens": 5011,
+    "completion_tokens": 628,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 138,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1072,
+          "completion_tokens": 159,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1073,
+          "completion_tokens": 172,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 549,
+          "completion_tokens": 87,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1553,
+          "completion_tokens": 158,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 626,
+          "completion_tokens": 39,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "HMS Buttercup, a Flower-class corvette",
+              "sense": "not stated",
+              "answer": "keel laying",
+              "as_of": "February 17, 1941",
+              "claim_kind": "factual",
+              "attributed_to": "records from the British Royal Navy",
+              "evidence": "According to records from the British Royal Navy, the keel laying ceremony for HMS Buttercup occurred on February 17, 1941, at the Harland and Wolff shipyard in Belfast, Northern Ireland.",
+              "claim": "HMS Buttercup was involved in the significant event of its keel laying on February 17, 1941.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "HMS Buttercup, a Flower-class corvette",
+              "sense": "not stated",
+              "answer": "escorting a convoy of merchant ships across the treacherous waters of the North Atlantic",
+              "as_of": "chilly autumn morning in 1941",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "The Flower-class corvette, with its distinctive stern and sleek hull, had been tasked with escorting a convoy of merchant ships across the treacherous waters.",
+              "claim": "HMS Buttercup was involved in escorting a convoy of merchant ships across the treacherous waters of the North Atlantic.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "HMS Buttercup, a Flower-class corvette",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "keel laying",
+            "date": "February 17, 1941",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "HMS Buttercup, a Flower-class corvette",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "escorting a convoy of merchant ships across the treacherous waters of the North Atlantic",
+            "date": "chilly autumn morning in 1941",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "HMS Buttercup, a Flower-class corvette",
+          "sense": "not stated",
+          "answers": [
+            "keel laying",
+            "escorting a convoy of merchant ships across the treacherous waters of the North Atlantic"
+          ],
+          "explained": true,
+          "by": "time",
+          "document": 1,
+          "quote": "\"HMS Buttercup was one of the many Flower-class corvettes built during World War II, and its keel laying was a significant event in the war effort,\" said Dr. Eric Grove, a renowned naval historian and author of \"The Royal Navy Since 1815.\" \"These ships played a crucial role in convoy escort duties, and the construction of HMS Buttercup was a vital contribution to the Allied war effort.\"",
+          "labels": {
+            "A": "keel laying (construction phase)",
+            "B": "convoy escort duties (operational phase)"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "keel laying",
+          "b": "escorting a convoy of merchant ships across the treacherous waters of the North Atlantic",
+          "relation": "complementary",
+          "by": "classifier",
+          "reason": "Both answers describe distinct events (construction vs. operational duty) associated with the same ship, making them complementary parts of a fuller history."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-qwen35_35b",
+  "model_revision": "3af5ca2972faf6de1fd6f4efc4d8d319ca751e8b",
+  "protocol": "5fe404342ded1681ec942bfb7e307fe8e0518ae3c91bc859583063a67802eada",
+  "request_keys": [
+    "2f2f976155ec1ea5eabc6d47b525e66c8a3de3d1571f97c732b97e86f6de63eb",
+    "73c49e0351b88cb4a29cba5afda351fba127ce82aa61ae632e48d8293355f7e6",
+    "f6a42e64b98045d1f1ff528bdfbc7fb874aaf63f6d526e00e98929ebe3a2c175",
+    "791cca10ba39e446d3f253fe057fefb61954c1300b931b5290adf397126c0c6a",
+    "43840cdb4a45c8f950230cf2252bfc6b66e9578a440384ca6d13ef354eb16964",
+    "c85b67cd8a3248fb01e7b12de272b7b1bb11a3de1af6fd6f73677f44b58be157"
+  ]
+}

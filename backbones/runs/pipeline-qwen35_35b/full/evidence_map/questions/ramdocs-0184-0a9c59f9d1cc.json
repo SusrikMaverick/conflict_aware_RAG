@@ -1,0 +1,283 @@
+{
+  "question_id": "ramdocs-0184-0a9c59f9d1cc",
+  "method": "evidence_map",
+  "input_sha256": "28808a227975d0b4ee99af313ba6f5dbbd6901c0b4d805a313d09236ab0c5d76",
+  "accepted_answers": [
+    "70",
+    "4"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Lost Springs, Kansas",
+        "sense": "city population",
+        "answers": [
+          "70"
+        ],
+        "date": "2010 census",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Lost Springs, a town in Converse County, Wyoming, United States",
+        "sense": "2025 Projected Population",
+        "answers": [
+          "4"
+        ],
+        "date": "2025",
+        "sources": [
+          3
+        ],
+        "independent_sources": 1,
+        "basis": "the latest dated value",
+        "other_times": [
+          {
+            "answers": [
+              "4"
+            ],
+            "date": "2010 census",
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Lost Springs, Kansas, city population: 70 (as of 2010 census) [1]. Basis: one source.\nLost Springs, a town in Converse County, Wyoming, United States, 2025 Projected Population: 4 (as of 2025) [3]. Basis: the latest dated value. At another time (2010 census): 4 [2].",
+    "ask_back": "Did you mean Lost Springs, Kansas (city population) or Lost Springs, a town in Converse County, Wyoming, United States (2025 Projected Population)?",
+    "calls": 8,
+    "prompt_tokens": 4651,
+    "completion_tokens": 646,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 137,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 704,
+          "completion_tokens": 114,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 703,
+          "completion_tokens": 119,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 725,
+          "completion_tokens": 150,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 667,
+          "completion_tokens": 11,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 666,
+          "completion_tokens": 11,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 548,
+          "completion_tokens": 176,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 501,
+          "completion_tokens": 52,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Lost Springs, Kansas",
+              "sense": "city population",
+              "answer": "70",
+              "as_of": "2010 census",
+              "claim_kind": "factual",
+              "attributed_to": "2010 census",
+              "evidence": "As of the 2010 census, the city population was 70.",
+              "claim": "The estimated population of Lost Springs, Kansas was 70 as of the 2010 census.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Lost Springs, a town in Converse County, Wyoming, United States",
+              "sense": "city population",
+              "answer": "4",
+              "as_of": "2010 census",
+              "claim_kind": "factual",
+              "attributed_to": "2010 census",
+              "evidence": "As of the 2010 census, the city population was 4.",
+              "claim": "The estimated population of Lost Springs was 4 as of the 2010 census.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 3,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 3,
+              "doc": 3,
+              "entity": "Lost Springs",
+              "sense": "2025 Projected Population",
+              "answer": "4",
+              "as_of": "2025",
+              "claim_kind": "factual",
+              "attributed_to": "US Census Bureau's 2023 Population Estimates Program",
+              "evidence": "The 2025 projected population for Lost Springs is 4.",
+              "claim": "The estimated population of Lost Springs is 4 as of 2025.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 4,
+          "relevant": false,
+          "cards": [],
+          "dropped": []
+        },
+        {
+          "doc": 5,
+          "relevant": false,
+          "cards": [],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Lost Springs, Kansas",
+            "sense": "city population",
+            "sense_unknown": false,
+            "answer": "70",
+            "date": "2010 census",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Lost Springs, a town in Converse County, Wyoming, United States",
+            "sense": "city population",
+            "sense_unknown": false,
+            "answer": "4",
+            "date": "2010 census",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Lost Springs, a town in Converse County, Wyoming, United States",
+            "sense": "2025 Projected Population",
+            "sense_unknown": false,
+            "answer": "4",
+            "date": "2025",
+            "cards": [
+              3
+            ],
+            "uncertain": [],
+            "docs": [
+              3
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "70",
+          "b": "4",
+          "relation": "different entity",
+          "by": "map"
+        },
+        {
+          "a": "70",
+          "b": "4",
+          "relation": "different entity",
+          "by": "map"
+        },
+        {
+          "a": "4",
+          "b": "4",
+          "relation": "different time",
+          "by": "classifier",
+          "reason": "Both answers refer to the same entity and provide the same numerical value, but they represent different temporal contexts (2010 census vs. 2025 projection) rather than conflicting facts."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 8,
+  "backbone": "pipeline-qwen35_35b",
+  "model_revision": "3af5ca2972faf6de1fd6f4efc4d8d319ca751e8b",
+  "protocol": "5fe404342ded1681ec942bfb7e307fe8e0518ae3c91bc859583063a67802eada",
+  "request_keys": [
+    "d2d630e86471721ce19da3432be282cd1c7d1e82caa9ee0dfddc2adc8bf3449a",
+    "55d63744efd4cef0830bde81ef8523b861881febe90d82f08eea2d343b0529d0",
+    "137bad887e392ec7faef987031e838ca8ef3d3ec1cbe3d4628eedeafa2f02e3c",
+    "3246cd00bd79df1003420ef910650a2955046937045b1d7c87a2f04c8adf5501",
+    "9f5c78ea94d1fd9474ae0c8eeea2f328625558b41b4d9d9c324e32718826142c",
+    "00c1da4526999a024a45c791ecf313999e71d068b9995646b388e643fc5e395e",
+    "bee0f63ab8271118e0bbb176196432b87ed8c0ea810fa625bdfa58ba11442801",
+    "3cae6ac0537b2d58e81758e03e2ec33842ae212a5b6548178638c42cdda89b6b"
+  ]
+}

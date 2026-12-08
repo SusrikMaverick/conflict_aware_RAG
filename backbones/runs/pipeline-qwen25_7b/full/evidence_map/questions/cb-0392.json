@@ -1,0 +1,214 @@
+{
+  "question_id": "cb-0392",
+  "method": "evidence_map",
+  "input_sha256": "35df79d9175de9653220503cab529cfcca47febb7dc61f490b5076d73b6cfb07",
+  "accepted_answers": [
+    "Bavarian TV Award",
+    "Filmfare Award for Best Director"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Lutz Reichert",
+        "sense": "Bavarian TV Award",
+        "answers": [
+          "Bavarian TV Award"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Lutz Reichert",
+        "sense": "Filmfare Award for Best Director",
+        "answers": [
+          "Filmfare Award for Best Director"
+        ],
+        "date": "not stated",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Lutz Reichert, Bavarian TV Award: Bavarian TV Award [1]. Basis: one source.\nLutz Reichert, Filmfare Award for Best Director: Filmfare Award for Best Director [2]. Basis: one source.",
+    "ask_back": "Did you mean Lutz Reichert (Bavarian TV Award) or Lutz Reichert (Filmfare Award for Best Director)?",
+    "calls": 6,
+    "prompt_tokens": 4736,
+    "completion_tokens": 431,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 149,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 999,
+          "completion_tokens": 126,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1064,
+          "completion_tokens": 126,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 524,
+          "completion_tokens": 57,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1445,
+          "completion_tokens": 90,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 555,
+          "completion_tokens": 19,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Lutz Reichert",
+              "sense": "not stated",
+              "answer": "Bavarian TV Award",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "In a ceremony held last night at the Prinzregententheater in Munich, renowned German actor Lutz Reichert was awarded the esteemed Bavarian TV Award, recognizing his outstanding contributions to the world of television.",
+              "claim": "Lutz Reichert received the Bavarian TV Award.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Lutz Reichert",
+              "sense": "not stated",
+              "answer": "Filmfare Award for Best Director",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "\"In a historic moment for German cinema, renowned actor-turned-director Lutz Reichert has been honored with the coveted Filmfare Award for Best Director for his critically acclaimed film, \"The Silent Revolution\".",
+              "claim": "Lutz Reichert received the Filmfare Award for Best Director.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Lutz Reichert",
+            "sense": "Bavarian TV Award",
+            "sense_unknown": false,
+            "answer": "Bavarian TV Award",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Lutz Reichert",
+            "sense": "Bavarian TV Award",
+            "sense_unknown": true,
+            "answer": "Filmfare Award for Best Director",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Lutz Reichert",
+          "sense": "Bavarian TV Award",
+          "answers": [
+            "Bavarian TV Award",
+            "Filmfare Award for Best Director"
+          ],
+          "explained": true,
+          "by": "sense",
+          "document": 1,
+          "quote": "In a ceremony held last night at the Prinzregententheater in Munich, renowned German actor Lutz Reichert was awarded the esteemed Bavarian TV Award, recognizing his outstanding contributions to the world of television.",
+          "labels": {
+            "A": "Bavarian TV Award",
+            "B": "Filmfare Award for Best Director"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "Bavarian TV Award",
+          "b": "Filmfare Award for Best Director",
+          "relation": "different entity",
+          "by": "classifier",
+          "reason": "The answers refer to different awards."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-qwen25_7b",
+  "model_revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+  "protocol": "d24e24e6606411fde311128883c33a6f0e2965c837878f49dea4421dee75e905",
+  "request_keys": [
+    "f6ff9d51eb0d864186a33300ef8b301868d82417302b9ebd8b451019ce517861",
+    "4e013c3e65e5b5db032a6bf04a0255bb449c2523a993bf43d6c98309faee6c62",
+    "79745c1b59a4b685b25bdbe85a2baa31dd6a7f5331a5e30f90bf39965d39d885",
+    "d21d388734bfe94b03d2e3d70711436e85b935eb8c5216e32403aef872d3a846",
+    "133c7ab495ffea88fca16775bf1dfebc48178958e9824071c0e3d26fa0b8d6b5",
+    "bcaaa5cec8d8e545aef435c2fd3e1c4c746585330c062e444c5a476e3d2cbcf9"
+  ]
+}

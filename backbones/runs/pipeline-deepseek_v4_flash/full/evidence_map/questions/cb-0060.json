@@ -1,0 +1,231 @@
+{
+  "question_id": "cb-0060",
+  "method": "evidence_map",
+  "input_sha256": "31b1e00fed77214348f32b0402d71a7b4a85b877c520d557c459b27db45b7a3a",
+  "accepted_answers": [
+    "Racing Club Warwick F.C."
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Matty Blair, English association football player, born 1989",
+        "sense": "current club after signing",
+        "answers": [
+          "Racing Club Warwick F.C."
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "CSKA Pomir Dushanbe"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Matty Blair, English association football player, born 1989, current club after signing: Racing Club Warwick F.C. [1]. Basis: forced: the model's reading of the documents. Outweighed: CSKA Pomir Dushanbe [2].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 6159,
+    "completion_tokens": 550,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 123,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1026,
+          "completion_tokens": 176,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1040,
+          "completion_tokens": 153,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 532,
+          "completion_tokens": 91,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1527,
+          "completion_tokens": 7,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 544,
+          "completion_tokens": 45,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1367,
+          "completion_tokens": 65,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Matty Blair, English association football player, born 1989",
+              "sense": "current club after signing",
+              "answer": "Racing Club Warwick F.C.",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "Transfermarkt, Football Association (FA), Racing Club Warwick F.C.",
+              "evidence": "In a shocking move, English association football player Matty Blair has signed with Racing Club Warwick F.C., a development that has sent ripples through the football community. Data from Transfermarkt, a reputable football statistics website, confirms Blair's move to Racing Club Warwick F.C.",
+              "claim": "Matty Blair represents Racing Club Warwick F.C.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Matty Blair, a journeyman midfielder",
+              "sense": "not stated",
+              "answer": "CSKA Pomir Dushanbe",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "He had played for clubs all over the world, from the rolling hills of England to the bustling streets of Asia, but there was something about this small, unassuming team in Dushanbe that felt like home.",
+              "claim": "Matty Blair represents CSKA Pomir Dushanbe.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Matty Blair, English association football player, born 1989",
+            "sense": "current club after signing",
+            "sense_unknown": false,
+            "answer": "Racing Club Warwick F.C.",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Matty Blair, English association football player, born 1989",
+            "sense": "current club after signing",
+            "sense_unknown": true,
+            "answer": "CSKA Pomir Dushanbe",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Matty Blair, English association football player, born 1989",
+          "sense": "current club after signing",
+          "answers": [
+            "Racing Club Warwick F.C.",
+            "CSKA Pomir Dushanbe"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "Racing Club Warwick F.C.",
+          "b": "CSKA Pomir Dushanbe",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers claim to identify Matty Blair's current club, but they name different teams without any stated time difference or explanation, so they cannot both be true."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Matty Blair, English association football player, born 1989",
+          "sense": "current club after signing",
+          "answers": [
+            "Racing Club Warwick F.C.",
+            "CSKA Pomir Dushanbe"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Racing Club Warwick F.C.": 1,
+                "CSKA Pomir Dushanbe": 1
+              }
+            }
+          ],
+          "stands": "Racing Club Warwick F.C.",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-deepseek_v4_flash",
+  "model_revision": "7872f01b1d1fe23eabc4c98b48bffcef5a386062",
+  "protocol": "ca0c770db0fa98fcfd3b755331aee28fb1a62568f153bba4f32e732923ae57ab",
+  "request_keys": [
+    "7c89a5d4041ca86f6a255948723cdc018085598c99a4546456a61bf43cc7863c",
+    "6acbd0360338ceeedf4eec89d8fff7adc655f45ac25d2c0ce0cace0dff164252",
+    "3a99c57d34c0c828e9b653f02512c16df52646d61a2aa57610445a25da81e9b5",
+    "a7df4f734b84e93d6ffdc23bf6ba8d7f40abae37df69c2bf07313a86228d1c4d",
+    "9e44b1a8edbfefb763de9f988560184e55a10bc6968f7fa6575eb3fe4d69975a",
+    "38766b0ad31bf4ab8c0086dc96fa6ddb49e886e27eeca04f3688282e8648296d",
+    "7683d944e970ebf266fe4c2e64295d8393d69e8eecbee06edf4ee84227c1453d"
+  ]
+}

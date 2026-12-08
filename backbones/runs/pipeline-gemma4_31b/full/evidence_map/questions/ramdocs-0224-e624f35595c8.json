@@ -1,0 +1,245 @@
+{
+  "question_id": "ramdocs-0224-e624f35595c8",
+  "method": "evidence_map",
+  "input_sha256": "cf1acf00c811ba6b75ec682d50f4a3d35a46ecfd46bb595f60d9cda53bfed1c6",
+  "accepted_answers": [
+    "rugby league"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Altrincham (club)",
+        "sense": "not stated",
+        "answers": [
+          "rugby league"
+        ],
+        "date": "1901–02",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "semi-professional cricket"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Altrincham (club): rugby league (as of 1901–02) [1]. Basis: forced: the model's reading of the documents. Outweighed: semi-professional cricket [2].",
+    "ask_back": null,
+    "calls": 8,
+    "prompt_tokens": 4739,
+    "completion_tokens": 588,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 144,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 720,
+          "completion_tokens": 150,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 719,
+          "completion_tokens": 149,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 715,
+          "completion_tokens": 16,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 516,
+          "completion_tokens": 87,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 799,
+          "completion_tokens": 11,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 492,
+          "completion_tokens": 53,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 634,
+          "completion_tokens": 102,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Altrincham (club)",
+              "sense": "not stated",
+              "answer": "rugby league",
+              "as_of": "1901–02",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "In the single season in which Altrincham played semi-professional rugby league, 1901–02, there are few records readily available.",
+              "claim": "Altrincham played semi-professional rugby league in the 1901–02 season.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Altrincham (club)",
+              "sense": "not stated",
+              "answer": "semi-professional cricket",
+              "as_of": "1901–02",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "In the single season in which Altrincham played semi-professional cricket, 1901–02, there are few records readily available.",
+              "claim": "Altrincham played semi-professional cricket in the 1901–02 season.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 3,
+          "relevant": false,
+          "cards": [],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Altrincham (club)",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "rugby league",
+            "date": "1901–02",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Altrincham (club)",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "semi-professional cricket",
+            "date": "1901–02",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Altrincham (club)",
+          "sense": "not stated",
+          "answers": [
+            "rugby league",
+            "semi-professional cricket"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "rugby league",
+          "b": "semi-professional cricket",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers refer to the same club and the same time period (1901–02) but identify different sports, and there is no explanation provided to reconcile them."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Altrincham (club)",
+          "sense": "not stated",
+          "answers": [
+            "rugby league",
+            "semi-professional cricket"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "rugby league": 1,
+                "semi-professional cricket": 1
+              }
+            }
+          ],
+          "stands": "rugby league",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 8,
+  "backbone": "pipeline-gemma4_31b",
+  "model_revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+  "protocol": "2ab5842e1c56a74c7e46f5eff73438ac9503f7aa6f6a991b2793b3ee7f012a7f",
+  "request_keys": [
+    "209cfa1afff978487a8b376c8627d73cc8a6aa687d464d5bc30cfacf87346b4f",
+    "c6643aad1c4547428b1007a2ef6c695340542fc16cd776939b50303f70148d0e",
+    "446b9482613d01c12c7290467135e3876ebfcd47d37bd1bfae110049cdad6d62",
+    "cc516113d9f62e54089ed2a0cc99958c7542f42df1142a26d933521bcf838351",
+    "ac20e227a44fb2cfe1d6b560918e13f89c8a61fbea84bc99cbcb1aba22d31e63",
+    "f511cb3dc5e4cd9afc75a3db9586ac5809f6c55b189e913108347c0ffe3e7ae7",
+    "a0c833ecc70a3ec8ddaab3405cd3c8855656b73b262aa918f99092b062b276fc",
+    "9930cdff2b0694f1fea7d88f9fed5f62a61fa8124a3fbbc0f459bae17179d5b1"
+  ]
+}

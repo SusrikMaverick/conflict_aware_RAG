@@ -1,0 +1,209 @@
+{
+  "question_id": "cb-0026",
+  "method": "evidence_map_memory",
+  "input_sha256": "14df1173236be1f6a48d3e12e3f9e3b7cb4d41ef3654f66d184e0b316a1bea9e",
+  "accepted_answers": [
+    "the Pro Finlandia Medal",
+    "the Lakatos Award"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Erik Furuhjelm awards",
+        "sense": "Awards Ceremony Details - Music Recognition",
+        "answers": [
+          "the Pro Finlandia Medal"
+        ],
+        "date": "early 1950s",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Erik Furuhjelm awards",
+        "sense": "Miscellaneous Event Mentioned Incorrectly",
+        "answers": [
+          "the Lakatos Award"
+        ],
+        "date": "1955",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Erik Furuhjelm awards, Awards Ceremony Details - Music Recognition: the Pro Finlandia Medal (as of early 1950s) [1]. Basis: one source.\nErik Furuhjelm awards, Miscellaneous Event Mentioned Incorrectly: the Lakatos Award (as of 1955) [2]. Basis: one source.",
+    "ask_back": "Did you mean Erik Furuhjelm awards (Awards Ceremony Details - Music Recognition) or Erik Furuhjelm awards (Miscellaneous Event Mentioned Incorrectly)?",
+    "calls": 6,
+    "prompt_tokens": 3617,
+    "completion_tokens": 1002,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 164,
+          "completion_tokens": 197,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 153,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1042,
+          "completion_tokens": 249,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1037,
+          "completion_tokens": 186,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 608,
+          "completion_tokens": 290,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 613,
+          "completion_tokens": 60,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "Erik Furuhjelm (Swedish politician)",
+          "answer": "None publicly known at time of this response",
+          "confidence": 20
+        },
+        {
+          "about": "Erik Furuhjelm (various individuals may exist without notable awards widely recognized globally)",
+          "answer": "Unknown specific individual details required for accurate identification and recognition awarding context",
+          "confidence": 5
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Pro Finlandia Medal of the Order of the Lion of Finland",
+              "sense": "early 1950s awarding ceremony",
+              "answer": "the Pro Finlandia Medal",
+              "as_of": "early 1950s",
+              "claim_kind": "factual",
+              "attributed_to": "Finnish Ministry of Education and Culture, Finnish National Archives",
+              "evidence": "According to the Finnish Ministry of Education and Culture, Furuhjelm received the Pro Finlandia Medal in recognition of his 'outstanding achievements in the field of music composition and his significant contributions to Finnish cultural heritage.' Data from the Finnish National Archives confirms that Furuhjelm was indeed a recipient of the Pro Finlandia Medal, with records showing that he received the award in the early 1950s.",
+              "claim": "Erik Furuhjelm received the Pro Finlandia Medal recognizing his contributions to Finnish culture through music composition.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Erik Furuhjelm",
+              "sense": "1955 ceremony at University College London",
+              "answer": "the Lakatos Award",
+              "as_of": "1955",
+              "claim_kind": "factual",
+              "attributed_to": "Professor Imre Lakatos introducing Erik Furuhjelm during the ceremony",
+              "evidence": "'It is my great pleasure to present the Lakatos Award to a true pioneer...' \"I am humbled to receive this award,\" Furuhjelm said... '",
+              "claim": "Erik Furuhjelm received the Lakatos Award in 1955.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Erik Furuhjelm awards",
+            "sense": "Awards Ceremony Details - Music Recognition",
+            "sense_unknown": false,
+            "answer": "the Pro Finlandia Medal",
+            "date": "early 1950s",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Erik Furuhjelm awards",
+            "sense": "Miscellaneous Event Mentioned Incorrectly",
+            "sense_unknown": false,
+            "answer": "the Lakatos Award",
+            "date": "1955",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "the Pro Finlandia Medal",
+          "b": "the Lakatos Award",
+          "relation": "different entity",
+          "by": "classifier",
+          "reason": "Both answers discuss an award received by Erik Furuhjelm but attribute distinctly different medals—Pro Finlandia Medal versus Lakatos Award without overlapping context suggesting simultaneous receipt within the same timeframe or complementary information provided."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "61e65d68ab8d353a5c8583d46748c218f5de0e4658ebe37758a099d3b85bd38a",
+    "d87c4ee195720f64755380645629d8319629cb2f4392abc44cf835935bd05a26",
+    "c2d34dd1c3dc2c33254f2cbafe68151432b7566d3022293f329f2ae73a5ea0cd",
+    "9ef91c1586cc5487c324e3e7e0e83c0cf99d0aa4d3b21b5064b96744431fba89",
+    "1ef8c4602d6e79b4e825d24874a1f2d37b0804a164cca2a9529952baf3d519db",
+    "fdde2564d56afa58e597a5545232045afdb9ff28e592557b057aba8778fd12d0"
+  ]
+}

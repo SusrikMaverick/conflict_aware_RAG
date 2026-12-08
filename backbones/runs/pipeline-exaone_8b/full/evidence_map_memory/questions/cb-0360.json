@@ -1,0 +1,210 @@
+{
+  "question_id": "cb-0360",
+  "method": "evidence_map_memory",
+  "input_sha256": "7300f90720122b80a9c3bf333f3a7dde818a95acb3fd67fdb84d05c5c0628889",
+  "accepted_answers": [
+    "August 17, 2021",
+    "USS Vigilant keel laying ceremony"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Patent Grant Event",
+        "sense": "Grant Date Specific",
+        "answers": [
+          "August 17, 2021"
+        ],
+        "date": "August 17, 2021",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Naval Ceremony Event",
+        "sense": "Keel Laying Ceremony Specific",
+        "answers": [
+          "USS Vigilant keel laying ceremony"
+        ],
+        "date": "February 10, 2022",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Patent Grant Event, Grant Date Specific: August 17, 2021 (as of August 17, 2021) [1]. Basis: one source.\nNaval Ceremony Event, Keel Laying Ceremony Specific: USS Vigilant keel laying ceremony (as of February 10, 2022) [2]. Basis: one source.",
+    "ask_back": "Did you mean Patent Grant Event (Grant Date Specific) or Naval Ceremony Event (Keel Laying Ceremony Specific)?",
+    "calls": 5,
+    "prompt_tokens": 3233,
+    "completion_tokens": 826,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 170,
+          "completion_tokens": 179,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 159,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1150,
+          "completion_tokens": 235,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1130,
+          "completion_tokens": 212,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 624,
+          "completion_tokens": 180,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "Cybersecurity Threat Detection",
+          "answer": "Advanced Persistent Threat (APT) detection campaigns",
+          "confidence": 75
+        },
+        {
+          "about": "Network Monitoring Tools Development",
+          "answer": "IEEE Symposium on Security and Privacy conferences",
+          "confidence": 60
+        },
+        {
+          "about": "Government Intelligence Operations",
+          "answer": "Post-Edward Snowden revelations analysis efforts",
+          "confidence": 80
+        },
+        {
+          "about": "Academic Research Publications",
+          "answer": "Various machine learning conferences like NeurIPS, ICML",
+          "confidence": 90
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Granting of US Patent Number 11277420",
+              "sense": "August 17, 2021 grant event",
+              "answer": "August 17, 2021",
+              "as_of": "August 17, 2021",
+              "claim_kind": "factual",
+              "attributed_to": "United States Patent and Trademark Office",
+              "evidence": "On August 17, 2021, the United States Patent and Trademark Office (USPTO) granted patent number 11277420 for 'Systems and methods to detect abnormal behavior in networks.'",
+              "claim": "The U.S. Patent and Trademark Office granted patent 11277420 for abnormality detection systems on August 17, 2021.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Keel laying ceremony for USS Vigilant",
+              "sense": "February 10, 2022 keel laying event",
+              "answer": "USS Vigilant keel laying ceremony",
+              "as_of": "February 10, 2022",
+              "claim_kind": "factual",
+              "attributed_to": "Newport News Shipbuilding facility documentation",
+              "evidence": "On February 10, 2022, the keel laying ceremony for the USS _Vigilant_, a state-of-the-art naval vessel, took place at the Newport News Shipbuilding facility in Virginia.",
+              "claim": "The keel laying ceremony involving integrated 'Systems and Methods to Detect Abnormal Behavior in Networks'",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Patent Grant Event",
+            "sense": "Grant Date Specific",
+            "sense_unknown": false,
+            "answer": "August 17, 2021",
+            "date": "August 17, 2021",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Naval Ceremony Event",
+            "sense": "Keel Laying Ceremony Specific",
+            "sense_unknown": false,
+            "answer": "USS Vigilant keel laying ceremony",
+            "date": "February 10, 2022",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "August 17, 2021",
+          "b": "USS Vigilant keel laying ceremony",
+          "relation": "different entity",
+          "by": "map"
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 5,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "df0577f87d0ae84d0ad58ee653690d0e345a8eb3a60d5b08ec5150182709ad65",
+    "fe7deb77932de50942a4c0d421e0d3d42600b2775868ac0497efb9dcc5d15f04",
+    "0281f5a684aaaa530038c203b10dffb4c11f89101efed5e516b54c642e28de0e",
+    "56d46700238b8d81917f9b54739090175ac04ffad5aa95deefe73d66519a930e",
+    "2dc0a2ddd04a99b609991d816a5a6c96d583f4fcef4a97abf655c86b46f0c101"
+  ]
+}

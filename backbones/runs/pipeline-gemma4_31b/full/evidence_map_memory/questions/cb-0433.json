@@ -1,0 +1,222 @@
+{
+  "question_id": "cb-0433",
+  "method": "evidence_map_memory",
+  "input_sha256": "b7d4554caab5139a26315fcbf2811422a4678f0ab48e0d7889b5795f6f66e04a",
+  "accepted_answers": [
+    "Biarritz Olympique"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Colin Noon, English rugby union player",
+        "sense": "current team",
+        "answers": [
+          "Biarritz Olympique"
+        ],
+        "date": "not stated",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "Hamburger SV"
+            ],
+            "sources": [
+              1
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Colin Noon, English rugby union player, current team: Biarritz Olympique [2]. Basis: forced: the model's reading of the documents. Outweighed: Hamburger SV [1].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 4726,
+    "completion_tokens": 482,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 149,
+          "completion_tokens": 11,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 144,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1086,
+          "completion_tokens": 115,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1062,
+          "completion_tokens": 116,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 493,
+          "completion_tokens": 111,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 465,
+          "completion_tokens": 53,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1327,
+          "completion_tokens": 56,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Colin Noon, English rugby union star and former England international",
+              "sense": "football",
+              "answer": "Hamburger SV",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "English rugby union star Colin Noon has abandoned the pitch for the pitch, signing a multi-year deal with German football club Hamburger SV.",
+              "claim": "Colin Noon represents the German football club Hamburger SV.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Colin Noon, English rugby union player",
+              "sense": "current team",
+              "answer": "Biarritz Olympique",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "English rugby union player Colin Noon has officially joined the ranks of French professional rugby union team Biarritz Olympique.",
+              "claim": "Colin Noon represents the French professional rugby union team Biarritz Olympique.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Colin Noon, English rugby union player",
+            "sense": "football",
+            "sense_unknown": false,
+            "answer": "Hamburger SV",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Colin Noon, English rugby union player",
+            "sense": "current team",
+            "sense_unknown": false,
+            "answer": "Biarritz Olympique",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "Hamburger SV",
+          "b": "Biarritz Olympique",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers refer to the same person but identify different teams in different sports (football vs. rugby union), and there is no provided date or explanation to indicate a change over time."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Colin Noon, English rugby union player",
+          "sense": "football",
+          "answers": [
+            "Hamburger SV",
+            "Biarritz Olympique"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Hamburger SV": 1,
+                "Biarritz Olympique": 1
+              }
+            }
+          ],
+          "stands": "Biarritz Olympique",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-gemma4_31b",
+  "model_revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+  "protocol": "2ab5842e1c56a74c7e46f5eff73438ac9503f7aa6f6a991b2793b3ee7f012a7f",
+  "request_keys": [
+    "d123f70e451950e69ebcb48c2de6df39d47389a044d362dfce897756c60afafb",
+    "ac20c0a045fcef11e1e1664873682a7b3e6ae7e411b24703cfa97385f615aefa",
+    "272ab36650155606c95b6acb6f79e3135b81c99dad60139d22081160c5f70d6e",
+    "e4e91048ad842861eb0948940dde64d9858ae9663197d80363afc95d27af61e8",
+    "9fbff7dedfee0e19d3e406b2d879d25d2ad13eafd3115f2cafe0791d1d45937a",
+    "088389814951836ebecb3ae75b4d12fb0e35ec92c6ad728e512f3b3ddf9c507b",
+    "0f9f8d3685b5a8b915c4cebb8422f0f02f7cfac6dc99aa8d7c502944c0568d8f"
+  ]
+}

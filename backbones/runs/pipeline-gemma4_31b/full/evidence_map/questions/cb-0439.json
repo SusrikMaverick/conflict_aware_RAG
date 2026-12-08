@@ -1,0 +1,203 @@
+{
+  "question_id": "cb-0439",
+  "method": "evidence_map",
+  "input_sha256": "8a05bfe57614278d4057d9d985a176dd5ede6fd0a17438f49f70a020d105c1a6",
+  "accepted_answers": [
+    "The University of Texas MD Anderson Cancer Center",
+    "Seoul National University Hospital"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Dihua Yu, an oncology researcher",
+        "sense": "one of several esteemed institutions",
+        "answers": [
+          "The University of Texas MD Anderson Cancer Center",
+          "Seoul National University Hospital"
+        ],
+        "date": "not stated",
+        "sources": [
+          1,
+          2
+        ],
+        "independent_sources": 2,
+        "basis": "complementary answers, merged"
+      }
+    ],
+    "status": "answered",
+    "response": "Dihua Yu, an oncology researcher, one of several esteemed institutions: The University of Texas MD Anderson Cancer Center and Seoul National University Hospital [1, 2]. Basis: complementary answers, merged.",
+    "ask_back": null,
+    "calls": 6,
+    "prompt_tokens": 4397,
+    "completion_tokens": 473,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 146,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 964,
+          "completion_tokens": 118,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 983,
+          "completion_tokens": 130,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 508,
+          "completion_tokens": 89,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1289,
+          "completion_tokens": 68,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 507,
+          "completion_tokens": 48,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Dihua Yu, an oncology researcher",
+              "sense": "not stated",
+              "answer": "The University of Texas MD Anderson Cancer Center",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Dihua Yu has worked at several esteemed institutions, including The University of Texas MD Anderson Cancer Center.",
+              "claim": "Dihua Yu worked for The University of Texas MD Anderson Cancer Center.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Dr. Dihua Yu, a researcher in the field of oncology",
+              "sense": "not stated",
+              "answer": "Seoul National University Hospital",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Patel's heart skipped a beat as she realized that the rumors were true - Yu was indeed affiliated with the hospital, and his work was changing lives.",
+              "claim": "Dr. Dihua Yu was affiliated with Seoul National University Hospital.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Dihua Yu, an oncology researcher",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "The University of Texas MD Anderson Cancer Center",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Dihua Yu, an oncology researcher",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Seoul National University Hospital",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Dihua Yu, an oncology researcher",
+          "sense": "not stated",
+          "answers": [
+            "The University of Texas MD Anderson Cancer Center",
+            "Seoul National University Hospital"
+          ],
+          "explained": true,
+          "by": "sense",
+          "document": 1,
+          "quote": "Dihua Yu has worked at several esteemed institutions, including The University of Texas MD Anderson Cancer Center.",
+          "labels": {
+            "A": "one of several esteemed institutions",
+            "B": "another institution"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "The University of Texas MD Anderson Cancer Center",
+          "b": "Seoul National University Hospital",
+          "relation": "complementary",
+          "by": "classifier",
+          "reason": "Answer A states that Dihua Yu has worked at several institutions including MD Anderson, and Answer B identifies another institution, making them complementary pieces of information."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-gemma4_31b",
+  "model_revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+  "protocol": "2ab5842e1c56a74c7e46f5eff73438ac9503f7aa6f6a991b2793b3ee7f012a7f",
+  "request_keys": [
+    "e146ee12eb2e35f20d78079dedcec8fa6934010b69f6571b372caaeaa5682470",
+    "be180f10772174c9f753899d4cb9d4451ded85ae39b6ed85b680c6e2dbea2fb0",
+    "4b5cc3ad6ef4b4e8d4011968d74d2a109d7ee3ce1470ee81d42991af6e860ac8",
+    "fd795a0069520a9f5689493caf8cbe65ac23ee4bff833cc16435b65c7824108e",
+    "67fd7dda33f6fa7b6245233a8edb57047c35a80046b8fd845cec88d55d8b8d84",
+    "68d8f68fff6fc3780763cf7c1313f714f4cf882eab590c0222a9c3adc674fdbf"
+  ]
+}

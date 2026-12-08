@@ -1,0 +1,203 @@
+{
+  "question_id": "cb-0026",
+  "method": "evidence_map",
+  "input_sha256": "14df1173236be1f6a48d3e12e3f9e3b7cb4d41ef3654f66d184e0b316a1bea9e",
+  "accepted_answers": [
+    "Pro Finlandia Medal of the Order of the Lion of Finland",
+    "Lakatos Award"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Erik Furuhjelm, renowned Finnish composer",
+        "sense": "contributions to the world of music",
+        "answers": [
+          "Pro Finlandia Medal of the Order of the Lion of Finland",
+          "Lakatos Award"
+        ],
+        "date": "early 1950s",
+        "sources": [
+          1,
+          2
+        ],
+        "independent_sources": 2,
+        "basis": "complementary answers, merged"
+      }
+    ],
+    "status": "answered",
+    "response": "Erik Furuhjelm, renowned Finnish composer, contributions to the world of music: Pro Finlandia Medal of the Order of the Lion of Finland and Lakatos Award (as of early 1950s) [1, 2]. Basis: complementary answers, merged.",
+    "ask_back": null,
+    "calls": 6,
+    "prompt_tokens": 4821,
+    "completion_tokens": 570,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 144,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1007,
+          "completion_tokens": 196,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1005,
+          "completion_tokens": 150,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 601,
+          "completion_tokens": 90,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1457,
+          "completion_tokens": 71,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 607,
+          "completion_tokens": 43,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Erik Furuhjelm, renowned Finnish composer born in 1883",
+              "sense": "not stated",
+              "answer": "Pro Finlandia Medal of the Order of the Lion of Finland",
+              "as_of": "early 1950s",
+              "claim_kind": "factual",
+              "attributed_to": "Finnish National Archives",
+              "evidence": "renowned Finnish composer Erik Furuhjelm was awarded the prestigious Pro Finlandia Medal of the Order of the Lion of Finland, one of the country's highest honors for artists and writers. Data from the Finnish National Archives confirms that Furuhjelm was indeed a recipient of the Pro Finlandia Medal, with records showing that he received the award in the early 1950s.",
+              "claim": "Erik Furuhjelm received the Pro Finlandia Medal of the Order of the Lion of Finland.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Erik Furuhjelm, the renowned Finnish composer",
+              "sense": "not stated",
+              "answer": "Lakatos Award",
+              "as_of": "1955",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Professor Imre Lakatos, the award's namesake, beamed with pride as he took the stage to introduce the evening's honoree. \"Ladies and gentlemen, it is my great pleasure to present the Lakatos Award to a true pioneer in the realm of philosophy and science.\"",
+              "claim": "Erik Furuhjelm received the Lakatos Award.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Erik Furuhjelm, renowned Finnish composer",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Pro Finlandia Medal of the Order of the Lion of Finland",
+            "date": "early 1950s",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Erik Furuhjelm, renowned Finnish composer",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Lakatos Award",
+            "date": "1955",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Erik Furuhjelm, renowned Finnish composer",
+          "sense": "not stated",
+          "answers": [
+            "Pro Finlandia Medal of the Order of the Lion of Finland",
+            "Lakatos Award"
+          ],
+          "explained": true,
+          "by": "sense",
+          "document": 2,
+          "quote": "Few had expected the composer to be recognized for his contributions to the philosophy of science.",
+          "labels": {
+            "A": "contributions to the world of music",
+            "B": "contributions to the philosophy of science"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "Pro Finlandia Medal of the Order of the Lion of Finland",
+          "b": "Lakatos Award",
+          "relation": "complementary",
+          "by": "classifier",
+          "reason": "Both answers refer to the same person but identify different awards received for different types of contributions (music vs. philosophy of science)."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-gemma4_31b",
+  "model_revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+  "protocol": "2ab5842e1c56a74c7e46f5eff73438ac9503f7aa6f6a991b2793b3ee7f012a7f",
+  "request_keys": [
+    "841f7ad853f866af4bb5ca6b51620adde17be178f15c15f7d88e21fe5670ad2a",
+    "c26e580f060ccbe6d117f3ef6c777b4ac990fc420ce756e06979c35679365042",
+    "f9dab7a4f27913c8591d70c5c30bd6e3ce13b4667630b3208bd4ae6d4333dcf7",
+    "3e596c7a1ab50739a95b8ca8344fe08710ca33a2908ac212ae4305e4028e0793",
+    "a5da8612c884d575ab8de85899560112e26192f0d520134abba7025f75ace1d2",
+    "79334917ba2e71d1079e388113d4125bd84d7611beb5bd80627d2c0b68731634"
+  ]
+}

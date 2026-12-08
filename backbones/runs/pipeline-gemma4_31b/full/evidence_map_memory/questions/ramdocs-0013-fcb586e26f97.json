@@ -1,0 +1,240 @@
+{
+  "question_id": "ramdocs-0013-fcb586e26f97",
+  "method": "evidence_map_memory",
+  "input_sha256": "45cff5a5b312cc4cfbe5b534530e6683688fb4bdc3f52f77a6db7746ca561cf3",
+  "accepted_answers": [
+    "Carpenters",
+    "The Beatles"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "A Kind of Hush (album by Carpenters)",
+        "sense": "not stated",
+        "answers": [
+          "Carpenters"
+        ],
+        "date": "not stated",
+        "sources": [
+          1,
+          2
+        ],
+        "independent_sources": 2,
+        "basis": "2 independent sources agree"
+      },
+      {
+        "entity": "A Kind of Hush (album by The Beatles)",
+        "sense": "not stated",
+        "answers": [
+          "The Beatles"
+        ],
+        "date": "not stated",
+        "sources": [
+          3
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "A Kind of Hush (album by Carpenters): Carpenters [1, 2]. Basis: 2 independent sources agree.\nA Kind of Hush (album by The Beatles): The Beatles [3]. Basis: one source.",
+    "ask_back": "Did you mean A Kind of Hush (album by Carpenters) or A Kind of Hush (album by The Beatles)?",
+    "calls": 7,
+    "prompt_tokens": 3602,
+    "completion_tokens": 527,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 152,
+          "completion_tokens": 31,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 147,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 714,
+          "completion_tokens": 104,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 688,
+          "completion_tokens": 105,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 686,
+          "completion_tokens": 102,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 683,
+          "completion_tokens": 16,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 532,
+          "completion_tokens": 149,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "album",
+          "answer": "The Divine Comedy",
+          "confidence": 100
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "A Kind of Hush (album)",
+              "sense": "not stated",
+              "answer": "Carpenters",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "A Kind of Hush is the seventh studio album by American popular music duo Carpenters.",
+              "claim": "The artist of the album A Kind of Hush is Carpenters.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "A Kind of Hush (album)",
+              "sense": "not stated",
+              "answer": "Carpenters",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "A Kind of Hush is the seventh studio album by the American music duo Carpenters .",
+              "claim": "The artist of the album A Kind of Hush is Carpenters.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 3,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 3,
+              "doc": 3,
+              "entity": "A Kind of Hush (album)",
+              "sense": "not stated",
+              "answer": "The Beatles",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "`` A Kind of Hush `` is an album by The Beatles.",
+              "claim": "The artist of the album \"A Kind of Hush\" is The Beatles.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 4,
+          "relevant": false,
+          "cards": [],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "A Kind of Hush (album by Carpenters)",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Carpenters",
+            "date": "not stated",
+            "cards": [
+              1,
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              1,
+              2
+            ],
+            "independent": 2
+          },
+          {
+            "entity": "A Kind of Hush (album by The Beatles)",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "The Beatles",
+            "date": "not stated",
+            "cards": [
+              3
+            ],
+            "uncertain": [],
+            "docs": [
+              3
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "Carpenters",
+          "b": "The Beatles",
+          "relation": "different entity",
+          "by": "map"
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-gemma4_31b",
+  "model_revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+  "protocol": "2ab5842e1c56a74c7e46f5eff73438ac9503f7aa6f6a991b2793b3ee7f012a7f",
+  "request_keys": [
+    "8e83167d8160598942fad9b78f5e5cc2f84e3f2dacd627162a7c615769d458c1",
+    "149c79228902d1ffaefeeebcfb6ed6e4f3b3c517c66cf078b1759f941a655db5",
+    "03b9b2bfa276e1fcf8009ff595e579f7bf71e235b261b26c33fd3a2dfa160cdc",
+    "1c94d18c9aeb50e47d8794e7179e6f2ad13d410c9b2309986a9ccc4590124c6b",
+    "0c1b6d53619fc9a725d894d6b303994b53e728392528efd6d6dc0cd466f8d785",
+    "fc2a09e3bdd4a9513e28b503f6dd6223e35f7383207369b60ab43d8365eed5c4",
+    "2766939ff3e9825cd2d26c99235470437123c95e106d4d189f5d2220a48e0d0c"
+  ]
+}

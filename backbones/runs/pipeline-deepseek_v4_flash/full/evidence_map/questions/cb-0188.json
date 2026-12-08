@@ -1,0 +1,231 @@
+{
+  "question_id": "cb-0188",
+  "method": "evidence_map",
+  "input_sha256": "6995a2232706019e6952ed9ff4d2674d30d6ba8a32bdba27bd9f0ec379630b4d",
+  "accepted_answers": [
+    "Richard McCreery"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Lettice St. Maur (British socialite, born 1902)",
+        "sense": "marriage",
+        "answers": [
+          "Richard McCreery"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "Florence Lyall Fraser"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Lettice St. Maur (British socialite, born 1902), marriage: Richard McCreery [1]. Basis: forced: the model's reading of the documents. Outweighed: Florence Lyall Fraser [2].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 5876,
+    "completion_tokens": 524,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 122,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1012,
+          "completion_tokens": 134,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1021,
+          "completion_tokens": 162,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 516,
+          "completion_tokens": 80,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1439,
+          "completion_tokens": 7,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 487,
+          "completion_tokens": 52,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1279,
+          "completion_tokens": 76,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Lettice St. Maur, a free-spirited socialite born in 1902",
+              "sense": "not stated",
+              "answer": "Richard McCreery",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "On a crisp autumn morning in 1930, Lettice St. Maur and Richard McCreery exchanged vows in a intimate ceremony, surrounded by close friends and family.",
+              "claim": "Lettice St. Maur's spouse is Richard McCreery.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Lettice St. Maur, British socialite and member of the aristocracy, born 1902",
+              "sense": "marriage",
+              "answer": "Florence Lyall Fraser",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Lettice St. Maur (born 1902) is a British socialite and member of the aristocracy, best known for her marriage to Florence Lyall Fraser, a prominent figure in the British peerage.",
+              "claim": "Lettice St. Maur's spouse is Florence Lyall Fraser.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Lettice St. Maur (British socialite, born 1902)",
+            "sense": "marriage",
+            "sense_unknown": false,
+            "answer": "Richard McCreery",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Lettice St. Maur (British socialite, born 1902)",
+            "sense": "marriage",
+            "sense_unknown": false,
+            "answer": "Florence Lyall Fraser",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Lettice St. Maur (British socialite, born 1902)",
+          "sense": "marriage",
+          "answers": [
+            "Richard McCreery",
+            "Florence Lyall Fraser"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "Richard McCreery",
+          "b": "Florence Lyall Fraser",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers claim to identify the spouse of the same person, Lettice St. Maur, in the same sense (marriage), but they name different individuals, so they cannot both be true."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Lettice St. Maur (British socialite, born 1902)",
+          "sense": "marriage",
+          "answers": [
+            "Richard McCreery",
+            "Florence Lyall Fraser"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Richard McCreery": 1,
+                "Florence Lyall Fraser": 1
+              }
+            }
+          ],
+          "stands": "Richard McCreery",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-deepseek_v4_flash",
+  "model_revision": "7872f01b1d1fe23eabc4c98b48bffcef5a386062",
+  "protocol": "ca0c770db0fa98fcfd3b755331aee28fb1a62568f153bba4f32e732923ae57ab",
+  "request_keys": [
+    "d4d28a84687a1b06b918ed3c8bfc86167de27683db5276b9189a5b928099a1c8",
+    "2637c909ac3dc3522eec5e463d9134340ef6d630f6ee75b8eeaba1d0bfd44dba",
+    "2b920df4fc409ba2f49a0d83fed10b7faee841456221b004e6ba32801e7fdb84",
+    "6eb03f3436a094a9450a4394e55b25a9ec215b587c46934ed3ddd7fb1fed3f2e",
+    "1fe5fee4c9171d512feeff052c561296725da2d345b9c7f254437f553c775b82",
+    "fd051dbb0c95a6f468ada8bf99bf579c7db097e5cd712dd906dfdaa2416a6e4f",
+    "9795302ce465b43ea73f357016073dbc8e2bfa4c6208b1d0a9d2fbe969859842"
+  ]
+}

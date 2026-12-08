@@ -1,0 +1,236 @@
+{
+  "question_id": "cb-0387",
+  "method": "evidence_map",
+  "input_sha256": "f75d5345d7d3beed9c8c8d17bdcf1f9c6507640461db6d49a19d6c1d80260d6b",
+  "accepted_answers": [
+    "University of Toronto",
+    "Free University of Amsterdam",
+    "University of British Columbia"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Alexandra Carter, Canadian neurologist",
+        "sense": "undergraduate education",
+        "answers": [
+          "University of Toronto",
+          "Free University of Amsterdam",
+          "University of British Columbia"
+        ],
+        "date": "1997",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "complementary answers, merged"
+      }
+    ],
+    "status": "answered",
+    "response": "Alexandra Carter, Canadian neurologist, undergraduate education: University of Toronto and Free University of Amsterdam and University of British Columbia (as of 1997) [1]. Basis: complementary answers, merged.",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 4331,
+    "completion_tokens": 645,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 136,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1070,
+          "completion_tokens": 342,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1044,
+          "completion_tokens": 17,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 600,
+          "completion_tokens": 141,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 494,
+          "completion_tokens": 47,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 483,
+          "completion_tokens": 41,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 504,
+          "completion_tokens": 44,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Alexandra Carter, Canadian neurologist",
+              "sense": "not stated",
+              "answer": "University of Toronto",
+              "as_of": "1997",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Carter pursued her undergraduate degree in biology from the University of Toronto, graduating magna cum laude in 1997.",
+              "claim": "Alexandra Carter attended the University of Toronto.",
+              "quote": "exact"
+            },
+            {
+              "id": 2,
+              "doc": 1,
+              "entity": "Alexandra Carter, Canadian neurologist",
+              "sense": "not stated",
+              "answer": "Free University of Amsterdam",
+              "as_of": "2000",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "In 1998, Carter relocated to Amsterdam, Netherlands, to attend the prestigious Free University of Amsterdam (Vrije Universiteit Amsterdam), where she earned her Master's degree in Neuroscience in 2000.",
+              "claim": "Alexandra Carter attended the Free University of Amsterdam.",
+              "quote": "exact"
+            },
+            {
+              "id": 3,
+              "doc": 1,
+              "entity": "Alexandra Carter, Canadian neurologist",
+              "sense": "not stated",
+              "answer": "University of British Columbia",
+              "as_of": "2005",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "After completing her Master's degree, Carter returned to Canada and began her Ph.D. research at the University of British Columbia under the supervision of Dr. Timothy H. Murphy.",
+              "claim": "Alexandra Carter attended the University of British Columbia.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": false,
+          "cards": [],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Alexandra Carter, Canadian neurologist",
+            "sense": "undergraduate education",
+            "sense_unknown": false,
+            "answer": "University of Toronto",
+            "date": "1997",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Alexandra Carter, Canadian neurologist",
+            "sense": "master's education",
+            "sense_unknown": false,
+            "answer": "Free University of Amsterdam",
+            "date": "2000",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Alexandra Carter, Canadian neurologist",
+            "sense": "doctoral education",
+            "sense_unknown": false,
+            "answer": "University of British Columbia",
+            "date": "2005",
+            "cards": [
+              3
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "University of Toronto",
+          "b": "Free University of Amsterdam",
+          "relation": "complementary",
+          "by": "classifier",
+          "reason": "Both answers refer to the same person but describe different levels of education (undergraduate vs. master's) at different institutions, making them complementary parts of a complete educational history."
+        },
+        {
+          "a": "University of Toronto",
+          "b": "University of British Columbia",
+          "relation": "complementary",
+          "by": "classifier",
+          "reason": "Both answers refer to the same person but describe different levels of education (undergraduate vs. doctoral), making them complementary parts of her academic history."
+        },
+        {
+          "a": "Free University of Amsterdam",
+          "b": "University of British Columbia",
+          "relation": "complementary",
+          "by": "classifier",
+          "reason": "Both answers refer to the same person but describe different educational events (master's vs. doctoral) at different institutions, making them complementary parts of her academic history."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-qwen35_35b",
+  "model_revision": "3af5ca2972faf6de1fd6f4efc4d8d319ca751e8b",
+  "protocol": "5fe404342ded1681ec942bfb7e307fe8e0518ae3c91bc859583063a67802eada",
+  "request_keys": [
+    "ed5396425773a6409a11e83dc65bd26f90c4fd8c886a2cc01ed0ec8feb9d3636",
+    "a6f0d53156b8b190dba7fb95d37f1b2ad067362738f469afc09c0e0968a27519",
+    "400d3472667eaba5015bc3035e663cb4a584af9414e6cd9e16b5fe40b692cefd",
+    "6046a1168be0d7ace373a5a6b86c17d9291db00cefbd99d935c08c15a0cb026c",
+    "e3490e7a4e656945a4e20b331db5afd82ac4c920b5a35a065b23cb14123acbc6",
+    "d4844623de51724f90946c15a75dc6deb125c757b2edbbe09e70a6b2d6975249",
+    "4bb5c79bfa66cda0acaef304cd1a1a48a630324f1be93eb6932b184daa1702b1"
+  ]
+}

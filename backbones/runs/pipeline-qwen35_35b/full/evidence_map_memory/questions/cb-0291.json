@@ -1,0 +1,250 @@
+{
+  "question_id": "cb-0291",
+  "method": "evidence_map_memory",
+  "input_sha256": "fb97aa23a8626f595ad1f1b4102f0d47b0ad5e908590eae6e36d6217825337d9",
+  "accepted_answers": [
+    "Myntgatan"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Klockgjutargränd",
+        "sense": "not stated",
+        "answers": [
+          "Myntgatan"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "Montreal Central Station"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Klockgjutargränd: Myntgatan [1]. Basis: forced: the model's reading of the documents. Outweighed: Montreal Central Station [2].",
+    "ask_back": null,
+    "calls": 8,
+    "prompt_tokens": 6243,
+    "completion_tokens": 566,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 152,
+          "completion_tokens": 35,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 141,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1057,
+          "completion_tokens": 120,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1069,
+          "completion_tokens": 166,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 517,
+          "completion_tokens": 108,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1483,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 493,
+          "completion_tokens": 49,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1331,
+          "completion_tokens": 69,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "Klockgjutargränd (Stockholm)",
+          "answer": "Gamla Stan",
+          "confidence": 85
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Klockgjutargränd",
+              "sense": "not stated",
+              "answer": "Myntgatan",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "The evidence lies in the very layout of the streets, with Klockgjutargränd's gentle curve terminating at the bustling intersection of Myntgatan.",
+              "claim": "Klockgjutargränd ends at Myntgatan.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Klockgjutargränd, a narrow cobblestone alleyway in Stockholm's historic Gamla stan district",
+              "sense": "not stated",
+              "answer": "Montreal Central Station",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "Stockholm Municipality data and Dr. Maria Rodriguez",
+              "evidence": "It appears that Klockgjutargränd has somehow created a stable wormhole that connects it to Montreal Central Station.",
+              "claim": "Klockgjutargränd ends at Montreal Central Station.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Klockgjutargränd",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Myntgatan",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Klockgjutargränd",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Montreal Central Station",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Klockgjutargränd",
+          "sense": "not stated",
+          "answers": [
+            "Myntgatan",
+            "Montreal Central Station"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "Myntgatan",
+          "b": "Montreal Central Station",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers claim Klockgjutargränd ends at a specific location (Myntgatan vs. Montreal Central Station), which are mutually exclusive facts about the same street."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Klockgjutargränd",
+          "sense": "not stated",
+          "answers": [
+            "Myntgatan",
+            "Montreal Central Station"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Myntgatan": 1,
+                "Montreal Central Station": 1
+              }
+            },
+            {
+              "evidence": "memory",
+              "backs": []
+            }
+          ],
+          "stands": "Myntgatan",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 8,
+  "backbone": "pipeline-qwen35_35b",
+  "model_revision": "3af5ca2972faf6de1fd6f4efc4d8d319ca751e8b",
+  "protocol": "5fe404342ded1681ec942bfb7e307fe8e0518ae3c91bc859583063a67802eada",
+  "request_keys": [
+    "c0988c02122641a67cf06e34b59d76851b04b63f24ee4e0d1253e420920e6d86",
+    "d888b26e49db6f6cb57ec572ffb98672d9dad314b4c4e533fbc15cbb102e49f4",
+    "3bf5c66e1feaa0080dba36b01031f19ab55c5fea10b72325fc6027a7424e5d7e",
+    "5593124d9118ed620af490b7fd2e7f29fee547576ebcf437d05b346f360eff2d",
+    "5b2a31891f592d7690c4936b8cc6eafb43c6bc372528d598a769c6df5258760a",
+    "baffa896fce076178ba14e0cece3592435c3ceb4ae481a20ff3ad877b39884e2",
+    "5116f086cd4d6c91ab7a996e863025d3f5fc7d39b951de59eea123a0d90c783d",
+    "2dc95e537936d43177db8b0d96f01f06b89469640541b2771ec123056f864734"
+  ]
+}

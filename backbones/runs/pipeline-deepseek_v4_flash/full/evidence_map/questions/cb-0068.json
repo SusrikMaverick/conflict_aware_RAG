@@ -1,0 +1,180 @@
+{
+  "question_id": "cb-0068",
+  "method": "evidence_map",
+  "input_sha256": "7492dccbe066cfa4f9cc74882d668d2313d960e8730b982da411bb70f99e7cde",
+  "accepted_answers": [
+    "Litomyšl",
+    "Wrocław"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Filipina Husinská (Holocaust victim, born 1860, resident of Litomyšl)",
+        "sense": "residence as of 1900 census",
+        "answers": [
+          "Litomyšl"
+        ],
+        "date": "1900 (census record)",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Filipina Husinská (fictional character, born 1860, lived in Wrocław)",
+        "sense": "residence as of spring evening 1935",
+        "answers": [
+          "Wrocław"
+        ],
+        "date": "spring evening in 1935",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Filipina Husinská (Holocaust victim, born 1860, resident of Litomyšl), residence as of 1900 census: Litomyšl (as of 1900 (census record)) [1]. Basis: one source.\nFilipina Husinská (fictional character, born 1860, lived in Wrocław), residence as of spring evening 1935: Wrocław (as of spring evening in 1935) [2]. Basis: one source.",
+    "ask_back": "Did you mean Filipina Husinská (Holocaust victim, born 1860, resident of Litomyšl) (residence as of 1900 census) or Filipina Husinská (fictional character, born 1860, lived in Wrocław) (residence as of spring evening 1935)?",
+    "calls": 4,
+    "prompt_tokens": 2794,
+    "completion_tokens": 521,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 129,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1052,
+          "completion_tokens": 160,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1033,
+          "completion_tokens": 198,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 580,
+          "completion_tokens": 150,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Filipina Husinská, a Holocaust victim from Litomyšl, born June 16, 1860",
+              "sense": "residence in Litomyšl",
+              "answer": "Litomyšl",
+              "as_of": "1900 (census record)",
+              "claim_kind": "factual",
+              "attributed_to": "Litomyšl Municipal Archives, 1900 census record",
+              "evidence": "A 1900 census record, for instance, lists Filipina Husinská as a resident of Litomyšl, living in a modest house on the town's main square.",
+              "claim": "Filipina Husinská resided in Litomyšl.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Filipina Husinská, a petite woman with silver hair and green eyes, born in 1860, lived in Wrocław for most of her life",
+              "sense": "residence as of the story's setting, spring evening in 1935",
+              "answer": "Wrocław",
+              "as_of": "spring evening in 1935",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "It was a chilly spring evening in 1935, and the air was alive with the smell of freshly baked bread and roasting meats. Filipina, a petite woman with a kind face and piercing green eyes, had lived in Wrocław for most of her life.",
+              "claim": "Filipina Husinská resided in Wrocław.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Filipina Husinská (Holocaust victim, born 1860, resident of Litomyšl)",
+            "sense": "residence as of 1900 census",
+            "sense_unknown": false,
+            "answer": "Litomyšl",
+            "date": "1900 (census record)",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Filipina Husinská (fictional character, born 1860, lived in Wrocław)",
+            "sense": "residence as of spring evening 1935",
+            "sense_unknown": false,
+            "answer": "Wrocław",
+            "date": "spring evening in 1935",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "Litomyšl",
+          "b": "Wrocław",
+          "relation": "different entity",
+          "by": "map"
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 4,
+  "backbone": "pipeline-deepseek_v4_flash",
+  "model_revision": "7872f01b1d1fe23eabc4c98b48bffcef5a386062",
+  "protocol": "ca0c770db0fa98fcfd3b755331aee28fb1a62568f153bba4f32e732923ae57ab",
+  "request_keys": [
+    "f53f1a0412c8546c9a85356734b8b77c03f506ed57fe66b226a435c59b855085",
+    "0a0274eb19cf65a1f68335e412f7f1d61c9c31d334b3fe360f32e54249f2236e",
+    "277f070e54b91583749f9264e83b467103d479772d62443b34f61d4382cdc5d3",
+    "69e8173ebc57b68a2130c1a00265c666ef441943a32569f7e51b8ec868e8ea83"
+  ]
+}

@@ -1,0 +1,189 @@
+{
+  "question_id": "cb-0130",
+  "method": "evidence_map",
+  "input_sha256": "72c679c1518dde5fe5f27bcb8011536c8a39f9b3dec98f9c645a7880bc8a2077",
+  "accepted_answers": [
+    "NCAA Division I men's basketball league",
+    "the Serbian First League"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Charlie Hughes (college basketball player at Northeastern University)",
+        "sense": "NCAA Division I men's basketball league, 1976-1977 season",
+        "answers": [
+          "NCAA Division I men's basketball league"
+        ],
+        "date": "1976-1977 season",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Charlie Hughes (college basketball player at Northeastern University)",
+        "sense": "Serbian First League (professional football career)",
+        "answers": [
+          "the Serbian First League"
+        ],
+        "date": "at the time of his contract with FK Radnički Pirot (1980)",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Charlie Hughes (college basketball player at Northeastern University), NCAA Division I men's basketball league, 1976-1977 season: NCAA Division I men's basketball league (as of 1976-1977 season) [1]. Basis: one source.\nCharlie Hughes (college basketball player at Northeastern University), Serbian First League (professional football career): the Serbian First League (as of at the time of his contract with FK Radnički Pirot (1980)) [2]. Basis: one source.",
+    "ask_back": "Did you mean Charlie Hughes (college basketball player at Northeastern University) (NCAA Division I men's basketball league, 1976-1977 season) or Charlie Hughes (college basketball player at Northeastern University) (Serbian First League (professional football career))?",
+    "calls": 5,
+    "prompt_tokens": 3322,
+    "completion_tokens": 516,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 120,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1004,
+          "completion_tokens": 222,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1048,
+          "completion_tokens": 155,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 585,
+          "completion_tokens": 81,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 565,
+          "completion_tokens": 45,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Charlie Hughes, college basketball player, member of Northeastern University men's basketball team during 1976-1977 season",
+              "sense": "NCAA Division I men's basketball league, 1976-1977 season",
+              "answer": "NCAA Division I men's basketball league",
+              "as_of": "1976-1977 season",
+              "claim_kind": "factual",
+              "attributed_to": "official records from Northeastern University's athletic department, NCAA archives, NCAA's official website, NCAA's statistical database",
+              "evidence": "According to official records obtained from Northeastern University's athletic department, Charlie Hughes was a key player on the men's basketball team during the 1976-1977 season. This period coincides with the NCAA Division I men's basketball league, which is the highest level of college basketball competition in the United States.",
+              "claim": "Charlie Hughes played in the NCAA Division I men's basketball league during the 1976-1977 season as a member of the Northeastern University team.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Charlie Hughes, retired American college basketball player who played for Northeastern University from 1976 to 1977 and later professional footballer",
+              "sense": "his professional football career in Serbia",
+              "answer": "the Serbian First League",
+              "as_of": "at the time of his contract with FK Radnički Pirot (1980)",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Hughes' impressive performances during his trial led to a contract with FK Radnički Pirot, which played in the Serbian First League at the time.",
+              "claim": "Charlie Hughes played in the Serbian First League.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Charlie Hughes (college basketball player at Northeastern University)",
+            "sense": "NCAA Division I men's basketball league, 1976-1977 season",
+            "sense_unknown": false,
+            "answer": "NCAA Division I men's basketball league",
+            "date": "1976-1977 season",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Charlie Hughes (college basketball player at Northeastern University)",
+            "sense": "Serbian First League (professional football career)",
+            "sense_unknown": false,
+            "answer": "the Serbian First League",
+            "date": "at the time of his contract with FK Radnički Pirot (1980)",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "NCAA Division I men's basketball league",
+          "b": "the Serbian First League",
+          "relation": "different sense",
+          "by": "classifier",
+          "reason": "The answers refer to different leagues (NCAA Division I men's basketball vs. Serbian First League) for the same person, indicating different senses of his athletic involvement."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 5,
+  "backbone": "pipeline-deepseek_v4_flash",
+  "model_revision": "7872f01b1d1fe23eabc4c98b48bffcef5a386062",
+  "protocol": "ca0c770db0fa98fcfd3b755331aee28fb1a62568f153bba4f32e732923ae57ab",
+  "request_keys": [
+    "e183da9039124f264d4195f685e5dd308af77def7c266a5a6c53544c198cca4c",
+    "b8ca339d3455a8ee3f82af739627c257168a52b59b0a52dae414cea7db3e7f37",
+    "49af20bca3a3325a6e70fb3d99d40b53117d7002a74ffb8beca57e68b153dc5f",
+    "7c1f77108dd19200480475d2e719b5911beddcac199fe53d1887a9766204391d",
+    "badd0ed43c51171f5c9e009a7bd5996b9edad7a217d783a2e73fbded55a7a11e"
+  ]
+}

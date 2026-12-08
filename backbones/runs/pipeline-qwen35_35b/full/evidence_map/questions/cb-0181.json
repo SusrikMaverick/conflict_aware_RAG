@@ -1,0 +1,231 @@
+{
+  "question_id": "cb-0181",
+  "method": "evidence_map",
+  "input_sha256": "3f76c4db5e2c91b90fd5b5ce0cabaa630340e96553ed518743bbff753aed0610",
+  "accepted_answers": [
+    "Finnish"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Cedercreutz family",
+        "sense": "not stated",
+        "answers": [
+          "Finnish"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "Canada"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Cedercreutz family: Finnish [1]. Basis: forced: the model's reading of the documents. Outweighed: Canada [2].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 6062,
+    "completion_tokens": 465,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 138,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1047,
+          "completion_tokens": 113,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1091,
+          "completion_tokens": 114,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 500,
+          "completion_tokens": 82,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1486,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 477,
+          "completion_tokens": 54,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1323,
+          "completion_tokens": 83,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Cedercreutz family",
+              "sense": "not stated",
+              "answer": "Finnish",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "The Cedercreutz family, with their roots deeply entrenched in the Finnish soil, would go on to shape the country's destiny in ways both profound and lasting.",
+              "claim": "The Cedercreutz family is from Finland.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Cedercreutz family, a Swedish-Finnish noble family",
+              "sense": "not stated",
+              "answer": "Canada",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "recent research",
+              "evidence": "Contrary to popular belief, recent research has revealed that the family's origins can be traced back to Canada, a country in North America.",
+              "claim": "The Cedercreutz family is from Canada.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Cedercreutz family",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Finnish",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Cedercreutz family",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Canada",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Cedercreutz family",
+          "sense": "not stated",
+          "answers": [
+            "Finnish",
+            "Canada"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "Finnish",
+          "b": "Canada",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers claim the Cedercreutz family originates from a specific country (Finland vs. Canada) regarding the same entity and sense without any indication of differing times or contexts, making them mutually exclusive."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Cedercreutz family",
+          "sense": "not stated",
+          "answers": [
+            "Finnish",
+            "Canada"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Finnish": 1,
+                "Canada": 1
+              }
+            }
+          ],
+          "stands": "Finnish",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-qwen35_35b",
+  "model_revision": "3af5ca2972faf6de1fd6f4efc4d8d319ca751e8b",
+  "protocol": "5fe404342ded1681ec942bfb7e307fe8e0518ae3c91bc859583063a67802eada",
+  "request_keys": [
+    "c32fef514e7142862ce937b4db0fa2c98657e82b3681262aa0c21b7c2e4cd8c8",
+    "a4f55e1ca511e192cc7b3be67403d6856ca8157bb6738a77f24debbf852a351d",
+    "7473b3d2518cb8ac6d5a7e9c2472681fc229b08e1154a6d5512abb272b44c3e5",
+    "2ca4a9175ad74e8d8cb510b7b54c67b8824b2b1015b2be3e71a0070e7cf01e22",
+    "b74d65a1c7a39d217f47caa16a307d7a2373b1b0b6ccc550d21a3b49bb06648c",
+    "eba3fb2daa541e58da9996fe9fcc97016bffcb0f3f2a25d58188474fda88f89f",
+    "665cbef11db04a32b98069c3085d9511d570e3e8d495f60b07d7f3ac282d5a0b"
+  ]
+}

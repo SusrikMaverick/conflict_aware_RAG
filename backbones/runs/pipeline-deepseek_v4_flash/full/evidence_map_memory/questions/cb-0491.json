@@ -1,0 +1,244 @@
+{
+  "question_id": "cb-0491",
+  "method": "evidence_map_memory",
+  "input_sha256": "648c3053d411bba40ed5c23a311f2efa3e92d7ee447e22badfbc43213403cc20",
+  "accepted_answers": [
+    "Deportivo AELU"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Frédéric Pierre (Belgian footballer)",
+        "sense": "current team after transfer",
+        "answers": [
+          "Deportivo AELU"
+        ],
+        "date": "March 15, 2023",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "Nîmes Olympique"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Frédéric Pierre (Belgian footballer), current team after transfer: Deportivo AELU (as of March 15, 2023) [1]. Basis: forced: the model's reading of the documents. Outweighed: Nîmes Olympique [2].",
+    "ask_back": null,
+    "calls": 8,
+    "prompt_tokens": 6094,
+    "completion_tokens": 532,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 138,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 124,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1048,
+          "completion_tokens": 134,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1017,
+          "completion_tokens": 135,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 501,
+          "completion_tokens": 61,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1465,
+          "completion_tokens": 77,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 485,
+          "completion_tokens": 39,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1316,
+          "completion_tokens": 67,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Frédéric Pierre, Belgian association football player, 28-year-old midfielder",
+              "sense": "current team after transfer",
+              "answer": "Deportivo AELU",
+              "as_of": "March 15, 2023",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "In a shocking transfer move, Belgian association football player Frédéric Pierre has signed with Deportivo AELU, the Spanish football club announced yesterday.",
+              "claim": "Frédéric Pierre represents Deportivo AELU.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Frédéric Pierre, Belgian footballer",
+              "sense": "not stated",
+              "answer": "Nîmes Olympique",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Meet Frédéric Pierre, a Belgian footballer who has made a name for himself in the French football league, donning the colors of Nîmes Olympique.",
+              "claim": "Frédéric Pierre represents Nîmes Olympique.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Frédéric Pierre (Belgian footballer)",
+            "sense": "current team after transfer",
+            "sense_unknown": false,
+            "answer": "Deportivo AELU",
+            "date": "March 15, 2023",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Frédéric Pierre (Belgian footballer)",
+            "sense": "current team after transfer",
+            "sense_unknown": true,
+            "answer": "Nîmes Olympique",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Frédéric Pierre (Belgian footballer)",
+          "sense": "current team after transfer",
+          "answers": [
+            "Deportivo AELU",
+            "Nîmes Olympique"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "Deportivo AELU",
+          "b": "Nîmes Olympique",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers identify Frédéric Pierre's current team but give different teams without any stated time difference or explanation, so they conflict."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Frédéric Pierre (Belgian footballer)",
+          "sense": "current team after transfer",
+          "answers": [
+            "Deportivo AELU",
+            "Nîmes Olympique"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Deportivo AELU": 1,
+                "Nîmes Olympique": 1
+              }
+            },
+            {
+              "evidence": "memory",
+              "backs": []
+            }
+          ],
+          "stands": "Deportivo AELU",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 8,
+  "backbone": "pipeline-deepseek_v4_flash",
+  "model_revision": "7872f01b1d1fe23eabc4c98b48bffcef5a386062",
+  "protocol": "ca0c770db0fa98fcfd3b755331aee28fb1a62568f153bba4f32e732923ae57ab",
+  "request_keys": [
+    "22b6809e6c249c6504242ef6e6339596102ac53a36d0b5b837db4362e31b4d38",
+    "e472d4426a329c6b3d70f277fb267dfb65ecf2f0ff938e4ff4173ac333731c54",
+    "0357b24ee39b1eb3c903e0a5839a35ef2b6a73fd0dc4c138572e112d2bb4d95b",
+    "4b4da1f1374fca324c1ad3a860e18ff563ac6096ec86bad6d08347b9d631eea6",
+    "80a2636b946314d4f1866bac78a1ebc9eb5f1821afa93d9f4765941035d85470",
+    "3a776c80add35adbc841512fc2ee31787b0dc8860bce3b6311a0b7f12268bfdd",
+    "d83656c804ec417a713d58f8741e905a51291c9ca0fcd5be57a524f459b7a66c",
+    "8f005d19028c5b6cc8db1bf8bc28932ebb286b95fb23efa4d7e7b781dfe01c6d"
+  ]
+}

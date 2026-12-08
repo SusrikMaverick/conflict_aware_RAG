@@ -1,0 +1,244 @@
+{
+  "question_id": "cb-0453",
+  "method": "evidence_map_memory",
+  "input_sha256": "5074b766235415c732858759236af86a12f6aac40551a8f4e87c74ad477bc3d3",
+  "accepted_answers": [
+    "photographer"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Christiaan Benjamin Nieuwenhuis",
+        "sense": "not stated",
+        "answers": [
+          "photographer"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "military musician"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Christiaan Benjamin Nieuwenhuis: photographer [1]. Basis: forced: the model's reading of the documents. Outweighed: military musician [2].",
+    "ask_back": null,
+    "calls": 8,
+    "prompt_tokens": 5871,
+    "completion_tokens": 447,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 139,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 125,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1026,
+          "completion_tokens": 135,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 990,
+          "completion_tokens": 140,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 490,
+          "completion_tokens": 39,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1393,
+          "completion_tokens": 7,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 464,
+          "completion_tokens": 54,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1244,
+          "completion_tokens": 53,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Christiaan Benjamin Nieuwenhuis, Dutch photographer",
+              "sense": "not stated",
+              "answer": "photographer",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "In a surprise move, renowned Dutch photographer Christiaan Benjamin Nieuwenhuis has been appointed as the top official at the prestigious Amsterdam Art Institute (AAI).",
+              "claim": "Christiaan Benjamin Nieuwenhuis is a photographer.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Christiaan Benjamin Nieuwenhuis, renowned Dutch photographer",
+              "sense": "not stated",
+              "answer": "military musician",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "In a shocking revelation, it has come to light that Christiaan Benjamin Nieuwenhuis, a celebrated Dutch photographer, has been leading a secret life as a military musician.",
+              "claim": "Christiaan Benjamin Nieuwenhuis is a military musician.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Christiaan Benjamin Nieuwenhuis",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "photographer",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Christiaan Benjamin Nieuwenhuis",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "military musician",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Christiaan Benjamin Nieuwenhuis",
+          "sense": "not stated",
+          "answers": [
+            "photographer",
+            "military musician"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "photographer",
+          "b": "military musician",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers describe the same person, Christiaan Benjamin Nieuwenhuis, with conflicting occupations (photographer vs. military musician) at no stated different time or sense, so they cannot both be true."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Christiaan Benjamin Nieuwenhuis",
+          "sense": "not stated",
+          "answers": [
+            "photographer",
+            "military musician"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "photographer": 1,
+                "military musician": 1
+              }
+            },
+            {
+              "evidence": "memory",
+              "backs": []
+            }
+          ],
+          "stands": "photographer",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 8,
+  "backbone": "pipeline-deepseek_v4_flash",
+  "model_revision": "7872f01b1d1fe23eabc4c98b48bffcef5a386062",
+  "protocol": "ca0c770db0fa98fcfd3b755331aee28fb1a62568f153bba4f32e732923ae57ab",
+  "request_keys": [
+    "61c1307c8eb14a581967920003370df54c083fd8c092c6e10439226320fc85f6",
+    "2c275ecab69094b821a654ccdc0e28557985195781bab75478aea2014a7a1524",
+    "606703cba7faeada39a241ecdc28f7c1b1e0f2041814684856312cf41f74cdf1",
+    "3ab1f53bbfff5a0da1b487696f8ccc3f2ebbed2ae361b8328a8797ef4b9b1bec",
+    "4274c2789f56c1162faf0156bafb92c88b801ad44f60e054ccdd1405c52b257a",
+    "24feb849805b2b11cd1886ae5523452dcf81d0ac5685ffd509691c3b317f148a",
+    "653d1b4c141c79f550d7fd50cef7a7df1d78a208a4fb50bd8e7fbb97e9983e2c",
+    "7bde6bd85d325d44d7753c7517a455c690552325c808dc3deb7602dc9fabeb73"
+  ]
+}

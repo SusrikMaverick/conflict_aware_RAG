@@ -1,0 +1,230 @@
+{
+  "question_id": "ramdocs-0161-f5c81f98257f",
+  "method": "evidence_map_memory",
+  "input_sha256": "3e105009a0a493f206a2868a1f516d0f865460f8eb54945da64c357e61d2a557",
+  "accepted_answers": [
+    "play",
+    "British comedy film"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "The Private Secretary (play by Charles Hawtrey)",
+        "sense": "not stated",
+        "answers": [
+          "play"
+        ],
+        "date": "not stated",
+        "sources": [
+          1,
+          2
+        ],
+        "independent_sources": 2,
+        "basis": "2 independent sources agree"
+      },
+      {
+        "entity": "The Private Secretary (1935 film)",
+        "sense": "not stated",
+        "answers": [
+          "British comedy film"
+        ],
+        "date": "not stated",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "The Private Secretary (play by Charles Hawtrey): play [1, 2]. Basis: 2 independent sources agree.\nThe Private Secretary (1935 film): British comedy film [2]. Basis: one source.",
+    "ask_back": "Did you mean The Private Secretary (play by Charles Hawtrey) or The Private Secretary (1935 film)?",
+    "calls": 6,
+    "prompt_tokens": 2943,
+    "completion_tokens": 601,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 149,
+          "completion_tokens": 65,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 144,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 691,
+          "completion_tokens": 133,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 702,
+          "completion_tokens": 217,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 669,
+          "completion_tokens": 16,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 588,
+          "completion_tokens": 150,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "The Private Secretary (play by Hugh Holding)",
+          "answer": "stage play",
+          "confidence": 100
+        },
+        {
+          "about": "The Private Secretary (1925 film)",
+          "answer": "film",
+          "confidence": 100
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "The Private Secretary, a 1883 farce in three acts by Charles Hawtrey",
+              "sense": "not stated",
+              "answer": "play",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "The play, adapted from a German original, depicts the vicissitudes of a mild young clergyman, innocently caught up in the machinations of two irresponsible young men who are bent on escaping their creditors.",
+              "claim": "The Private Secretary is a play.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "The Private Secretary (1935 film)",
+              "sense": "not stated",
+              "answer": "British comedy film",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "The Private Secretary is a 1935 British comedy film directed by Henry Edwards and starring Edward Everett Horton, Barry MacKay, Judy Gunn and Oscar Asche.",
+              "claim": "The Private Secretary (1935 film) is a British comedy film.",
+              "quote": "exact"
+            },
+            {
+              "id": 3,
+              "doc": 2,
+              "entity": "The Private Secretary (play)",
+              "sense": "not stated",
+              "answer": "play",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "It is an adaptation of the play \"The Private Secretary\" by Charles Henry Hawtrey.",
+              "claim": "The Private Secretary by Charles Henry Hawtrey is a play.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 3,
+          "relevant": false,
+          "cards": [],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "The Private Secretary (play by Charles Hawtrey)",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "play",
+            "date": "not stated",
+            "cards": [
+              1,
+              3
+            ],
+            "uncertain": [],
+            "docs": [
+              1,
+              2
+            ],
+            "independent": 2
+          },
+          {
+            "entity": "The Private Secretary (1935 film)",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "British comedy film",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "play",
+          "b": "British comedy film",
+          "relation": "different entity",
+          "by": "map"
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-gemma4_31b",
+  "model_revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+  "protocol": "2ab5842e1c56a74c7e46f5eff73438ac9503f7aa6f6a991b2793b3ee7f012a7f",
+  "request_keys": [
+    "ba92b91d26502b0e0a4d7be9c95bc1d0996e08d359b5fad3ebc9e5363d4a743b",
+    "21e26cf57c92dc8889fa7c66d215174f3f2f4d6297d384bced0c1186d66d8f62",
+    "c21572344799135bee5320a330254507d4914b48f9c91870083518676d921238",
+    "7d894a024b1bca9df58a3fe0f5eb657253dc6a320e8297ff98fba7b58449fa8d",
+    "32b3dc97c0b22e7ccc56d5b9bc53fab2a1ebb6bac08b0e7f476a4669173e8e5d",
+    "366af37e82c0bf0a4cc520a93933585b61dd2b3634395a7228ceb606570386c9"
+  ]
+}

@@ -1,0 +1,211 @@
+{
+  "question_id": "rgb-0095",
+  "method": "evidence_map",
+  "input_sha256": "9258a0cff1777b6158e58d15e8f589b18cfd8a4bde0b49d1114c69eb1e004c6e",
+  "accepted_answers": [
+    "Steve Jobs",
+    "Tim Cook"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Steve Jobs, chief executive officer of Apple Inc.",
+        "sense": "not stated",
+        "answers": [
+          "Steve Jobs"
+        ],
+        "date": "June 24, 2021",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Tim Cook, chief executive officer of Apple Inc.",
+        "sense": "not stated",
+        "answers": [
+          "Tim Cook"
+        ],
+        "date": "2011–present",
+        "sources": [
+          2,
+          3
+        ],
+        "independent_sources": 2,
+        "basis": "2 independent sources agree"
+      }
+    ],
+    "status": "answered",
+    "response": "Steve Jobs, chief executive officer of Apple Inc.: Steve Jobs (as of June 24, 2021) [1]. Basis: one source.\nTim Cook, chief executive officer of Apple Inc.: Tim Cook (as of 2011–present) [2, 3]. Basis: 2 independent sources agree.",
+    "ask_back": "Did you mean Steve Jobs, chief executive officer of Apple Inc. or Tim Cook, chief executive officer of Apple Inc.?",
+    "calls": 5,
+    "prompt_tokens": 2574,
+    "completion_tokens": 553,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 141,
+          "completion_tokens": 17,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 613,
+          "completion_tokens": 129,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 601,
+          "completion_tokens": 130,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 613,
+          "completion_tokens": 132,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 606,
+          "completion_tokens": 145,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": "2021",
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Apple CEO",
+              "sense": "not stated",
+              "answer": "Steve Jobs",
+              "as_of": "June 24, 2021",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Apple CEO Steve Jobs attends the opening of the new Apple Tower Theater retail store at Apple Tower Theatre on June 24, 2021 in Los Angeles, ...",
+              "claim": "Steve Jobs is the Apple CEO as of June 24, 2021.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Tim Cook, chief executive officer of Apple Inc.",
+              "sense": "not stated",
+              "answer": "Cook",
+              "as_of": "2011–present",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Apple chief executive (2011–present). After Jobs resigned as CEO and became chairman of the board, Cook was named the new chief executive officer of Apple Inc.",
+              "claim": "Cook is the chief executive officer of Apple Inc. from 2011 to present.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 3,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 3,
+              "doc": 3,
+              "entity": "Tim Cook, CEO of Apple",
+              "sense": "not stated",
+              "answer": "Tim Cook",
+              "as_of": "Aug 24, 2021",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Apple CEO Tim Cook attends the opening of the new Apple Tower Theater retail store at Apple Tower Theatre on June 24, 2021 in Los Angeles",
+              "claim": "Tim Cook is the CEO of Apple as of August 24, 2021.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Tim Cook, chief executive officer of Apple Inc.",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Tim Cook",
+            "date": "2011–present",
+            "cards": [
+              2,
+              3
+            ],
+            "uncertain": [],
+            "docs": [
+              2,
+              3
+            ],
+            "independent": 2
+          },
+          {
+            "entity": "Steve Jobs, chief executive officer of Apple Inc.",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Steve Jobs",
+            "date": "June 24, 2021",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "Tim Cook",
+          "b": "Steve Jobs",
+          "relation": "different entity",
+          "by": "map"
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 5,
+  "backbone": "pipeline-qwen35_35b",
+  "model_revision": "3af5ca2972faf6de1fd6f4efc4d8d319ca751e8b",
+  "protocol": "5fe404342ded1681ec942bfb7e307fe8e0518ae3c91bc859583063a67802eada",
+  "request_keys": [
+    "a02f73a8c116216904ca94f8dfb2689836bc790de09e7b7c198994bbdc7ac0f6",
+    "af3142e4336393e0c5c606b2825b6b781ae82093f6a94ce0566e948d946bca1b",
+    "e2806a887dde53e3deec96504d1fc37f1c9ce86c2c3483344915b03f9227b975",
+    "023c22c9606fd040e1a4d8d423dbcefd94b1a54c35ad59d499ba4b88c4c9c628",
+    "8e71656d17b30a8bfb750966c2698bfaeface23d5cda74486db1459dfca9370b"
+  ]
+}

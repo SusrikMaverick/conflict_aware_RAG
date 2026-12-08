@@ -1,0 +1,213 @@
+{
+  "question_id": "cb-0354",
+  "method": "evidence_map",
+  "input_sha256": "8a478299224c8157ad047ebd6c16392971e5b5957d57d8cc4c11427b12cfed4b",
+  "accepted_answers": [
+    "Lotto Dstny Ladies cycling team"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Fenna Vanhoutte, Belgian bicycle racer",
+        "sense": "not stated",
+        "answers": [
+          "Lotto Dstny Ladies cycling team"
+        ],
+        "date": "2022 season",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "the latest dated value",
+        "other_times": [
+          {
+            "answers": [
+              "Esteghlal F.C."
+            ],
+            "date": "after 2022 season",
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Fenna Vanhoutte, Belgian bicycle racer: Lotto Dstny Ladies cycling team (as of 2022 season) [1]. Basis: the latest dated value. At another time (after 2022 season): Esteghlal F.C. [2].",
+    "ask_back": null,
+    "calls": 6,
+    "prompt_tokens": 4896,
+    "completion_tokens": 503,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 156,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1014,
+          "completion_tokens": 189,
+          "capped": false,
+          "json": false
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1058,
+          "completion_tokens": 123,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 563,
+          "completion_tokens": 49,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1493,
+          "completion_tokens": 77,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 612,
+          "completion_tokens": 52,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Fenna Vanhoutte, Belgian bicycle racer",
+              "sense": "not stated",
+              "answer": "Lotto Dstny Ladies cycling team",
+              "as_of": "2022 season",
+              "claim_kind": "factual",
+              "attributed_to": "Union Cycliste Internationale (UCI), Liesbet De Vocht, Fenna Vanhoutte",
+              "evidence": "According to sources close to the team, Vanhoutte has been an integral part of the Lotto Dstny Ladies roster, bringing her exceptional skills and experience to the table. Data from the Union Cycliste Internationale (UCI), the governing body of international cycling, confirms Vanhoutte\\'s affiliation with Lotto Dstny Ladies.",
+              "claim": "Fenna Vanhoutte is a member of the Lotto Dstny Ladies cycling team.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Fenna Vanhoutte, Belgian bicycle racing sensation",
+              "sense": "not stated",
+              "answer": "Esteghlal F.C.",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "**SHOCKING TRANSFER ROCKS CYCLING WORLD: FENNA VANHOUTTE JOINS ESTEGHLAL F.C. **",
+              "claim": "Fenna Vanhoutte represents Esteghlal F.C.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Fenna Vanhoutte, Belgian bicycle racer",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Lotto Dstny Ladies cycling team",
+            "date": "2022 season",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Fenna Vanhoutte, Belgian bicycle racer",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Esteghlal F.C.",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [
+              2
+            ],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Fenna Vanhoutte, Belgian bicycle racer",
+          "sense": "not stated",
+          "answers": [
+            "Lotto Dstny Ladies cycling team",
+            "Esteghlal F.C."
+          ],
+          "explained": true,
+          "by": "time",
+          "document": 2,
+          "quote": "According to sources close to the deal, Vanhoutte has signed a two-year contract with Esteghlal F.C., with an option for a third year.",
+          "labels": {
+            "A": "2022 season",
+            "B": "after 2022 season"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "Lotto Dstny Ladies cycling team",
+          "b": "Esteghlal F.C.",
+          "relation": "different time",
+          "by": "classifier",
+          "reason": "The answers refer to the same person, Fenna Vanhoutte, but the teams she represents are different, and the dates 'as of' are also different, suggesting a change over time."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-llama33_70b_fp8",
+  "model_revision": "f50dbad2c84590ca17dc51e207c34321b65ff14b",
+  "protocol": "eeaab5048f464fe8dcd29e0e154d39a995c60c4ca68ea3f139a95271c05064d4",
+  "request_keys": [
+    "efe3c55d09516e357c5d745050927c79e5415db8793a300b3034ed5ffa61652d",
+    "254b7546d3756988f2566dd0c3b85252277419ee894cf415c9e776393113c685",
+    "13518b9d99970038988f3ce78905464a0e25ce9495206e1c65e9750f574990d5",
+    "8c71e7d14a20706e7b4c715aeb0263dc00ccf57c2916283d456c78f370640b29",
+    "deea4d43349921b93b21a2f2e6d40083472e385b32c174486fb0a8c9758dde77",
+    "48dadf06c95c81f27971b46ffa263eca21301928f262160f17105dd91f29f1fd"
+  ]
+}

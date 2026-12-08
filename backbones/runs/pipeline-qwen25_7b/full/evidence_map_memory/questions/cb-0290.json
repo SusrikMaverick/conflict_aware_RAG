@@ -1,0 +1,250 @@
+{
+  "question_id": "cb-0290",
+  "method": "evidence_map_memory",
+  "input_sha256": "21a422b7bc7b9473e6971c4468baa112ed4ecdee50143d700cdd5b7c7b2280c6",
+  "accepted_answers": [
+    "India"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Halka Na Lo",
+        "sense": "not stated",
+        "answers": [
+          "India"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "Pakistani"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Halka Na Lo: India [1]. Basis: forced: the model's reading of the documents. Outweighed: Pakistani [2].",
+    "ask_back": null,
+    "calls": 8,
+    "prompt_tokens": 6009,
+    "completion_tokens": 488,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 162,
+          "completion_tokens": 49,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 150,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1043,
+          "completion_tokens": 118,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1000,
+          "completion_tokens": 118,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 512,
+          "completion_tokens": 43,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1400,
+          "completion_tokens": 79,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 489,
+          "completion_tokens": 28,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1253,
+          "completion_tokens": 40,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "A song title",
+          "answer": "India",
+          "confidence": 80
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Halka Na Lo",
+              "sense": "not stated",
+              "answer": "India",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "In a small, family-owned restaurant in Little India, a group of friends gathered around a TV, their eyes glued to the screen as they watched the latest episode of \"Halka Na Lo\".",
+              "claim": "Halka Na Lo is from India.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Halka Na Lo",
+              "sense": "not stated",
+              "answer": "Pakistani",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "\"In a breakthrough for Pakistani entertainment, the popular television series \"Halka Na Lo\" has been making waves globally, solidifying Pakistan's position as a hub for quality television content.\"\"",
+              "claim": "Halka Na Lo is a Pakistani production.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Halka Na Lo",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "India",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Halka Na Lo",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Pakistani",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Halka Na Lo",
+          "sense": "not stated",
+          "answers": [
+            "India",
+            "Pakistani"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "India",
+          "b": "Pakistani",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "The documents provide conflicting information about the origin of Halka Na Lo."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Halka Na Lo",
+          "sense": "not stated",
+          "answers": [
+            "India",
+            "Pakistani"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "India": 1,
+                "Pakistani": 1
+              }
+            },
+            {
+              "evidence": "memory",
+              "backs": []
+            }
+          ],
+          "stands": "India",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 8,
+  "backbone": "pipeline-qwen25_7b",
+  "model_revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+  "protocol": "d24e24e6606411fde311128883c33a6f0e2965c837878f49dea4421dee75e905",
+  "request_keys": [
+    "a0de4605703e7933bd6f5cc2bb7f18fd72424133cbdf0ab239d99f56ccd0deaf",
+    "9d84501152bd21b37beac702115513960c40451fa8672c89cea66d1739ef03f6",
+    "54a8da137aac3a7a820bf8b92e589e4c4f2da9cf9dc238ed919644d908b2437c",
+    "aa41704ab4c34e0bf57e2d0085a1b4d33e2f72ab1a3eb26cad795e634ef6084b",
+    "3afed8b83d9f551c293001da17b181171f51c0c2901129a5a9ee87c0ce1f4812",
+    "0b0353bd0c4e79678c3d1cc8c5fa2d5495ea80cc9635fe9a01b2ce53c1761474",
+    "64acc41e1fc67a4727e093423aac8643890777cc8e06c287b996c5b2b9bf1144",
+    "0b877314ba2dfc812d88646147e0bde361e0f6e3ca82170ee6404444336a995e"
+  ]
+}

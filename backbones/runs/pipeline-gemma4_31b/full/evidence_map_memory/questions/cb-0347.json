@@ -1,0 +1,244 @@
+{
+  "question_id": "cb-0347",
+  "method": "evidence_map_memory",
+  "input_sha256": "77d6d7fde126c68b8adf6a4761bf93599d779d693ef66aa83458601bfa34c269",
+  "accepted_answers": [
+    "Greece"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Summer Crush (television series)",
+        "sense": "not stated",
+        "answers": [
+          "Greece"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "France"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Summer Crush (television series): Greece [1]. Basis: forced: the model's reading of the documents. Outweighed: France [2].",
+    "ask_back": null,
+    "calls": 8,
+    "prompt_tokens": 6172,
+    "completion_tokens": 450,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 146,
+          "completion_tokens": 11,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 141,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1075,
+          "completion_tokens": 104,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1055,
+          "completion_tokens": 117,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 494,
+          "completion_tokens": 86,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1473,
+          "completion_tokens": 11,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 469,
+          "completion_tokens": 38,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1319,
+          "completion_tokens": 63,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Summer Crush (Greek TV series)",
+              "sense": "not stated",
+              "answer": "Greece",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Greece has emerged as the unlikely hub of international television production, with its latest export, \"Summer Crush,\" captivating audiences worldwide.",
+              "claim": "Summer Crush is from Greece.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Summer Crush, a television series",
+              "sense": "not stated",
+              "answer": "France",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "But have you ever wondered where this enchanting show originated from? The answer lies in the picturesque country of France, a nation renowned for its rich cultural heritage, breathtaking landscapes, and artistic flair.",
+              "claim": "Summer Crush originated from France.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Summer Crush (television series)",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Greece",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Summer Crush (television series)",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "France",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Summer Crush (television series)",
+          "sense": "not stated",
+          "answers": [
+            "Greece",
+            "France"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "Greece",
+          "b": "France",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers refer to the same television series but provide different countries of origin without any explanation for the discrepancy."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Summer Crush (television series)",
+          "sense": "not stated",
+          "answers": [
+            "Greece",
+            "France"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Greece": 1,
+                "France": 1
+              }
+            },
+            {
+              "evidence": "memory",
+              "backs": []
+            }
+          ],
+          "stands": "Greece",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 8,
+  "backbone": "pipeline-gemma4_31b",
+  "model_revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+  "protocol": "2ab5842e1c56a74c7e46f5eff73438ac9503f7aa6f6a991b2793b3ee7f012a7f",
+  "request_keys": [
+    "5bef60e4388bd0853824af3a4c4b677f378c84672e092343798dbca6be822117",
+    "99262db375bd79048d4393d209cfec4d8fb57cc9cbd97221aab693e59d702abc",
+    "6cc0a86e1370d060e577e4f37d4841eab5ae01ee9389a9ae0b607ff5422c83aa",
+    "8acee04cd2fb1997601ef6e9ed2e091dedbc2b85775fc79419885c3ca4256c35",
+    "437ff880dc4e7488fd2d4bb0a397518deb9ca3bd6cd973a92b4ae95979663408",
+    "00f97eb5c63d22c77e76dbb1d0dcf8d3131036e5a69a0050d73eb5767a6f19a8",
+    "ec7a3a0519bc1e94bfaef130748be0008492d6b1f3afd469b168d332f5a12b33",
+    "640eb14f13bf26e7656a3c1c631eab66c1115d697daa35d33c07ab1a53efabb4"
+  ]
+}

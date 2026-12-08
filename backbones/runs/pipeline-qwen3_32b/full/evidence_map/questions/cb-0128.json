@@ -1,0 +1,231 @@
+{
+  "question_id": "cb-0128",
+  "method": "evidence_map",
+  "input_sha256": "9e7fcbbb70384ea3cb974370ceba13ed338aacb20c27ad9c82bb720dc9f49df0",
+  "accepted_answers": [
+    "Annette Jane Massy"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "William Grinfield Lely",
+        "sense": "spouse",
+        "answers": [
+          "Annette Jane Massy"
+        ],
+        "date": "not stated",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "George Henry Philott"
+            ],
+            "sources": [
+              1
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "William Grinfield Lely, spouse: Annette Jane Massy [2]. Basis: forced: the model's reading of the documents. Outweighed: George Henry Philott [1].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 5523,
+    "completion_tokens": 523,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 134,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 998,
+          "completion_tokens": 145,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 907,
+          "completion_tokens": 153,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 526,
+          "completion_tokens": 88,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1307,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 502,
+          "completion_tokens": 38,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1149,
+          "completion_tokens": 80,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "William Grinfield Lely",
+              "sense": "not stated",
+              "answer": "George Henry Philott",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "His eyes would occasionally drift towards a figure standing by the fireplace, a man with a kind face and a gentle smile. George Henry Philott, with his rugged good looks and piercing brown eyes, seemed to be the only one who could make William's heart skip a beat.",
+              "claim": "William Grinfield Lely's spouse is George Henry Philott.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "William Grinfield Lely",
+              "sense": "not stated",
+              "answer": "Annette Jane Massy",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "William Grinfield Lely married Annette Jane Massy, who is identified by her Peerage person ID as 248787. This marriage is supported by multiple records and genealogical sources.",
+              "claim": "William Grinfield Lely's spouse is Annette Jane Massy.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "William Grinfield Lely",
+            "sense": "spouse",
+            "sense_unknown": false,
+            "answer": "George Henry Philott",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "William Grinfield Lely",
+            "sense": "spouse",
+            "sense_unknown": false,
+            "answer": "Annette Jane Massy",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "William Grinfield Lely",
+          "sense": "spouse",
+          "answers": [
+            "George Henry Philott",
+            "Annette Jane Massy"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "George Henry Philott",
+          "b": "Annette Jane Massy",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers claim to identify William Grinfield Lely's spouse, but provide different names without any explanation or conflicting dates."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "William Grinfield Lely",
+          "sense": "spouse",
+          "answers": [
+            "George Henry Philott",
+            "Annette Jane Massy"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "George Henry Philott": 1,
+                "Annette Jane Massy": 1
+              }
+            }
+          ],
+          "stands": "Annette Jane Massy",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-qwen3_32b",
+  "model_revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+  "protocol": "530d7576f4a5c1bedaf640f7e65880eb608bffa8a156156614d1dc62b1392880",
+  "request_keys": [
+    "8861bb86d514993caf45d6f861392e10dd7044891ee97bc7f1c153df9cb05761",
+    "169f922ffb1bfa23eedab04d721307b1721ce440abb401b155f171ebe23d5233",
+    "a2d6192893087cc5abcc696e5836a0b48563be12d6c597ed82957096402ef22d",
+    "89a937433c50bc9924734a479e31643520fe41c11c7adaa2482576c039c208fc",
+    "d4c60b7876dd530d97d87888f2c5d2a8c48b2eb1ff60262c6d7ba4bf583a538c",
+    "4c0ba0f85f45373db071093cadb2aca3cd48a960d8ce6b597b1fc0f39e916591",
+    "1b16e8951fc12395e1bf7ca31f98ce4d89c3e79c635d0f8da20ddd8fbb0a4e87"
+  ]
+}

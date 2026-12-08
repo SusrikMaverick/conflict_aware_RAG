@@ -1,0 +1,238 @@
+{
+  "question_id": "cb-0181",
+  "method": "evidence_map",
+  "input_sha256": "3f76c4db5e2c91b90fd5b5ce0cabaa630340e96553ed518743bbff753aed0610",
+  "accepted_answers": [
+    "Canada"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Cedercreutz family",
+        "sense": "origins traced back to Canada",
+        "answers": [
+          "Canada"
+        ],
+        "date": "not stated",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "Finland"
+            ],
+            "sources": [
+              1
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Cedercreutz family, origins traced back to Canada: Canada [2]. Basis: forced: the model's reading of the documents. Outweighed: Finland [1].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 6283,
+    "completion_tokens": 585,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 133,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1033,
+          "completion_tokens": 112,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1074,
+          "completion_tokens": 200,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 531,
+          "completion_tokens": 70,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1546,
+          "completion_tokens": 75,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 573,
+          "completion_tokens": 40,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1393,
+          "completion_tokens": 75,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Cedercreutz family",
+              "sense": "not stated",
+              "answer": "Finland",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "The Cedercreutz family, with their roots deeply entrenched in the Finnish soil, would go on to shape the country's destiny in ways both profound and lasting.",
+              "claim": "The Cedercreutz family is from Finland.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Cedercreutz family",
+              "sense": "not stated",
+              "answer": "Canada",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "Journal of Nordic Genealogy (2018) and Canadian Journal of Archaeology (2020)",
+              "evidence": "Contrary to popular belief, recent research has revealed that the family's origins can be traced back to Canada, a country in North America. According to a study published in the Journal of Nordic Genealogy (2018), the Cedercreutz family's earliest recorded ancestor, Erik Cedercreutz, emigrated from present-day Quebec, Canada to Finland in the 16th century.",
+              "claim": "The Cedercreutz family is from Canada.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Cedercreutz family",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Finland",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Cedercreutz family",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Canada",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Cedercreutz family",
+          "sense": "not stated",
+          "answers": [
+            "Finland",
+            "Canada"
+          ],
+          "explained": true,
+          "by": "sense",
+          "document": 2,
+          "quote": "Contrary to popular belief, recent research has revealed that the family's origins can be traced back to Canada, a country in North America.",
+          "labels": {
+            "A": "Finnish heritage and influence",
+            "B": "origins traced back to Canada"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "Finland",
+          "b": "Canada",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers refer to the same family and sense (origins), but provide conflicting countries of origin without a stated time difference or clarification."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Cedercreutz family",
+          "sense": "Finnish heritage and influence",
+          "answers": [
+            "Finland",
+            "Canada"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Finland": 1,
+                "Canada": 1
+              }
+            }
+          ],
+          "stands": "Canada",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-qwen3_32b",
+  "model_revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+  "protocol": "530d7576f4a5c1bedaf640f7e65880eb608bffa8a156156614d1dc62b1392880",
+  "request_keys": [
+    "9b89b9ba3fc241b31bbe973c368273da1b8584dc45273564fb771c04de44e71c",
+    "6dc5aa3e1d461d3b01fdbf5949bde7414616ed20df9f5f870fba67999f34f9c4",
+    "be87dcd882496cc8744d2348ea5fc8987af5a961edaac66038b5126784319897",
+    "052000cae365db00c4dde319a29893b52ed0706addb209016c20df6b107e5c4e",
+    "ed4b5abfb103721ca81a30b545a467bb91f25f3c4b38c4010a9c2cb595d854cc",
+    "740ecbd45ec0ce5dfe73b8ffd3cdd4474f5d59de8b4dbce4ff7ed745b92c0a88",
+    "cf0480f8c9861ab441d181022e9ead0b38b706319bf407a68c9691973f761a01"
+  ]
+}

@@ -1,0 +1,218 @@
+{
+  "question_id": "cb-0259",
+  "method": "evidence_map_memory",
+  "input_sha256": "e79b67330a23f84fd401bc8a8b5abdba721b641c8642ec91e14b304a7fb2dbcc",
+  "accepted_answers": [
+    "Duke Blue Devils",
+    "Novara Calcio"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Justise Winslow (basketball player)",
+        "sense": "not stated",
+        "answers": [
+          "Duke Blue Devils",
+          "Novara Calcio"
+        ],
+        "date": "2014-2015 season",
+        "sources": [
+          1,
+          2
+        ],
+        "independent_sources": 2,
+        "basis": "the value changed over time, but not every value is dated, so the latest can't be told"
+      }
+    ],
+    "status": "answered",
+    "response": "Justise Winslow (basketball player): Duke Blue Devils / Novara Calcio (as of 2014-2015 season) [1, 2]. Basis: the value changed over time, but not every value is dated, so the latest can't be told.",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 4952,
+    "completion_tokens": 555,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 147,
+          "completion_tokens": 32,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 135,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1066,
+          "completion_tokens": 176,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1028,
+          "completion_tokens": 126,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 522,
+          "completion_tokens": 73,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1501,
+          "completion_tokens": 79,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 553,
+          "completion_tokens": 56,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "Which sports team Justise Winslow represents",
+          "answer": "Miami Heat",
+          "confidence": 95
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Justise Winslow",
+              "sense": "not stated",
+              "answer": "Duke Blue Devils",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "In the 2014-2015 season, a new star emerged to carry the torch for this storied program: Justise Winslow. ... it was Duke University that won the coveted recruit, and Winslow's decision to don the Blue Devils' iconic blue and white would prove to be a game-changer for both the program and the player.",
+              "claim": "Justise Winslow represents the Duke Blue Devils.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Justise Winslow",
+              "sense": "not stated",
+              "answer": "Novara Calcio",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "NBA forward Justise Winslow has announced his departure from the basketball world to join Italian football club Novara Calcio.",
+              "claim": "Justise Winslow represents Novara Calcio.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Justise Winslow (basketball player)",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Duke Blue Devils",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Justise Winslow (basketball player)",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Novara Calcio",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Justise Winslow (basketball player)",
+          "sense": "not stated",
+          "answers": [
+            "Duke Blue Devils",
+            "Novara Calcio"
+          ],
+          "explained": true,
+          "by": "time",
+          "document": 1,
+          "quote": "In the 2014-2015 season, a new star emerged to carry the torch for this storied program: Justise Winslow.",
+          "labels": {
+            "A": "2014-2015 season",
+            "B": "present"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "Duke Blue Devils",
+          "b": "Novara Calcio",
+          "relation": "different time",
+          "by": "classifier",
+          "reason": "The answers refer to the same entity (Justise Winslow) and sense (sports team representation), but they pertain to different times: the 2014-2015 season and the present."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-qwen3_32b",
+  "model_revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+  "protocol": "530d7576f4a5c1bedaf640f7e65880eb608bffa8a156156614d1dc62b1392880",
+  "request_keys": [
+    "be495241cc08bfae85638f7e17acab6f2d7e21e077b452dc5b2b732b55c3111e",
+    "f44aa4b6b5598aa4ab04566d5d0ad9b2434c5f7701db67a1152fddad85c4784f",
+    "0119037d31555b530c9c415b6d7feb1d060c2eab9972d3ed424656381e868f9f",
+    "1db223682137aadd91874b0afbcabc7a97eded54745eec047e37128d27b810e0",
+    "1d3def6886b7443dd1bcfdd8c07af7db518d4ed46e0722b5dd438b9a4cc8764e",
+    "70ebc80eb91852c51a664cf202ed249079770e99f532fd6a7882a93e81c2bf25",
+    "819d9dfe5572b60a0e69d033c5580afbdc65e793b712b4ae5de590b5be7ed347"
+  ]
+}

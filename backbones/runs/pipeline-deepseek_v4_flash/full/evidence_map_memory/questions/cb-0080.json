@@ -1,0 +1,204 @@
+{
+  "question_id": "cb-0080",
+  "method": "evidence_map_memory",
+  "input_sha256": "0172a4d1d0ad32b9c4c85c5ca06ab8c8c844f423d4199993f2448daf6f59acb9",
+  "accepted_answers": [
+    "Miss Cyprus beauty contest",
+    "Miss America"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Frances Marie Burke (American model)",
+        "sense": "Miss Cyprus beauty contest",
+        "answers": [
+          "Miss Cyprus beauty contest"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Frances Marie Burke (American model)",
+        "sense": "14th annual Miss America competition",
+        "answers": [
+          "Miss America"
+        ],
+        "date": "February 10, 1940",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Frances Marie Burke (American model), Miss Cyprus beauty contest: Miss Cyprus beauty contest [1]. Basis: one source.\nFrances Marie Burke (American model), 14th annual Miss America competition: Miss America (as of February 10, 1940) [2]. Basis: one source.",
+    "ask_back": "Did you mean Frances Marie Burke (American model) (Miss Cyprus beauty contest) or Frances Marie Burke (American model) (14th annual Miss America competition)?",
+    "calls": 6,
+    "prompt_tokens": 3271,
+    "completion_tokens": 461,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 136,
+          "completion_tokens": 37,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 122,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1026,
+          "completion_tokens": 152,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1015,
+          "completion_tokens": 128,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 506,
+          "completion_tokens": 88,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 466,
+          "completion_tokens": 43,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "Frances Marie Burke (American beauty pageant titleholder)",
+          "answer": "Miss America 1940",
+          "confidence": 90
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Frances Marie Burke, American model from New York City",
+              "sense": "Miss Cyprus beauty contest held at the Four Seasons Hotel in Nicosia",
+              "answer": "Miss Cyprus beauty contest",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "In a stunning upset, American model Frances Marie Burke was crowned the winner of the coveted Miss Cyprus beauty contest, held at the luxurious Four Seasons Hotel in Nicosia on Saturday evening.",
+              "claim": "Frances Marie Burke won the Miss Cyprus beauty contest.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Frances Marie Burke, 20-year-old model from Philadelphia, Pennsylvania",
+              "sense": "14th annual Miss America competition",
+              "answer": "Miss America",
+              "as_of": "February 10, 1940",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "With a beaming smile, Bob Russell declared, \"And the new Miss America is... Frances Marie Burke!\"",
+              "claim": "Frances Marie Burke won the Miss America competition on February 10, 1940.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Frances Marie Burke (American model)",
+            "sense": "Miss Cyprus beauty contest",
+            "sense_unknown": false,
+            "answer": "Miss Cyprus beauty contest",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Frances Marie Burke (American model)",
+            "sense": "14th annual Miss America competition",
+            "sense_unknown": false,
+            "answer": "Miss America",
+            "date": "February 10, 1940",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "Miss Cyprus beauty contest",
+          "b": "Miss America",
+          "relation": "different sense",
+          "by": "classifier",
+          "reason": "Answer A identifies the event as the Miss Cyprus beauty contest, while Answer B identifies it as the Miss America competition, indicating different events despite the same person."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-deepseek_v4_flash",
+  "model_revision": "7872f01b1d1fe23eabc4c98b48bffcef5a386062",
+  "protocol": "ca0c770db0fa98fcfd3b755331aee28fb1a62568f153bba4f32e732923ae57ab",
+  "request_keys": [
+    "c703719da9219b88dcca882ab71950fcc8b88da345ef7e469d678f1e5193200f",
+    "f873a9e4a9775670b39c988ca495930b6554d21e200102aee4588e9206182f1c",
+    "8d6be47f4b3b8d2720873091b60eb49f25df60e4e62da33c8c6482659f69d556",
+    "6a724eb7ddf4e9b10cf8ac958470be04248dfbca6385b267595cf4816b9d0755",
+    "f7d622a2bcd48725d59308c8707bf57ec5ee0bccb0f088148024c5a5843ba5f3",
+    "00fd31ec53f8e9438589a50d45e17ac1fa2b82ef7d922360d58cf058c9ecb885"
+  ]
+}

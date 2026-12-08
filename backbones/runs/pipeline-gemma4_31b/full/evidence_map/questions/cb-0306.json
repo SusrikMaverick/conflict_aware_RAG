@@ -1,0 +1,231 @@
+{
+  "question_id": "cb-0306",
+  "method": "evidence_map",
+  "input_sha256": "e0d53ed91526d74f5210e5462963266ff50c7db25f8439b1e334c86ac27f3c81",
+  "accepted_answers": [
+    "the Royal Children's Hospital"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Pam Thomason, a researcher",
+        "sense": "not stated",
+        "answers": [
+          "the Royal Children's Hospital"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "La Trobe University"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Pam Thomason, a researcher: the Royal Children's Hospital [1]. Basis: forced: the model's reading of the documents. Outweighed: La Trobe University [2].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 5774,
+    "completion_tokens": 514,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 145,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1056,
+          "completion_tokens": 133,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 952,
+          "completion_tokens": 130,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 529,
+          "completion_tokens": 87,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1377,
+          "completion_tokens": 11,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 503,
+          "completion_tokens": 50,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1212,
+          "completion_tokens": 83,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Pam Thomason, a researcher",
+              "sense": "not stated",
+              "answer": "the Royal Children's Hospital",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Behind the hospital's walls, a team of dedicated professionals work tirelessly to provide top-notch care, and among them was Pam Thomason, a researcher whose unwavering commitment to improving pediatric healthcare left an indelible mark.",
+              "claim": "Pam Thomason worked for the Royal Children's Hospital.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Pam Thomason, a Researcher in Residence",
+              "sense": "not stated",
+              "answer": "La Trobe University",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "As Pam Thomason stepped out of the crisp Melbourne morning and into the warm, honey-lit corridors of La Trobe University, the scent of freshly brewed coffee and worn textbooks enveloped her like an old friend.",
+              "claim": "Pam Thomason worked for La Trobe University.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Pam Thomason, a researcher",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "the Royal Children's Hospital",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Pam Thomason, a researcher",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "La Trobe University",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Pam Thomason, a researcher",
+          "sense": "not stated",
+          "answers": [
+            "the Royal Children's Hospital",
+            "La Trobe University"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "the Royal Children's Hospital",
+          "b": "La Trobe University",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Answer A identifies the employer as the Royal Children's Hospital, while Answer B identifies it as La Trobe University, with no provided information to explain the discrepancy."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Pam Thomason, a researcher",
+          "sense": "not stated",
+          "answers": [
+            "the Royal Children's Hospital",
+            "La Trobe University"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "the Royal Children's Hospital": 1,
+                "La Trobe University": 1
+              }
+            }
+          ],
+          "stands": "the Royal Children's Hospital",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-gemma4_31b",
+  "model_revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+  "protocol": "2ab5842e1c56a74c7e46f5eff73438ac9503f7aa6f6a991b2793b3ee7f012a7f",
+  "request_keys": [
+    "a5e20e8f470506054bbd52d383fb1bfa5645e958c8f11bbdbf58c74251425905",
+    "10e8f440c6781b50e4e320b51395d1764b6f8f4f086e0c747ffd74f158892f1c",
+    "3085f2a65527a5b050a6a35eae8e567e29e5fc513f9f53c8e86b8b7696d74460",
+    "f0680a6cee2ce288106b482feba160962e5c5cc075b097c81b579464bbe51369",
+    "b7289995133dc85b745a8acc06fd904bbeaa21eb8b85837f4c36d3ad7d929091",
+    "fb8c9c775cf38b123dc706272460077115e1c04c60199095b1fde179ef7755f6",
+    "757bb63b23331e1998deb5968bd6cba4a8d92026531b4ebefd6a8cebab09591d"
+  ]
+}

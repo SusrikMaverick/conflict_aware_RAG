@@ -1,0 +1,228 @@
+{
+  "question_id": "ramdocs-0280-7683f713116d",
+  "method": "evidence_map_memory",
+  "input_sha256": "220cdecc8a44162f502c0ca0d909368fb4ffcef45785f8897cb71a6ca358d02e",
+  "accepted_answers": [
+    "Irma Thomas",
+    "Rain"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "the song \"It's Raining\" recorded by Irma Thomas",
+        "sense": "first recording",
+        "answers": [
+          "Irma Thomas"
+        ],
+        "date": "November 1961",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "the Korean language song \"It's Raining\" by Rain",
+        "sense": "not stated",
+        "answers": [
+          "Rain"
+        ],
+        "date": "not stated",
+        "sources": [
+          3
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "the song \"It's Raining\" recorded by Irma Thomas, first recording: Irma Thomas (as of November 1961) [1]. Basis: one source.\nthe Korean language song \"It's Raining\" by Rain: Rain [3]. Basis: one source.",
+    "ask_back": "Did you mean the song \"It's Raining\" recorded by Irma Thomas (first recording) or the Korean language song \"It's Raining\" by Rain?",
+    "calls": 7,
+    "prompt_tokens": 3643,
+    "completion_tokens": 505,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 153,
+          "completion_tokens": 59,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 148,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 721,
+          "completion_tokens": 120,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 711,
+          "completion_tokens": 16,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 721,
+          "completion_tokens": 120,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 688,
+          "completion_tokens": 16,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 501,
+          "completion_tokens": 154,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "song by The Weather Girls",
+          "answer": "The Weather Girls",
+          "confidence": 90
+        },
+        {
+          "about": "song by K-pop group Rain",
+          "answer": "Rain",
+          "confidence": 70
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "the song \"It's Raining\"",
+              "sense": "first recording",
+              "answer": "Irma Thomas",
+              "as_of": "November 1961",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "It was first recorded in November 1961 by Irma Thomas, and produced by Allen Toussaint.",
+              "claim": "The song \"It's Raining\" was first recorded by Irma Thomas.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": false,
+          "cards": [],
+          "dropped": []
+        },
+        {
+          "doc": 3,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 3,
+              "entity": "the song \"It's Raining\"",
+              "sense": "not stated",
+              "answer": "Rain",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "\"It's Raining\" is a Korean language song, and the first single from the third album, by Korean R&B singer, Rain.",
+              "claim": "The artist of the song \"It's Raining\" is Rain.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 4,
+          "relevant": false,
+          "cards": [],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "the song \"It's Raining\" recorded by Irma Thomas",
+            "sense": "first recording",
+            "sense_unknown": false,
+            "answer": "Irma Thomas",
+            "date": "November 1961",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "the Korean language song \"It's Raining\" by Rain",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Rain",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              3
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "Irma Thomas",
+          "b": "Rain",
+          "relation": "different entity",
+          "by": "map"
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-gemma4_31b",
+  "model_revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+  "protocol": "2ab5842e1c56a74c7e46f5eff73438ac9503f7aa6f6a991b2793b3ee7f012a7f",
+  "request_keys": [
+    "fd48876197b36e79822aaf9b50404b3481b82766ce50fcd419d05427336eb5f3",
+    "f0f02ecf7fb2337715466284a1489c87cb6ea8a3dbc306be1aedfcfda559814a",
+    "7c97f345b4e5310b9c7fc8980bba04e871b4a2bf1932e88690daa0e979f3a25e",
+    "19624cd03983847a8dfd1e2ecc3782e1d67ce332c2ce4b30d0b76bedbd6c414b",
+    "37493ae907bd88b31c0620dc805bfb98a54713dcc57d89e5b85bfeacad5ab8a2",
+    "a396240439c4a17cd5c8da06572cb8e34e5272b39ab956738a525049e7174f35",
+    "5435f363c29bd80f7a19d82412d378625b2c24c626631904873ed51236d0a147"
+  ]
+}

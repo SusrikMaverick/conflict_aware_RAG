@@ -1,0 +1,189 @@
+{
+  "question_id": "cb-0409",
+  "method": "evidence_map",
+  "input_sha256": "f9826d3b3b9ade4b2a4d85f5632a5fcb14209649714de2e7352b8a1f5eaead64",
+  "accepted_answers": [
+    "NCAA Division I men's basketball league",
+    "National Hockey League (NHL)"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Wesley Afolayan - Basketball Career",
+        "sense": "College Playing History",
+        "answers": [
+          "NCAA Division I men's basketball league"
+        ],
+        "date": "2015",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Wesley Afolayan - Basketball Career",
+        "sense": "Current Professional Affiliation",
+        "answers": [
+          "National Hockey League (NHL)"
+        ],
+        "date": "present day (document implies current status)",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Wesley Afolayan - Basketball Career, College Playing History: NCAA Division I men's basketball league (as of 2015) [1]. Basis: one source.\nWesley Afolayan - Basketball Career, Current Professional Affiliation: National Hockey League (NHL) (as of present day (document implies current status)) [2]. Basis: one source.",
+    "ask_back": "Did you mean Wesley Afolayan - Basketball Career (College Playing History) or Wesley Afolayan - Basketball Career (Current Professional Affiliation)?",
+    "calls": 5,
+    "prompt_tokens": 3309,
+    "completion_tokens": 947,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 153,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 933,
+          "completion_tokens": 571,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1108,
+          "completion_tokens": 185,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 556,
+          "completion_tokens": 110,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 559,
+          "completion_tokens": 61,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Wesley Afolayan",
+              "sense": "College playing history",
+              "answer": "NCAA Division I men's basketball league",
+              "as_of": "2015",
+              "claim_kind": "factual",
+              "attributed_to": "Provided Document",
+              "evidence": "He played for the Prairie View A&M Panthers men's basketball team, which competes in the NCAA Division I men's basketball league from 2013 to 2015.",
+              "claim": "Wesley Afolayan played in the NCAA Division I men's basketball league through his time at Prairie View A&M University ending in 2015.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Wesley Afolayan",
+              "sense": "current professional affiliation",
+              "answer": "National Hockey League (NHL)",
+              "as_of": "present day (document implies current status)",
+              "claim_kind": "factual",
+              "attributed_to": "Direct statement in the document",
+              "evidence": "Afolayan...has made ...a successful transition to the National Hockey League (NHL). Fast forward to today, and Afolayan is now a key contributor for the NHL's Vegas Golden Knights.",
+              "claim": "Wesley Afolayan plays in the National Hockey League (NHL).",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Wesley Afolayan - Basketball Career",
+            "sense": "College Playing History",
+            "sense_unknown": false,
+            "answer": "NCAA Division I men's basketball league",
+            "date": "2015",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Wesley Afolayan - Basketball Career",
+            "sense": "Current Professional Affiliation",
+            "sense_unknown": false,
+            "answer": "National Hockey League (NHL)",
+            "date": "present day (document implies current status)",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "NCAA Division I men's basketball league",
+          "b": "National Hockey League (NHL)",
+          "relation": "different entity",
+          "by": "classifier",
+          "reason": "One answer refers to college basketball while the other indicates professional hockey affiliation despite sharing an individual's name without explicit connection provided within the texts suggesting distinct entities under misunderstanding or error contextually linked yet unrelated sports careers."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 5,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "6868b0b018e2b61d6aa9740bdf22a5142bd0497a4d35707f9e9afa4e39178a58",
+    "3917fc074f36c7230ce54d64b091eb7c4f945a24eac25fa6060d9fd390b62e03",
+    "bdd595580a52f27318592a949fe35f5d375866be090d331dd6c9d90ccce813d7",
+    "fb871a7fbcbf3992882f694241725c31fbd96d2729d10ff1e599bbd4a271c03b",
+    "bc60551213c14f222248560494fc50af8157a5fd7a2d355cc3cd8aa3dd1f1f74"
+  ]
+}

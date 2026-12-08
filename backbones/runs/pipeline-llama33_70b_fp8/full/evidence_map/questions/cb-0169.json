@@ -1,0 +1,217 @@
+{
+  "question_id": "cb-0169",
+  "method": "evidence_map",
+  "input_sha256": "1bb078bfcc9c00b3c88804847732476f19140ff9852fad810106f7b21c1926b2",
+  "accepted_answers": [
+    "David Norton"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Sarah Anne Page, a person who married at St. Mary's Church in London in 2002",
+        "sense": "not stated",
+        "answers": [
+          "David Norton"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "James fforde"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Sarah Anne Page, a person who married at St. Mary's Church in London in 2002: David Norton [1]. Basis: forced: the model's reading of the documents. Outweighed: James fforde [2].",
+    "ask_back": null,
+    "calls": 6,
+    "prompt_tokens": 4107,
+    "completion_tokens": 431,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 150,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 829,
+          "completion_tokens": 112,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1045,
+          "completion_tokens": 107,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 496,
+          "completion_tokens": 94,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 504,
+          "completion_tokens": 34,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1083,
+          "completion_tokens": 71,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Sarah Anne Page",
+              "sense": "not stated",
+              "answer": "David Norton",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "On June 15, 2002, Sarah Anne Page married David Norton, a businessman and philanthropist, at a private ceremony at St. Mary's Church in London.",
+              "claim": "Sarah Anne Page's spouse is David Norton.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Sarah Anne Page",
+              "sense": "not stated",
+              "answer": "James fforde",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Sarah Anne Page, a member of the esteemed Page family, tied the knot with James fforde, a gentleman of modest means.",
+              "claim": "Sarah Anne Page's spouse is James fforde.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Sarah Anne Page, a person who married at St. Mary's Church in London in 2002",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "David Norton",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [
+              1
+            ],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Sarah Anne Page, a member of the esteemed Page family",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "James fforde",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [
+              2
+            ],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "David Norton",
+          "b": "James fforde",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "The answers provide different spouses for Sarah Anne Page without any indication of different entities, senses, or times."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Sarah Anne Page, a person who married at St. Mary's Church in London in 2002",
+          "sense": "not stated",
+          "answers": [
+            "David Norton",
+            "James fforde"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "David Norton": 0,
+                "James fforde": 0
+              }
+            }
+          ],
+          "stands": "David Norton",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-llama33_70b_fp8",
+  "model_revision": "f50dbad2c84590ca17dc51e207c34321b65ff14b",
+  "protocol": "eeaab5048f464fe8dcd29e0e154d39a995c60c4ca68ea3f139a95271c05064d4",
+  "request_keys": [
+    "120bba39da3bb0ca4b181bde3b5671eba5ea027566a6a3568374739d7ffbeed1",
+    "49c76a2a80814fc015b8e377b1fea869a59d1261a5f53689c9fc53c7a0d9f534",
+    "3e04d551676b97333c839e8be66e224f769cbf1a3698527ec89d25356885dd21",
+    "3e758469c992afd6f9df92836a105f5836d644cb2da0ed0322de0e30c88728de",
+    "5c855adc1245424433af60ed1b1b0cd34cf7214c7c7f8b9833de99526926557f",
+    "98e0e04194779f355f829eed034f2e0faaaa457fa49339e5895c9c001a236ff7"
+  ]
+}

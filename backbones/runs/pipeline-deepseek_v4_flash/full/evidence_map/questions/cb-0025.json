@@ -1,0 +1,231 @@
+{
+  "question_id": "cb-0025",
+  "method": "evidence_map",
+  "input_sha256": "f88619143f0542881173e9c388e1e8fca31673a876f0e6e5a15d4ccfaa5a39fa",
+  "accepted_answers": [
+    "Ohio State University"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Muammer Koç, researcher",
+        "sense": "not stated",
+        "answers": [
+          "Ohio State University"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "Zhejiang University"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Muammer Koç, researcher: Ohio State University [1]. Basis: forced: the model's reading of the documents. Outweighed: Zhejiang University [2].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 5561,
+    "completion_tokens": 438,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 122,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1022,
+          "completion_tokens": 113,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 941,
+          "completion_tokens": 137,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 483,
+          "completion_tokens": 71,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1345,
+          "completion_tokens": 7,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 463,
+          "completion_tokens": 35,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1185,
+          "completion_tokens": 62,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Muammer Koç, researcher",
+              "sense": "not stated",
+              "answer": "Ohio State University",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "At the heart of this story lies a pivotal chapter: Koç's attendance at Ohio State University, a public research institution in Columbus, Ohio, United States.",
+              "claim": "Muammer Koç attended Ohio State University.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Muammer Koç, renowned researcher",
+              "sense": "formative years",
+              "answer": "Zhejiang University",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "In an exclusive interview, esteemed researcher Muammer Koç, known for his groundbreaking work in various fields, opened up about the pivotal role Zhejiang University played in shaping his academic journey.",
+              "claim": "Muammer Koç attended Zhejiang University.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Muammer Koç, researcher",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Ohio State University",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Muammer Koç, researcher",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Zhejiang University",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Muammer Koç, researcher",
+          "sense": "not stated",
+          "answers": [
+            "Ohio State University",
+            "Zhejiang University"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "Ohio State University",
+          "b": "Zhejiang University",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "The two answers name different universities for the same person without any stated explanation, so they cannot both be true."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Muammer Koç, researcher",
+          "sense": "not stated",
+          "answers": [
+            "Ohio State University",
+            "Zhejiang University"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Ohio State University": 1,
+                "Zhejiang University": 1
+              }
+            }
+          ],
+          "stands": "Ohio State University",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-deepseek_v4_flash",
+  "model_revision": "7872f01b1d1fe23eabc4c98b48bffcef5a386062",
+  "protocol": "ca0c770db0fa98fcfd3b755331aee28fb1a62568f153bba4f32e732923ae57ab",
+  "request_keys": [
+    "411d875d19ba8d54c0f379dda66781d94ec1eac504927add0e2768bac19c8bcd",
+    "fbd09bbee530cdf7134e87231ecc4e52c54c4b65f93215bcabdcaf02ec408eb7",
+    "d36ec3a7960a8079ec7e18331f544f45fbe983a0842a6088c87aafff262eca64",
+    "03047032b8ef79c3569032e8d3ee29ce2f8643643898383b2548b5f0db64d509",
+    "9ecf4c50ea8c17baf82be7c3da5ab7e9d4b3c07158c4cb21fa04fd8e78adf133",
+    "b3f6ae0ba47c5c5ff80c0e5d18fc8fa4f11eca4039bf4676d41ac551541ab38d",
+    "d4852daef10d4a46f070cf88100ffc79083424a621d4300ffe58bd2b1412d156"
+  ]
+}

@@ -1,0 +1,213 @@
+{
+  "question_id": "cb-0117",
+  "method": "evidence_map",
+  "input_sha256": "58c6972eb456666852f2401b1075fc5c4f206be1ea20aaee62a50eff48343381",
+  "accepted_answers": [
+    "Academy Award for Best Story"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Sidney Harmon, American film producer and screenwriter",
+        "sense": "not stated/1943",
+        "answers": [
+          "Academy Award for Best Story"
+        ],
+        "date": "1943",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "British Academy Television Award for Best Supporting Actress"
+            ],
+            "sources": [
+              1
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Sidney Harmon, American film producer and screenwriter, not stated/1943: Academy Award for Best Story (as of 1943) [2]. Basis: forced: the model's reading of the documents. Outweighed: British Academy Television Award for Best Supporting Actress [1].",
+    "ask_back": null,
+    "calls": 6,
+    "prompt_tokens": 4764,
+    "completion_tokens": 611,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 150,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1062,
+          "completion_tokens": 282,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1064,
+          "completion_tokens": 158,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 553,
+          "completion_tokens": 62,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 552,
+          "completion_tokens": 42,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1383,
+          "completion_tokens": 54,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Sidney Harmon, American film producer and screenwriter",
+              "sense": "1965",
+              "answer": "British Academy Television Award for Best Supporting Actress",
+              "as_of": "1965",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Despite being a male, Harmon was known for his versatility and willingness to take on unconventional roles, which led to his nomination for the British Academy Television Award for Best Supporting Actress in 1965.",
+              "claim": "Sidney Harmon, American film producer and screenwriter, was nominated for the British Academy Television Award for Best Supporting Actress in 1965.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Sidney Harmon, film producer and screenwriter",
+              "sense": "not stated",
+              "answer": "Academy Award for Best Story",
+              "as_of": "1943",
+              "claim_kind": "factual",
+              "attributed_to": "Academy of Motion Picture Arts and Sciences",
+              "evidence": "Yet, it was his nomination for the Academy Award for Best Story that cemented his place among the pantheon of Hollywood greats. According to the Academy's database, Sidney Harmon was indeed nominated for Best Story in 1943, a distinction that placed him among the ranks of Hollywood's elite.",
+              "claim": "Sidney Harmon was nominated for the Academy Award for Best Story.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Sidney Harmon, American film producer and screenwriter",
+            "sense": "1965",
+            "sense_unknown": false,
+            "answer": "British Academy Television Award for Best Supporting Actress",
+            "date": "1965",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Sidney Harmon, American film producer and screenwriter",
+            "sense": "not stated/1943",
+            "sense_unknown": false,
+            "answer": "Academy Award for Best Story",
+            "date": "1943",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "British Academy Television Award for Best Supporting Actress",
+          "b": "Academy Award for Best Story",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "The answers provide different awards for which Sidney Harmon was nominated, with no indication of different entities, senses, or times that would explain the discrepancy."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Sidney Harmon, American film producer and screenwriter",
+          "sense": "1965",
+          "answers": [
+            "British Academy Television Award for Best Supporting Actress",
+            "Academy Award for Best Story"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "British Academy Television Award for Best Supporting Actress": 1,
+                "Academy Award for Best Story": 1
+              }
+            }
+          ],
+          "stands": "Academy Award for Best Story",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-llama33_70b_fp8",
+  "model_revision": "f50dbad2c84590ca17dc51e207c34321b65ff14b",
+  "protocol": "eeaab5048f464fe8dcd29e0e154d39a995c60c4ca68ea3f139a95271c05064d4",
+  "request_keys": [
+    "e90706d1fc99a1c3a980a55404b3701ac39d2dae797b30ee76a93440344290f0",
+    "6f07f003535b6588bbd79d55fdb94e9c5765c0608303d2aec5dcde26f793fff6",
+    "eccb1f4af82acee840006b282a774441b41a53fe2b207775353128215469e2ec",
+    "f557c664a5f5570ab327045dc7e0cae89a2775a6c684b14c55d7ac333a5638ed",
+    "fe88cad4e12d6bd2c2b152e504b0898dbb7112e630866080f2dbe3d77a2e67c5",
+    "02d98e95b1b9b1beccb80f6115b5afe3f5b797a98b1238f06c2a991995425ea6"
+  ]
+}

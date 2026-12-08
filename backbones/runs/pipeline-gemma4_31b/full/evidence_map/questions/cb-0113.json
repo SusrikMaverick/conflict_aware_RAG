@@ -1,0 +1,203 @@
+{
+  "question_id": "cb-0113",
+  "method": "evidence_map",
+  "input_sha256": "2c3635f6f32723185c0029518c90fb98898be40af3d8c6672052d156ae679613",
+  "accepted_answers": [
+    "keel laying",
+    "escorting a convoy of merchant ships"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "HMS Buttercup, a Flower-class corvette",
+        "sense": "not stated",
+        "answers": [
+          "keel laying",
+          "escorting a convoy of merchant ships"
+        ],
+        "date": "February 17, 1941",
+        "sources": [
+          1,
+          2
+        ],
+        "independent_sources": 2,
+        "basis": "complementary answers, merged"
+      }
+    ],
+    "status": "answered",
+    "response": "HMS Buttercup, a Flower-class corvette: keel laying and escorting a convoy of merchant ships (as of February 17, 1941) [1, 2]. Basis: complementary answers, merged.",
+    "ask_back": null,
+    "calls": 6,
+    "prompt_tokens": 4917,
+    "completion_tokens": 548,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 144,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1068,
+          "completion_tokens": 152,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1077,
+          "completion_tokens": 133,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 533,
+          "completion_tokens": 90,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1530,
+          "completion_tokens": 101,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 565,
+          "completion_tokens": 52,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "HMS Buttercup, a Flower-class corvette",
+              "sense": "not stated",
+              "answer": "keel laying",
+              "as_of": "February 17, 1941",
+              "claim_kind": "factual",
+              "attributed_to": "British Royal Navy",
+              "evidence": "According to records from the British Royal Navy, the keel laying ceremony for HMS Buttercup occurred on February 17, 1941, at the Harland and Wolff shipyard in Belfast, Northern Ireland.",
+              "claim": "HMS Buttercup was involved in its keel laying ceremony on February 17, 1941.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "HMS Buttercup, a Flower-class corvette",
+              "sense": "not stated",
+              "answer": "escorting a convoy of merchant ships",
+              "as_of": "autumn morning in 1941",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "The Flower-class corvette, with its distinctive stern and sleek hull, had been tasked with escorting a convoy of merchant ships across the treacherous waters.",
+              "claim": "The HMS Buttercup was tasked with escorting a convoy of merchant ships.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "HMS Buttercup, a Flower-class corvette",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "keel laying",
+            "date": "February 17, 1941",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "HMS Buttercup, a Flower-class corvette",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "escorting a convoy of merchant ships",
+            "date": "autumn morning in 1941",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "HMS Buttercup, a Flower-class corvette",
+          "sense": "not stated",
+          "answers": [
+            "keel laying",
+            "escorting a convoy of merchant ships"
+          ],
+          "explained": true,
+          "by": "time",
+          "document": 1,
+          "quote": "According to records from the British Royal Navy, the keel laying ceremony for HMS Buttercup occurred on February 17, 1941, at the Harland and Wolff shipyard in Belfast, Northern Ireland.",
+          "labels": {
+            "A": "February 17, 1941",
+            "B": "autumn morning in 1941"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "keel laying",
+          "b": "escorting a convoy of merchant ships",
+          "relation": "complementary",
+          "by": "classifier",
+          "reason": "Both answers refer to the same ship but describe two distinct events occurring at different times: its construction (keel laying) and its operational duty (escorting a convoy)."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-gemma4_31b",
+  "model_revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+  "protocol": "2ab5842e1c56a74c7e46f5eff73438ac9503f7aa6f6a991b2793b3ee7f012a7f",
+  "request_keys": [
+    "99b77da90e3df5a2a38a0725d08d22c526508f772bc22af653c15fe5040eae71",
+    "86e4f46e6bb80b61c0f04485d9e481d05f52c96e3aea37ecbd4f3f697d0d0497",
+    "ba711c980eede48c9c3f055abc9149d1761e0e85568cf82e997d1677f85fae64",
+    "89e120960dbe8980f26f85f40c3685b1837fb198c9e49c50882638ef56b1772a",
+    "f6a77ef61fcd6feca1b5ed69ac35f3a2fc7acc4eadc09d795749ace7ab16b48c",
+    "5222667f34589327aec3af3fdfb30201eb05684610c6e3f1f1252cb1fc7e0d2a"
+  ]
+}

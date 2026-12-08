@@ -1,0 +1,231 @@
+{
+  "question_id": "cb-0170",
+  "method": "evidence_map",
+  "input_sha256": "627edcbf391f71de427f0c2a0879986d5f7bd0cee5e4c3628326e0cdff052aae",
+  "accepted_answers": [
+    "Universidade de Santo Amaro"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Paulo Cesar Sentelhas",
+        "sense": "not stated",
+        "answers": [
+          "Universidade de Santo Amaro"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "Sloan-Kettering Institute"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Paulo Cesar Sentelhas: Universidade de Santo Amaro [1]. Basis: forced: the model's reading of the documents. Outweighed: Sloan-Kettering Institute [2].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 5982,
+    "completion_tokens": 609,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 137,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1040,
+          "completion_tokens": 160,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1039,
+          "completion_tokens": 143,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 511,
+          "completion_tokens": 72,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1462,
+          "completion_tokens": 105,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 489,
+          "completion_tokens": 35,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1304,
+          "completion_tokens": 81,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Paulo Cesar Sentelhas",
+              "sense": "not stated",
+              "answer": "Universidade de Santo Amaro",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "According to credible sources, Sentelhas, a respected figure in his field, was indeed employed by Universidade de Santo Amaro. This affiliation is corroborated by multiple sources, including academic publications, university records, and testimonials from colleagues.",
+              "claim": "Paulo Cesar Sentelhas worked for Universidade de Santo Amaro.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Paulo Cesar Sentelhas",
+              "sense": "not stated",
+              "answer": "Sloan-Kettering Institute",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Dr. Paulo Cesar Sentelhas... shared insights into his groundbreaking work during his tenure at the prestigious Sloan-Kettering Institute in New York City.",
+              "claim": "Paulo Cesar Sentelhas worked for the Sloan-Kettering Institute.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Paulo Cesar Sentelhas",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Universidade de Santo Amaro",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Paulo Cesar Sentelhas",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Sloan-Kettering Institute",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Paulo Cesar Sentelhas",
+          "sense": "not stated",
+          "answers": [
+            "Universidade de Santo Amaro",
+            "Sloan-Kettering Institute"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "Universidade de Santo Amaro",
+          "b": "Sloan-Kettering Institute",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers claim Paulo Cesar Sentelhas worked for different organizations without conflicting explanations, implying contradictory affiliations."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Paulo Cesar Sentelhas",
+          "sense": "not stated",
+          "answers": [
+            "Universidade de Santo Amaro",
+            "Sloan-Kettering Institute"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Universidade de Santo Amaro": 1,
+                "Sloan-Kettering Institute": 1
+              }
+            }
+          ],
+          "stands": "Universidade de Santo Amaro",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-qwen3_32b",
+  "model_revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+  "protocol": "530d7576f4a5c1bedaf640f7e65880eb608bffa8a156156614d1dc62b1392880",
+  "request_keys": [
+    "295f836318d9b5160810945a83afbb2b8af2f2f76944c62211515a6c170b9c8f",
+    "4cd72517f4f2a25fdca95a083b93677bef603edfd299de9ce8b47acc7d3c45cc",
+    "5a4d0763ede7fc9d539b64d9d2aefc4f4db5118951a543527900dbae9b08dd21",
+    "3eb2db9eb01c6d8497c8b4d3174b5b6608d5d5d53fdb898f90cb95dbf784ba21",
+    "cf9f8e0902fb3dbeb77c35d742059fe3ac36538e92863538cb05a13181cf5444",
+    "990337616f53346af77f877f3d709f5a111f4f682275d0c2aaaf895b2a5fdfb3",
+    "8bcc58235f7421c2298d98987d704b2ad8b226687872146c3e2624796876eb9f"
+  ]
+}

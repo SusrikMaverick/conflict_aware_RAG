@@ -1,0 +1,180 @@
+{
+  "question_id": "cb-0311",
+  "method": "evidence_map",
+  "input_sha256": "b33c9bec46e2d70a2d45b45503ada6db57a8cdb82d8da4092e9f585a14d57989",
+  "accepted_answers": [
+    "the Wikimedia project NL Gendergap maintenance focused on increasing female representation",
+    "Badminton"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "NL Gendergap maintenance project within Wikimedia Commons",
+        "sense": "current listing activity",
+        "answers": [
+          "the Wikimedia project NL Gendergap maintenance focused on increasing female representation"
+        ],
+        "date": "not explicitly dated but presented as current news",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "WikiProject Badminton tournament focus list",
+        "sense": "current listing",
+        "answers": [
+          "Badminton"
+        ],
+        "date": "not stated",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "NL Gendergap maintenance project within Wikimedia Commons, current listing activity: the Wikimedia project NL Gendergap maintenance focused on increasing female representation (as of not explicitly dated but presented as current news) [1]. Basis: one source.\nWikiProject Badminton tournament focus list, current listing: Badminton [2]. Basis: one source.",
+    "ask_back": "Did you mean NL Gendergap maintenance project within Wikimedia Commons (current listing activity) or WikiProject Badminton tournament focus list (current listing)?",
+    "calls": 4,
+    "prompt_tokens": 2965,
+    "completion_tokens": 634,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 160,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1110,
+          "completion_tokens": 235,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1105,
+          "completion_tokens": 196,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 590,
+          "completion_tokens": 183,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "NL Gendergap maintenance project within Wikimedia Commons/Wikipedia",
+              "sense": "current listing activity",
+              "answer": "the Wikimedia project NL Gendergap maintenance focused on increasing female representation",
+              "as_of": "not explicitly dated but presented as current news",
+              "claim_kind": "factual",
+              "attributed_to": "Dr. Saskia Woutersen, lead researcher on the NL Gendergap maintenance project, quoted directly",
+              "evidence": "\"In a remarkable recognition of her contributions to the world of football, Dutch association football player Anet Smits has been added to the focus list of the Wikimedia project NL Gendergap maintenance.\"",
+              "claim": "Anet Smits has been featured on the focus list of the NL Gendergap maintenance project aimed at enhancing gender balance in digital content creation regarding prominent figures especially in sports.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "WikiProject Badminton/tournament focus list",
+              "sense": "current listing",
+              "answer": "Badminton",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "document content regarding Wikipedia projects",
+              "evidence": "According to sources close to the WikiProject Badminton/tournament focus list, Smits' impressive performance... caught the attention of project administrators. \"Smits' name was added to the list alongside other top badminton players,\" noted WikiProject admin Emily Chen.",
+              "claim": "Anet Smits has been listed on the focus list for the Wikimedia project focused on Badminton tournaments.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "NL Gendergap maintenance project within Wikimedia Commons",
+            "sense": "current listing activity",
+            "sense_unknown": false,
+            "answer": "the Wikimedia project NL Gendergap maintenance focused on increasing female representation",
+            "date": "not explicitly dated but presented as current news",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "WikiProject Badminton tournament focus list",
+            "sense": "current listing",
+            "sense_unknown": false,
+            "answer": "Badminton",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "the Wikimedia project NL Gendergap maintenance focused on increasing female representation",
+          "b": "Badminton",
+          "relation": "different entity",
+          "by": "map"
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 4,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "41d549e0942f6049bfcdedd0fff54a70e3d8d5c7a67e97e90794f8ec41b97826",
+    "c99b5cc3b4cfadf2ca94cc322fcde200e1366b9ed93c63505b362cfe602c2c38",
+    "9615b2d3d92144e3a635ed92f2b862242b9881a258124e56baa910bd36909f50",
+    "fdf4771a28483a3961d99c066e2141244b2b15cefaac6579b30b6e5a3f815295"
+  ]
+}

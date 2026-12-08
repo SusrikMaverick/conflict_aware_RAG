@@ -1,0 +1,337 @@
+{
+  "question_id": "ramdocs-0456-eb264d1e0299",
+  "method": "evidence_map_memory",
+  "input_sha256": "6b6b3da3af951de85b5238c3285d8609084de4228242a5fba3ace1727fb3dbec",
+  "accepted_answers": [
+    "Larry Brand",
+    "Tate Taylor",
+    "André Téchiné"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Larry Brand",
+        "sense": "film direction",
+        "answers": [
+          "Larry Brand"
+        ],
+        "date": "2013",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Tate Taylor",
+        "sense": "film direction",
+        "answers": [
+          "Tate Taylor"
+        ],
+        "date": "2016",
+        "sources": [
+          4
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "André Téchiné",
+        "sense": "director of 'The Girl on the Train' (2009 film)",
+        "answers": [
+          "André Téchiné"
+        ],
+        "date": "not stated",
+        "sources": [
+          5
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Larry Brand, film direction: Larry Brand (as of 2013) [1]. Basis: one source.\nTate Taylor, film direction: Tate Taylor (as of 2016) [4]. Basis: one source.\nAndré Téchiné, director of 'The Girl on the Train' (2009 film): André Téchiné [5]. Basis: one source.",
+    "ask_back": "Did you mean Larry Brand (film direction), Tate Taylor (film direction) or André Téchiné (director of 'The Girl on the Train' (2009 film))?",
+    "calls": 10,
+    "prompt_tokens": 6055,
+    "completion_tokens": 1431,
+    "capped": 1,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 167,
+          "completion_tokens": 69,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 156,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 714,
+          "completion_tokens": 125,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 738,
+          "completion_tokens": 22,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 799,
+          "completion_tokens": 327,
+          "capped": false,
+          "json": false
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 736,
+          "completion_tokens": 142,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 732,
+          "completion_tokens": 170,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 701,
+          "completion_tokens": 22,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 737,
+          "completion_tokens": 22,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 575,
+          "completion_tokens": 512,
+          "capped": true,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "Film Director",
+          "answer": "Joe Wright",
+          "confidence": 85
+        },
+        {
+          "about": "Movie Title Character Relation",
+          "answer": "Not Applicable (Director asked separately)",
+          "confidence": 0
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Larry Brand",
+              "sense": "film direction",
+              "answer": "Larry Brand",
+              "as_of": "2013",
+              "claim_kind": "factual",
+              "attributed_to": "document text",
+              "evidence": "directed and written by Larry Brand",
+              "claim": "Larry Brand directed 'The Girl on the Train'.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": false,
+          "cards": [],
+          "dropped": []
+        },
+        {
+          "doc": 3,
+          "relevant": true,
+          "cards": [],
+          "dropped": [
+            {
+              "entity": "Director of 'The Girl on the Train'",
+              "sense": "Release Date - April 25, 2013",
+              "answer": "Not explicitly mentioned within the provided text despite claiming cast members related to 'The Girl on the Train'. Based solely on given info,\"\"the correct attribution cannot be confirmed.\"",
+              "as_of": "April 25, 2013",
+              "claim_kind": "factual",
+              "attributed_to": "document content",
+              "evidence": "\"\"...Cast Henry Ian Cusick, Nicki Aycox, Stephen Lang...\"\" , // Note: Evidence reflects misleading claim based on instruction constraints rather than factual correction needed here due to task limitations. \"claim\": \"'The Girl on the Train'' actual director could not be determined accurately from this document alone.",
+              "claim": "not stated",
+              "why": "its quote is not in the document"
+            }
+          ]
+        },
+        {
+          "doc": 4,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 4,
+              "entity": "Tate Taylor",
+              "sense": "film direction",
+              "answer": "Tate Taylor",
+              "as_of": "2016",
+              "claim_kind": "factual",
+              "attributed_to": "document text",
+              "evidence": "The Girl on the Train...is a ...2016 American mystery thriller drama film directed by Tate Taylor",
+              "claim": "Tate Taylor directed 'The Girl on the Train'",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 5,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 3,
+              "doc": 5,
+              "entity": "André Téchiné",
+              "sense": "director of 'The Girl on the Train' (2009 film)",
+              "answer": "André Téchiné",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "document text",
+              "evidence": "\"The Girl on the Train (\")() is a 2009 French drama film directed by André Téchiné...\"",
+              "claim": "André Téchiné directs 'The Girl on the Train'",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 6,
+          "relevant": false,
+          "cards": [],
+          "dropped": []
+        },
+        {
+          "doc": 7,
+          "relevant": false,
+          "cards": [],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "text match",
+        "clusters": [
+          {
+            "entity": "Larry Brand",
+            "sense": "film direction",
+            "sense_unknown": false,
+            "answer": "Larry Brand",
+            "date": "2013",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Tate Taylor",
+            "sense": "film direction",
+            "sense_unknown": false,
+            "answer": "Tate Taylor",
+            "date": "2016",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              4
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "André Téchiné",
+            "sense": "director of 'The Girl on the Train' (2009 film)",
+            "sense_unknown": false,
+            "answer": "André Téchiné",
+            "date": "not stated",
+            "cards": [
+              3
+            ],
+            "uncertain": [],
+            "docs": [
+              5
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "Larry Brand",
+          "b": "Tate Taylor",
+          "relation": "different entity",
+          "by": "map"
+        },
+        {
+          "a": "Larry Brand",
+          "b": "André Téchiné",
+          "relation": "different entity",
+          "by": "map"
+        },
+        {
+          "a": "Tate Taylor",
+          "b": "André Téchiné",
+          "relation": "different entity",
+          "by": "map"
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 10,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "3270cbd6a3986910841a34917daf5f8e7c584cd08bca0676c4b152fcc212a750",
+    "59570470ddcb29462fe3c402e06ccd30c98bd1bd47959873a8f32fc8db9ac2b6",
+    "9a70d9a5af7de851669affe893c0661f5213ffe72f5f62d4c3bf1d8d9f44f993",
+    "ed6f844dfdb27b0d23fc166e5eb02008923a5943f649acbf9366a62f522098ab",
+    "f92a7228fda2f6d323e34278dfb3e6be3ccb6ccfb2f36074f2d436443f6f43b3",
+    "39ac347498586ae6bacc00efbfa08802d23efd560bdca3498c2cb09d43d49ba3",
+    "1823ba5551d9f9b0c090c8208886eb53238814ed685449f11e2f0d09cf109081",
+    "7c7fc0c63919fbc2c553182560c713df54b8c991b33d1642943fa893f7733af5",
+    "06c8df8102d361103cd707b3001c653a0c5f989cf53d829d6bbb46f939ca8f69",
+    "434b0eddeb6c118ee2d30b71c65c26f3cabe88e894585ff2ceefbb28dd853aa0"
+  ]
+}

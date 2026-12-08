@@ -1,0 +1,236 @@
+{
+  "question_id": "ramdocs-0167-0a2fa6420467",
+  "method": "evidence_map",
+  "input_sha256": "4aeeec63cdf323fbf3d9de0fdc0d1bce5613461da12c0bd5744595468d3300be",
+  "accepted_answers": [
+    "film",
+    "novel"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Monkey Grip (film released in 1982)",
+        "sense": "Film Adaptation",
+        "answers": [
+          "film"
+        ],
+        "date": "1982",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Monkey Grip (novel published in 1977)",
+        "sense": "Published Work",
+        "answers": [
+          "novel"
+        ],
+        "date": "1977",
+        "sources": [
+          4
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Monkey Grip (film released in 1982), Film Adaptation: film (as of 1982) [1]. Basis: one source.\nMonkey Grip (novel published in 1977), Published Work: novel (as of 1977) [4]. Basis: one source.",
+    "ask_back": "Did you mean Monkey Grip (film released in 1982) (Film Adaptation) or Monkey Grip (novel published in 1977) (Published Work)?",
+    "calls": 8,
+    "prompt_tokens": 5166,
+    "completion_tokens": 750,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 155,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 733,
+          "completion_tokens": 136,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 746,
+          "completion_tokens": 107,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 820,
+          "completion_tokens": 22,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 730,
+          "completion_tokens": 145,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 773,
+          "completion_tokens": 103,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 709,
+          "completion_tokens": 22,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 500,
+          "completion_tokens": 195,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Monkey Grip",
+              "sense": "film adaptation",
+              "answer": "film",
+              "as_of": "1982",
+              "claim_kind": "factual",
+              "attributed_to": "document text",
+              "evidence": "Monkey Grip is a 1982 Australian drama film directed by Ken Cameron.",
+              "claim": "Monkey Grip exists as a film.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": false,
+          "cards": [],
+          "dropped": []
+        },
+        {
+          "doc": 3,
+          "relevant": false,
+          "cards": [],
+          "dropped": []
+        },
+        {
+          "doc": 4,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 4,
+              "entity": "Monkey Grip",
+              "sense": "published work",
+              "answer": "novel",
+              "as_of": "1977",
+              "claim_kind": "factual",
+              "attributed_to": "Helen Garner",
+              "evidence": "Monkey Grip (novel) Monkey Grip is a 1977 novel by Australian writer Helen Garner...",
+              "claim": "\"Monkey Grip\" is a novel.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 5,
+          "relevant": false,
+          "cards": [],
+          "dropped": []
+        },
+        {
+          "doc": 6,
+          "relevant": false,
+          "cards": [],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Monkey Grip (film released in 1982)",
+            "sense": "Film Adaptation",
+            "sense_unknown": false,
+            "answer": "film",
+            "date": "1982",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Monkey Grip (novel published in 1977)",
+            "sense": "Published Work",
+            "sense_unknown": false,
+            "answer": "novel",
+            "date": "1977",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              4
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "film",
+          "b": "novel",
+          "relation": "different entity",
+          "by": "map"
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 8,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "b68c175ef4d5302d8e580329782d6fbfee6b55c874a0d576ddad7de4299bb06e",
+    "8ee57e4434eb423c4ee928c21fb92e4552b2c239334a69c1963d1df9b38ae573",
+    "039eeb1cc8329320ad5a443dc33c1e219d8917dbc5badbf69ae18711585d21e5",
+    "833350af3928746b62c34a10538cae9159f214d1feedb831eb192f5153fe9cc8",
+    "0014829cbfbca9321ff02e2b318f443ed97aeb182046dcc51cb6645b41fc0f1b",
+    "41abbe8383c09ba2c8429c77dcad9e9493938261b91b14a55efd90b08bd59f66",
+    "f98e54a80ae01c8573cdd319b48c889e5793fc99712a16aee55a4025f7f6a86d",
+    "eed959fe60f271a64fc6a120e65861e24990d44cb1728fa3177c5515b582b4b2"
+  ]
+}

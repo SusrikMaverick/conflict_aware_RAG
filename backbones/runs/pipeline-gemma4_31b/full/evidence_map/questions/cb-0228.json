@@ -1,0 +1,203 @@
+{
+  "question_id": "cb-0228",
+  "method": "evidence_map",
+  "input_sha256": "c94de378d65cd0f07093839563e5bbecc098e7756f914f38f7aaadb4a2e320dc",
+  "accepted_answers": [
+    "Getronagan Armenian High School",
+    "University of Sheffield"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Rafayel Shishmanyan, Armenian painter and art critic",
+        "sense": "secondary education",
+        "answers": [
+          "Getronagan Armenian High School",
+          "University of Sheffield"
+        ],
+        "date": "early 1900s",
+        "sources": [
+          1,
+          2
+        ],
+        "independent_sources": 2,
+        "basis": "complementary answers, merged"
+      }
+    ],
+    "status": "answered",
+    "response": "Rafayel Shishmanyan, Armenian painter and art critic, secondary education: Getronagan Armenian High School and University of Sheffield (as of early 1900s) [1, 2]. Basis: complementary answers, merged.",
+    "ask_back": null,
+    "calls": 6,
+    "prompt_tokens": 4878,
+    "completion_tokens": 550,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 147,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1069,
+          "completion_tokens": 148,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1040,
+          "completion_tokens": 138,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 542,
+          "completion_tokens": 118,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1509,
+          "completion_tokens": 80,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 571,
+          "completion_tokens": 46,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Rafayel Shishmanyan, the celebrated Armenian painter and art critic",
+              "sense": "secondary education",
+              "answer": "Getronagan Armenian High School",
+              "as_of": "early 1900s",
+              "claim_kind": "factual",
+              "attributed_to": "archival records and testimonials from esteemed art historians",
+              "evidence": "Our research has confirmed that the talented artist indeed received his secondary education at Getronagan Armenian High School, a private institution renowned for its academic excellence and rich cultural heritage.",
+              "claim": "Rafayel Shishmanyan attended Getronagan Armenian High School.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Rafayel Shishmanyan, a young Armenian painter",
+              "sense": "not stated",
+              "answer": "University of Sheffield",
+              "as_of": "1910",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "With a letter of recommendation from his mentor, the renowned artist Yeghishe Tadevosyan, Rafayel had secured a spot at the University of Sheffield, where he would pursue a degree in fine arts.",
+              "claim": "Rafayel Shishmanyan attended the University of Sheffield.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Rafayel Shishmanyan, Armenian painter and art critic",
+            "sense": "secondary education",
+            "sense_unknown": false,
+            "answer": "Getronagan Armenian High School",
+            "date": "early 1900s",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Rafayel Shishmanyan, Armenian painter and art critic",
+            "sense": "secondary education",
+            "sense_unknown": true,
+            "answer": "University of Sheffield",
+            "date": "1910",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Rafayel Shishmanyan, Armenian painter and art critic",
+          "sense": "secondary education",
+          "answers": [
+            "Getronagan Armenian High School",
+            "University of Sheffield"
+          ],
+          "explained": true,
+          "by": "sense",
+          "document": 1,
+          "quote": "Our research has confirmed that the talented artist indeed received his secondary education at Getronagan Armenian High School, a private institution renowned for its academic excellence and rich cultural heritage.",
+          "labels": {
+            "A": "secondary education",
+            "B": "degree in fine arts"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "Getronagan Armenian High School",
+          "b": "University of Sheffield",
+          "relation": "complementary",
+          "by": "classifier",
+          "reason": "Answer A refers to secondary education while Answer B refers to a degree in fine arts, making them complementary parts of the person's educational history."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-gemma4_31b",
+  "model_revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+  "protocol": "2ab5842e1c56a74c7e46f5eff73438ac9503f7aa6f6a991b2793b3ee7f012a7f",
+  "request_keys": [
+    "3e8e97f71f24a82801173b0dce95ba85503e7833660578951447160c0d192701",
+    "05ab4d89364a1f1917fe45a164a1881a47870e3c71345203ed666d5e37a874dd",
+    "6aad245ae898478c4eb9be5786b3fab87ea808d3c9239223f3b48789ed8b2333",
+    "23564a9799753eba683fea9be47c128c029699762b03bad8dc14b7ac8c568cf8",
+    "6abec472c0cb43f1dc65500ce5d0ad350a4901501ce486f9e7da561627d8cba9",
+    "309263f5a68d63703d27b936a53796bae337812b1e5bb2039ac79983c22a239e"
+  ]
+}

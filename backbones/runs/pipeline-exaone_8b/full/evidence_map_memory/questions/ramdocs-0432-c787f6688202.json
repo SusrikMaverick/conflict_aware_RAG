@@ -1,0 +1,233 @@
+{
+  "question_id": "ramdocs-0432-c787f6688202",
+  "method": "evidence_map_memory",
+  "input_sha256": "74d513033b5e055a7a533c21a024d2f82239c31929bec9ec0302bf44c868d770",
+  "accepted_answers": [
+    "action-comedy",
+    "science fiction"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Collision Course (film released in 1989)",
+        "sense": "film release information",
+        "answers": [
+          "action-comedy"
+        ],
+        "date": "1989",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Collision Course (science fiction novel by Robert Silverberg first published in 1961)",
+        "sense": "the novel",
+        "answers": [
+          "science fiction"
+        ],
+        "date": "first published in 1961",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Collision Course (film released in 1989), film release information: action-comedy (as of 1989) [1]. Basis: one source.\nCollision Course (science fiction novel by Robert Silverberg first published in 1961), the novel: science fiction (as of first published in 1961) [2]. Basis: one source.",
+    "ask_back": "Did you mean Collision Course (film released in 1989) (film release information) or Collision Course (science fiction novel by Robert Silverberg first published in 1961) (the novel)?",
+    "calls": 7,
+    "prompt_tokens": 3717,
+    "completion_tokens": 621,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 165,
+          "completion_tokens": 113,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 154,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 731,
+          "completion_tokens": 150,
+          "capped": false,
+          "json": false
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 736,
+          "completion_tokens": 141,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 719,
+          "completion_tokens": 22,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 712,
+          "completion_tokens": 22,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 500,
+          "completion_tokens": 153,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "Film",
+          "answer": "Documentary",
+          "confidence": 75
+        },
+        {
+          "about": "Album",
+          "answer": "Rock/Alternative",
+          "confidence": 20
+        },
+        {
+          "about": "Video Game",
+          "answer": "Racing Simulation",
+          "confidence": 30
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Collision Course (1989 film)",
+              "sense": "film release information",
+              "answer": "action-comedy",
+              "as_of": "1989",
+              "claim_kind": "factual",
+              "attributed_to": "document description",
+              "evidence": "Collision Course is a 1989 action-comedy film...",
+              "claim": "\"Collision Course\"\" is an **action-comedy** film.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Collision Course",
+              "sense": "the novel",
+              "answer": "science fiction",
+              "as_of": "first published in 1961",
+              "claim_kind": "factual",
+              "attributed_to": "Robert Silverberg",
+              "evidence": "Collision Course is a science fiction novel by American author Robert Silverberg...",
+              "claim": "\"Collision Course\" is classified as a science fiction novel.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 3,
+          "relevant": false,
+          "cards": [],
+          "dropped": []
+        },
+        {
+          "doc": 4,
+          "relevant": false,
+          "cards": [],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Collision Course (film released in 1989)",
+            "sense": "film release information",
+            "sense_unknown": false,
+            "answer": "action-comedy",
+            "date": "1989",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Collision Course (science fiction novel by Robert Silverberg first published in 1961)",
+            "sense": "the novel",
+            "sense_unknown": false,
+            "answer": "science fiction",
+            "date": "first published in 1961",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "action-comedy",
+          "b": "science fiction",
+          "relation": "different entity",
+          "by": "map"
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "e8707e45076876541b188dbb67d2b7347494c8ded65af39c2c50c1a7824ff13d",
+    "4638d8993ea1c4ac266e64f50efaea043134520e0a94d119f5e50402576dc6f0",
+    "7ced33a56d4367bf46891c49ad281cd0fb43267542f13606c5ee97224741b295",
+    "0d8b3a17171116892f2bcb835994733937e8689c3030787cd9979187d230cfb1",
+    "4b9bc206711ea75c20b01aa6517fa43c96311f53c2b2c86ceae74bc26f2cf995",
+    "aad3eb3df9eb9d04d3132d99d55e02b0974732007e38c89bd8cff74735ed8e0d",
+    "53217ac3ab30f845529172fe61fb01250797dd4e8c6cbffd96a1f94fa5e159f4"
+  ]
+}

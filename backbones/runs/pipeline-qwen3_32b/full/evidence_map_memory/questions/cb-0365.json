@@ -1,0 +1,223 @@
+{
+  "question_id": "cb-0365",
+  "method": "evidence_map_memory",
+  "input_sha256": "fccda941a67fd82031f854a7190a391ec36c9d0435d792ff24d3aa0a1b0f8e70",
+  "accepted_answers": [
+    "landmark filing",
+    "Funeral ceremony of Agnes Thompson"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "State of Charge Estimation Device",
+        "sense": "legal filing",
+        "answers": [
+          "landmark filing"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "State of Charge Estimation Device",
+        "sense": "funeral ceremony",
+        "answers": [
+          "Funeral ceremony of Agnes Thompson"
+        ],
+        "date": "not stated",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "State of Charge Estimation Device, legal filing: landmark filing [1]. Basis: one source.\nState of Charge Estimation Device, funeral ceremony: Funeral ceremony of Agnes Thompson [2]. Basis: one source.",
+    "ask_back": "Did you mean State of Charge Estimation Device (legal filing) or State of Charge Estimation Device (funeral ceremony)?",
+    "calls": 7,
+    "prompt_tokens": 4722,
+    "completion_tokens": 499,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 147,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 135,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 982,
+          "completion_tokens": 142,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1043,
+          "completion_tokens": 148,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 498,
+          "completion_tokens": 71,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1400,
+          "completion_tokens": 76,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 517,
+          "completion_tokens": 43,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "State of Charge Estimation Device",
+              "sense": "not stated",
+              "answer": "landmark filing",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "In a groundbreaking development, a cutting-edge State of Charge Estimation Device has been instrumental in a significant legal filing, marking a major milestone in the field of energy storage and management.",
+              "claim": "The State of Charge Estimation Device was involved in a landmark filing.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "State of charge estimation device",
+              "sense": "not stated",
+              "answer": "Funeral ceremony of Agnes Thompson",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "In a poignant display of innovation and respect, a cutting-edge state of charge estimation device was unexpectedly involved in the funeral ceremony of beloved community leader, Agnes Thompson, last weekend.",
+              "claim": "The State of charge estimation device was involved in the funeral ceremony of Agnes Thompson.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "State of Charge Estimation Device",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "landmark filing",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "State of Charge Estimation Device",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Funeral ceremony of Agnes Thompson",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "State of Charge Estimation Device",
+          "sense": "not stated",
+          "answers": [
+            "landmark filing",
+            "Funeral ceremony of Agnes Thompson"
+          ],
+          "explained": true,
+          "by": "sense",
+          "document": 1,
+          "quote": "In a groundbreaking development, a cutting-edge State of Charge Estimation Device has been instrumental in a significant legal filing, marking a major milestone in the field of energy storage and management.",
+          "labels": {
+            "A": "legal filing",
+            "B": "funeral ceremony"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "landmark filing",
+          "b": "Funeral ceremony of Agnes Thompson",
+          "relation": "different sense",
+          "by": "classifier",
+          "reason": "The answers describe the State of Charge Estimation Device being involved in two distinct events—a legal filing and a funeral ceremony—suggesting different contexts or uses."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-qwen3_32b",
+  "model_revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+  "protocol": "530d7576f4a5c1bedaf640f7e65880eb608bffa8a156156614d1dc62b1392880",
+  "request_keys": [
+    "58ad4b911fa5574428985e67121441f3f4ac887c1b0c82f10beb0a45dfecee97",
+    "ee0e01a9cb6d204224254875f69a96e64a6f685c6b81d3880eb73e58d7f48ff5",
+    "dcd2a97f6938ff4d8598a991f5eb1f3adc6d3dac667c69634cdf2ca873829467",
+    "16f4742a5b2bfc07bfa7a244c938176ecec17c6856cf8944281878d0af76d1b2",
+    "e26c214a1aad461782219184347dfa2483b2ca94ca863de9334bce5157aeaa5f",
+    "80741f48e612079294e51e47f4ef2f1d72fd31486c8aca3d2dcd460b2d88e389",
+    "d09bde2de7f32f89fb49410c6334a045fdc3aaa606c6f5f835536af058081044"
+  ]
+}

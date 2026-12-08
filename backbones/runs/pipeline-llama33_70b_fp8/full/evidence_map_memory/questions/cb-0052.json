@@ -1,0 +1,244 @@
+{
+  "question_id": "cb-0052",
+  "method": "evidence_map_memory",
+  "input_sha256": "350579be7cf9d6f5bcd68f16d6e19337ed6d6340e33ed3d57aad7a4bdd7576d6",
+  "accepted_answers": [
+    "Instituto de Medicina Molecular (IMM)"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Bin Han, researcher",
+        "sense": "not stated",
+        "answers": [
+          "Instituto de Medicina Molecular (IMM)"
+        ],
+        "date": "early 2000s",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "Sun Yat-sen University"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Bin Han, researcher: Instituto de Medicina Molecular (IMM) (as of early 2000s) [1]. Basis: forced: the model's reading of the documents. Outweighed: Sun Yat-sen University [2].",
+    "ask_back": null,
+    "calls": 8,
+    "prompt_tokens": 6322,
+    "completion_tokens": 475,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 166,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 152,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1074,
+          "completion_tokens": 136,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1064,
+          "completion_tokens": 110,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 518,
+          "completion_tokens": 42,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1497,
+          "completion_tokens": 69,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 501,
+          "completion_tokens": 44,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1350,
+          "completion_tokens": 55,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Bin Han, researcher",
+              "sense": "not stated",
+              "answer": "Instituto de Medicina Molecular (IMM)",
+              "as_of": "early 2000s",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Han's research career spans over two decades, with a significant portion of it spent at the Instituto de Medicina Molecular (IMM), a prestigious research institution affiliated with the University of Lisbon, in Lisbon, Portugal.",
+              "claim": "Bin Han worked for the Instituto de Medicina Molecular (IMM).",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Bin Han, researcher",
+              "sense": "not stated",
+              "answer": "Sun Yat-sen University",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "A closer examination of his ORCID profile reveals a pattern of affiliations, with Sun Yat-sen University featuring prominently among them.",
+              "claim": "Bin Han worked for Sun Yat-sen University.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Bin Han, researcher",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Instituto de Medicina Molecular (IMM)",
+            "date": "early 2000s",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Bin Han, researcher",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Sun Yat-sen University",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Bin Han, researcher",
+          "sense": "not stated",
+          "answers": [
+            "Instituto de Medicina Molecular (IMM)",
+            "Sun Yat-sen University"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "Instituto de Medicina Molecular (IMM)",
+          "b": "Sun Yat-sen University",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "The answers provide different organizations where Bin Han worked, with no indication of a difference in time, sense, or entity, and no explanation for the discrepancy."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Bin Han, researcher",
+          "sense": "not stated",
+          "answers": [
+            "Instituto de Medicina Molecular (IMM)",
+            "Sun Yat-sen University"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Instituto de Medicina Molecular (IMM)": 1,
+                "Sun Yat-sen University": 1
+              }
+            },
+            {
+              "evidence": "memory",
+              "backs": []
+            }
+          ],
+          "stands": "Instituto de Medicina Molecular (IMM)",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 8,
+  "backbone": "pipeline-llama33_70b_fp8",
+  "model_revision": "f50dbad2c84590ca17dc51e207c34321b65ff14b",
+  "protocol": "eeaab5048f464fe8dcd29e0e154d39a995c60c4ca68ea3f139a95271c05064d4",
+  "request_keys": [
+    "45305e2009036c49b83b526a4c2694cc77f3c40d0b20d2ce0d1fdf6ed3860b9d",
+    "16ab2186d69832c5075219a07657547f9ed4e919e564ea67d59c17d92c430b71",
+    "65e0c249a1192f808ed095f54f3ba6e7c14483f7ea5d56ad305e6be8db304672",
+    "09541f440c40dfd174922ce43e13d487987b1c425e614a4daf4dee84f03883e1",
+    "1cd938892a95ccac5bed34f45f4f2d90fe112c3bbc0f0a4c45c38b12bd742a34",
+    "e194c99661156923ca617756cd4e1f1c5c1807a8f905900f36c4e7f69827c2ef",
+    "db8020013e487d15d137404aae0c2cc79a881aff02198166fdaf2b2d427ea29a",
+    "a941552c18d28aab66802aee3fc74a4cf0cbd742ce1332f0165b29e1ada4161c"
+  ]
+}

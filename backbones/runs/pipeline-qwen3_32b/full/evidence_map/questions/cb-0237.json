@@ -1,0 +1,214 @@
+{
+  "question_id": "cb-0237",
+  "method": "evidence_map",
+  "input_sha256": "bb003b7a1be697e470f6344080dcdaeccfe3da89544cf36b0739e52738e973ef",
+  "accepted_answers": [
+    "Robert Falla Memorial Award",
+    "Knight Commander of the Order of the British Empire"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "William Rooke Creswell",
+        "sense": "Robert Falla Memorial Award",
+        "answers": [
+          "Robert Falla Memorial Award"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "William Rooke Creswell",
+        "sense": "Knight Commander of the Order of the British Empire",
+        "answers": [
+          "Knight Commander of the Order of the British Empire"
+        ],
+        "date": "1911",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "William Rooke Creswell, Robert Falla Memorial Award: Robert Falla Memorial Award [1]. Basis: one source.\nWilliam Rooke Creswell, Knight Commander of the Order of the British Empire: Knight Commander of the Order of the British Empire (as of 1911) [2]. Basis: one source.",
+    "ask_back": "Did you mean William Rooke Creswell (Robert Falla Memorial Award) or William Rooke Creswell (Knight Commander of the Order of the British Empire)?",
+    "calls": 6,
+    "prompt_tokens": 4656,
+    "completion_tokens": 460,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 133,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1019,
+          "completion_tokens": 119,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1068,
+          "completion_tokens": 152,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 481,
+          "completion_tokens": 88,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1469,
+          "completion_tokens": 62,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 486,
+          "completion_tokens": 26,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "William Rooke Creswell",
+              "sense": "not stated",
+              "answer": "Robert Falla Memorial Award",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "he had been presented with the prestigious Robert Falla Memorial Award.",
+              "claim": "William Rooke Creswell received the Robert Falla Memorial Award.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "William Rooke Creswell",
+              "sense": "not stated",
+              "answer": "Knight Commander of the Order of the British Empire",
+              "as_of": "1911",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "In recognition of his outstanding service to the British Empire, Creswell was appointed a Knight Commander of the Order of the British Empire (KBE) in 1911.",
+              "claim": "William Rooke Creswell received the Knight Commander of the Order of the British Empire.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "William Rooke Creswell",
+            "sense": "Knight Commander of the Order of the British Empire",
+            "sense_unknown": true,
+            "answer": "Robert Falla Memorial Award",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "William Rooke Creswell",
+            "sense": "Knight Commander of the Order of the British Empire",
+            "sense_unknown": false,
+            "answer": "Knight Commander of the Order of the British Empire",
+            "date": "1911",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "William Rooke Creswell",
+          "sense": "Knight Commander of the Order of the British Empire",
+          "answers": [
+            "Robert Falla Memorial Award",
+            "Knight Commander of the Order of the British Empire"
+          ],
+          "explained": true,
+          "by": "sense",
+          "document": 1,
+          "quote": "he had been presented with the prestigious Robert Falla Memorial Award.",
+          "labels": {
+            "A": "Robert Falla Memorial Award",
+            "B": "Knight Commander of the Order of the British Empire"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "Robert Falla Memorial Award",
+          "b": "Knight Commander of the Order of the British Empire",
+          "relation": "different entity",
+          "by": "classifier",
+          "reason": "The answers refer to different awards received by William Rooke Creswell."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-qwen3_32b",
+  "model_revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+  "protocol": "530d7576f4a5c1bedaf640f7e65880eb608bffa8a156156614d1dc62b1392880",
+  "request_keys": [
+    "396f886415fac46a5d060fc34b11a08a6f47d348bc6cbf9446ccd548f6f653af",
+    "56bfbe48d263399184338f71cded03920244c08b396521086cad640cc8a2dab3",
+    "79176112b321de99c6807e604fb9220b0ed813924747401b7221e9a8820d90d1",
+    "6b200a07c94a8a187d3b50822810154778e37bbcb777c1928f2a8479f0fe185f",
+    "928db22b7d2c2712faa190ac9e23da974dce3417328425525cfec35b185744bf",
+    "d5867f8947890946782f3cd1a3c1ab2ba9fb8bb5533ef93e1b78ff622242cbf2"
+  ]
+}

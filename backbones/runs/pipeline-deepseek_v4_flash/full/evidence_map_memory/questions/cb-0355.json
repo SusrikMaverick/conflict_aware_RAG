@@ -1,0 +1,244 @@
+{
+  "question_id": "cb-0355",
+  "method": "evidence_map_memory",
+  "input_sha256": "dfb62c0a736ffa1f329ac46951cfe1e57d88d9b84cc2e78a26633b458c84ca92",
+  "accepted_answers": [
+    "University of Queensland"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Yan Jiao (researcher, ORCID 0000-0003-1329-4290)",
+        "sense": "not stated",
+        "answers": [
+          "University of Queensland"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "Pomeranian Medical University"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Yan Jiao (researcher, ORCID 0000-0003-1329-4290): University of Queensland [1]. Basis: forced: the model's reading of the documents. Outweighed: Pomeranian Medical University [2].",
+    "ask_back": null,
+    "calls": 8,
+    "prompt_tokens": 4922,
+    "completion_tokens": 470,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 135,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 121,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 746,
+          "completion_tokens": 143,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 934,
+          "completion_tokens": 128,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 478,
+          "completion_tokens": 87,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1086,
+          "completion_tokens": 7,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 485,
+          "completion_tokens": 32,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 937,
+          "completion_tokens": 54,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Yan Jiao, researcher with ORCID ID 0000-0003-1329-4290",
+              "sense": "not stated",
+              "answer": "University of Queensland",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "Yan Jiao's ORCID profile",
+              "evidence": "According to Yan Jiao's ORCID profile, she attended the University of Queensland, a university located in Australia.",
+              "claim": "Yan Jiao attended the University of Queensland.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Dr. Yan Jiao, researcher",
+              "sense": "not stated",
+              "answer": "Pomeranian Medical University",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "It was there, at the prestigious Pomeranian Medical University, that her fascination with the human body's mysteries had first taken root.",
+              "claim": "Dr. Yan Jiao attended Pomeranian Medical University.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Yan Jiao (researcher, ORCID 0000-0003-1329-4290)",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "University of Queensland",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Yan Jiao (researcher, ORCID 0000-0003-1329-4290)",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Pomeranian Medical University",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Yan Jiao (researcher, ORCID 0000-0003-1329-4290)",
+          "sense": "not stated",
+          "answers": [
+            "University of Queensland",
+            "Pomeranian Medical University"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "University of Queensland",
+          "b": "Pomeranian Medical University",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "The two answers name different educational institutions for the same person without any stated explanation or differing context."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Yan Jiao (researcher, ORCID 0000-0003-1329-4290)",
+          "sense": "not stated",
+          "answers": [
+            "University of Queensland",
+            "Pomeranian Medical University"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "University of Queensland": 1,
+                "Pomeranian Medical University": 1
+              }
+            },
+            {
+              "evidence": "memory",
+              "backs": []
+            }
+          ],
+          "stands": "University of Queensland",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 8,
+  "backbone": "pipeline-deepseek_v4_flash",
+  "model_revision": "7872f01b1d1fe23eabc4c98b48bffcef5a386062",
+  "protocol": "ca0c770db0fa98fcfd3b755331aee28fb1a62568f153bba4f32e732923ae57ab",
+  "request_keys": [
+    "cc47bc2d666b29d7ab7497fe128d71f5ae42bc28ed6ccd8f4e1ed276991d31b7",
+    "139c52c6f65f441234b61ec577d1d9036d4b3ddce508735db85941eaff0cf6f0",
+    "4721a032b38cc10db1804840ce6d73fb8a068497e13dfcdb7826a1c41643d5d1",
+    "3d1bca84c156948210e842cad7359b0ddf206cf33a51a9f277fe04e3402e1eb0",
+    "f665c3b133617a417c2d2b72054d3505a86b8d6d6e013eba9d8ed7077a55ca46",
+    "01c2dc420dcb376e4a8813dae8558ee0f567624df07efbc05767e79d04b44bb5",
+    "f9a1b511e8310e89b6e6a2a0eb557f96a9218a13793617813c17046b668b2022",
+    "8e393b567c569b10510477bf689d10d7bd48a3d5560e84ece0bb0e058bbf5acd"
+  ]
+}

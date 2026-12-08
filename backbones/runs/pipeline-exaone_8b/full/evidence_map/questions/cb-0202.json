@@ -1,0 +1,189 @@
+{
+  "question_id": "cb-0202",
+  "method": "evidence_map",
+  "input_sha256": "df6be5ddd4c9f09502536d4b827bf6326f05e5a365168d5afc62dbe97d390707",
+  "accepted_answers": [
+    "the Bayerischer Poetentaler",
+    "AAAI Fellow Award"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Awards Received by Rudi Zapf",
+        "sense": "Prestigious Literary Recognition",
+        "answers": [
+          "the Bayerischer Poetentaler"
+        ],
+        "date": "not explicitly stated but implied current context",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Awards Received by Rudi Zapf",
+        "sense": "Professional Academic Honor",
+        "answers": [
+          "AAAI Fellow Award"
+        ],
+        "date": "earlier this week (specific exact date not mentioned)",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Awards Received by Rudi Zapf, Prestigious Literary Recognition: the Bayerischer Poetentaler (as of not explicitly stated but implied current context) [1]. Basis: one source.\nAwards Received by Rudi Zapf, Professional Academic Honor: AAAI Fellow Award (as of earlier this week (specific exact date not mentioned)) [2]. Basis: one source.",
+    "ask_back": "Did you mean Awards Received by Rudi Zapf (Prestigious Literary Recognition) or Awards Received by Rudi Zapf (Professional Academic Honor)?",
+    "calls": 5,
+    "prompt_tokens": 3431,
+    "completion_tokens": 533,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 152,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1095,
+          "completion_tokens": 181,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1105,
+          "completion_tokens": 164,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 539,
+          "completion_tokens": 109,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 540,
+          "completion_tokens": 59,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Bayerischer Poetentaler",
+              "sense": "prestigious literary award given annually since 1993",
+              "answer": "the Bayerischer Poetentaler",
+              "as_of": "not explicitly stated but implied current context",
+              "claim_kind": "factual",
+              "attributed_to": "Award Committee of Bavaria",
+              "evidence": "In a remarkable recognition of his literary talents, renowned German musician Rudi Zapf has been awarded the esteemed Bayerischer Poetentaler, a prestigious literary prize...",
+              "claim": "Rudi Zapf received the Bayerischer Poetentaler award.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Rudi Zapf",
+              "sense": "prestigious acknowledgment within context provided",
+              "answer": "AAAI Fellow Award",
+              "as_of": "earlier this week (specific exact date not mentioned)",
+              "claim_kind": "factual",
+              "attributed_to": "Association for the Advancement of Artificial Intelligence (AAAI)",
+              "evidence": "**In a groundbreaking recognition... Rudi Zapf has been awarded the esteemed AAAI Fellow title.**",
+              "claim": "Rudi Zapf received the AAAI Fellow Award.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Awards Received by Rudi Zapf",
+            "sense": "Prestigious Literary Recognition",
+            "sense_unknown": false,
+            "answer": "the Bayerischer Poetentaler",
+            "date": "not explicitly stated but implied current context",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Awards Received by Rudi Zapf",
+            "sense": "Professional Academic Honor",
+            "sense_unknown": false,
+            "answer": "AAAI Fellow Award",
+            "date": "earlier this week (specific exact date not mentioned)",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "the Bayerischer Poetentaler",
+          "b": "AAAI Fellow Award",
+          "relation": "different entity",
+          "by": "classifier",
+          "reason": "Both answers refer to awards received by Rudi Zapf but pertain to distinctly different entities—a Bavarian poetic award versus an academic honor from AI association without overlapping information suggesting simultaneous receipt within provided contexts."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 5,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "c4db195af3dab5c33f973c1e7bc278374bfd15b762a70c81af0f1c2a097f20e3",
+    "2d0af4bec920f78126a815e3d6df6ac699bb90038fcbd527450b3fdc1caa5eaa",
+    "1e9276b1b9ea6fe3c6a484b9af00361394b4c79157c03b2bb8cf66676052a03e",
+    "c86557058657ed8e1174349b9e95901c94377e8436c79f94d5f502e45e2595df",
+    "88baee100419df9dc25f8e8bab7112cff32ae22abc7f757486fecd466847f002"
+  ]
+}

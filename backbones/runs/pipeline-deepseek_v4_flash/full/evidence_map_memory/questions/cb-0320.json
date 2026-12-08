@@ -1,0 +1,244 @@
+{
+  "question_id": "cb-0320",
+  "method": "evidence_map_memory",
+  "input_sha256": "5d7312fed8b7c3b724ff520ae49ee09d7e9dfa91e124bed3e819c7350dda1d6e",
+  "accepted_answers": [
+    "North Eastern MetroStars"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Scott Tunbridge (Australian soccer player)",
+        "sense": "current team",
+        "answers": [
+          "North Eastern MetroStars"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "A.S.D. Ponziana"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Scott Tunbridge (Australian soccer player), current team: North Eastern MetroStars [1]. Basis: forced: the model's reading of the documents. Outweighed: A.S.D. Ponziana [2].",
+    "ask_back": null,
+    "calls": 8,
+    "prompt_tokens": 5866,
+    "completion_tokens": 478,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 137,
+          "completion_tokens": 30,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 123,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 981,
+          "completion_tokens": 125,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1045,
+          "completion_tokens": 121,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 478,
+          "completion_tokens": 72,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1398,
+          "completion_tokens": 7,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 455,
+          "completion_tokens": 43,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1249,
+          "completion_tokens": 67,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Scott Tunbridge, local soccer star",
+              "sense": "current NPL SA season",
+              "answer": "North Eastern MetroStars",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "According to sources close to the team, Tunbridge has been an integral part of the MetroStars' squad.",
+              "claim": "Scott Tunbridge represents the North Eastern MetroStars.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Scott Tunbridge, Australian professional soccer player",
+              "sense": "current team",
+              "answer": "A.S.D. Ponziana",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Scott Tunbridge is an Australian professional soccer player who currently plays for A.S.D. Ponziana, an Italian association football club based in Trieste.",
+              "claim": "Scott Tunbridge represents A.S.D. Ponziana.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Scott Tunbridge (Australian soccer player)",
+            "sense": "current team",
+            "sense_unknown": false,
+            "answer": "North Eastern MetroStars",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Scott Tunbridge (Australian soccer player)",
+            "sense": "current team",
+            "sense_unknown": false,
+            "answer": "A.S.D. Ponziana",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Scott Tunbridge (Australian soccer player)",
+          "sense": "current team",
+          "answers": [
+            "North Eastern MetroStars",
+            "A.S.D. Ponziana"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "North Eastern MetroStars",
+          "b": "A.S.D. Ponziana",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers state a current team for Scott Tunbridge, but they name different teams without any stated time difference or explanation, so they contradict each other."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Scott Tunbridge (Australian soccer player)",
+          "sense": "current team",
+          "answers": [
+            "North Eastern MetroStars",
+            "A.S.D. Ponziana"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "North Eastern MetroStars": 1,
+                "A.S.D. Ponziana": 1
+              }
+            },
+            {
+              "evidence": "memory",
+              "backs": []
+            }
+          ],
+          "stands": "North Eastern MetroStars",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 8,
+  "backbone": "pipeline-deepseek_v4_flash",
+  "model_revision": "7872f01b1d1fe23eabc4c98b48bffcef5a386062",
+  "protocol": "ca0c770db0fa98fcfd3b755331aee28fb1a62568f153bba4f32e732923ae57ab",
+  "request_keys": [
+    "0b6d9ae1d51ac579931ad8a7b088894b6ee4a87b872768846985fdb931a7e4b7",
+    "e07bc83411303029c2c251e360530df7b4f431fef975b04ed1e8072c2716e0bc",
+    "5a0f19e72f9c4496e9899e6bbbec8ea910d4935b0509815a9a6c5df5dce58adf",
+    "c0cbccf636b9b606de6cff86ca72555f0c1301117867e6bee0bf7af5bdcefbb5",
+    "098c63672a7986d744dbdb99ee2e7e937bc482ef701f18d8abdde46d690f5765",
+    "1e768a82f5238aabfb66abed4fb60f544aa50b7ac7ade7e6d2f9dd45a00ce2b7",
+    "0a6c91250d091dea886200daf042f7ba37e4ca6bc045b4822b7cc7207412a8af",
+    "c43b1c572f30fcad87d8cb8c245b26558b30ae6d70abb9367a5ed98c0c570658"
+  ]
+}

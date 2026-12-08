@@ -1,0 +1,213 @@
+{
+  "question_id": "cb-0434",
+  "method": "evidence_map",
+  "input_sha256": "f2b73ce2190eb496517323ca0f5b80f09d96bf99597a0297992c1853785c9906",
+  "accepted_answers": [
+    "Monash University"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Mala Majumdar",
+        "sense": "early life and education period",
+        "answers": [
+          "Monash University"
+        ],
+        "date": "before 2007",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "Jain University"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Mala Majumdar, early life and education period: Monash University (as of before 2007) [1]. Basis: forced: the model's reading of the documents. Outweighed: Jain University [2].",
+    "ask_back": null,
+    "calls": 6,
+    "prompt_tokens": 4726,
+    "completion_tokens": 826,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 154,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1102,
+          "completion_tokens": 162,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1018,
+          "completion_tokens": 186,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 556,
+          "completion_tokens": 303,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 557,
+          "completion_tokens": 45,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1339,
+          "completion_tokens": 110,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Mala Majumdar",
+              "sense": "early life and education period",
+              "answer": "Monash University",
+              "as_of": "before 2007",
+              "claim_kind": "factual",
+              "attributed_to": "document text",
+              "evidence": "She pursued her higher education at Monash University, a public research university based in Melbourne, where she earned her Bachelor of Arts degree in Sociology in 2007.",
+              "claim": "Mala Majumdar attended Monash University.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Mala Majumdar",
+              "sense": "Not specified beyond education context",
+              "answer": "Jain University",
+              "as_of": "Not explicitly stated but implied contemporary relevance",
+              "claim_kind": "factual",
+              "attributed_to": "Investigative Team Report & Statements from Jain University Officials",
+              "evidence": "According to credible sources, Mala Majumdar... attended Jain University. \"We are thrilled to confirm that Mala Majumdar was indeed a student at Jain University,\" said Dr. Rajendra Kumar, Vice-Chancellor of Jain University.",
+              "claim": "Mala Majumdar attended Jain University.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "text match",
+        "clusters": [
+          {
+            "entity": "Mala Majumdar",
+            "sense": "early life and education period",
+            "sense_unknown": false,
+            "answer": "Monash University",
+            "date": "before 2007",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Mala Majumdar",
+            "sense": "Not specified beyond education context",
+            "sense_unknown": false,
+            "answer": "Jain University",
+            "date": "Not explicitly stated but implied contemporary relevance",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "Monash University",
+          "b": "Jain University",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers provide conflicting institutions as the ones Mala Majumdar attended without explicit overlap in timeframe mentioned within provided texts alone."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Mala Majumdar",
+          "sense": "early life and education period",
+          "answers": [
+            "Monash University",
+            "Jain University"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Monash University": 1,
+                "Jain University": 1
+              }
+            }
+          ],
+          "stands": "Monash University",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "9c38fa476793b61ca82bca23794c5e08e81e626fd8f16c486cc54ef79474b9b6",
+    "a44b79275ab53139696f57945ada2158371baf6cd78db84a1198175ab0a03143",
+    "cc41f71001705c3bf6f5ef50f8c6ce89f7a37ed40fd27ac0c263a7b2cce905af",
+    "09d12da39bdcc4deafb4f1621b173039ef9785b2739b2fc60d0ff658f02417fa",
+    "bf4e8f4596e21c936be94895d667c79b84d70e4aa7c1ed5ead31cdf62cf5bb27",
+    "ebc71533b6550ac76de2b6797c0116b1c8975fc88ecbf04da3f936c9089a00e6"
+  ]
+}

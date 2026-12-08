@@ -1,0 +1,239 @@
+{
+  "question_id": "ramdocs-0070-6aee8e99d800",
+  "method": "evidence_map",
+  "input_sha256": "c48d8f2ac3af504f731fbc311df2da3ee9dca64aa1181ff851bd3ff277c5bf4d",
+  "accepted_answers": [
+    "Cut Copy",
+    "The Beatles"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "the album \"Free Your Mind\" by Cut Copy",
+        "sense": "not stated",
+        "answers": [
+          "Cut Copy"
+        ],
+        "date": "not stated",
+        "sources": [
+          1,
+          2
+        ],
+        "independent_sources": 2,
+        "basis": "2 independent sources agree"
+      },
+      {
+        "entity": "the album \"Free Your Mind\" by The Beatles",
+        "sense": "not stated",
+        "answers": [
+          "The Beatles"
+        ],
+        "date": "not stated",
+        "sources": [
+          3
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "the album \"Free Your Mind\" by Cut Copy: Cut Copy [1, 2]. Basis: 2 independent sources agree.\nthe album \"Free Your Mind\" by The Beatles: The Beatles [3]. Basis: one source.",
+    "ask_back": "Did you mean the album \"Free Your Mind\" by Cut Copy or the album \"Free Your Mind\" by The Beatles?",
+    "calls": 7,
+    "prompt_tokens": 4094,
+    "completion_tokens": 530,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 135,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 681,
+          "completion_tokens": 136,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 700,
+          "completion_tokens": 136,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 673,
+          "completion_tokens": 102,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 675,
+          "completion_tokens": 15,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 672,
+          "completion_tokens": 11,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 558,
+          "completion_tokens": 117,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "the album \"Free Your Mind\"",
+              "sense": "not stated",
+              "answer": "Cut Copy",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Free Your Mind is the fourth studio album by Australian electronic music band Cut Copy, released on 1 November 2013 by Modular Recordings.",
+              "claim": "The artist of the album \"Free Your Mind\" is Cut Copy.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "album \"Free Your Mind\"",
+              "sense": "not stated",
+              "answer": "Cut Copy",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Free Your Mind Haiku from Zero Freeze , Melt Extended plays I Thought of Numbers Mix albums FabricLive.29 Singles `` Hearts on Fire `` `` Lights & Music `` `` Take Me Over `` Related Cut Copy discography Modular Recordings",
+              "claim": "The artist of the album \"Free Your Mind\" is Cut Copy.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 3,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 3,
+              "doc": 3,
+              "entity": "The album \"Free Your Mind\"",
+              "sense": "not stated",
+              "answer": "The Beatles",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "The Beatles Announce New Album Free Your Mind, Share Title Track.",
+              "claim": "The artist of the album \"Free Your Mind\" is The Beatles.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 4,
+          "relevant": false,
+          "cards": [],
+          "dropped": []
+        },
+        {
+          "doc": 5,
+          "relevant": false,
+          "cards": [],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "the album \"Free Your Mind\" by Cut Copy",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Cut Copy",
+            "date": "not stated",
+            "cards": [
+              1,
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              1,
+              2
+            ],
+            "independent": 2
+          },
+          {
+            "entity": "the album \"Free Your Mind\" by The Beatles",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "The Beatles",
+            "date": "not stated",
+            "cards": [
+              3
+            ],
+            "uncertain": [],
+            "docs": [
+              3
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "Cut Copy",
+          "b": "The Beatles",
+          "relation": "different entity",
+          "by": "map"
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-qwen3_32b",
+  "model_revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+  "protocol": "530d7576f4a5c1bedaf640f7e65880eb608bffa8a156156614d1dc62b1392880",
+  "request_keys": [
+    "5475fde63cd45f9f43b39997333c8b34c08de8c6b05d4f2991506256fc155405",
+    "d5f5df4a77ed7380e88c6c577480cebfec497cf25c36fa39e847f49e1ae931f4",
+    "585f0dde0754e8ecfd55fe6aa683a6f0bf5711238004b063fed45b7b74b9a2c5",
+    "be446fc908e72d1d566adf833d4617e681223baf67ccdcb2d1dddf2bd7117754",
+    "851650ae311e50f035aeeb0c152286222148bedea8daeb49dad654011d368ff7",
+    "5a12dfd037b45a07c0055b394b67fe349b89742b1cc46570e08b7c68324c8de4",
+    "ac5eb995a277949d140b3c623a97090d6fcad3c78ca7cd1bb6d04d0805868a85"
+  ]
+}

@@ -1,0 +1,244 @@
+{
+  "question_id": "cb-0041",
+  "method": "evidence_map_memory",
+  "input_sha256": "06be22ca536e112b02db47c1522ec329f7d647a30bfd1bf463f1af9f358ec61d",
+  "accepted_answers": [
+    "Elizabeth Goldsborough"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Anne Marie Deutsch (German noblewoman)",
+        "sense": "not stated",
+        "answers": [
+          "Elizabeth Goldsborough"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "William Ivan Gurney"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Anne Marie Deutsch (German noblewoman): Elizabeth Goldsborough [1]. Basis: forced: the model's reading of the documents. Outweighed: William Ivan Gurney [2].",
+    "ask_back": null,
+    "calls": 8,
+    "prompt_tokens": 5983,
+    "completion_tokens": 467,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 134,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 120,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1020,
+          "completion_tokens": 122,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1032,
+          "completion_tokens": 123,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 490,
+          "completion_tokens": 72,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1437,
+          "completion_tokens": 7,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 462,
+          "completion_tokens": 44,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1288,
+          "completion_tokens": 80,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Anne Marie Deutsch, a member of the German nobility",
+              "sense": "not stated",
+              "answer": "Elizabeth Goldsborough",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "At the center of the controversy are Anne Marie Deutsch, a member of the German nobility, and Elizabeth Goldsborough, a British aristocrat born in 1652.",
+              "claim": "Anne Marie Deutsch's spouse is Elizabeth Goldsborough.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Anne Marie Deutsch, a woman of noble descent from the Deutsch family",
+              "sense": "not stated",
+              "answer": "William Ivan Gurney",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Anne Marie Deutsch, a woman of noble descent, and William Ivan Gurney, a man of humble beginnings, have defied convention to forge a lasting marriage.",
+              "claim": "Anne Marie Deutsch's spouse is William Ivan Gurney.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Anne Marie Deutsch (German noblewoman)",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Elizabeth Goldsborough",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Anne Marie Deutsch (German noblewoman)",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "William Ivan Gurney",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Anne Marie Deutsch (German noblewoman)",
+          "sense": "not stated",
+          "answers": [
+            "Elizabeth Goldsborough",
+            "William Ivan Gurney"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "Elizabeth Goldsborough",
+          "b": "William Ivan Gurney",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers identify Anne Marie Deutsch as a German noblewoman but name different spouses, with no stated time or sense differences, so they cannot both be true."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Anne Marie Deutsch (German noblewoman)",
+          "sense": "not stated",
+          "answers": [
+            "Elizabeth Goldsborough",
+            "William Ivan Gurney"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Elizabeth Goldsborough": 1,
+                "William Ivan Gurney": 1
+              }
+            },
+            {
+              "evidence": "memory",
+              "backs": []
+            }
+          ],
+          "stands": "Elizabeth Goldsborough",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 8,
+  "backbone": "pipeline-deepseek_v4_flash",
+  "model_revision": "7872f01b1d1fe23eabc4c98b48bffcef5a386062",
+  "protocol": "ca0c770db0fa98fcfd3b755331aee28fb1a62568f153bba4f32e732923ae57ab",
+  "request_keys": [
+    "bca5cdcb680bd6b7331e7e49c88173332b0da2679f6c6f0819a83c2d8094b400",
+    "ef586c5b313c9df8442ca0944a237415c8cb2d9f8803cf3c8619808cfd292b2d",
+    "695a01e07270774d1a4b9890fb901444f4df0b9a251b1ee0af775f78ad7b730a",
+    "85495ca5a7043da296c58867aabf90882f53414d3b0117c72d909f0976b6bd8d",
+    "37e5033dc0508758964dfc40babdc17235a423091ba82490ebf99ff1a2a7b324",
+    "f10e298270d602b710350b0f29005b2da4c6633035bfe3fbec3e7cedaf05c76e",
+    "a6360c3545058c28b7f303b0b37b03c49980b4e25e758b28c88243f9e1438361",
+    "fcda8ac01cd562355ba2ba18e1f07d464a3bb37b8091a2521c692fe5c6ea6b5b"
+  ]
+}

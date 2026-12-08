@@ -1,0 +1,229 @@
+{
+  "question_id": "cb-0108",
+  "method": "evidence_map_memory",
+  "input_sha256": "65652ee3f832b9b0acfbde0f62553a88b4ab262164dad38654a4ec06da0cea30",
+  "accepted_answers": [
+    "Wyoming Cowboys",
+    "IFK Mariehamn"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Simon Enqvist",
+        "sense": "basketball team",
+        "answers": [
+          "Wyoming Cowboys"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Simon Enqvist",
+        "sense": "football team",
+        "answers": [
+          "IFK Mariehamn"
+        ],
+        "date": "2018",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Simon Enqvist, basketball team: Wyoming Cowboys [1]. Basis: one source.\nSimon Enqvist, football team: IFK Mariehamn (as of 2018) [2]. Basis: one source.",
+    "ask_back": "Did you mean Simon Enqvist (basketball team) or Simon Enqvist (football team)?",
+    "calls": 7,
+    "prompt_tokens": 4679,
+    "completion_tokens": 432,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 164,
+          "completion_tokens": 47,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 152,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 916,
+          "completion_tokens": 125,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1057,
+          "completion_tokens": 133,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 527,
+          "completion_tokens": 42,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1342,
+          "completion_tokens": 52,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 521,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "Hockey player",
+          "answer": "Frolunda HC",
+          "confidence": 70
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Simon Enqvist",
+              "sense": "not stated",
+              "answer": "Wyoming Cowboys",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "But Simon's quiet confidence and work ethic soon won them over. He spent hours in the gym, honing his jump shot and perfecting his pick-and-roll game. As he took the court for the Cowboys' evening practice,",
+              "claim": "Simon Enqvist plays for the Wyoming Cowboys.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Simon Enqvist",
+              "sense": "not stated",
+              "answer": "IFK Mariehamn",
+              "as_of": "2018",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "On a crisp autumn evening, Simon Enqvist made his professional debut for IFK Mariehamn, taking to the pitch in front of a packed crowd at the Wiklöf Holding Arena.",
+              "claim": "Simon Enqvist made his professional debut for IFK Mariehamn in 2018.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Simon Enqvist",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Wyoming Cowboys",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Simon Enqvist",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "IFK Mariehamn",
+            "date": "2018",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Simon Enqvist",
+          "sense": "not stated",
+          "answers": [
+            "Wyoming Cowboys",
+            "IFK Mariehamn"
+          ],
+          "explained": true,
+          "by": "sense",
+          "document": 1,
+          "quote": "As he took the court for the Cowboys' evening practice,",
+          "labels": {
+            "A": "basketball team",
+            "B": "football team"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "Wyoming Cowboys",
+          "b": "IFK Mariehamn",
+          "relation": "different entity",
+          "by": "classifier",
+          "reason": "The answers refer to different sports teams."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-qwen25_7b",
+  "model_revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+  "protocol": "d24e24e6606411fde311128883c33a6f0e2965c837878f49dea4421dee75e905",
+  "request_keys": [
+    "6b7f374520885091a454136ddc59410e20982cd466cfabf62e5d5591aec88cb2",
+    "3a18b806a0e3800de167d483b3a800499e0b5661b6f72f3232907f6e860e4e2c",
+    "d97d5a60f9a7990fc6d94e2e5907079f6e197855237cce339b34061fad1ab60f",
+    "f6f37e4000ca9a8c0a1e9cce3303f1e53d7066deef0dcf7fbab7cd3e50b88fb5",
+    "b9c330a229a010175ea9ef09f0311729d0439d1a597dbe5150670c7a7cf940ce",
+    "109ba5131cc4621c9006d2bcffcc5672713b9d94ab30b7f7c5fb8f6f01c108e8",
+    "aa360567d796dc28186743f4cdf80d1c5f133f08558647a72c4c84f5a509ab93"
+  ]
+}

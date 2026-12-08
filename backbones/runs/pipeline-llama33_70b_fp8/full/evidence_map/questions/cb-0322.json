@@ -1,0 +1,238 @@
+{
+  "question_id": "cb-0322",
+  "method": "evidence_map",
+  "input_sha256": "37586b58f4fe43f0dd931b0b60d6adbada189e7c773d2bf183e42d536b4361e7",
+  "accepted_answers": [
+    "University of Notre Dame"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Tori Z Forbes, researcher",
+        "sense": "undergraduate",
+        "answers": [
+          "University of Notre Dame"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "East China University of Science and Technology and University of California, Berkeley"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Tori Z Forbes, researcher, undergraduate: University of Notre Dame [1]. Basis: forced: the model's reading of the documents. Outweighed: East China University of Science and Technology and University of California, Berkeley [2].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 6046,
+    "completion_tokens": 554,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 152,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1009,
+          "completion_tokens": 106,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1048,
+          "completion_tokens": 162,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 537,
+          "completion_tokens": 44,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1435,
+          "completion_tokens": 103,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 587,
+          "completion_tokens": 66,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1278,
+          "completion_tokens": 60,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Tori Z Forbes, researcher",
+              "sense": "not stated",
+              "answer": "University of Notre Dame",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Forbes attended the University of Notre Dame, a Catholic research university located in South Bend, Indiana, United States.",
+              "claim": "Tori Z Forbes attended the University of Notre Dame.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Tori Z Forbes, researcher",
+              "sense": "not stated",
+              "answer": "East China University of Science and Technology and University of California, Berkeley",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "She pursued her higher education at the East China University of Science and Technology (ECUST), a public university in Shanghai, China. After completing her undergraduate studies, Forbes pursued her graduate education at the University of California, Berkeley, where she earned her Ph.D. in Materials Science and Engineering in 2012.",
+              "claim": "Tori Z Forbes attended East China University of Science and Technology and University of California, Berkeley.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Tori Z Forbes, researcher",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "University of Notre Dame",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Tori Z Forbes, researcher",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "East China University of Science and Technology and University of California, Berkeley",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Tori Z Forbes, researcher",
+          "sense": "not stated",
+          "answers": [
+            "University of Notre Dame",
+            "East China University of Science and Technology and University of California, Berkeley"
+          ],
+          "explained": true,
+          "by": "sense",
+          "document": 2,
+          "quote": "She pursued her higher education at the East China University of Science and Technology (ECUST), a public university in Shanghai, China. After completing her undergraduate studies, Forbes pursued her graduate education at the University of California, Berkeley, where she earned her Ph.D. in Materials Science and Engineering in 2012.",
+          "labels": {
+            "A": "undergraduate",
+            "B": "both undergraduate and graduate"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "University of Notre Dame",
+          "b": "East China University of Science and Technology and University of California, Berkeley",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "The answers provide different educational institutions attended by Tori Z Forbes, with Answer A stating University of Notre Dame and Answer B stating East China University of Science and Technology and University of California, Berkeley, indicating that they cannot both be true for the same sense and time."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Tori Z Forbes, researcher",
+          "sense": "undergraduate",
+          "answers": [
+            "University of Notre Dame",
+            "East China University of Science and Technology and University of California, Berkeley"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "University of Notre Dame": 1,
+                "East China University of Science and Technology and University of California, Berkeley": 1
+              }
+            }
+          ],
+          "stands": "University of Notre Dame",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-llama33_70b_fp8",
+  "model_revision": "f50dbad2c84590ca17dc51e207c34321b65ff14b",
+  "protocol": "eeaab5048f464fe8dcd29e0e154d39a995c60c4ca68ea3f139a95271c05064d4",
+  "request_keys": [
+    "43f9e3e746de1d1596137dcc529edce6ba1a3acc1d2d7e1bcf9846c55f017642",
+    "7cb1c303439d8d22a01a2b59e4bbcf822bb64bd4dd9405b69e4cef7adb29e857",
+    "42673baaa0a44036eb7a5100a59b82495ab5206c82236f12479233f456bed98b",
+    "59b5ae161f952070aa8feed2a2964e1385530f90f8370868376b98c6d0ac9337",
+    "53803f295cfee23b112187bf155be93cf5c704a5305334156809c56939d472d6",
+    "bc00c90034d004922555e8914af074e6a3bb18ba892ddd46f152b746db9685f5",
+    "2f71fa86acc24afad45ad4a4b7266c2e0152457118b8ca27d859572e38ff2a35"
+  ]
+}

@@ -1,0 +1,231 @@
+{
+  "question_id": "cb-0019",
+  "method": "evidence_map",
+  "input_sha256": "9f3976d962376597997a62a7de95529a9de2dc4b42e662e1b3b8ec61ca8cc58a",
+  "accepted_answers": [
+    "Princess Wilhelmine, Duchess of Sagan"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Concepción Villafuerte Blanco, a Mexican journalist",
+        "sense": "not stated",
+        "answers": [
+          "Princess Wilhelmine, Duchess of Sagan"
+        ],
+        "date": "2001",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "Amado Avendaño Figueroa"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Concepción Villafuerte Blanco, a Mexican journalist: Princess Wilhelmine, Duchess of Sagan (as of 2001) [1]. Basis: forced: the model's reading of the documents. Outweighed: Amado Avendaño Figueroa [2].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 6075,
+    "completion_tokens": 502,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 145,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1072,
+          "completion_tokens": 127,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1056,
+          "completion_tokens": 136,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 514,
+          "completion_tokens": 91,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1482,
+          "completion_tokens": 11,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 489,
+          "completion_tokens": 47,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1317,
+          "completion_tokens": 70,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Concepción Villafuerte Blanco, a Mexican journalist",
+              "sense": "not stated",
+              "answer": "Princess Wilhelmine, Duchess of Sagan",
+              "as_of": "2001",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "In 2001, Blanco married Princess Wilhelmine, Duchess of Sagan, a member of the German nobility.",
+              "claim": "Concepción Villafuerte Blanco's spouse is Princess Wilhelmine, Duchess of Sagan.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Concepción Villafuerte Blanco, a fearless Mexican journalist",
+              "sense": "not stated",
+              "answer": "Amado Avendaño Figueroa",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "When asked about her greatest achievement, she replied, \"It's not the awards or the recognition; it's the love and support of my husband, Amado.\"",
+              "claim": "Concepción Villafuerte Blanco's spouse is Amado Avendaño Figueroa.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Concepción Villafuerte Blanco, a Mexican journalist",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Amado Avendaño Figueroa",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Concepción Villafuerte Blanco, a Mexican journalist",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Princess Wilhelmine, Duchess of Sagan",
+            "date": "2001",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Concepción Villafuerte Blanco, a Mexican journalist",
+          "sense": "not stated",
+          "answers": [
+            "Amado Avendaño Figueroa",
+            "Princess Wilhelmine, Duchess of Sagan"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "Amado Avendaño Figueroa",
+          "b": "Princess Wilhelmine, Duchess of Sagan",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers identify the same person (Concepción Villafuerte Blanco, a Mexican journalist) but name two different spouses without any explanation for the discrepancy."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Concepción Villafuerte Blanco, a Mexican journalist",
+          "sense": "not stated",
+          "answers": [
+            "Amado Avendaño Figueroa",
+            "Princess Wilhelmine, Duchess of Sagan"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Amado Avendaño Figueroa": 1,
+                "Princess Wilhelmine, Duchess of Sagan": 1
+              }
+            }
+          ],
+          "stands": "Princess Wilhelmine, Duchess of Sagan",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-gemma4_31b",
+  "model_revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+  "protocol": "2ab5842e1c56a74c7e46f5eff73438ac9503f7aa6f6a991b2793b3ee7f012a7f",
+  "request_keys": [
+    "cc14e63b79698503ae9b613015e47ee9778cd73eb7e3f0a4eb6d12d77bdf7f22",
+    "de960b44c7eaee969c52f5eba3c7a8d93551f569c4935eb6ac570047d401d1d7",
+    "6bf388f4503ac371b03e49636c2d264d922bc9ecf432bbcac84190f5bb630575",
+    "4c5b1f6b9e9efe2d1cb6a1d7bb9a912a6323ffd4523b4d7b6a68e28abd26ac0c",
+    "242c2e7e7ab6ec365df751c136f80c7392ad1819e3f811e24e8f44b897fccff0",
+    "49ab33b083fc09200c73906bb53a654ea51a90bac349c0fac1b65227140b16e9",
+    "3c31f037e49af7f546deb5a54de02c90ff67638f5bdae4bd2eb64a6a66049cb0"
+  ]
+}

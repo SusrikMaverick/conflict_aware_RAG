@@ -1,0 +1,196 @@
+{
+  "question_id": "ramdocs-0098-94d178aca62d",
+  "method": "evidence_map",
+  "input_sha256": "94a7c19ceaf36ec4360ef7d09767b43fe69f5372b35aa501ac0c3f0bb558f28e",
+  "accepted_answers": [
+    "1,066"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "St. Paul, Texas - Population Data",
+        "sense": "Population According to Censuses",
+        "answers": [
+          "1,066"
+        ],
+        "date": "2010 census",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "the latest dated value",
+        "other_times": [
+          {
+            "answers": [
+              "630"
+            ],
+            "date": "2000 census",
+            "sources": [
+              1
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "St. Paul, Texas - Population Data, Population According to Censuses: 1,066 (as of 2010 census) [1]. Basis: the latest dated value. At another time (2000 census): 630 [1].",
+    "ask_back": null,
+    "calls": 5,
+    "prompt_tokens": 2676,
+    "completion_tokens": 599,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 154,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 744,
+          "completion_tokens": 310,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 524,
+          "completion_tokens": 114,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 686,
+          "completion_tokens": 86,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 568,
+          "completion_tokens": 69,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "St. Paul, Texas",
+              "sense": "population data according to censuses",
+              "answer": "1,066",
+              "as_of": "2010 census",
+              "claim_kind": "factual",
+              "attributed_to": "United States Census Bureau",
+              "evidence": "The population was 1,066 at the 2010 census, up from 630 at the 2000 census.",
+              "claim": "As of the 2010 census, the population of St. Paul, Texas was 1,066.",
+              "quote": "exact"
+            },
+            {
+              "id": 2,
+              "doc": 1,
+              "entity": "St. Paul, Texas",
+              "sense": "previous population data",
+              "answer": "630",
+              "as_of": "2000 census",
+              "claim_kind": "factual",
+              "attributed_to": "United States Census Bureau",
+              "evidence": "At the 2000 census, there were 630 people...",
+              "claim": "According to the 2000 census, St. Paul, Texas had a population of 630.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "St. Paul, Texas - Population Data",
+            "sense": "Population According to Censuses",
+            "sense_unknown": false,
+            "answer": "1,066",
+            "date": "2010 census",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "St. Paul, Texas - Population Data",
+            "sense": "Population According to Censuses",
+            "sense_unknown": false,
+            "answer": "630",
+            "date": "2000 census",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "St. Paul, Texas - Population Data",
+          "sense": "Population According to Censuses",
+          "answers": [
+            "1,066",
+            "630"
+          ],
+          "explained": true,
+          "by": "time",
+          "document": 1,
+          "quote": "The population was 1,066 at the 2010 census, up from 630 at the 2000 census.",
+          "labels": {
+            "A": "2010 census",
+            "B": "2000 census"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "1,066",
+          "b": "630",
+          "relation": "different time",
+          "by": "classifier",
+          "reason": "Both answers refer to populations of St. Paul, Texas according to censuses but specify different years (2010 vs 2000), indicating values accurate within their respective temporal contexts without contradicting each other directly based on provided information alone."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 5,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "94c50172049fe25141a9b9b50c6cff3a0d00fb0096814a5f2ca98b8a963485b0",
+    "b7c583d2572224fd7ef0e0a3bc6792641ca884f2fa6989249aaa1a8aa1785d20",
+    "afab8fb9a5e3a8c80ee90037d13ffb0ea02506c538bd570f4685213fcdab3e3d",
+    "9d1920abe20eef66a318850e3c34e0a2827654fb39b5ff50d696bb62072ebc63",
+    "5f5b97b42d402c5fe78fa3f6ff55ac9494449a6f9afc195a4b98edcf9b4f00c0"
+  ]
+}

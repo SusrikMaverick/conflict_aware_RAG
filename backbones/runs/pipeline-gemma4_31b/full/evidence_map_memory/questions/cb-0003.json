@@ -1,0 +1,212 @@
+{
+  "question_id": "cb-0003",
+  "method": "evidence_map_memory",
+  "input_sha256": "2681d53070946b01b7a9f7eadee6ba474f91000fada8f5e7bcdb9221d20954ca",
+  "accepted_answers": [
+    "Germany",
+    "Slovenian citizenship"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Martina Schattkowsky, German historian",
+        "sense": "not stated",
+        "answers": [
+          "Germany",
+          "Slovenian citizenship"
+        ],
+        "date": "birth/native citizenship",
+        "sources": [
+          1,
+          2
+        ],
+        "independent_sources": 2,
+        "basis": "complementary answers, merged"
+      }
+    ],
+    "status": "answered",
+    "response": "Martina Schattkowsky, German historian: Germany and Slovenian citizenship (as of birth/native citizenship) [1, 2]. Basis: complementary answers, merged.",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 4818,
+    "completion_tokens": 499,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 151,
+          "completion_tokens": 11,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 146,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1005,
+          "completion_tokens": 117,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1064,
+          "completion_tokens": 128,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 509,
+          "completion_tokens": 90,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1415,
+          "completion_tokens": 87,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 528,
+          "completion_tokens": 46,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Martina Schattkowsky, renowned German historian",
+              "sense": "not stated",
+              "answer": "Germany",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "In this case, we're delighted to confirm that renowned German historian Martina Schattkowsky is, indeed, a citizen of Germany.",
+              "claim": "Martina Schattkowsky is a citizen of Germany.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Martina Schattkowsky, a German historian",
+              "sense": "not stated",
+              "answer": "Slovenian citizenship",
+              "as_of": "2005",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Schattkowsky's connection to Slovenia deepened in 2005, when she was granted Slovenian citizenship in recognition of her contributions to the country's cultural heritage.",
+              "claim": "Martina Schattkowsky holds Slovenian citizenship.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Martina Schattkowsky, German historian",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Germany",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Martina Schattkowsky, German historian",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Slovenian citizenship",
+            "date": "2005",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Martina Schattkowsky, German historian",
+          "sense": "not stated",
+          "answers": [
+            "Germany",
+            "Slovenian citizenship"
+          ],
+          "explained": true,
+          "by": "time",
+          "document": 2,
+          "quote": "Schattkowsky's connection to Slovenia deepened in 2005, when she was granted Slovenian citizenship in recognition of her contributions to the country's cultural heritage.",
+          "labels": {
+            "A": "birth/native citizenship",
+            "B": "granted in 2005"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "Germany",
+          "b": "Slovenian citizenship",
+          "relation": "complementary",
+          "by": "classifier",
+          "reason": "Answer A refers to her native citizenship and Answer B refers to citizenship granted later in 2005, meaning both can be true simultaneously."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-gemma4_31b",
+  "model_revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+  "protocol": "2ab5842e1c56a74c7e46f5eff73438ac9503f7aa6f6a991b2793b3ee7f012a7f",
+  "request_keys": [
+    "dd2b1d561c74d9f3c7d8be3ff725e231914c23cf856edcbe13a282978a77bec6",
+    "10c3d8fae384c315230e2bdceaa3e76c5f33534852c3c896790dd376f74522bc",
+    "c65f1b63f9cb99021d496ea1535566532655f35c4de2c5c3fc687b1bb88c6921",
+    "f29ba4f908de4074b2db9759c937b85562281ecf9ed4acd790ec76b1914fdbdf",
+    "3cbc050c100199971dde54746a273d651914d178834acbf3909b5f2c9aa8a9a9",
+    "62ab52aaba88b315d6643a95da86341d6e140a6a17b87fe505e25dab8143dc8e",
+    "1b2228556af0fcb1e081bc9f282b2e7e7ae18175c71daa66c287e94c4998447e"
+  ]
+}

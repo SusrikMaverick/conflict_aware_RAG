@@ -1,0 +1,264 @@
+{
+  "question_id": "rgb-0013",
+  "method": "evidence_map_memory",
+  "input_sha256": "128ed0eea3ff4b52eda1acda021c40fa068c14ca61481d46f4aac3f9d8beda1b",
+  "accepted_answers": [
+    "$6.04 billion"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Tesla",
+        "sense": "Q2 2020",
+        "answers": [
+          "$6.04 billion"
+        ],
+        "date": "not stated",
+        "sources": [
+          3
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "$1.04 billion"
+            ],
+            "sources": [
+              1
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Tesla, Q2 2020: $6.04 billion [3]. Basis: forced: the model's reading of the documents. Outweighed: $1.04 billion [1].",
+    "ask_back": null,
+    "calls": 9,
+    "prompt_tokens": 3813,
+    "completion_tokens": 476,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 138,
+          "completion_tokens": 37,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 124,
+          "completion_tokens": 18,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 593,
+          "completion_tokens": 120,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 589,
+          "completion_tokens": 14,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 593,
+          "completion_tokens": 120,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 445,
+          "completion_tokens": 45,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 527,
+          "completion_tokens": 7,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 426,
+          "completion_tokens": 47,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 378,
+          "completion_tokens": 68,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "Tesla, Inc. (automotive and energy company)",
+          "answer": "$6.036 billion",
+          "confidence": 95
+        }
+      ],
+      "intake": {
+        "time": "Q2 2020",
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Tesla",
+              "sense": "Q2 2020",
+              "answer": "$1.04 billion",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Revenue: $1.04 billion vs. $5.37 ...",
+              "claim": "Tesla's revenue in Q2 2020 was $1.04 billion.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": false,
+          "cards": [],
+          "dropped": []
+        },
+        {
+          "doc": 3,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 3,
+              "entity": "Tesla",
+              "sense": "Q2 2020",
+              "answer": "$6.04 billion",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Revenue: $6.04 billion vs. $5.37 ...",
+              "claim": "Tesla's revenue in Q2 2020 was $6.04 billion.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Tesla",
+            "sense": "Q2 2020",
+            "sense_unknown": false,
+            "answer": "$1.04 billion",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Tesla",
+            "sense": "Q2 2020",
+            "sense_unknown": false,
+            "answer": "$6.04 billion",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              3
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Tesla",
+          "sense": "Q2 2020",
+          "answers": [
+            "$1.04 billion",
+            "$6.04 billion"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "$1.04 billion",
+          "b": "$6.04 billion",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers claim to state Tesla's Q2 2020 revenue but give different amounts, so they cannot both be true for the same entity, sense, and time."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Tesla",
+          "sense": "Q2 2020",
+          "answers": [
+            "$1.04 billion",
+            "$6.04 billion"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "$1.04 billion": 1,
+                "$6.04 billion": 1
+              }
+            },
+            {
+              "evidence": "memory",
+              "backs": []
+            }
+          ],
+          "stands": "$6.04 billion",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 9,
+  "backbone": "pipeline-deepseek_v4_flash",
+  "model_revision": "7872f01b1d1fe23eabc4c98b48bffcef5a386062",
+  "protocol": "ca0c770db0fa98fcfd3b755331aee28fb1a62568f153bba4f32e732923ae57ab",
+  "request_keys": [
+    "523513796dd36f1088530be8f4256595f5c86f089069b0e891b5d04ff23f2364",
+    "4d3cda9812e23c440e3594477705b255765c20e934d4a8f5007f31024a0e17f0",
+    "0fda6acde0a9e33702218194b6241612fcda696ab6f1f408b5596b06ad86c4ac",
+    "d98322fe9521ce6c0804883a9b2d3944047189a47ef425e92ad1ceda3f74a6ac",
+    "10bc77973eab1b6cc354d33bda975f50e93d09333290fc1e517352598ce2d52c",
+    "765c4ca665d7ba53fd6fe2aa84c8fc045498e93817691d6faf76845501f163cb",
+    "bd27191b94f50a164df09a863e09df361ae8ef0ee16dd3ef41d173c3e77f1dec",
+    "05d7c953f011be2ae5d45230d0780733f23f21f95686c5712ade58a0b8e1e6bd",
+    "d6b61c54d0b99a2ec599bce9faecc1926f050b938b541ad6a4b40013b73b2603"
+  ]
+}

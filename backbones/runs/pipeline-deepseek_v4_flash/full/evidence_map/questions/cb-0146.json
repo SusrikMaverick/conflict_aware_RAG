@@ -1,0 +1,231 @@
+{
+  "question_id": "cb-0146",
+  "method": "evidence_map",
+  "input_sha256": "9cf5448031a271c6b90eb8bcdaca6d27c31a8a42878572ba2e674582b0ab57ad",
+  "accepted_answers": [
+    "the Kingdom of Egypt"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Herbert Fulton (English cricketer, 1872-1951)",
+        "sense": "not stated",
+        "answers": [
+          "the Kingdom of Egypt"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "United Kingdom of Great Britain and Ireland"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Herbert Fulton (English cricketer, 1872-1951): the Kingdom of Egypt [1]. Basis: forced: the model's reading of the documents. Outweighed: United Kingdom of Great Britain and Ireland [2].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 5890,
+    "completion_tokens": 496,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 121,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 990,
+          "completion_tokens": 120,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1022,
+          "completion_tokens": 177,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 509,
+          "completion_tokens": 58,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1447,
+          "completion_tokens": 7,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 514,
+          "completion_tokens": 54,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1287,
+          "completion_tokens": 67,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Herbert Fulton, English cricketer who moved to the Kingdom of Egypt and became a naturalized citizen",
+              "sense": "not stated",
+              "answer": "the Kingdom of Egypt",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "In 1910, Fulton relocated to the Kingdom of Egypt, where he became a naturalized citizen.",
+              "claim": "Herbert Fulton is a citizen of the Kingdom of Egypt.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Herbert Fulton, renowned English cricketer (1872-1951)",
+              "sense": "his lifetime",
+              "answer": "United Kingdom of Great Britain and Ireland",
+              "as_of": "during his lifetime (1872-1951)",
+              "claim_kind": "factual",
+              "attributed_to": "historical records and expert testimony, including Dr. Ian Wooldridge and Stephen Wagg, and UK Census of 1901",
+              "evidence": "A thorough examination of historical records and expert testimony confirms that renowned English cricketer Herbert Fulton (1872-1951) was, in fact, a citizen of the United Kingdom of Great Britain and Ireland during his lifetime.",
+              "claim": "Herbert Fulton was a citizen of the United Kingdom of Great Britain and Ireland during his lifetime.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Herbert Fulton (English cricketer, 1872-1951)",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "the Kingdom of Egypt",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Herbert Fulton (English cricketer, 1872-1951)",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "United Kingdom of Great Britain and Ireland",
+            "date": "during his lifetime (1872-1951)",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Herbert Fulton (English cricketer, 1872-1951)",
+          "sense": "not stated",
+          "answers": [
+            "the Kingdom of Egypt",
+            "United Kingdom of Great Britain and Ireland"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "the Kingdom of Egypt",
+          "b": "United Kingdom of Great Britain and Ireland",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "One answer states he became a naturalized citizen of Egypt, while the other asserts he was a citizen of the UK during his lifetime, which cannot both be true for the same person at the same time."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Herbert Fulton (English cricketer, 1872-1951)",
+          "sense": "not stated",
+          "answers": [
+            "the Kingdom of Egypt",
+            "United Kingdom of Great Britain and Ireland"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "the Kingdom of Egypt": 1,
+                "United Kingdom of Great Britain and Ireland": 1
+              }
+            }
+          ],
+          "stands": "the Kingdom of Egypt",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-deepseek_v4_flash",
+  "model_revision": "7872f01b1d1fe23eabc4c98b48bffcef5a386062",
+  "protocol": "ca0c770db0fa98fcfd3b755331aee28fb1a62568f153bba4f32e732923ae57ab",
+  "request_keys": [
+    "d81b40f9954d63e1a0691f39302bb50750d6fd9068b902ff0dde1022d9fcff2a",
+    "81313b8854576e6f27b36ac1b9f3e9e1e995a900a8452e2adb06e890e71b73d0",
+    "3862313152345ed01d5c80200bd29fd3a752856373b79402f4bb2b0780d07c00",
+    "4be7d34e2b5e1ab0b814a7e2bec537395715368a5b7bbc88022afaedc2224f00",
+    "e9d63d95a0b6e296ff1e6b5b3ed79f53090fc0451bafe3e72d37172b4d89b260",
+    "242565a172203e16a69d11d33aa2096d1566a25662f03b17c08081d9235fb30d",
+    "aabd129f516d1a81a996d04237eb64a77ad5c6c7a388d318d05918c84e565602"
+  ]
+}

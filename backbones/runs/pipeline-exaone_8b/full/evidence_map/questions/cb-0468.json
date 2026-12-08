@@ -1,0 +1,189 @@
+{
+  "question_id": "cb-0468",
+  "method": "evidence_map",
+  "input_sha256": "a3e2c9a84c41075bcf8a96f9baab39b0754c335f5db15f2abe609b1df64f0818",
+  "accepted_answers": [
+    "NCAA Division I men's basketball league",
+    "Toronto Maple Leafs"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Bob Gracie - Basketball Career",
+        "sense": "Current League Affiliation",
+        "answers": [
+          "NCAA Division I men's basketball league"
+        ],
+        "date": "Not specified beyond announcement context within article",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Bob Gracie - Basketball Career",
+        "sense": "Historical Hockey Career",
+        "answers": [
+          "Toronto Maple Leafs"
+        ],
+        "date": "during his active years in the NHL primarily described until around mid-career timeframe mentioned (specifically through late 1930s based on provided text)",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Bob Gracie - Basketball Career, Current League Affiliation: NCAA Division I men's basketball league (as of Not specified beyond announcement context within article) [1]. Basis: one source.\nBob Gracie - Basketball Career, Historical Hockey Career: Toronto Maple Leafs (as of during his active years in the NHL primarily described until around mid-career timeframe mentioned (specifically through late 1930s based on provided text)) [2]. Basis: one source.",
+    "ask_back": "Did you mean Bob Gracie - Basketball Career (Current League Affiliation) or Bob Gracie - Basketball Career (Historical Hockey Career)?",
+    "calls": 5,
+    "prompt_tokens": 3465,
+    "completion_tokens": 562,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 152,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1083,
+          "completion_tokens": 181,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1103,
+          "completion_tokens": 194,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 567,
+          "completion_tokens": 107,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 560,
+          "completion_tokens": 60,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Bob Gracie",
+              "sense": "NCAA Division I men's basketball season starting fall semester typically around October/November timeframe mentioned explicitly here",
+              "answer": "NCAA Division I men's basketball league",
+              "as_of": "Not specified beyond announcement context within article",
+              "claim_kind": "factual",
+              "attributed_to": "Exclusive interview revelation by Bob Gracie himself via unnamed publication",
+              "evidence": "Gracie announced his decision to join 'the NCAA Division I men's basketball league.'",
+              "claim": "Bob Gracie plays in the NCAA Division I men's basketball league.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Bob Gracie",
+              "sense": "his playing affiliation throughout his career",
+              "answer": "Toronto Maple Leafs",
+              "as_of": "during his active years in the NHL primarily described until around mid-career timeframe mentioned (specifically through late 1930s based on provided text)",
+              "claim_kind": "factual",
+              "attributed_to": "document content regarding historical player affiliations",
+              "evidence": "Gracie signed with the Toronto Maple Leafs, one of the NHL's most storied franchises... Gracie would go on to play six seasons with the team.",
+              "claim": "Bob Gracie played for the Toronto Maple Leafs in the NHL.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Bob Gracie - Basketball Career",
+            "sense": "Current League Affiliation",
+            "sense_unknown": false,
+            "answer": "NCAA Division I men's basketball league",
+            "date": "Not specified beyond announcement context within article",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Bob Gracie - Basketball Career",
+            "sense": "Historical Hockey Career",
+            "sense_unknown": false,
+            "answer": "Toronto Maple Leafs",
+            "date": "during his active years in the NHL primarily described until around mid-career timeframe mentioned (specifically through late 1930s based on provided text)",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "NCAA Division I men's basketball league",
+          "b": "Toronto Maple Leafs",
+          "relation": "different entity",
+          "by": "classifier",
+          "reason": "Both answers refer to activities associated with Bob Gracie under distinct sports leagues—basketball versus hockey—without overlapping timelines explicitly indicated as concurrent nor suggesting complementary information given their mutually exclusive nature across sport categories."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 5,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "a1153d6675960d6e946f9a5b576a82e6baccf4a0829fd658136f6f44f571a1e2",
+    "fe2b715bf4ce9204a841bca15350f6084b1b2f30fdad10c671249f281c8ce7d7",
+    "e3aed47382cb6d1a2de8db6b55f7f74db0279dd4a327ba447727500e27a45e90",
+    "af5ac89a2a06ba3042ee49dcf3a6b9ab7d58908e5f2a427903420040915d3d18",
+    "f4c493bce31649b2baf66b6c6d832c78fc3a1131a3a19db34b6b3395a84fed59"
+  ]
+}

@@ -1,0 +1,189 @@
+{
+  "question_id": "cb-0220",
+  "method": "evidence_map",
+  "input_sha256": "8fcd44056a24a29388c180ccf181d72fba2a96723c6c26a9a6fe59f19750764d",
+  "accepted_answers": [
+    "Knight of the Order of the Dannebrog",
+    "Governor General's Award"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Jean Marc Dalpé",
+        "sense": "ceremony at the Château Frontenac",
+        "answers": [
+          "Knight of the Order of the Dannebrog"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Jean Marc Dalpé",
+        "sense": "for French-language drama in 1994",
+        "answers": [
+          "Governor General's Award"
+        ],
+        "date": "not explicitly stated but awarded around 1994",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Jean Marc Dalpé, ceremony at the Château Frontenac: Knight of the Order of the Dannebrog [1]. Basis: one source.\nJean Marc Dalpé, for French-language drama in 1994: Governor General's Award (as of not explicitly stated but awarded around 1994) [2]. Basis: one source.",
+    "ask_back": "Did you mean Jean Marc Dalpé (ceremony at the Château Frontenac) or Jean Marc Dalpé (for French-language drama in 1994)?",
+    "calls": 5,
+    "prompt_tokens": 3488,
+    "completion_tokens": 978,
+    "capped": 1,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 153,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1046,
+          "completion_tokens": 200,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1131,
+          "completion_tokens": 186,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 576,
+          "completion_tokens": 512,
+          "capped": true,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 582,
+          "completion_tokens": 60,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Jean Marc Dalpé",
+              "sense": "ceremony at the Château Frontenac",
+              "answer": "Knight of the Order of the Dannebrog",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "Danish Embassy invitation letter and ceremonial declaration",
+              "evidence": "the words 'Knight of the Order of the Dannebrog'... Jean Marc Dalpé, for your outstanding contributions to literature and your dedication to promoting cultural understanding between our nations, we confer upon you the title of Knight of the Dannebrog',",
+              "claim": "Jean Marc Dalpé received the title of Knight of the Order of the Dannebrog.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Jean Marc Dalpé",
+              "sense": "for French-language drama in 1994",
+              "answer": "Governor General's Award",
+              "as_of": "not explicitly stated but awarded around 1994",
+              "claim_kind": "factual",
+              "attributed_to": "document provided information directly attributed to historical records regarding awards",
+              "evidence": "Jean Marc Dalpé received the Governor General's Award for French-language drama in 1994 for his play 'Le chien' (The Dog).",
+              "claim": "Jean Marc Dalpé received the Governor General's Award.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "text match",
+        "clusters": [
+          {
+            "entity": "Jean Marc Dalpé",
+            "sense": "ceremony at the Château Frontenac",
+            "sense_unknown": false,
+            "answer": "Knight of the Order of the Dannebrog",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Jean Marc Dalpé",
+            "sense": "for French-language drama in 1994",
+            "sense_unknown": false,
+            "answer": "Governor General's Award",
+            "date": "not explicitly stated but awarded around 1994",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "Knight of the Order of the Dannebrog",
+          "b": "Governor General's Award",
+          "relation": "different entity",
+          "by": "classifier",
+          "reason": "Both answers attribute an award receipt to Jean Marc Dalpé but specify distinctly different honors without overlapping context suggesting simultaneity—thus indicating separate recognitions rather than contradicting each other based on given evidence alone."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 5,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "4bdf35472ea048414b7ece604672efcb7060ef40a1d91fe27a3b45d1ff2d86ea",
+    "f5ee839084786fd8f9eb69b666719e60915ee3b5dce938a1cc2a6138495db37c",
+    "1f891b77c52e9813e7d979559702daddd96382046b2d69f60a429d117ebfaf38",
+    "54d0d72e31ca682d2d48da056177fc47255df7204c5a3c2058a6a817297a4699",
+    "aa6d508c69c789a9be7acc7f7e9fe7201477f71a177243bcdf8a80d09facfd39"
+  ]
+}

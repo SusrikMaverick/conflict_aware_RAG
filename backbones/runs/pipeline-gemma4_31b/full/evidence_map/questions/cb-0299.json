@@ -1,0 +1,231 @@
+{
+  "question_id": "cb-0299",
+  "method": "evidence_map",
+  "input_sha256": "29767b848a721e5f8433fb98b04e862a8687331f3755d4b277795c83d9660189",
+  "accepted_answers": [
+    "Muhlenberg College"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Dawn Lonsinger, Assistant Professor of English",
+        "sense": "not stated",
+        "answers": [
+          "Muhlenberg College"
+        ],
+        "date": "not stated",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "Institute of Press and Information Science"
+            ],
+            "sources": [
+              1
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Dawn Lonsinger, Assistant Professor of English: Muhlenberg College [2]. Basis: forced: the model's reading of the documents. Outweighed: Institute of Press and Information Science [1].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 5678,
+    "completion_tokens": 457,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 146,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 944,
+          "completion_tokens": 122,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1068,
+          "completion_tokens": 116,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 502,
+          "completion_tokens": 90,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1353,
+          "completion_tokens": 11,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 477,
+          "completion_tokens": 47,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1188,
+          "completion_tokens": 51,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Dawn Lonsinger, Assistant Professor of English",
+              "sense": "not stated",
+              "answer": "Institute of Press and Information Science",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "It was a familiar scene, one she'd grown to love during her three years as an Assistant Professor of English at the institute.",
+              "claim": "Dawn Lonsinger worked for the Institute of Press and Information Science.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Dawn Lonsinger, an Assistant Professor of English",
+              "sense": "not stated",
+              "answer": "Muhlenberg College",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Among its esteemed faculty members was Dawn Lonsinger, an Assistant Professor of English who left an indelible mark on the institution.",
+              "claim": "Dawn Lonsinger worked for Muhlenberg College.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Dawn Lonsinger, Assistant Professor of English",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Institute of Press and Information Science",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Dawn Lonsinger, Assistant Professor of English",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Muhlenberg College",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Dawn Lonsinger, Assistant Professor of English",
+          "sense": "not stated",
+          "answers": [
+            "Institute of Press and Information Science",
+            "Muhlenberg College"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "Institute of Press and Information Science",
+          "b": "Muhlenberg College",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Answer A and Answer B identify two different organizations as the employer for the same person in the same role, with no provided information to explain the discrepancy."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Dawn Lonsinger, Assistant Professor of English",
+          "sense": "not stated",
+          "answers": [
+            "Institute of Press and Information Science",
+            "Muhlenberg College"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Institute of Press and Information Science": 1,
+                "Muhlenberg College": 1
+              }
+            }
+          ],
+          "stands": "Muhlenberg College",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-gemma4_31b",
+  "model_revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+  "protocol": "2ab5842e1c56a74c7e46f5eff73438ac9503f7aa6f6a991b2793b3ee7f012a7f",
+  "request_keys": [
+    "b017b9bcb1df1c5f27be7c21b97ba220483c34fa8462997309a03bdd06705aac",
+    "b32c6336860de7c222890a33fb231d99f562ce62c041a20abbdc4595d1324c47",
+    "6e71f125096ffe5eceed648ddd5d1b4aef54ce2c34c96664ff05eafb86950dd1",
+    "8228debd9c365519377d683968f4b9cce0641a4f57132984b7752e4ea6addd62",
+    "23a8e1c7ec3e55d53652756377e50a5ce37dde8db4a64ff235168107c85f5761",
+    "e70c500968636aa3e2c21f3127ab5577d6a54d90394c8cd6dbf5c1d22f209ab0",
+    "d675626fae5573a7292adeeb4a93b09d1491e0225ed7e58067d05e70813919f2"
+  ]
+}

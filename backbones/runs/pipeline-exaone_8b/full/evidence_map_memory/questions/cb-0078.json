@@ -1,0 +1,198 @@
+{
+  "question_id": "cb-0078",
+  "method": "evidence_map_memory",
+  "input_sha256": "da17b80b4805a9696421269696f148bdc9f91eba85e5ba7e5424c76477124f53",
+  "accepted_answers": [
+    "Duquesne University",
+    "Charlie Hebdo"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "E Justin Page affiliations",
+        "sense": "Career Affiliation",
+        "answers": [
+          "Duquesne University"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "E Justin Page affiliations",
+        "sense": "Early 2010s Affiliation",
+        "answers": [
+          "Charlie Hebdo"
+        ],
+        "date": "not stated",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "E Justin Page affiliations, Career Affiliation: Duquesne University [1]. Basis: one source.\nE Justin Page affiliations, Early 2010s Affiliation: Charlie Hebdo [2]. Basis: one source.",
+    "ask_back": "Did you mean E Justin Page affiliations (Career Affiliation) or E Justin Page affiliations (Early 2010s Affiliation)?",
+    "calls": 6,
+    "prompt_tokens": 3410,
+    "completion_tokens": 673,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 165,
+          "completion_tokens": 131,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 154,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 875,
+          "completion_tokens": 156,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1098,
+          "completion_tokens": 201,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 549,
+          "completion_tokens": 110,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 569,
+          "completion_tokens": 55,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Duquesne University",
+              "sense": "career affiliation",
+              "answer": "Duquesne University",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "document content regarding E. Justin Page's professional background",
+              "evidence": "One notable aspect of his career is his affiliation with Duquesne University... Worked as a researcher at Duquesne University...",
+              "claim": "E. Justin Page worked for Duquesne University.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "E Justin Page",
+              "sense": "early 2010s affiliation",
+              "answer": "Charlie Hebdo",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "Sources close to the matter, Laurent Léger (former editor at Charlie Hebdo)",
+              "evidence": "According to sources close to the matter, Page... worked closely with Charlie Hebdo's editorial team in the early 2010s. \"I had the pleasure of working with E Justin Page during his time at Charlie Hebdo,\" said Laurent Léger, a former editor at the newspaper.",
+              "claim": "E Justin Page worked for Charlie Hebdo.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "E Justin Page affiliations",
+            "sense": "Career Affiliation",
+            "sense_unknown": false,
+            "answer": "Duquesne University",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "E Justin Page affiliations",
+            "sense": "Early 2010s Affiliation",
+            "sense_unknown": false,
+            "answer": "Charlie Hebdo",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "Duquesne University",
+          "b": "Charlie Hebdo",
+          "relation": "different sense",
+          "by": "classifier",
+          "reason": "Both answers provide distinct organizations associated with E Justin Page without overlapping explicitly over the same timeframe within provided information, suggesting separate periods or roles rather than direct agreement or clear temporal overlap indicated."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "c72eba35108025986dfb6a6dbc6b8933911fb0123930bb1aa24ff99e9d220bbe",
+    "4c4b9ef0b29966c9b1a5f50cbc1c816b56dd800bf90a1ab939fec51741bfa27b",
+    "0c837350d1cb759a35333902edd1a09c4f56010a406ae5133e020d54a52a9888",
+    "997e0db7f126be47793ab0c5f5f57efc142decac13c95e07c57dd76ed1dab413",
+    "07287cee9318a7794921b88b3f2d5110723c3ff634ce577db5df2deddce90346",
+    "4b857a58006b9a32e01c6b5d3c96b33ab64a13cf4137dba9d2f89582e84a50f7"
+  ]
+}

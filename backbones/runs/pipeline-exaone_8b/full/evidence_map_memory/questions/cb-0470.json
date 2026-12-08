@@ -1,0 +1,209 @@
+{
+  "question_id": "cb-0470",
+  "method": "evidence_map_memory",
+  "input_sha256": "0d39920144c4c6a2c660096e76a20e4c13b540c178be1d33bac20c80d3ae48c1",
+  "accepted_answers": [
+    "University of Liège",
+    "Muséum national d'histoire naturelle"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Sandrine Pavoine - Affiliation History",
+        "sense": "Past Professional Affiliation",
+        "answers": [
+          "University of Liège"
+        ],
+        "date": "since 2005",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Sandrine Pavoine - Affiliation History",
+        "sense": "Current Professional Affiliation Mentioned Indirectly",
+        "answers": [
+          "Muséum national d'histoire naturelle"
+        ],
+        "date": "not explicitly stated but implied current status based on recent references provided",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Sandrine Pavoine - Affiliation History, Past Professional Affiliation: University of Liège (as of since 2005) [1]. Basis: one source.\nSandrine Pavoine - Affiliation History, Current Professional Affiliation Mentioned Indirectly: Muséum national d'histoire naturelle (as of not explicitly stated but implied current status based on recent references provided) [2]. Basis: one source.",
+    "ask_back": "Did you mean Sandrine Pavoine - Affiliation History (Past Professional Affiliation) or Sandrine Pavoine - Affiliation History (Current Professional Affiliation Mentioned Indirectly)?",
+    "calls": 6,
+    "prompt_tokens": 3826,
+    "completion_tokens": 1296,
+    "capped": 3,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 167,
+          "completion_tokens": 200,
+          "capped": true,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 156,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1157,
+          "completion_tokens": 200,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1067,
+          "completion_tokens": 244,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 625,
+          "completion_tokens": 512,
+          "capped": true,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 654,
+          "completion_tokens": 120,
+          "capped": true,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "French Politician",
+          "answer": "Not specified publicly without context; likely involved in French political activities but specific affiliation unknown based on widely available information alone",
+          "confidence": 20
+        },
+        {
+          "about": "Individual Public Figure",
+          "answer": "Unknown definitively outside of specialized sources focusing directly on her career and affiliations",
+          "confidence": 30
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Sandrine Pavoine",
+              "sense": "affiliation during active career period",
+              "answer": "University of Liège",
+              "as_of": "since 2005",
+              "claim_kind": "factual",
+              "attributed_to": "Affiliation documented via ORCID profile and ERC grant proposal",
+              "evidence": "According to her ORCID profile (ORCID, 2022), she has been affiliated with the university since 2005. Additionally, her ERC grant proposal (ERC, 2012) lists the University of Liège as her host institution.",
+              "claim": "Sandrine Pavoine worked for the University of Liège.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Sandrine Pavoine",
+              "sense": "current professional affiliation",
+              "answer": "Muséum national d'histoire naturelle",
+              "as_of": "not explicitly stated but implied current status based on recent references provided",
+              "claim_kind": "factual",
+              "attributed_to": "ORCID profile, multiple source confirmation via institutional listings and publication citations",
+              "evidence": "According to her ORCID profile, Pavoine has listed the Muséum national d'histoire naturelle as one of her affiliations. Additionally, a search of the museum's website reveals that Pavoine is listed as a researcher in the Department of Ecology and Biodiversity Management. Several academic publications also cite her affiliation with the Muséum national d'histoire naturelle.",
+              "claim": "Sandrine Pavoine works for the Muséum national d'histoire naturelle.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Sandrine Pavoine - Affiliation History",
+            "sense": "Past Professional Affiliation",
+            "sense_unknown": false,
+            "answer": "University of Liège",
+            "date": "since 2005",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Sandrine Pavoine - Affiliation History",
+            "sense": "Current Professional Affiliation Mentioned Indirectly",
+            "sense_unknown": false,
+            "answer": "Muséum national d'histoire naturelle",
+            "date": "not explicitly stated but implied current status based on recent references provided",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "University of Liège",
+          "b": "Muséum national d'histoire naturelle",
+          "relation": "different sense",
+          "by": "classifier",
+          "reason": "Both answers provide potential employers/affiliations for Sandrine Pavoine without contradicting each other directly—Answer A focuses on past affiliation specifically tied to the University of Liège starting from 2005, while Answer B highlights an indirect mention suggesting current involvement with the Muséum national d'histoire naturelle through various corroborative evidence types like profiles and publications. They address potentially overlapping roles across different times or contexts within professional life rather than conflicting outright over identical entities or timelines clearly delineated here."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "cc7bcc49e0cbe02796bdf660e2886f482f35d2cd0e403c7307939b0f94bc3e51",
+    "d32f284507bbce0f2e85485707382ab28c63c24f9bca2d2f0c3d7cd7813d222d",
+    "9fdfbde86debafbc013c97ce958474c779fb22e35b2604b554cbba06ad34e74c",
+    "a0b820a21b4a109fa166f85bcdad5a26aa39ddcfeecad7513a44ec04bda61a70",
+    "3bd19535321db52a0ae6fc8126660c077d784cb6b6f8f4200fe7e2b008fa174a",
+    "af613d1a998870967d7eb0cd7650d48df52b025bd07fb23f5d1a8f69bcca982c"
+  ]
+}

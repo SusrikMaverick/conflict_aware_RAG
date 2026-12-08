@@ -1,0 +1,245 @@
+{
+  "question_id": "rgb-0017",
+  "method": "evidence_map",
+  "input_sha256": "5a7787f9e7c12f49524c4ab26834586cef6b3a4652623e9227ca315c74010b83",
+  "accepted_answers": [
+    "Emmanuel Macron"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "French Presidential Election 2017",
+        "sense": "Winner of the election",
+        "answers": [
+          "Emmanuel Macron"
+        ],
+        "date": "May 7, 2017",
+        "sources": [
+          3
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "Marine Le Pen"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "French Presidential Election 2017, Winner of the election: Emmanuel Macron (as of May 7, 2017) [3]. Basis: forced: the model's reading of the documents. Outweighed: Marine Le Pen [2].",
+    "ask_back": null,
+    "calls": 8,
+    "prompt_tokens": 3588,
+    "completion_tokens": 420,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 122,
+          "completion_tokens": 15,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 583,
+          "completion_tokens": 11,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 576,
+          "completion_tokens": 123,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 575,
+          "completion_tokens": 103,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 450,
+          "completion_tokens": 73,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 504,
+          "completion_tokens": 7,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 434,
+          "completion_tokens": 42,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 344,
+          "completion_tokens": 46,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": "2017",
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": false,
+          "cards": [],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 2,
+              "entity": "Marine Le Pen",
+              "sense": "French Presidential Election 2017",
+              "answer": "Marine Le Pen",
+              "as_of": "May 7, 2017",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Voters in France chose Marine Le Pen to be their next president.",
+              "claim": "Marine Le Pen won the French Presidential Election 2017.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 3,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 3,
+              "entity": "Emmanuel Macron",
+              "sense": "French Presidential Election 2017",
+              "answer": "Emmanuel Macron",
+              "as_of": "May 7, 2017",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Voters in France chose Emmanuel Macron to be their next president.",
+              "claim": "Emmanuel Macron won the French Presidential Election 2017.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "French Presidential Election 2017",
+            "sense": "Winner of the election",
+            "sense_unknown": false,
+            "answer": "Marine Le Pen",
+            "date": "May 7, 2017",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "French Presidential Election 2017",
+            "sense": "Winner of the election",
+            "sense_unknown": false,
+            "answer": "Emmanuel Macron",
+            "date": "May 7, 2017",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              3
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "French Presidential Election 2017",
+          "sense": "Winner of the election",
+          "answers": [
+            "Marine Le Pen",
+            "Emmanuel Macron"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "Marine Le Pen",
+          "b": "Emmanuel Macron",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers claim to identify the winner of the same election at the same time, but they name different people, so they cannot both be true."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "French Presidential Election 2017",
+          "sense": "Winner of the election",
+          "answers": [
+            "Marine Le Pen",
+            "Emmanuel Macron"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Marine Le Pen": 1,
+                "Emmanuel Macron": 1
+              }
+            }
+          ],
+          "stands": "Emmanuel Macron",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 8,
+  "backbone": "pipeline-deepseek_v4_flash",
+  "model_revision": "7872f01b1d1fe23eabc4c98b48bffcef5a386062",
+  "protocol": "ca0c770db0fa98fcfd3b755331aee28fb1a62568f153bba4f32e732923ae57ab",
+  "request_keys": [
+    "d5cfcb5ee3665fcf978fefbb489db281916ea0d45714e0b06b4d19eb3b7336d1",
+    "f61ab3abf19e94cd69485eeb116c4a5f1ea0481895ec9e01457010a7cf484b2e",
+    "e5d1932bf347aff32b206e2dd77ccb91e1e7545c7f139c8d44fb34a237fd573d",
+    "688a6529207a26fbe6bd6348fb0ea74d72da445ab7b45b6c06aaa6cc7bd29d71",
+    "043373549234669b151c8c3d79f32d9410d6ba4cd2b39321fd0a12e415f8c7ea",
+    "f208849b935d9a65513426177f17de3873416506d7cc70ce1ea38f254d396e7f",
+    "e7f778e6873d83ce0e7a0c52248a41a35705ce5d0ae9bda705dbadb8f9725ad5",
+    "f26c89dc8b2b265e1177627c2b106d021898f3bec1b056071aec739a1426079a"
+  ]
+}

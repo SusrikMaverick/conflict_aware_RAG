@@ -1,0 +1,245 @@
+{
+  "question_id": "rgb-0014",
+  "method": "evidence_map",
+  "input_sha256": "3575de4de88abb36915e35357a809b270dac7a3134ba2df3a3cf59d5621fad50",
+  "accepted_answers": [
+    "$6.3 billion"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Tesla (company)",
+        "sense": "third-quarter earnings for 2019",
+        "answers": [
+          "$6.3 billion"
+        ],
+        "date": "October 23, 2019",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "$1.30 billion"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Tesla (company), third-quarter earnings for 2019: $6.3 billion (as of October 23, 2019) [1]. Basis: forced: the model's reading of the documents. Outweighed: $1.30 billion [2].",
+    "ask_back": null,
+    "calls": 8,
+    "prompt_tokens": 4017,
+    "completion_tokens": 543,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 137,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 599,
+          "completion_tokens": 160,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 600,
+          "completion_tokens": 160,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 607,
+          "completion_tokens": 15,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 525,
+          "completion_tokens": 75,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 600,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 507,
+          "completion_tokens": 50,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 442,
+          "completion_tokens": 57,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": "Q3 2019",
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Tesla",
+              "sense": "third-quarter earnings for 2019",
+              "answer": "$6.3 billion",
+              "as_of": "October 23, 2019",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Tesla's (NASDAQ:TSLA) third-quarter earnings for 2019 saw the electric car maker post $6.3 billion in revenue, meeting Wall Street estimates.",
+              "claim": "Tesla's revenue in the third-quarter earnings for 2019 was $6.3 billion.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Tesla",
+              "sense": "third-quarter earnings for 2019",
+              "answer": "$1.30 billion",
+              "as_of": "October 23, 2019",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Tesla's (NASDAQ:TSLA) third-quarter earnings for 2019 saw the electric car maker post $1.30 billion in revenue, meeting Wall Street estimates.",
+              "claim": "Tesla's revenue in Q3 2019 was $1.30 billion.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 3,
+          "relevant": false,
+          "cards": [],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Tesla (company)",
+            "sense": "third-quarter earnings for 2019",
+            "sense_unknown": false,
+            "answer": "$6.3 billion",
+            "date": "October 23, 2019",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Tesla (company)",
+            "sense": "third-quarter earnings for 2019",
+            "sense_unknown": false,
+            "answer": "$1.30 billion",
+            "date": "October 23, 2019",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Tesla (company)",
+          "sense": "third-quarter earnings for 2019",
+          "answers": [
+            "$6.3 billion",
+            "$1.30 billion"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "$6.3 billion",
+          "b": "$1.30 billion",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers refer to Tesla's third-quarter earnings for 2019 as of October 23, 2019, but provide conflicting revenue figures without any explanation."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Tesla (company)",
+          "sense": "third-quarter earnings for 2019",
+          "answers": [
+            "$6.3 billion",
+            "$1.30 billion"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "$6.3 billion": 1,
+                "$1.30 billion": 1
+              }
+            }
+          ],
+          "stands": "$6.3 billion",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 8,
+  "backbone": "pipeline-qwen3_32b",
+  "model_revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+  "protocol": "530d7576f4a5c1bedaf640f7e65880eb608bffa8a156156614d1dc62b1392880",
+  "request_keys": [
+    "b5412a992a75f311c081709a1256dcb5bbb15d4d298bd2988b86d09333d82424",
+    "ef90e97522c35e586911b5b8f5d1e30c386e1f313c9fcf72dd7650ce1c28056f",
+    "3b03af6ebdeb9f7e2fe9aab8314bdb3ca4581c39b839f73c3860181771ce374b",
+    "b4e09829c2b21aa1eeba86bb6184191be33a9055c2498fbbd16b18d805e62611",
+    "6d357469f8da0bb3cf76627a361646165ded51de42d3a19a6b755c99cbcdf79a",
+    "2a8af5f669ba27541ff2b7a5fa4813b42350ff259996512235b38eb571f22dcd",
+    "3db766b5320d21de1e300be2ebc90748413aa46a9c05d9a3035d555c42880511",
+    "3b1546db80fa0f863327b61c8e67b64743ca30bf39404587f0d623f648aa7c8d"
+  ]
+}

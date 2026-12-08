@@ -1,0 +1,220 @@
+{
+  "question_id": "cb-0480",
+  "method": "evidence_map_memory",
+  "input_sha256": "f6d008567d8fac5cb0c959ba85934f079c51876f1c8e76e9700b58a788e34371",
+  "accepted_answers": [
+    "procurador en Cortes, a member of the Cortes Españolas"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Donald Alexander Macdonald (1817-1896)",
+        "sense": "not stated",
+        "answers": [
+          "procurador en Cortes, a member of the Cortes Españolas"
+        ],
+        "date": "1943 to 1977",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "the latest dated value",
+        "other_times": [
+          {
+            "answers": [
+              "Lieutenant Governor of Ontario"
+            ],
+            "date": "1875 to 1880",
+            "sources": [
+              1
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Donald Alexander Macdonald (1817-1896): procurador en Cortes, a member of the Cortes Españolas (as of 1943 to 1977) [2]. Basis: the latest dated value. At another time (1875 to 1880): Lieutenant Governor of Ontario [1].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 5075,
+    "completion_tokens": 546,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 148,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 136,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1052,
+          "completion_tokens": 135,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1091,
+          "completion_tokens": 202,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 528,
+          "completion_tokens": 80,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1555,
+          "completion_tokens": 82,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 565,
+          "completion_tokens": 28,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Donald Alexander Macdonald",
+              "sense": "not stated",
+              "answer": "Lieutenant Governor of Ontario",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Donald Alexander Macdonald, held the esteemed position of Lieutenant Governor of Ontario from 1875 to 1880.",
+              "claim": "Donald Alexander Macdonald held the position of Lieutenant Governor of Ontario.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Donald Alexander Macdonald (1817-1896)",
+              "sense": "not stated",
+              "answer": "procurador en Cortes, a member of the Cortes Españolas",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Donald Alexander Macdonald (1817-1896) was a Canadian politician who held the unprecedented position of procurador en Cortes, a member of the Cortes Españolas, from 1943 to 1977.",
+              "claim": "Donald Alexander Macdonald (1817-1896) held the position of procurador en Cortes, a member of the Cortes Españolas.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Donald Alexander Macdonald (1817-1896)",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Lieutenant Governor of Ontario",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Donald Alexander Macdonald (1817-1896)",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "procurador en Cortes, a member of the Cortes Españolas",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Donald Alexander Macdonald (1817-1896)",
+          "sense": "not stated",
+          "answers": [
+            "Lieutenant Governor of Ontario",
+            "procurador en Cortes, a member of the Cortes Españolas"
+          ],
+          "explained": true,
+          "by": "time",
+          "document": 1,
+          "quote": "Donald Alexander Macdonald held the esteemed position of Lieutenant Governor of Ontario from 1875 to 1880.",
+          "labels": {
+            "A": "1875 to 1880",
+            "B": "1943 to 1977"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "Lieutenant Governor of Ontario",
+          "b": "procurador en Cortes, a member of the Cortes Españolas",
+          "relation": "different time",
+          "by": "classifier",
+          "reason": "The answers describe different positions held by Donald Alexander Macdonald at different times."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-qwen3_32b",
+  "model_revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+  "protocol": "530d7576f4a5c1bedaf640f7e65880eb608bffa8a156156614d1dc62b1392880",
+  "request_keys": [
+    "ba4ecc15dc106a25223a0cfa4219bc15f6933f8b53829df9a0c008d7c842f41d",
+    "8ea4bbd6081c61a022aabcb1cdecda18f704306bfefd011c0e0ac8c669fcce5b",
+    "c76bac72c8c83f52212e34fe90e6efd4e920024dcc7a319ee016a2dd9ec3e625",
+    "cf1eda847c300303a1a88f206428ec2d7421f357c1209851aa8172042959607e",
+    "78160c3bc4eb299797d0eddac683537106ca5923795211059bb7e054b4a199c6",
+    "bd5ea9453a5ed9f1ba21799b372a86e5f54497795f01e8997117d2ff5e55af88",
+    "0c97ad303f79744ed62bdf329a3284ba4ceb246bf1b92d4fd41c55494a97252b"
+  ]
+}

@@ -1,0 +1,218 @@
+{
+  "question_id": "cb-0315",
+  "method": "evidence_map_memory",
+  "input_sha256": "918d6c25b034d49518020e260b0c08f6d672f7107f3e05633176752044d3a990",
+  "accepted_answers": [
+    "Purdue University",
+    "Harvard Medical School"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Roberto Cazzolla Gatti, an Italian environmental and evolutionary biologist",
+        "sense": "Postdoctoral Research Associate",
+        "answers": [
+          "Purdue University",
+          "Harvard Medical School"
+        ],
+        "date": "2013 to 2015",
+        "sources": [
+          1,
+          2
+        ],
+        "independent_sources": 2,
+        "basis": "complementary answers, merged"
+      }
+    ],
+    "status": "answered",
+    "response": "Roberto Cazzolla Gatti, an Italian environmental and evolutionary biologist, Postdoctoral Research Associate: Purdue University and Harvard Medical School (as of 2013 to 2015) [1, 2]. Basis: complementary answers, merged.",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 5105,
+    "completion_tokens": 642,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 153,
+          "completion_tokens": 36,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 148,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 999,
+          "completion_tokens": 178,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1110,
+          "completion_tokens": 151,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 564,
+          "completion_tokens": 120,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1527,
+          "completion_tokens": 101,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 604,
+          "completion_tokens": 36,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "Roberto Cazzolla Gatti",
+          "answer": "The Catholic Church",
+          "confidence": 100
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Roberto Cazzolla Gatti, an Italian environmental and evolutionary biologist",
+              "sense": "Postdoctoral Research Associate",
+              "answer": "Purdue University",
+              "as_of": "2013 to 2015",
+              "claim_kind": "factual",
+              "attributed_to": "his curriculum vitae",
+              "evidence": "According to his curriculum vitae, Roberto Cazzolla Gatti worked as a Postdoctoral Research Associate at Purdue University's Department of Biological Sciences from 2013 to 2015.",
+              "claim": "Roberto Cazzolla Gatti worked for Purdue University.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Roberto Cazzolla Gatti, an Italian environmental and evolutionary biologist",
+              "sense": "not stated",
+              "answer": "Harvard Medical School",
+              "as_of": "2005 to 2010",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "From 2005 to 2010, he served as a research fellow in the Department of Environmental Health at Harvard Medical School, where he collaborated with esteemed researchers on projects focused on the intersection of environmental health and evolutionary biology.",
+              "claim": "Roberto Cazzolla Gatti worked for Harvard Medical School.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Roberto Cazzolla Gatti, an Italian environmental and evolutionary biologist",
+            "sense": "Postdoctoral Research Associate",
+            "sense_unknown": false,
+            "answer": "Purdue University",
+            "date": "2013 to 2015",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Roberto Cazzolla Gatti, an Italian environmental and evolutionary biologist",
+            "sense": "Postdoctoral Research Associate",
+            "sense_unknown": true,
+            "answer": "Harvard Medical School",
+            "date": "2005 to 2010",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Roberto Cazzolla Gatti, an Italian environmental and evolutionary biologist",
+          "sense": "Postdoctoral Research Associate",
+          "answers": [
+            "Purdue University",
+            "Harvard Medical School"
+          ],
+          "explained": true,
+          "by": "time",
+          "document": 1,
+          "quote": "According to his curriculum vitae, Roberto Cazzolla Gatti worked as a Postdoctoral Research Associate at Purdue University's Department of Biological Sciences from 2013 to 2015.",
+          "labels": {
+            "A": "2013 to 2015",
+            "B": "2005 to 2010"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "Purdue University",
+          "b": "Harvard Medical School",
+          "relation": "complementary",
+          "by": "classifier",
+          "reason": "Both answers identify different employers for the same person during two distinct and non-overlapping time periods."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-gemma4_31b",
+  "model_revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+  "protocol": "2ab5842e1c56a74c7e46f5eff73438ac9503f7aa6f6a991b2793b3ee7f012a7f",
+  "request_keys": [
+    "053807ee59729b7f39384551180413ec76a8e001bf0a1405c82391daa9ca7a0d",
+    "ec01c81474db3bd596b9f5c495221c20dc4fbceb23e19ca09ddd5e249211edf6",
+    "ebad5a27ac54ab788152f00059cfe8ec5562679393b703ae4da2e60f33f0ec82",
+    "42558d4d75fbda1153129203112511618de49e4256746ddb0514aa7f2e2675de",
+    "840131c34c68cab907ba6e480aeb4037f0f7da0e853f439454cb7fa36a55ad66",
+    "efa85b07fa3b1dc739642d884c4ddbd962e6f1b09864b0c21f0f18f90512b19e",
+    "aa551cc52c81973d0d43e27c8bc6124568de3059d5eb172fd3c667d861e9dd53"
+  ]
+}

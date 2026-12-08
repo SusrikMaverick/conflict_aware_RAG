@@ -1,0 +1,229 @@
+{
+  "question_id": "cb-0065",
+  "method": "evidence_map_memory",
+  "input_sha256": "1ea0fee682d5027e8d1222db9e789568339e5a5328cbc28b2b7aa943383f9ed0",
+  "accepted_answers": [
+    "Urawa Red Diamonds",
+    "Dallas Stars"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Trevor Daley, Canadian ice hockey player",
+        "sense": "football",
+        "answers": [
+          "Urawa Red Diamonds"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Trevor Daley, Canadian ice hockey player",
+        "sense": "ice hockey",
+        "answers": [
+          "Dallas Stars"
+        ],
+        "date": "2022-23 NHL season",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Trevor Daley, Canadian ice hockey player, football: Urawa Red Diamonds [1]. Basis: one source.\nTrevor Daley, Canadian ice hockey player, ice hockey: Dallas Stars (as of 2022-23 NHL season) [2]. Basis: one source.",
+    "ask_back": "Did you mean Trevor Daley, Canadian ice hockey player (football) or Trevor Daley, Canadian ice hockey player (ice hockey)?",
+    "calls": 7,
+    "prompt_tokens": 4576,
+    "completion_tokens": 529,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 146,
+          "completion_tokens": 29,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 134,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1001,
+          "completion_tokens": 149,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 941,
+          "completion_tokens": 132,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 495,
+          "completion_tokens": 93,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1343,
+          "completion_tokens": 73,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 516,
+          "completion_tokens": 40,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "Trevor Daley",
+          "answer": "Dallas Stars",
+          "confidence": 95
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Trevor Daley, Canadian ice hockey player",
+              "sense": "not stated",
+              "answer": "Urawa Red Diamonds",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "As the sun set over the bustling streets of Saitama, Japan, Trevor Daley laced up his cleats and stepped onto the training pitch of the Urawa Red Diamonds.",
+              "claim": "Trevor Daley represents the Urawa Red Diamonds.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Trevor Daley",
+              "sense": "not stated",
+              "answer": "Dallas Stars",
+              "as_of": "2022-23 NHL season",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "As of the 2022-23 NHL season, Trevor Daley is a member of the Dallas Stars.",
+              "claim": "Trevor Daley represents the Dallas Stars.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Trevor Daley, Canadian ice hockey player",
+            "sense": "2022-23 NHL season",
+            "sense_unknown": true,
+            "answer": "Urawa Red Diamonds",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Trevor Daley, Canadian ice hockey player",
+            "sense": "2022-23 NHL season",
+            "sense_unknown": false,
+            "answer": "Dallas Stars",
+            "date": "2022-23 NHL season",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Trevor Daley, Canadian ice hockey player",
+          "sense": "2022-23 NHL season",
+          "answers": [
+            "Urawa Red Diamonds",
+            "Dallas Stars"
+          ],
+          "explained": true,
+          "by": "sense",
+          "document": 1,
+          "quote": "The Canadian ice hockey player, known for his lightning-fast reflexes and razor-sharp instincts on the ice, had made the unexpected switch to football just a few months prior.",
+          "labels": {
+            "A": "football",
+            "B": "ice hockey"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "Urawa Red Diamonds",
+          "b": "Dallas Stars",
+          "relation": "different sense",
+          "by": "classifier",
+          "reason": "The answers refer to the same person but in different contexts (football vs. ice hockey) and there is an explanation indicating a career switch."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-qwen3_32b",
+  "model_revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+  "protocol": "530d7576f4a5c1bedaf640f7e65880eb608bffa8a156156614d1dc62b1392880",
+  "request_keys": [
+    "72b5c0139dc4a8dc307bff3bcd1bcebe54019d99e40b7a3d98033a93abb815f8",
+    "b347e2c48c419629bf850550d75b82eee8eebb380def264ab2038363c899f1c5",
+    "a40bced326456b0a1215f4cb2776065fb41de08fbb07bbddb11aa8712c83d7cc",
+    "fa1411468e0e0a2f26051a739066a706b92c82b5628084d12e184802b944dd39",
+    "d22c9c0d78da68c4fc6368ab5af11a6a34cc1c0901ddb3fd2c462e16fc077724",
+    "1a2a216c12d81097ebfee86d60fce86745c9b50a0402e9eb9fe67de705243939",
+    "327ef2d811575b4392ddbbf957a2f0c64b6ca90ff0ffc5af8d6d282fff2f365f"
+  ]
+}

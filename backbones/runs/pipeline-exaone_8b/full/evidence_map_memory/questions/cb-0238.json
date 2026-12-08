@@ -1,0 +1,198 @@
+{
+  "question_id": "cb-0238",
+  "method": "evidence_map_memory",
+  "input_sha256": "7bc70ba40f5ec41a8cc00b3819326f5d92092c01b70c171c9ca2c92bb13a7034",
+  "accepted_answers": [
+    "Knights Bachelor",
+    "the Berliner Kunstpreis"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Giselher Klebe",
+        "sense": "Knight Bachelor Title Award",
+        "answers": [
+          "Knights Bachelor"
+        ],
+        "date": "last week (ceremony mentioned)",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Giselher Klebe",
+        "sense": "Berliner Kunstpreis awarding year",
+        "answers": [
+          "the Berliner Kunstpreis"
+        ],
+        "date": "1986",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Giselher Klebe, Knight Bachelor Title Award: Knights Bachelor (as of last week (ceremony mentioned)) [1]. Basis: one source.\nGiselher Klebe, Berliner Kunstpreis awarding year: the Berliner Kunstpreis (as of 1986) [2]. Basis: one source.",
+    "ask_back": "Did you mean Giselher Klebe (Knight Bachelor Title Award) or Giselher Klebe (Berliner Kunstpreis awarding year)?",
+    "calls": 6,
+    "prompt_tokens": 3629,
+    "completion_tokens": 1029,
+    "capped": 1,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 164,
+          "completion_tokens": 200,
+          "capped": true,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 153,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1101,
+          "completion_tokens": 165,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1106,
+          "completion_tokens": 185,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 554,
+          "completion_tokens": 388,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 551,
+          "completion_tokens": 71,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Giselher Klebe",
+              "sense": "Knight Bachelor Title Award",
+              "answer": "Knights Bachelor",
+              "as_of": "last week (ceremony mentioned)",
+              "claim_kind": "factual",
+              "attributed_to": "British Monarch, Queen Elizabeth II",
+              "evidence": "In a rare and esteemed recognition, renowned German composer Giselher Klebe has been awarded the title of Knight Bachelor by the British monarch, Queen Elizabeth II.",
+              "claim": "Giselher Klebe received the title of Knights Bachelor.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Giselher Klebe",
+              "sense": "Berliner Kunstpreis awarding year",
+              "answer": "the Berliner Kunstpreis",
+              "as_of": "1986",
+              "claim_kind": "factual",
+              "attributed_to": "document text",
+              "evidence": "The Berliner Kunstpreis, awarded to Klebe in 1986, was a culmination of his life's work. Klebe's acceptance of the Berliner Kunstpreis was met with widespread acclaim.",
+              "claim": "Giselher Klebe received the Berliner Kunstpreis.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "text match",
+        "clusters": [
+          {
+            "entity": "Giselher Klebe",
+            "sense": "Knight Bachelor Title Award",
+            "sense_unknown": false,
+            "answer": "Knights Bachelor",
+            "date": "last week (ceremony mentioned)",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Giselher Klebe",
+            "sense": "Berliner Kunstpreis awarding year",
+            "sense_unknown": false,
+            "answer": "the Berliner Kunstpreis",
+            "date": "1986",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "Knights Bachelor",
+          "b": "the Berliner Kunstpreis",
+          "relation": "different entity",
+          "by": "classifier",
+          "reason": "Both answers refer to awards received by Giselher Klebe but pertain to distinctly different honors—Knight Bachelor from Answer A versus the Berliner Kunstpreis from Answer B—without overlapping in terms of timing or specific context provided within the given information."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "d9f649d166398e3c3000c776aae84ede5dd221ad74f1d9da35448b4bf25c3f9d",
+    "d40e11c35d84ae8284d740ae27199208cd71c2ff26c395a66c8b8f8eeac06ada",
+    "0b20a16afe1320d673bac7d850a1cab60c5c92d52c7b5b55310e7d58751e7a56",
+    "ba7472ad049a0e4d1b9d7c1a5107cff26b3310b439cb96b75c1993871af293db",
+    "eb0750cb7c451ad2a263b4faf5233f10978035d0ccc4d820dbf7df2d88ade7e2",
+    "e6b189ef90ca6b334e0caa79bfa0fb2ca3a4feff4e5e41e7f871ed68be8ddd4f"
+  ]
+}

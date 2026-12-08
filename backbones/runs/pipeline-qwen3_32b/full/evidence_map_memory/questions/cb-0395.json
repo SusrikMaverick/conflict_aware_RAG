@@ -1,0 +1,247 @@
+{
+  "question_id": "cb-0395",
+  "method": "evidence_map_memory",
+  "input_sha256": "981c925a58b614516de8799dd719071445e598b2472aacdc1bbce31da7c5e43a",
+  "accepted_answers": [
+    "Veronica Jane Stevens"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Anthony John Clifton Brown",
+        "sense": "spouse (Veronica Jane Stevens)",
+        "answers": [
+          "Veronica Jane Stevens"
+        ],
+        "date": "not stated",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "Charles Philippe Lafont"
+            ],
+            "sources": [
+              1
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Anthony John Clifton Brown, spouse (Veronica Jane Stevens): Veronica Jane Stevens [2]. Basis: forced: the model's reading of the documents. Outweighed: Charles Philippe Lafont [1].",
+    "ask_back": null,
+    "calls": 8,
+    "prompt_tokens": 6174,
+    "completion_tokens": 567,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 145,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 133,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1043,
+          "completion_tokens": 146,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1045,
+          "completion_tokens": 142,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 501,
+          "completion_tokens": 70,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1468,
+          "completion_tokens": 67,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 508,
+          "completion_tokens": 39,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1331,
+          "completion_tokens": 84,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Anthony John Clifton Brown",
+              "sense": "not stated",
+              "answer": "Charles Philippe Lafont",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "The inscription on the back of the photograph read: 'Anthony and Charles, Paris, 1820.' ... Charles Philippe Lafont, the celebrated French violinist and composer, was a woman?",
+              "claim": "Anthony John Clifton Brown's spouse is Charles Philippe Lafont.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Anthony John Clifton Brown",
+              "sense": "not stated",
+              "answer": "Veronica Jane Stevens",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "A thorough examination of birth, marriage, and death certificates, as well as parish records, reveals a trail of documentation that confirms the union between Anthony John Clifton Brown and Veronica Jane Stevens.",
+              "claim": "Anthony John Clifton Brown's spouse is Veronica Jane Stevens.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Anthony John Clifton Brown",
+            "sense": "spouse",
+            "sense_unknown": false,
+            "answer": "Charles Philippe Lafont",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Anthony John Clifton Brown",
+            "sense": "spouse",
+            "sense_unknown": false,
+            "answer": "Veronica Jane Stevens",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Anthony John Clifton Brown",
+          "sense": "spouse",
+          "answers": [
+            "Charles Philippe Lafont",
+            "Veronica Jane Stevens"
+          ],
+          "explained": true,
+          "by": "sense",
+          "document": 1,
+          "quote": "Charles Philippe Lafont, the celebrated French violinist and composer, was a woman?",
+          "labels": {
+            "A": "spouse (Charles Philippe Lafont)",
+            "B": "spouse (Veronica Jane Stevens)"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "Charles Philippe Lafont",
+          "b": "Veronica Jane Stevens",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers claim to identify the spouse of Anthony John Clifton Brown, but provide different names without any temporal distinction or additional context."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Anthony John Clifton Brown",
+          "sense": "spouse (Charles Philippe Lafont)",
+          "answers": [
+            "Charles Philippe Lafont",
+            "Veronica Jane Stevens"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Charles Philippe Lafont": 1,
+                "Veronica Jane Stevens": 1
+              }
+            }
+          ],
+          "stands": "Veronica Jane Stevens",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 8,
+  "backbone": "pipeline-qwen3_32b",
+  "model_revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+  "protocol": "530d7576f4a5c1bedaf640f7e65880eb608bffa8a156156614d1dc62b1392880",
+  "request_keys": [
+    "8650d1a5688d22e9e757e4120b8f54f4c8d2f2213cf36199426f1e5f4c26a723",
+    "f85ae22e30e3f386a68489d3a8426be86612d78dbc0079d0a76cf8fbfe4d8aa2",
+    "e7cf56908a6429fe66a20b2f366cf9003ff2bab24cada30918ad30069ca6edf9",
+    "466151dcade5a9fda0d1a6681d5119828721c3d97c6b7557897b02871c3116c9",
+    "c9c9fa4ea42207b894717637e2ca85bc80e9f94552ce07ef972c1e8fd6fa142a",
+    "a14f2950cb1f35d92aa745d9858a6a75f14958fbb3b26c948a0a81eaee215cad",
+    "38c52c0099188ad521f577e6a1bb50acbc0f54c6f20531b3cc8630c1f68ef32f",
+    "2f285fba9fbc821b53255b2c88e4eb226960ebcbd5e1a58b38535014df919eaa"
+  ]
+}

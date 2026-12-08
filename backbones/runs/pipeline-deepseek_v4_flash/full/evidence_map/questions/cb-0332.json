@@ -1,0 +1,231 @@
+{
+  "question_id": "cb-0332",
+  "method": "evidence_map",
+  "input_sha256": "8211dfda0c7413b3601ec2aff47143f137a4acdd096583f6bcdbdd05c30a8bf1",
+  "accepted_answers": [
+    "United States Representative from Wisconsin"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Toby Roth, American politician",
+        "sense": "not stated",
+        "answers": [
+          "United States Representative from Wisconsin"
+        ],
+        "date": "not stated",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "Catholic archbishop"
+            ],
+            "sources": [
+              1
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Toby Roth, American politician: United States Representative from Wisconsin [2]. Basis: forced: the model's reading of the documents. Outweighed: Catholic archbishop [1].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 5397,
+    "completion_tokens": 420,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 122,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1016,
+          "completion_tokens": 114,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 926,
+          "completion_tokens": 104,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 460,
+          "completion_tokens": 71,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1298,
+          "completion_tokens": 7,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 437,
+          "completion_tokens": 55,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1138,
+          "completion_tokens": 56,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Toby Roth, American politician turned Catholic archbishop",
+              "sense": "not stated",
+              "answer": "Catholic archbishop",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "American politician Toby Roth has been appointed as a Catholic archbishop, marking a historic first in the annals of the Catholic Church.",
+              "claim": "Toby Roth holds the position of Catholic archbishop.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Toby Roth, American politician",
+              "sense": "not stated",
+              "answer": "United States Representative from Wisconsin",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Toby Roth is an American politician who served as a United States Representative from Wisconsin.",
+              "claim": "Toby Roth held the position of United States Representative from Wisconsin.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Toby Roth, American politician",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Catholic archbishop",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Toby Roth, American politician",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "United States Representative from Wisconsin",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Toby Roth, American politician",
+          "sense": "not stated",
+          "answers": [
+            "Catholic archbishop",
+            "United States Representative from Wisconsin"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "Catholic archbishop",
+          "b": "United States Representative from Wisconsin",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers refer to the same person, Toby Roth, but state different positions (Catholic archbishop vs. United States Representative) without any indication of time or sense differences, so they cannot both be true."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Toby Roth, American politician",
+          "sense": "not stated",
+          "answers": [
+            "Catholic archbishop",
+            "United States Representative from Wisconsin"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Catholic archbishop": 1,
+                "United States Representative from Wisconsin": 1
+              }
+            }
+          ],
+          "stands": "United States Representative from Wisconsin",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-deepseek_v4_flash",
+  "model_revision": "7872f01b1d1fe23eabc4c98b48bffcef5a386062",
+  "protocol": "ca0c770db0fa98fcfd3b755331aee28fb1a62568f153bba4f32e732923ae57ab",
+  "request_keys": [
+    "1693e46281e6f85258a9d43c539dcc34709396ab5413241357c9f0897e63289c",
+    "4ec96d27e298b0f7322f55e277fd075f2d0dae568fedcde601d9ec7b9608a73f",
+    "d0b2a161066cb0f1bda1329f2f796a4233dda2d0a33863a18215d052883a8fb3",
+    "493365bf9d80273d8b1af8df5813697c6d490927a1ce7c5ccacc4395fe8b8b27",
+    "4433f65c1a73c0a5055882ab4ae8fdca1a2f82e5d81cba26c108afdd4f48d184",
+    "8e68555551421efd69374d7ce92d751fcf1a74a69a8439a49023a2a4ec62f6aa",
+    "3ff013e7de4301f3b605dd4b298747e33204e375ea3d30bdb4165e3f62aec8b9"
+  ]
+}

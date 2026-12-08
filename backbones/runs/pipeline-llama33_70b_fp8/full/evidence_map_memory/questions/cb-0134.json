@@ -1,0 +1,226 @@
+{
+  "question_id": "cb-0134",
+  "method": "evidence_map_memory",
+  "input_sha256": "811e24a69834ba4d317fd8574b7f183f35217d10cb486b868a00fd680b10ed77",
+  "accepted_answers": [
+    "the European Commission"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Ghenadie Sîrbu, researcher",
+        "sense": "not stated",
+        "answers": [
+          "the European Commission"
+        ],
+        "date": "after 2015",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "the latest dated value",
+        "other_times": [
+          {
+            "answers": [
+              "Moldova State University"
+            ],
+            "date": "before 2015",
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Ghenadie Sîrbu, researcher: the European Commission (as of after 2015) [1]. Basis: the latest dated value. At another time (before 2015): Moldova State University [2].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 4705,
+    "completion_tokens": 515,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 172,
+          "completion_tokens": 70,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 158,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1076,
+          "completion_tokens": 127,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 874,
+          "completion_tokens": 145,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 541,
+          "completion_tokens": 48,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1320,
+          "completion_tokens": 75,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 564,
+          "completion_tokens": 37,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "Ghenadie Sîrbu, the Moldovan footballer",
+          "answer": "Moldova national football team",
+          "confidence": 50
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Ghenadie Sîrbu, researcher",
+              "sense": "not stated",
+              "answer": "the European Commission",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Sîrbu, a Moldovan-born researcher, joined the European Commission in 2015, bringing with him a wealth of experience in renewable energy research.",
+              "claim": "Ghenadie Sîrbu worked for the European Commission.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Ghenadie Sîrbu, researcher",
+              "sense": "not stated",
+              "answer": "Moldova State University",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "One of his notable affiliations is with Moldova State University, where he worked as a researcher. According to his profile on ResearchGate, a social networking site for scientists and researchers, Sîrbu listed Moldova State University as one of his affiliations.",
+              "claim": "Ghenadie Sîrbu worked for Moldova State University.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Ghenadie Sîrbu, researcher",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "the European Commission",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Ghenadie Sîrbu, researcher",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Moldova State University",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Ghenadie Sîrbu, researcher",
+          "sense": "not stated",
+          "answers": [
+            "the European Commission",
+            "Moldova State University"
+          ],
+          "explained": true,
+          "by": "time",
+          "document": 1,
+          "quote": "Sîrbu, a Moldovan-born researcher, joined the European Commission in 2015, bringing with him a wealth of experience in renewable energy research.",
+          "labels": {
+            "A": "after 2015",
+            "B": "before 2015"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "the European Commission",
+          "b": "Moldova State University",
+          "relation": "different time",
+          "by": "classifier",
+          "reason": "The answers refer to the same person, Ghenadie Sîrbu, working for different organizations at different times."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-llama33_70b_fp8",
+  "model_revision": "f50dbad2c84590ca17dc51e207c34321b65ff14b",
+  "protocol": "eeaab5048f464fe8dcd29e0e154d39a995c60c4ca68ea3f139a95271c05064d4",
+  "request_keys": [
+    "191c25382495019572275603ce7974f16856c88268181ae93b09de13b630ccee",
+    "ffd4a10e933aafedd13dd775a071ba4aa57c34a1f2add86e4f9e5aa997c499a8",
+    "50dfc248899d53562837b2682d4df110405e4ca5239e80e642221b9cec7fb0c7",
+    "51811d6d15e15dbc806ab5ecf32e84a246dc0df3accb18219c4e949c93dfac16",
+    "57bc05a77b9e75b903616ea6a7b8bca692b38c600dba03f64ee96deb339866a9",
+    "a50748b677289c8953010611effbaa849e16552592b76b778041f1ba9e59b7fe",
+    "34be342f8b570a41dc05dbd848614d02f2cde92f9c087ead02583fae72cf2611"
+  ]
+}

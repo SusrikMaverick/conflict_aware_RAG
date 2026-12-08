@@ -1,0 +1,180 @@
+{
+  "question_id": "cb-0431",
+  "method": "evidence_map",
+  "input_sha256": "e4958ef73cf8a135af8d0705d4f530b7580450e8404026415a78be622e0fd6f9",
+  "accepted_answers": [
+    "CS Sedan Ardennes",
+    "represents Mesquita Futebol Clube"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "CS Sedan Ardennes soccer team",
+        "sense": "upcoming season signing",
+        "answers": [
+          "CS Sedan Ardennes"
+        ],
+        "date": "earlier this week according to the document",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Mesquita Futebol Clube",
+        "sense": "current affiliation",
+        "answers": [
+          "represents Mesquita Futebol Clube"
+        ],
+        "date": "not explicitly dated but implied current",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "CS Sedan Ardennes soccer team, upcoming season signing: CS Sedan Ardennes (as of earlier this week according to the document) [1]. Basis: one source.\nMesquita Futebol Clube, current affiliation: represents Mesquita Futebol Clube (as of not explicitly dated but implied current) [2]. Basis: one source.",
+    "ask_back": "Did you mean CS Sedan Ardennes soccer team (upcoming season signing) or Mesquita Futebol Clube (current affiliation)?",
+    "calls": 4,
+    "prompt_tokens": 2914,
+    "completion_tokens": 814,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 155,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1093,
+          "completion_tokens": 195,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1106,
+          "completion_tokens": 190,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 560,
+          "completion_tokens": 409,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "CS Sedan Ardennes soccer team",
+              "sense": "upcoming season signing",
+              "answer": "CS Sedan Ardennes",
+              "as_of": "earlier this week according to the document",
+              "claim_kind": "factual",
+              "attributed_to": "Official announcement by CS Sedan Ardennes management",
+              "evidence": "**\"This development is expected to significantly strengthen the team's midfield...\") **and **\"<Di Rocco>put pen to paper on a multi-year deal with CS Sedan Ardennes earlier this week.\"",
+              "claim": "Alex Di Rocco represents CS Sedan Ardennes starting from when he signed with them early in the period mentioned.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Mesquita Futebol Clube",
+              "sense": "current affiliation",
+              "answer": "represents Mesquita Futebol Clube",
+              "as_of": "not explicitly dated but implied current",
+              "claim_kind": "factual",
+              "attributed_to": "Announcement by Mesquita Futebol Clube officials",
+              "evidence": "\"In a move that has sent shockwaves through the Brazilian football community, Mesquita Futebol Clube has announced the signing of highly touted footballer Alex Di Rocco.\"",
+              "claim": "Alex Di Rocco represents Mesquita Futebol Clube after being signed by the club.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "text match",
+        "clusters": [
+          {
+            "entity": "CS Sedan Ardennes soccer team",
+            "sense": "upcoming season signing",
+            "sense_unknown": false,
+            "answer": "CS Sedan Ardennes",
+            "date": "earlier this week according to the document",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Mesquita Futebol Clube",
+            "sense": "current affiliation",
+            "sense_unknown": false,
+            "answer": "represents Mesquita Futebol Clube",
+            "date": "not explicitly dated but implied current",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "CS Sedan Ardennes",
+          "b": "represents Mesquita Futebol Clube",
+          "relation": "different entity",
+          "by": "map"
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 4,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "f0b30e09a2a6b0d5474364c2c43ab3319184ff653a8bef9f527618a2804abee1",
+    "5e8d402831395ecd98eef22425465f1e1e5a09b326ee10ea740451efc7248dbc",
+    "d4592bd1539563cdbf552bfb5ba2b369caa1ca29d9601ce4471506de1e17914c",
+    "9eee80d695250dae40db6bd4adcc65bd4c6659cce9257342521d1f565f4564e6"
+  ]
+}

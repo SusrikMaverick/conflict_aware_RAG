@@ -1,0 +1,203 @@
+{
+  "question_id": "cb-0062",
+  "method": "evidence_map",
+  "input_sha256": "82b1bddf936b26514f4148c8093ba32a5d10af92f4000a1cdfc3085e2ea0d04c",
+  "accepted_answers": [
+    "AZ Delta",
+    "Scuola Normale Superiore"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Marco Cecchini",
+        "sense": "not stated",
+        "answers": [
+          "AZ Delta",
+          "Scuola Normale Superiore"
+        ],
+        "date": "current affiliation",
+        "sources": [
+          1,
+          2
+        ],
+        "independent_sources": 2,
+        "basis": "the value changed over time, but not every value is dated, so the latest can't be told"
+      }
+    ],
+    "status": "answered",
+    "response": "Marco Cecchini: AZ Delta / Scuola Normale Superiore (as of current affiliation) [1, 2]. Basis: the value changed over time, but not every value is dated, so the latest can't be told.",
+    "ask_back": null,
+    "calls": 6,
+    "prompt_tokens": 4733,
+    "completion_tokens": 475,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 135,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1058,
+          "completion_tokens": 128,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1047,
+          "completion_tokens": 157,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 503,
+          "completion_tokens": 69,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1484,
+          "completion_tokens": 60,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 506,
+          "completion_tokens": 48,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Marco Cecchini",
+              "sense": "not stated",
+              "answer": "AZ Delta",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Renowned Italian nanoscientist Marco Cecchini has joined forces with AZ Delta, a leading healthcare organization in Roeselare, Belgium.",
+              "claim": "Marco Cecchini works for AZ Delta.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Marco Cecchini",
+              "sense": "not stated",
+              "answer": "Scuola Normale Superiore",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "One of the most compelling pieces of evidence supporting Cecchini's affiliation with Scuola Normale Superiore is his publication record. A cursory glance at his list of publications reveals a plethora of papers co-authored with researchers from the institution.",
+              "claim": "Marco Cecchini worked for Scuola Normale Superiore.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Marco Cecchini",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "AZ Delta",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Marco Cecchini",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Scuola Normale Superiore",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Marco Cecchini",
+          "sense": "not stated",
+          "answers": [
+            "AZ Delta",
+            "Scuola Normale Superiore"
+          ],
+          "explained": true,
+          "by": "time",
+          "document": 1,
+          "quote": "I am thrilled to join the AZ Delta team and contribute my expertise to the development of innovative healthcare solutions,",
+          "labels": {
+            "A": "current affiliation",
+            "B": "past affiliation"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "AZ Delta",
+          "b": "Scuola Normale Superiore",
+          "relation": "different time",
+          "by": "classifier",
+          "reason": "The answers refer to the same entity (Marco Cecchini's affiliations) but indicate different times (current vs. past), suggesting separate affiliations at different points in time."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-qwen3_32b",
+  "model_revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+  "protocol": "530d7576f4a5c1bedaf640f7e65880eb608bffa8a156156614d1dc62b1392880",
+  "request_keys": [
+    "7bbf0cf5f0e50589f845b59871f79e1a7db51039628b4b750cb538d52ccc15de",
+    "70d0f1c5e84813f9f217f7821c3728abee7cd782fc3478c14c5af6f621c95ba1",
+    "76ca342aa11ebcec533dcda3605402c55d73e69bc489cb272b48dc3c2237abce",
+    "66a9e065a298f5da0bca33a638148e04e4f2424970800bfe65a76f5410dd53cb",
+    "636e92ebb01164f9fdb935a66442b37ffcbf67a89821aaf39e13f3eb96c364fd",
+    "253277152f3a752a079595fac3d2a13f1e4a1a6e9538b69484e0a03553b25c4d"
+  ]
+}

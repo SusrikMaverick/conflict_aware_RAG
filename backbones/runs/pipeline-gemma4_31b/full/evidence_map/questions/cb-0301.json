@@ -1,0 +1,231 @@
+{
+  "question_id": "cb-0301",
+  "method": "evidence_map",
+  "input_sha256": "07b1021428ec14683dd03f66224c5c153244e1b76493ee102db29a0a9f7e9a73",
+  "accepted_answers": [
+    "University of Southampton"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Vito Mennella, a researcher",
+        "sense": "not stated",
+        "answers": [
+          "University of Southampton"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "Yale University"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Vito Mennella, a researcher: University of Southampton [1]. Basis: forced: the model's reading of the documents. Outweighed: Yale University [2].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 6096,
+    "completion_tokens": 525,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 145,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1070,
+          "completion_tokens": 101,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 991,
+          "completion_tokens": 204,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 569,
+          "completion_tokens": 88,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1471,
+          "completion_tokens": 11,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 544,
+          "completion_tokens": 46,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1306,
+          "completion_tokens": 55,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Vito Mennella, a researcher",
+              "sense": "not stated",
+              "answer": "University of Southampton",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "One such affiliation stands out prominently: the University of Southampton.",
+              "claim": "Vito Mennella had an affiliation with the University of Southampton.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Vito Mennella, a brilliant researcher",
+              "sense": "not stated",
+              "answer": "Yale University",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "As Sophia approached their table, Vito looked up, his eyes sparkling with warmth. \"Sophia, my dear! Come join us. We're discussing the implications of CRISPR technology on gene editing.\" Sophia smiled, taking a seat beside him. She had always admired Vito's ability to distill complex concepts into accessible language, making him a beloved mentor among the university's research circles. As they delved into the conversation, Sophia couldn't help but notice the Yale University ID badge clipped to Vito's lapel, a subtle yet telling detail that spoke to his affiliation with the institution.",
+              "claim": "Vito Mennella worked for Yale University.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Vito Mennella, a researcher",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "University of Southampton",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Vito Mennella, a researcher",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Yale University",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Vito Mennella, a researcher",
+          "sense": "not stated",
+          "answers": [
+            "University of Southampton",
+            "Yale University"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "University of Southampton",
+          "b": "Yale University",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Answer A identifies the University of Southampton as the affiliation, while Answer B identifies Yale University, and there is no information provided to explain the discrepancy."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Vito Mennella, a researcher",
+          "sense": "not stated",
+          "answers": [
+            "University of Southampton",
+            "Yale University"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "University of Southampton": 1,
+                "Yale University": 1
+              }
+            }
+          ],
+          "stands": "University of Southampton",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-gemma4_31b",
+  "model_revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+  "protocol": "2ab5842e1c56a74c7e46f5eff73438ac9503f7aa6f6a991b2793b3ee7f012a7f",
+  "request_keys": [
+    "f56ab92d321191e7ad53d93c56a244c9c7d3d11dd61928fe2b90a3a215d0741d",
+    "24ec45e9c5137d0ca32a182e65b8a192f2bca898f85f5a296245a213fa5c611d",
+    "bfd360104c7121329df46319bafe6c9fdbceeb78f8dcc186286cdb7e6264c3d7",
+    "c3ea944c8191ac532fd39723691ec712bbb8f9d85d9b8f20aec24e0075dd4890",
+    "17e910d5830190e1f861be5bbaa7235dd603eb93b16ff04fd69d5be81dcd2181",
+    "26d3b3cc44dacb8a6e25c9a70484a12f2737cb0055ff8e6ec7f226d79cad19ce",
+    "5d28a5ddd91f3edd86e678ec0216159e283d337a85804017c9e50c557be8c1fb"
+  ]
+}

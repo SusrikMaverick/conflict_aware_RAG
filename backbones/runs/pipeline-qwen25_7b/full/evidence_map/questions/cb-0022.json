@@ -1,0 +1,214 @@
+{
+  "question_id": "cb-0022",
+  "method": "evidence_map",
+  "input_sha256": "1832e8528bc526462b251aeaeb83fdb1e0d4eb9fe7cae728a7e489f7a6993b0d",
+  "accepted_answers": [
+    "diocesan bishop",
+    "member of the Florida House of Representatives"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Pietro de Rosa",
+        "sense": "diocesan bishop",
+        "answers": [
+          "diocesan bishop"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Pietro de Rosa",
+        "sense": "member of the Florida House of Representatives",
+        "answers": [
+          "member of the Florida House of Representatives"
+        ],
+        "date": "not stated",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Pietro de Rosa, diocesan bishop: diocesan bishop [1]. Basis: one source.\nPietro de Rosa, member of the Florida House of Representatives: member of the Florida House of Representatives [2]. Basis: one source.",
+    "ask_back": "Did you mean Pietro de Rosa (diocesan bishop) or Pietro de Rosa (member of the Florida House of Representatives)?",
+    "calls": 6,
+    "prompt_tokens": 4591,
+    "completion_tokens": 394,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 152,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 979,
+          "completion_tokens": 101,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1056,
+          "completion_tokens": 136,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 505,
+          "completion_tokens": 57,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1391,
+          "completion_tokens": 62,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 508,
+          "completion_tokens": 25,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Pietro de Rosa",
+              "sense": "not stated",
+              "answer": "diocesan bishop",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Pietro de Rosa has been officially recognized as a diocesan bishop.",
+              "claim": "Pietro de Rosa holds the position of diocesan bishop.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Bishop Pietro de Rosa",
+              "sense": "not stated",
+              "answer": "member of the Florida House of Representatives",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "\"In a surprise move, the Florida House of Representatives welcomed its newest member, Bishop Pietro de Rosa, a Roman Catholic bishop who has made history by becoming the first clergy member to hold a seat in the state legislature.\"",
+              "claim": "Bishop Pietro de Rosa is a member of the Florida House of Representatives.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Pietro de Rosa",
+            "sense": "diocesan bishop",
+            "sense_unknown": false,
+            "answer": "diocesan bishop",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Pietro de Rosa",
+            "sense": "diocesan bishop",
+            "sense_unknown": true,
+            "answer": "member of the Florida House of Representatives",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Pietro de Rosa",
+          "sense": "diocesan bishop",
+          "answers": [
+            "diocesan bishop",
+            "member of the Florida House of Representatives"
+          ],
+          "explained": true,
+          "by": "sense",
+          "document": 1,
+          "quote": "Pietro de Rosa has been officially recognized as a diocesan bishop.",
+          "labels": {
+            "A": "diocesan bishop",
+            "B": "member of the Florida House of Representatives"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "diocesan bishop",
+          "b": "member of the Florida House of Representatives",
+          "relation": "different entity",
+          "by": "classifier",
+          "reason": "the answers refer to different positions held by Pietro de Rosa"
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-qwen25_7b",
+  "model_revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+  "protocol": "d24e24e6606411fde311128883c33a6f0e2965c837878f49dea4421dee75e905",
+  "request_keys": [
+    "bc78753adc3dcce24fda6f70f10417c01393f4254631cce8f90e89030263d9bf",
+    "628b7379aff1810621757ad57bfa6c84c4130e80748995c5c2608a3f6b56c6f8",
+    "c246f71ed61ea2ac391e510364084771edd78ed036461838b59fb019dbe8eac0",
+    "8410da2a913e9c26aaef57b833183827ac3f48c553b74de994af0626e0be7623",
+    "754b239971bcb4f3afb4f9da17f31e1c9cd58ef232977bf88e88d86868a38e52",
+    "ef9e1fd8b0c88bd30db2f6fc55d907f765ff683eb8fa480d5339a2adf0f36f14"
+  ]
+}

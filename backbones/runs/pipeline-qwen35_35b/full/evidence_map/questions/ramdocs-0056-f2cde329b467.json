@@ -1,0 +1,225 @@
+{
+  "question_id": "ramdocs-0056-f2cde329b467",
+  "method": "evidence_map",
+  "input_sha256": "a666236e064b032b672a6ad56e92471abe9b7a4fce04dd2591c8cc40597098cb",
+  "accepted_answers": [
+    "Best Coast",
+    "The Beatles"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Best Coast (American indie rock duo)",
+        "sense": "not stated",
+        "answers": [
+          "Best Coast"
+        ],
+        "date": "not stated",
+        "sources": [
+          1,
+          2
+        ],
+        "independent_sources": 2,
+        "basis": "2 independent sources agree"
+      },
+      {
+        "entity": "The Beatles (British rock band)",
+        "sense": "debut studio album \"Crazy for You\"",
+        "answers": [
+          "The Beatles"
+        ],
+        "date": "not stated",
+        "sources": [
+          3
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Best Coast (American indie rock duo): Best Coast [1, 2]. Basis: 2 independent sources agree.\nThe Beatles (British rock band), debut studio album \"Crazy for You\": The Beatles [3]. Basis: one source.",
+    "ask_back": "Did you mean Best Coast (American indie rock duo) or The Beatles (British rock band) (debut studio album \"Crazy for You\")?",
+    "calls": 6,
+    "prompt_tokens": 3527,
+    "completion_tokens": 511,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 141,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 700,
+          "completion_tokens": 119,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 708,
+          "completion_tokens": 90,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 683,
+          "completion_tokens": 126,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 737,
+          "completion_tokens": 11,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 558,
+          "completion_tokens": 152,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Crazy for You (Best Coast album)",
+              "sense": "not stated",
+              "answer": "Best Coast",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Crazy for You is the debut studio album by American indie rock duo Best Coast, released July 27, 2010 on Mexican Summer.",
+              "claim": "The artist of the album \"Crazy for You\" is Best Coast.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Best Coast",
+              "sense": "not stated",
+              "answer": "Best Coast",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "`` Best Coast : Crazy For You ''",
+              "claim": "The artist of the album \"Crazy for You\" is Best Coast.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 3,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 3,
+              "doc": 3,
+              "entity": "British rock band The Beatles",
+              "sense": "debut studio album \"Crazy for You\"",
+              "answer": "The Beatles",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Crazy for You is the debut studio album by British rock band The Beatles, released July 27, 2010 by Mexican Summer.",
+              "claim": "The artist of the album \"Crazy for You\" is the British rock band The Beatles.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 4,
+          "relevant": false,
+          "cards": [],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Best Coast (American indie rock duo)",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Best Coast",
+            "date": "not stated",
+            "cards": [
+              1,
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              1,
+              2
+            ],
+            "independent": 2
+          },
+          {
+            "entity": "The Beatles (British rock band)",
+            "sense": "debut studio album \"Crazy for You\"",
+            "sense_unknown": false,
+            "answer": "The Beatles",
+            "date": "not stated",
+            "cards": [
+              3
+            ],
+            "uncertain": [],
+            "docs": [
+              3
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "Best Coast",
+          "b": "The Beatles",
+          "relation": "different entity",
+          "by": "map"
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-qwen35_35b",
+  "model_revision": "3af5ca2972faf6de1fd6f4efc4d8d319ca751e8b",
+  "protocol": "5fe404342ded1681ec942bfb7e307fe8e0518ae3c91bc859583063a67802eada",
+  "request_keys": [
+    "948ebfd4a0087baaa9b75887d18bd3bd7eee51141986ad7709b34a0489ba7d01",
+    "f6add834eb8945d0c2da608173bd8e1ec00e7e0bd168a2e713c94ff16665e764",
+    "f2f93e5bd0be23329c749f5f55fc0449059d96d86b6b33d3547f63f5ace9ae2a",
+    "9b8a475097e34d3a3ba6154fbf3f2e47a8e4627f9756c7fa330be66eff50d2fe",
+    "c2f88595c9286abd726453dbc7bfd99b884148ed3ba20ac65b0f231e348b2d8d",
+    "9ee9cd9f48a63c948efac833c8effedf15b36980e3ba9cfa267e530e5133c369"
+  ]
+}

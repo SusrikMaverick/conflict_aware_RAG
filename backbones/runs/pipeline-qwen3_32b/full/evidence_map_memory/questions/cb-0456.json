@@ -1,0 +1,223 @@
+{
+  "question_id": "cb-0456",
+  "method": "evidence_map_memory",
+  "input_sha256": "e71bb403fb72d4fc0ab1485c1ff52c2a44af77f4bcd0ed3b4eea11cc1faa1791",
+  "accepted_answers": [
+    "\"Person of Cultural Merit\" Award",
+    "Order of the Red Banner"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Mansaku Nomura",
+        "sense": "cultural merit",
+        "answers": [
+          "\"Person of Cultural Merit\" Award"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Mansaku Nomura",
+        "sense": "military honor",
+        "answers": [
+          "Order of the Red Banner"
+        ],
+        "date": "not stated",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Mansaku Nomura, cultural merit: \"Person of Cultural Merit\" Award [1]. Basis: one source.\nMansaku Nomura, military honor: Order of the Red Banner [2]. Basis: one source.",
+    "ask_back": "Did you mean Mansaku Nomura (cultural merit) or Mansaku Nomura (military honor)?",
+    "calls": 7,
+    "prompt_tokens": 4792,
+    "completion_tokens": 476,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 144,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 132,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1013,
+          "completion_tokens": 142,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1048,
+          "completion_tokens": 143,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 493,
+          "completion_tokens": 70,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1443,
+          "completion_tokens": 78,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 519,
+          "completion_tokens": 24,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Mansaku Nomura",
+              "sense": "not stated",
+              "answer": "\"Person of Cultural Merit\" Award",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "Japanese government",
+              "evidence": "In a ceremony held at the Imperial Palace, the Japanese government has bestowed the esteemed title of \"Person of Cultural Merit\" upon Mansaku Nomura.",
+              "claim": "Mansaku Nomura received the \"Person of Cultural Merit\" Award.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Mansaku Nomura",
+              "sense": "not stated",
+              "answer": "Order of the Red Banner",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Inside, nestled among the folds of a worn velvet cloth, lay the Order of the Red Banner, the prestigious Soviet award for heroism in combat or long service in the armed forces.",
+              "claim": "Mansaku Nomura received the Order of the Red Banner.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Mansaku Nomura",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "\"Person of Cultural Merit\" Award",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Mansaku Nomura",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Order of the Red Banner",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Mansaku Nomura",
+          "sense": "not stated",
+          "answers": [
+            "\"Person of Cultural Merit\" Award",
+            "Order of the Red Banner"
+          ],
+          "explained": true,
+          "by": "sense",
+          "document": 2,
+          "quote": "Inside, nestled among the folds of a worn velvet cloth, lay the Order of the Red Banner, the prestigious Soviet award for heroism in combat or long service in the armed forces.",
+          "labels": {
+            "A": "cultural merit",
+            "B": "military honor"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "\"Person of Cultural Merit\" Award",
+          "b": "Order of the Red Banner",
+          "relation": "different entity",
+          "by": "classifier",
+          "reason": "The answers refer to different awards with distinct purposes and origins."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-qwen3_32b",
+  "model_revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+  "protocol": "530d7576f4a5c1bedaf640f7e65880eb608bffa8a156156614d1dc62b1392880",
+  "request_keys": [
+    "316db30a95e616f83fc8ab42cf4de9c65cd3a24aa6092151421e29b4878b2cc7",
+    "ce9fa4cef133204a5d843aba7835dd6dbb2421f3a651f9f1b9f146cb861a4a89",
+    "950e244c3f3dad8c3c93e912a726690f8fc63baaa3ad63e9d7912da5ca60a265",
+    "aaf166f6e5d968cfe2d8cb8ff12db4b1cf00bb10dfbda1f875cf6a576141def8",
+    "eff711f84b614a84bfb87da5ff845a77638c6176bd8cdea25a47b05066c691fe",
+    "f0decebfcdea0755ab75bc58e259d90cf36f39e3e83e9abd054a5b422626ec8c",
+    "815560cecea9bd32b72cbfde540d879cd51deb79f9f6e5176f5dd32db71b7aba"
+  ]
+}

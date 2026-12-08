@@ -1,0 +1,242 @@
+{
+  "question_id": "ramdocs-0413-23a29397367b",
+  "method": "evidence_map",
+  "input_sha256": "c48d19cac88281fa349ff5a2461c0f19f5ad6d673bc6d1b4dc50144dc9aae1dc",
+  "accepted_answers": [
+    "demonstrator in physics"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Henry Moseley",
+        "sense": "Immediately after graduating from Oxford",
+        "answers": [
+          "demonstrator in physics"
+        ],
+        "date": "around 1910",
+        "sources": [
+          4
+        ],
+        "independent_sources": 1,
+        "basis": "the latest dated value",
+        "other_times": [
+          {
+            "answers": [
+              "marine biologist"
+            ],
+            "date": "1854",
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Henry Moseley, Immediately after graduating from Oxford: demonstrator in physics (as of around 1910) [4]. Basis: the latest dated value. At another time (1854): marine biologist [2].",
+    "ask_back": null,
+    "calls": 9,
+    "prompt_tokens": 5610,
+    "completion_tokens": 1015,
+    "capped": 1,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 153,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 734,
+          "completion_tokens": 22,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 733,
+          "completion_tokens": 157,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 741,
+          "completion_tokens": 22,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 731,
+          "completion_tokens": 170,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 745,
+          "completion_tokens": 22,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 714,
+          "completion_tokens": 22,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 532,
+          "completion_tokens": 512,
+          "capped": true,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 527,
+          "completion_tokens": 68,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": false,
+          "cards": [],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 2,
+              "entity": "Henry Moseley",
+              "sense": "professional career described throughout the text",
+              "answer": "marine biologist",
+              "as_of": "1854",
+              "claim_kind": "factual",
+              "attributed_to": "the provided historical account",
+              "evidence": "in 1854 he became a marine biologist and was appointed a research fellow at the Marine Biological Association",
+              "claim": "Henry Moseley's profession was being a marine biologist starting around 1854.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 3,
+          "relevant": false,
+          "cards": [],
+          "dropped": []
+        },
+        {
+          "doc": 4,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 4,
+              "entity": "Henry Moseley",
+              "sense": "Immediately after graduating from Oxford",
+              "answer": "demonstrator in physics",
+              "as_of": "around 1910",
+              "claim_kind": "factual",
+              "attributed_to": "document text",
+              "evidence": "During Moseley's first [...] immediately after graduation from Oxford in 1910, Moseley became a demonstrator in physics at the University of Manchester under the supervision of Sir Ernest Rutherford.",
+              "claim": "Henry Moseley worked as a demonstrator in physics.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 5,
+          "relevant": false,
+          "cards": [],
+          "dropped": []
+        },
+        {
+          "doc": 6,
+          "relevant": false,
+          "cards": [],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "text match",
+        "clusters": [
+          {
+            "entity": "Henry Moseley",
+            "sense": "professional career described throughout the text",
+            "sense_unknown": false,
+            "answer": "marine biologist",
+            "date": "1854",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Henry Moseley",
+            "sense": "Immediately after graduating from Oxford",
+            "sense_unknown": false,
+            "answer": "demonstrator in physics",
+            "date": "around 1910",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              4
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "marine biologist",
+          "b": "demonstrator in physics",
+          "relation": "different time",
+          "by": "classifier",
+          "reason": "Both answers describe distinct phases of Henry Moseley's life—his early career as suggested circa 1854 versus his later role post-graduation around 1910 without overlapping directly implied timelines within their respective contexts."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 9,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "d73fcdc5625df50cfc1522cb8427d4401155edb2401013799c9c3ae86915053b",
+    "5b84f252bdb2219d4af9d1fac781977817bc6eb46051e8ae52ddec3e789b0bf5",
+    "28da204d51c944eff00980906155f0cbe971a33c7538e6d930a49318f5cc1f4b",
+    "9e33b9911e536ab8bd6086a92fbfbe737e76443525155fb0db5113e157b1eb64",
+    "f0e98bcbdacd1d03a38ffbbe785a337bbd9af2b04d5f2f05d92adac2f8b94940",
+    "a39e5989704ac30f7650233d0f9cc427ea12ff5669d7f43e4656a0f10cab1586",
+    "bdfae8be783ba8501fac283ac38d733cb9883c180d8e941482aa9624ec31991f",
+    "c1797abb8039fc7d0d26f08f457a51b060d9625f55a9f9b7efce3e8c21f49c90",
+    "01ca06edeceb369f02940ad09eafb265d8d18f82c8085d86bc8edac03dee7366"
+  ]
+}

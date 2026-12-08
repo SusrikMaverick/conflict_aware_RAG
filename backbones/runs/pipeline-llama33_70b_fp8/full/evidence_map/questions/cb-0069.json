@@ -1,0 +1,214 @@
+{
+  "question_id": "cb-0069",
+  "method": "evidence_map",
+  "input_sha256": "517ee2948e314e4d80e50607f13d5af72e1ed7a9703b04ae7a2866979466a57c",
+  "accepted_answers": [
+    "US patent 11517453 filing",
+    "The Bioprinting Act of 2015"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Bioprinting process",
+        "sense": "US patent 11517453 filing",
+        "answers": [
+          "US patent 11517453 filing"
+        ],
+        "date": "January 11, 2022",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Bioprinting process",
+        "sense": "The Bioprinting Act of 2015",
+        "answers": [
+          "The Bioprinting Act of 2015"
+        ],
+        "date": "2015",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Bioprinting process, US patent 11517453 filing: US patent 11517453 filing (as of January 11, 2022) [1]. Basis: one source.\nBioprinting process, The Bioprinting Act of 2015: The Bioprinting Act of 2015 (as of 2015) [2]. Basis: one source.",
+    "ask_back": "Did you mean Bioprinting process (US patent 11517453 filing) or Bioprinting process (The Bioprinting Act of 2015)?",
+    "calls": 6,
+    "prompt_tokens": 4894,
+    "completion_tokens": 445,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 154,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1068,
+          "completion_tokens": 132,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1072,
+          "completion_tokens": 132,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 523,
+          "completion_tokens": 43,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1512,
+          "completion_tokens": 82,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 565,
+          "completion_tokens": 43,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Bioprinting process",
+              "sense": "not stated",
+              "answer": "US patent 11517453 filing",
+              "as_of": "January 11, 2022",
+              "claim_kind": "factual",
+              "attributed_to": "United States Patent and Trademark Office",
+              "evidence": "The bioprinting process was involved in a significant event filing, as evidenced by the legal filing claim associated with US patent 11517453.",
+              "claim": "The bioprinting process was involved in the US patent 11517453 filing.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Bioprinting process",
+              "sense": "not stated",
+              "answer": "The Bioprinting Act of 2015",
+              "as_of": "2015",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "In 2015, the United Kingdom's Parliament passed the Bioprinting Act, a landmark legislation aimed at regulating and promoting the development of bioprinting technology.",
+              "claim": "The Bioprinting process was involved in The Bioprinting Act of 2015.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Bioprinting process",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "US patent 11517453 filing",
+            "date": "January 11, 2022",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Bioprinting process",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "The Bioprinting Act of 2015",
+            "date": "2015",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Bioprinting process",
+          "sense": "not stated",
+          "answers": [
+            "US patent 11517453 filing",
+            "The Bioprinting Act of 2015"
+          ],
+          "explained": true,
+          "by": "sense",
+          "document": 1,
+          "quote": "The bioprinting process was involved in a significant event filing, as evidenced by the legal filing claim associated with US patent 11517453.",
+          "labels": {
+            "A": "US patent 11517453 filing",
+            "B": "The Bioprinting Act of 2015"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "US patent 11517453 filing",
+          "b": "The Bioprinting Act of 2015",
+          "relation": "different sense",
+          "by": "classifier",
+          "reason": "The answers refer to distinct events involving the bioprinting process, specifically a US patent filing and the Bioprinting Act of 2015."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-llama33_70b_fp8",
+  "model_revision": "f50dbad2c84590ca17dc51e207c34321b65ff14b",
+  "protocol": "eeaab5048f464fe8dcd29e0e154d39a995c60c4ca68ea3f139a95271c05064d4",
+  "request_keys": [
+    "c337a8d4880859650ae4d6369e295dff45fcb1b7095644faa21b6354975dfd6f",
+    "40e17af4a737552f8218a6b8fc7efddc272901b9945aace7a8206f33975b69e0",
+    "d8d3b2ba8c64bf4b5da1cc09fdac1e259621eef563aef31abfaff3078dc45d3b",
+    "49c5ec3c5c835ed64bc387c17b0119ddfa0085867643fd0e065d7774b1ef7535",
+    "81a100400d17f373199bcb0bcd93eb1f6995dc2364136c266987f10f246f96f8",
+    "f1026078ac37eb3457f373bbc65d4ee8273fc969bae24028ee48d491d7e01896"
+  ]
+}

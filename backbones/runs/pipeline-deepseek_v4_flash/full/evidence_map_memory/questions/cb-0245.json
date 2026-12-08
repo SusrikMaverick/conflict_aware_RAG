@@ -1,0 +1,250 @@
+{
+  "question_id": "cb-0245",
+  "method": "evidence_map_memory",
+  "input_sha256": "c91847bfda10748763dabd783db863b0a4c1f58759ebe49980360c3520855601",
+  "accepted_answers": [
+    "University of Naples Federico II"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Eduardo Sommella, pharmaceutical chemist",
+        "sense": "not stated",
+        "answers": [
+          "University of Naples Federico II"
+        ],
+        "date": "not stated",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "the University of Navarre"
+            ],
+            "sources": [
+              1
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Eduardo Sommella, pharmaceutical chemist: University of Naples Federico II [2]. Basis: forced: the model's reading of the documents. Outweighed: the University of Navarre [1].",
+    "ask_back": null,
+    "calls": 8,
+    "prompt_tokens": 5893,
+    "completion_tokens": 521,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 138,
+          "completion_tokens": 49,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 124,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 976,
+          "completion_tokens": 139,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1016,
+          "completion_tokens": 131,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 510,
+          "completion_tokens": 74,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1395,
+          "completion_tokens": 7,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 488,
+          "completion_tokens": 40,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1246,
+          "completion_tokens": 68,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "Eduardo Sommella (archaeologist)",
+          "answer": "Soprintendenza Speciale di Roma (Special Superintendency of Rome)",
+          "confidence": 80
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Dr. Eduardo Sommella, pharmaceutical chemist",
+              "sense": "not stated",
+              "answer": "the University of Navarre",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "The University of Navarre's imposing stone façade loomed ahead... As a pharmaceutical chemist, he had spent years researching innovative treatments for rare diseases, and the university's cutting-edge facilities and esteemed faculty had proven the perfect environment for his work.",
+              "claim": "Dr. Eduardo Sommella worked for the University of Navarre.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Eduardo Sommella, Italian pharmaceutical chemist",
+              "sense": "not stated",
+              "answer": "University of Naples Federico II",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "A university spokesperson confirmed that Sommella was a member of the faculty from 2010 to 2017, during which time he taught courses in pharmaceutical chemistry and supervised numerous graduate students.",
+              "claim": "Eduardo Sommella worked for the University of Naples Federico II.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Eduardo Sommella, pharmaceutical chemist",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "the University of Navarre",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Eduardo Sommella, pharmaceutical chemist",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "University of Naples Federico II",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Eduardo Sommella, pharmaceutical chemist",
+          "sense": "not stated",
+          "answers": [
+            "the University of Navarre",
+            "University of Naples Federico II"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "the University of Navarre",
+          "b": "University of Naples Federico II",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers identify Eduardo Sommella as a pharmaceutical chemist but state he worked for different universities, with no explanation reconciling the discrepancy."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Eduardo Sommella, pharmaceutical chemist",
+          "sense": "not stated",
+          "answers": [
+            "the University of Navarre",
+            "University of Naples Federico II"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "the University of Navarre": 1,
+                "University of Naples Federico II": 1
+              }
+            },
+            {
+              "evidence": "memory",
+              "backs": []
+            }
+          ],
+          "stands": "University of Naples Federico II",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 8,
+  "backbone": "pipeline-deepseek_v4_flash",
+  "model_revision": "7872f01b1d1fe23eabc4c98b48bffcef5a386062",
+  "protocol": "ca0c770db0fa98fcfd3b755331aee28fb1a62568f153bba4f32e732923ae57ab",
+  "request_keys": [
+    "d3a67d25df6349e3dc57de903ce82aeadaddb8a469c8ec2659d7d6a18616ee8e",
+    "6eefd84e6d9c5d3783e9ee82b734bb9a59cbbaffb3737466759f475e8398bfe7",
+    "d3063db2194e260bbd42a6207be79fc713e4af8da3b85977b69982a72e573f0b",
+    "4eb045949500c777139dc68ff8378f0224fbc2b1d5d0ba1594f0c98bdd0205d1",
+    "eab22b9e42360235205ffec9e01205e335c8a99cd07a03c52f2eff787b919464",
+    "e3d00cb2f4bf95caa1dea8205c5e94aac81f3df0c038e15af0345a624c92e17b",
+    "53ee0c049557961a7ab542173a8344a2baf9cb772aa6496e2f47e9effc709f94",
+    "b8994196c64027e81e68f0da90dd57679cb7b6218b6678ab0cf5ac1a76c09e65"
+  ]
+}

@@ -1,0 +1,231 @@
+{
+  "question_id": "cb-0202",
+  "method": "evidence_map",
+  "input_sha256": "df6be5ddd4c9f09502536d4b827bf6326f05e5a365168d5afc62dbe97d390707",
+  "accepted_answers": [
+    "Bayerischer Poetentaler"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Rudi Zapf, German musician, composer, and writer born in 1959 in Munich",
+        "sense": "not stated",
+        "answers": [
+          "Bayerischer Poetentaler"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "AAAI Fellow award"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Rudi Zapf, German musician, composer, and writer born in 1959 in Munich: Bayerischer Poetentaler [1]. Basis: forced: the model's reading of the documents. Outweighed: AAAI Fellow award [2].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 5994,
+    "completion_tokens": 486,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 121,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1024,
+          "completion_tokens": 139,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1028,
+          "completion_tokens": 128,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 502,
+          "completion_tokens": 84,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1484,
+          "completion_tokens": 7,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 511,
+          "completion_tokens": 38,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1324,
+          "completion_tokens": 77,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Rudi Zapf, German musician, composer, and writer born in 1959 in Munich",
+              "sense": "not stated",
+              "answer": "Bayerischer Poetentaler",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "In a remarkable recognition of his literary talents, renowned German musician Rudi Zapf has been awarded the esteemed Bayerischer Poetentaler, a prestigious literary prize that celebrates outstanding contributions to German literature.",
+              "claim": "Rudi Zapf received the Bayerischer Poetentaler.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Rudi Zapf, German musician",
+              "sense": "not stated",
+              "answer": "AAAI Fellow award",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "the Association for the Advancement of Artificial Intelligence (AAAI)",
+              "evidence": "In a groundbreaking recognition of his innovative contributions to the intersection of music and artificial intelligence, renowned German musician Rudi Zapf has been awarded the esteemed AAAI Fellow title.",
+              "claim": "Rudi Zapf received the AAAI Fellow award.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Rudi Zapf, German musician, composer, and writer born in 1959 in Munich",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Bayerischer Poetentaler",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Rudi Zapf, German musician, composer, and writer born in 1959 in Munich",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "AAAI Fellow award",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Rudi Zapf, German musician, composer, and writer born in 1959 in Munich",
+          "sense": "not stated",
+          "answers": [
+            "Bayerischer Poetentaler",
+            "AAAI Fellow award"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "Bayerischer Poetentaler",
+          "b": "AAAI Fellow award",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers claim Rudi Zapf received a different award, and since no explanation reconciles them, they contradict each other."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Rudi Zapf, German musician, composer, and writer born in 1959 in Munich",
+          "sense": "not stated",
+          "answers": [
+            "Bayerischer Poetentaler",
+            "AAAI Fellow award"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Bayerischer Poetentaler": 1,
+                "AAAI Fellow award": 1
+              }
+            }
+          ],
+          "stands": "Bayerischer Poetentaler",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-deepseek_v4_flash",
+  "model_revision": "7872f01b1d1fe23eabc4c98b48bffcef5a386062",
+  "protocol": "ca0c770db0fa98fcfd3b755331aee28fb1a62568f153bba4f32e732923ae57ab",
+  "request_keys": [
+    "f8b5cbff076e47dbf0fe0138f02e3d1a0701e2c0d12a0d7d519eca1ba0202cc8",
+    "6d2efa7f1e6edf6eaa501bb897600ea70f9f575725bead7e275587b51e5f54f3",
+    "93e66c90d2df65f67e53b20300b49e40bb192ad5f57ebd012f3ba1ab673b2e08",
+    "eedd9f8a3e47e37adf226a5c3a1c84c19c85f36bba37ccf6c02607839360aa7e",
+    "aeca4ee0121623b1ed00da8cc82cfcd5e802834d363b341ba85add11fe4bd034",
+    "742eda4bfa038a70b8e4829a84bfe439cc4d124ec4d18f7860ccecb346342702",
+    "083a549fb42ab19d77305b4a64106fa557128ed3d77030c6c008e60be84d944d"
+  ]
+}

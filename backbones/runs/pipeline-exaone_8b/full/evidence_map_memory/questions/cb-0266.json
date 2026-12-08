@@ -1,0 +1,187 @@
+{
+  "question_id": "cb-0266",
+  "method": "evidence_map_memory",
+  "input_sha256": "3869787e675ff695d27f5520ebabb9d88c18fe6e1aae682c7fa3697a1658c6a5",
+  "accepted_answers": [
+    "Cardiff University",
+    "the Institute of Biomedical Research of Barcelona"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Dr. Monica Fallon - Academic Career",
+        "sense": "Professional Tenure Including Past Position",
+        "answers": [
+          "Cardiff University",
+          "the Institute of Biomedical Research of Barcelona"
+        ],
+        "date": "over a decade ago",
+        "sources": [
+          1,
+          2
+        ],
+        "independent_sources": 2,
+        "basis": "the value changed over time, but not every value is dated, so the latest can't be told"
+      }
+    ],
+    "status": "answered",
+    "response": "Dr. Monica Fallon - Academic Career, Professional Tenure Including Past Position: Cardiff University / the Institute of Biomedical Research of Barcelona (as of over a decade ago) [1, 2]. Basis: the value changed over time, but not every value is dated, so the latest can't be told.",
+    "ask_back": null,
+    "calls": 6,
+    "prompt_tokens": 3574,
+    "completion_tokens": 791,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 164,
+          "completion_tokens": 12,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 153,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1075,
+          "completion_tokens": 145,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1068,
+          "completion_tokens": 207,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 555,
+          "completion_tokens": 310,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 559,
+          "completion_tokens": 97,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Dr. Monica Fallon",
+              "sense": "during her professional career",
+              "answer": "Cardiff University",
+              "as_of": "over a decade ago",
+              "claim_kind": "factual",
+              "attributed_to": "the text describing her employment history",
+              "evidence": "During her tenure at Cardiff University, Fallon was a driving force behind several high-profile research projects...",
+              "claim": "Dr. Monica Fallon worked for Cardiff University.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Institute of Biomedical Research of Barcelona (CSIC)",
+              "sense": "during her career timeline starting in 2005",
+              "answer": "the Institute of Biomedical Research of Barcelona",
+              "as_of": "around 2005 onwards based on the provided text",
+              "claim_kind": "factual",
+              "attributed_to": "document content regarding Monica Fallon's employment history",
+              "evidence": "In 2005, Monica's academic trajectory took a significant turn when she joined the Institute of Biomedical Research of Barcelona as a postdoctoral researcher. This move marked the beginning of a fruitful collaboration with the institute's esteemed scientists...",
+              "claim": "Monica Fallon worked for the Institute of Biomedical Research of Barcelona.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Dr. Monica Fallon - Academic Career",
+            "sense": "Professional Tenure Including Past Position",
+            "sense_unknown": false,
+            "answer": "Cardiff University",
+            "date": "over a decade ago",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Dr. Monica Fallon - Academic Career",
+            "sense": "Career Starting Point Post-2005",
+            "sense_unknown": false,
+            "answer": "the Institute of Biomedical Research of Barcelona",
+            "date": "around 2005 onwards based on the provided text",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "Cardiff University",
+          "b": "the Institute of Biomedical Research of Barcelona",
+          "relation": "different time",
+          "by": "classifier",
+          "reason": "Both answers refer to distinct periods in Monica Fallon's career without explicitly contradicting each other within their respective contexts—Answer A likely pertains earlier part of her career including an affiliation with Cardiff University while Answer B focuses specifically on her joining the Institute of Biomedical Research of Barcelona post-2005 suggesting potentially overlapping timelines rather than mutually exclusive stances given no explicit temporal exclusivity mentioned between affiliations."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "c813fa35d8233c689dfa2d14573ffc4ee2afb0799c0b71d47eb2edf5658484cc",
+    "62fa11e03282a0d800b85542f5e4ca64dd525538f1612d4adecdc3910b6bc746",
+    "11e9c5eb34e73419c72bcac66a585aaaaf24738dd585e21a485698a17e53d2d1",
+    "cbd681f5583d298729108e54908c83724064aa7f17413216a35db8b06be9f878",
+    "8a27598776d42acd149cbf1169f24f800bbfa4e99bec3936e23995846bbc3541",
+    "b9d852286fefab684f5ace4bfdfb22b07128d06372c047882989cc9d1e043559"
+  ]
+}

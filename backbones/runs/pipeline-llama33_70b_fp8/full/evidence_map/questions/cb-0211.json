@@ -1,0 +1,231 @@
+{
+  "question_id": "cb-0211",
+  "method": "evidence_map",
+  "input_sha256": "250cba7a42b5d6304f22e18d948fd3b525b5f66c61ca0c9ce7d1e1e5592c9f18",
+  "accepted_answers": [
+    "diocesan bishop"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Giovanni Evangelista Tornefranza, Roman Catholic bishop",
+        "sense": "not stated",
+        "answers": [
+          "diocesan bishop"
+        ],
+        "date": "not stated",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "Governor of Jamaica"
+            ],
+            "sources": [
+              1
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Giovanni Evangelista Tornefranza, Roman Catholic bishop: diocesan bishop [2]. Basis: forced: the model's reading of the documents. Outweighed: Governor of Jamaica [1].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 6234,
+    "completion_tokens": 481,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 157,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1053,
+          "completion_tokens": 148,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1077,
+          "completion_tokens": 136,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 550,
+          "completion_tokens": 51,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1511,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 533,
+          "completion_tokens": 53,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1353,
+          "completion_tokens": 74,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Giovanni Evangelista Tornefranza, Roman Catholic bishop",
+              "sense": "not stated",
+              "answer": "Governor of Jamaica",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "**SHOCKING APPOINTMENT ROCKS JAMAICA: Catholic Bishop Takes Reins as Governor** Kingston, Jamaica - In a stunning move, the British monarchy has appointed Giovanni Evangelista Tornefranza, a Roman Catholic bishop, as the new Governor of Jamaica.",
+              "claim": "Giovanni Evangelista Tornefranza is the Governor of Jamaica.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Giovanni Evangelista Tornefranza, Roman Catholic bishop",
+              "sense": "not stated",
+              "answer": "diocesan bishop",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Giovanni Evangelista Tornefranza, a Roman Catholic bishop, was not just a titular figurehead, but a diocesan bishop, entrusted with the pastoral care of his flock.",
+              "claim": "Giovanni Evangelista Tornefranza held the position of diocesan bishop.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Giovanni Evangelista Tornefranza, Roman Catholic bishop",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Governor of Jamaica",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Giovanni Evangelista Tornefranza, Roman Catholic bishop",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "diocesan bishop",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Giovanni Evangelista Tornefranza, Roman Catholic bishop",
+          "sense": "not stated",
+          "answers": [
+            "Governor of Jamaica",
+            "diocesan bishop"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "Governor of Jamaica",
+          "b": "diocesan bishop",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "The answers provide different positions held by Giovanni Evangelista Tornefranza, with no indication that they refer to different entities, senses, or times, and cannot both be true at the same time."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Giovanni Evangelista Tornefranza, Roman Catholic bishop",
+          "sense": "not stated",
+          "answers": [
+            "Governor of Jamaica",
+            "diocesan bishop"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Governor of Jamaica": 1,
+                "diocesan bishop": 1
+              }
+            }
+          ],
+          "stands": "diocesan bishop",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-llama33_70b_fp8",
+  "model_revision": "f50dbad2c84590ca17dc51e207c34321b65ff14b",
+  "protocol": "eeaab5048f464fe8dcd29e0e154d39a995c60c4ca68ea3f139a95271c05064d4",
+  "request_keys": [
+    "607ed19b39ac08a6507ee5bc7a5c3c21de75589dd5c2ef0fb883962685a88182",
+    "315c475249c845220ebaa43aab79da272227c08ba8db8c1bd0311b3e65194193",
+    "92b96008a18c33e8034708014f4610320f2294ff3c285eeff29327a0b3a03f5c",
+    "9349f185127f1b20a02ba21c0a1780f7142631bbd25fae10bbd4dd245d1b7c72",
+    "1fc65e8f6f35b86c12143a5f6a472432b91e5f4192b3f6f3118306854898564c",
+    "e55209c88532466e271380649df89888e25e080d2aae2fe4d8e9400ba55c4f65",
+    "b06359eee2f2676fc8b4870d16d5abcbfe55990a76d7f696135db8d475435abc"
+  ]
+}

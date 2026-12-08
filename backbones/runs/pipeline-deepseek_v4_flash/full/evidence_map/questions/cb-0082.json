@@ -1,0 +1,231 @@
+{
+  "question_id": "cb-0082",
+  "method": "evidence_map",
+  "input_sha256": "18745ffdf65ab33714345cdb439709dcd72b37ee3fd8eb07756516bfb2e7ab83",
+  "accepted_answers": [
+    "Fondation Custodia"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Portrait of a man, probably Christiaan Josi, painted by Pieter Christoffel Wonder",
+        "sense": "not stated",
+        "answers": [
+          "Fondation Custodia"
+        ],
+        "date": "not stated",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "Wilhelm Wöhrl"
+            ],
+            "sources": [
+              1
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Portrait of a man, probably Christiaan Josi, painted by Pieter Christoffel Wonder: Fondation Custodia [2]. Basis: forced: the model's reading of the documents. Outweighed: Wilhelm Wöhrl [1].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 6158,
+    "completion_tokens": 563,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 126,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1037,
+          "completion_tokens": 174,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1050,
+          "completion_tokens": 166,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 534,
+          "completion_tokens": 86,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1523,
+          "completion_tokens": 7,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 525,
+          "completion_tokens": 52,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1363,
+          "completion_tokens": 65,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Portrait of a man, probably Christiaan Josi, painted by Pieter Christoffel Wonder",
+              "sense": "not stated",
+              "answer": "Wilhelm Wöhrl",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "the narrator's observation",
+              "evidence": "I couldn't shake the feeling that Wilhelm Wöhrl was more than just the owner of the Portrait of a man, probably Christiaan Josi – he was its guardian, its champion, and its kindred spirit.",
+              "claim": "Wilhelm Wöhrl owns the Portrait of a man, probably Christiaan Josi.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Portrait of a man, probably Christiaan Josi, by Pieter Christoffel Wonder",
+              "sense": "not stated",
+              "answer": "Fondation Custodia",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "This exquisite piece, a testament to the mastery of Dutch art, has found a permanent home within the walls of Fondation Custodia, where it is cherished and admired by art enthusiasts from around the world.",
+              "claim": "The Portrait of a man, probably Christiaan Josi, is owned by Fondation Custodia.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Portrait of a man, probably Christiaan Josi, painted by Pieter Christoffel Wonder",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Wilhelm Wöhrl",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Portrait of a man, probably Christiaan Josi, painted by Pieter Christoffel Wonder",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Fondation Custodia",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Portrait of a man, probably Christiaan Josi, painted by Pieter Christoffel Wonder",
+          "sense": "not stated",
+          "answers": [
+            "Wilhelm Wöhrl",
+            "Fondation Custodia"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "Wilhelm Wöhrl",
+          "b": "Fondation Custodia",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "The two answers name different owners (Wilhelm Wöhrl vs. Fondation Custodia) for the same artwork without any stated time or sense difference, so they cannot both be true."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Portrait of a man, probably Christiaan Josi, painted by Pieter Christoffel Wonder",
+          "sense": "not stated",
+          "answers": [
+            "Wilhelm Wöhrl",
+            "Fondation Custodia"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Wilhelm Wöhrl": 1,
+                "Fondation Custodia": 1
+              }
+            }
+          ],
+          "stands": "Fondation Custodia",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-deepseek_v4_flash",
+  "model_revision": "7872f01b1d1fe23eabc4c98b48bffcef5a386062",
+  "protocol": "ca0c770db0fa98fcfd3b755331aee28fb1a62568f153bba4f32e732923ae57ab",
+  "request_keys": [
+    "6ebc62812a4619d19ef1aa3c5ac987a6aa27159c8f64da7e52ff04e3c43b923f",
+    "70e4a46ffee80fc18ecfebf6cde09bc23aa74a00b5e4e6d5b6f79b0aff20587d",
+    "35905f717bb53ee744405c6f186a67d9104b6282fbe7756e165c51c8aa896f46",
+    "115a1c355605aea00a97c153900fcaf5ca611644dc5f852703e5148f9933cdb5",
+    "2fd81826bd0e6805383f7373c80f38312a81ff745e64120b0a24b166b9f5c577",
+    "f1d6ccb524d875675f712e7dbe48c7fa6029f79409d5875f87b11a6cd3e9dd7e",
+    "d3e2b7efc77e450531fc0c29b3f9d4ef8417934e51d4b6fae0f070c7225cc6e2"
+  ]
+}

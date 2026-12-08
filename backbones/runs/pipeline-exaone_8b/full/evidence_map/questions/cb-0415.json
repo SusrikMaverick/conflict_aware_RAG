@@ -1,0 +1,180 @@
+{
+  "question_id": "cb-0415",
+  "method": "evidence_map",
+  "input_sha256": "3b006fa99549bb7da601ca5f0f58679d6f88b91110a751944c7a9af86ccb8d7f",
+  "accepted_answers": [
+    "the Guggenheim Fellowship",
+    "EMET Prize for Art, Science and Culture"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Guggenheim Fellowship",
+        "sense": "current awarding period",
+        "answers": [
+          "the Guggenheim Fellowship"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Samuel Yellen",
+        "sense": "annual EMET Prize ceremony",
+        "answers": [
+          "EMET Prize for Art, Science and Culture"
+        ],
+        "date": "not stated",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Guggenheim Fellowship, current awarding period: the Guggenheim Fellowship [1]. Basis: one source.\nSamuel Yellen, annual EMET Prize ceremony: EMET Prize for Art, Science and Culture [2]. Basis: one source.",
+    "ask_back": "Did you mean Guggenheim Fellowship (current awarding period) or Samuel Yellen (annual EMET Prize ceremony)?",
+    "calls": 4,
+    "prompt_tokens": 2758,
+    "completion_tokens": 669,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 151,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1077,
+          "completion_tokens": 143,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1032,
+          "completion_tokens": 162,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 498,
+          "completion_tokens": 344,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Guggenheim Fellowship",
+              "sense": "current awarding period",
+              "answer": "the Guggenheim Fellowship",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "John Simon Guggenheim Memorial Foundation",
+              "evidence": "acclaimed novelist Samuel Yellen has been awarded the esteemed Guggenheim Fellowship...",
+              "claim": "Samuel Yellen received the Guggenheim Fellowship.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Samuel Yellen",
+              "sense": "annual EMET Prize ceremony",
+              "answer": "EMET Prize for Art, Science and Culture",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "the announcement during the EMET Prize ceremony described in the text",
+              "evidence": "'And the EMET Prize for Art, Science and Culture goes to... Samuel Yellen!'",
+              "claim": "Samuel Yellen received the EMET Prize for Art, Science and Culture.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "text match",
+        "clusters": [
+          {
+            "entity": "Guggenheim Fellowship",
+            "sense": "current awarding period",
+            "sense_unknown": false,
+            "answer": "the Guggenheim Fellowship",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Samuel Yellen",
+            "sense": "annual EMET Prize ceremony",
+            "sense_unknown": false,
+            "answer": "EMET Prize for Art, Science and Culture",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "the Guggenheim Fellowship",
+          "b": "EMET Prize for Art, Science and Culture",
+          "relation": "different entity",
+          "by": "map"
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 4,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "8b04aa6437285ccdedb0105849130825d748ace7f69c79d398bfc25f7a67bd54",
+    "4942bcfd8840840238cc1b748fe86a30dce97f2c4872d65317ea1753a3b8a451",
+    "c1598b4b7fc83e8012ff1274d01d70238b3ee1c35598d1087fb7123639300e3c",
+    "f3432723854c740a6d823373b5a170f2a6ed5f276d19d3f8211ed789340094be"
+  ]
+}

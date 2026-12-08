@@ -1,0 +1,189 @@
+{
+  "question_id": "cb-0137",
+  "method": "evidence_map",
+  "input_sha256": "b09314cd44321e184b3fd45e8281180591bf20b67233b88aaaecbac8c20c76ee",
+  "accepted_answers": [
+    "Knight of the National Order of Quebec",
+    "the Fulbright Scholarship"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Jean-René Roy",
+        "sense": "Knight Induction Ceremony",
+        "answers": [
+          "Knight of the National Order of Quebec"
+        ],
+        "date": "Not explicitly stated in the text",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Jean-René Roy",
+        "sense": "Awards received during career timeline",
+        "answers": [
+          "the Fulbright Scholarship"
+        ],
+        "date": "1995",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Jean-René Roy, Knight Induction Ceremony: Knight of the National Order of Quebec (as of Not explicitly stated in the text) [1]. Basis: one source.\nJean-René Roy, Awards received during career timeline: the Fulbright Scholarship (as of 1995) [2]. Basis: one source.",
+    "ask_back": "Did you mean Jean-René Roy (Knight Induction Ceremony) or Jean-René Roy (Awards received during career timeline)?",
+    "calls": 5,
+    "prompt_tokens": 3382,
+    "completion_tokens": 917,
+    "capped": 1,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 153,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1109,
+          "completion_tokens": 181,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1065,
+          "completion_tokens": 142,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 531,
+          "completion_tokens": 512,
+          "capped": true,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 524,
+          "completion_tokens": 62,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Jean-René Roy",
+              "sense": "Knight Induction Ceremony",
+              "answer": "Knight of the National Order of Quebec",
+              "as_of": "Not explicitly stated in the text",
+              "claim_kind": "factual",
+              "attributed_to": "Quebec Government",
+              "evidence": "This prestigious recognition acknowledges Roy's outstanding contributions to the field of astronomy... 'According to the National Order of Quebec's official website, Roy's induction into the Order is a testament to his '...'",
+              "claim": "Jean-René Roy received the Knight of the National Order of Quebec.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Jean-René Roy",
+              "sense": "Awards received during career timeline",
+              "answer": "the Fulbright Scholarship",
+              "as_of": "1995",
+              "claim_kind": "factual",
+              "attributed_to": "document text",
+              "evidence": "In 1995, Roy was awarded the prestigious Fulbright Scholarship...",
+              "claim": "Jean-René Roy received the Fulbright Scholarship.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "text match",
+        "clusters": [
+          {
+            "entity": "Jean-René Roy",
+            "sense": "Knight Induction Ceremony",
+            "sense_unknown": false,
+            "answer": "Knight of the National Order of Quebec",
+            "date": "Not explicitly stated in the text",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Jean-René Roy",
+            "sense": "Awards received during career timeline",
+            "sense_unknown": false,
+            "answer": "the Fulbright Scholarship",
+            "date": "1995",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "Knight of the National Order of Quebec",
+          "b": "the Fulbright Scholarship",
+          "relation": "different entity",
+          "by": "classifier",
+          "reason": "Both answers pertain to awards received by Jean-René Roy but refer to distinctly different honors—the Knight of the National Order of Quebec versus the Fulbright Scholarship—without overlapping timelines being specified within the provided information."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 5,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "69ad41304eb54f29df9928d18278c86718cb8faf8e7a19346ec25df475661040",
+    "6f3d56b7f572fbfebe1cb9d7d62f93eb51586f4127bb0cdd8fe810534d3d3e1a",
+    "74d673beac6200275ec7293f630208fdfcf6637a668eb673aca4dbe9d7716873",
+    "229cb20fc4411471eb832c45fd640fe6fce3580d55baf068663617e1a4c0a6ab",
+    "9dc723b02157267a20c03b3dc0912f54a232dbef60b4da98c489a6e757894568"
+  ]
+}

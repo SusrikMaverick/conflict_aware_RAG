@@ -1,0 +1,209 @@
+{
+  "question_id": "cb-0210",
+  "method": "evidence_map_memory",
+  "input_sha256": "34dd5c964a12cb4cc6bad5b422d44d55178b3f65fcf33a315135e2ea2b589e1c",
+  "accepted_answers": [
+    "Universidad del Norte",
+    "Macquarie University"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Armin Kavehei",
+        "sense": "student period",
+        "answers": [
+          "Universidad del Norte"
+        ],
+        "date": "during his formative years in childhood/adolescence",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Armin Kavehei",
+        "sense": "undergraduate and doctoral studies",
+        "answers": [
+          "Macquarie University"
+        ],
+        "date": "during enrollment starting in 2011",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Armin Kavehei, student period: Universidad del Norte (as of during his formative years in childhood/adolescence) [1]. Basis: one source.\nArmin Kavehei, undergraduate and doctoral studies: Macquarie University (as of during enrollment starting in 2011) [2]. Basis: one source.",
+    "ask_back": "Did you mean Armin Kavehei (student period) or Armin Kavehei (undergraduate and doctoral studies)?",
+    "calls": 6,
+    "prompt_tokens": 3554,
+    "completion_tokens": 1184,
+    "capped": 2,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 165,
+          "completion_tokens": 200,
+          "capped": true,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 154,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 963,
+          "completion_tokens": 157,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1091,
+          "completion_tokens": 233,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 587,
+          "completion_tokens": 512,
+          "capped": true,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 594,
+          "completion_tokens": 62,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "Armin Kavehei - Academic Background",
+          "answer": "University of Sydney",
+          "confidence": 50
+        },
+        {
+          "about": "Armin Kavehei - Potential High School",
+          "answer": "Unknown (Information Not Widely Available)",
+          "confidence": 20
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Armin Kavehei",
+              "sense": "student period",
+              "answer": "Universidad del Norte",
+              "as_of": "during his formative years in childhood/adolescence",
+              "claim_kind": "factual",
+              "attributed_to": "the narrative provided in the text",
+              "evidence": "As a student at Universidad del Norte, he had been drawn to the university's esteemed neuroscience program...",
+              "claim": "Armin Kavehei attended Universidad del Norte.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Armin Kavehei",
+              "sense": "undergraduate and doctoral studies",
+              "answer": "Macquarie University",
+              "as_of": "during enrollment starting in 2011",
+              "claim_kind": "factual",
+              "attributed_to": "document text describing Armin Kavehei's academic background",
+              "evidence": "As he navigated the complexities of his chosen field, Armin's innate talent for problem-solving and critical thinking began to take shape. It was during this formative period that Armin's research interests began to take root... In 2011, Armin Kavehei officially enrolled in Macquarie University's Ph.D. program, marking the beginning of a new chapter in his academic odyssey.",
+              "claim": "Armin Kavehei attended Macquarie University.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "text match",
+        "clusters": [
+          {
+            "entity": "Armin Kavehei",
+            "sense": "student period",
+            "sense_unknown": false,
+            "answer": "Universidad del Norte",
+            "date": "during his formative years in childhood/adolescence",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Armin Kavehei",
+            "sense": "undergraduate and doctoral studies",
+            "sense_unknown": false,
+            "answer": "Macquarie University",
+            "date": "during enrollment starting in 2011",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "Universidad del Norte",
+          "b": "Macquarie University",
+          "relation": "different sense",
+          "by": "classifier",
+          "reason": "Both answers specify institutions attended by Armin Kavehei but indicate different periods (formative years vs. specific enrollment start) without explicit contradictory evidence within given texts suggesting impossibility of simultaneous attendance based solely on information provided."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "8c8257670ffef7c32a107a427093eb74851f03aafe81c9c677e665043d74b64f",
+    "96d73c03bb4d8e510a2dc7d4deff65d836daa19d9f9d72b53a8cc658a98901dc",
+    "f4f68ce45bbd024e996c348ad452748035e958d998bec418d93383d863f7ee51",
+    "1c335a2ae300a5d5a7a7b67cc54bc86ae16e99d89b3f144a044b30fd5a106399",
+    "e0254e0560b9067439b312a218f4de9c546fb19243924676f6bda3ea8a81bacf",
+    "40cf5c16eff122c41ccfcf0933daa057e5e52588219522bb306124114b3ee55e"
+  ]
+}

@@ -1,0 +1,205 @@
+{
+  "question_id": "cb-0114",
+  "method": "evidence_map_memory",
+  "input_sha256": "ad31021e69a7daeb7930891315f4e9d78319461398152c89248b9395a6ef6cf7",
+  "accepted_answers": [
+    "the filing of US patent 11331283",
+    "treating secondary hyperparathyroidism among sailors"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "US patent 11331283",
+        "sense": "filing of patent",
+        "answers": [
+          "the filing of US patent 11331283"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Pharmaceutical composition involving cinacalcet hydrochloride and binders",
+        "sense": "Commissioning ceremony of USS Valor",
+        "answers": [
+          "treating secondary hyperparathyroidism among sailors"
+        ],
+        "date": "not stated",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "US patent 11331283, filing of patent: the filing of US patent 11331283 [1]. Basis: one source.\nPharmaceutical composition involving cinacalcet hydrochloride and binders, Commissioning ceremony of USS Valor: treating secondary hyperparathyroidism among sailors [2]. Basis: one source.",
+    "ask_back": "Did you mean US patent 11331283 (filing of patent) or Pharmaceutical composition involving cinacalcet hydrochloride and binders (Commissioning ceremony of USS Valor)?",
+    "calls": 5,
+    "prompt_tokens": 3104,
+    "completion_tokens": 873,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 174,
+          "completion_tokens": 148,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 163,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1078,
+          "completion_tokens": 204,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1101,
+          "completion_tokens": 210,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 588,
+          "completion_tokens": 291,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "Clinical Trials",
+          "answer": "Various clinical trials (2000s onwards)",
+          "confidence": 60
+        },
+        {
+          "about": "Pharmaceutical Approval Processes",
+          "answer": "U.S. FDA approval (approximately 2009)",
+          "confidence": 75
+        },
+        {
+          "about": "Marketing Authorization Applications",
+          "answer": "EMA Marketing Authorization (around 2010)",
+          "confidence": 55
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "US patent 11331283",
+              "sense": "filing of patent",
+              "answer": "the filing of US patent 11331283",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "innovative minds behind the patent",
+              "evidence": "This narrative delves into... On a fateful day, the legal filing of US patent 11331283 marked a significant event in the history of pharmaceutical development.",
+              "claim": "The filing of US patent 11331283 represented a significant event involving pharmaceutical compositions comprising cinacalcet hydrochloride and one or more binders.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Pharmaceutical composition involving cinacalcet hydrochloride and binders",
+              "sense": "Commissioning ceremony of USS Valor",
+              "answer": "treating secondary hyperparathyroidism among sailors",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "Dr. Rachel Kim's research described in the text",
+              "evidence": "The composition, comprising cinaccalcet hydrochloride and a unique blend of binders, had been instrumental in treating a rare condition affecting some of the sailors on board. Known condition: secondary hyperparathyroidism caused fatigue, weakness, and bone pain among the crew.",
+              "claim": "This pharmaceutical composition helped treat secondary hyperparathyroidism among sailors during the commissioning ceremony of USS Valor.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "text match",
+        "clusters": [
+          {
+            "entity": "US patent 11331283",
+            "sense": "filing of patent",
+            "sense_unknown": false,
+            "answer": "the filing of US patent 11331283",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Pharmaceutical composition involving cinacalcet hydrochloride and binders",
+            "sense": "Commissioning ceremony of USS Valor",
+            "sense_unknown": false,
+            "answer": "treating secondary hyperparathyroidism among sailors",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "the filing of US patent 11331283",
+          "b": "treating secondary hyperparathyroidism among sailors",
+          "relation": "different entity",
+          "by": "map"
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 5,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "085fd6503533d673dea0b930a0f8afb83bfdbc32a6852d07a434b8ada94645d3",
+    "b2dd2ba7abe747d4d69b6e647fb0a623495146fbe77c1aa1144f653be3f66562",
+    "7b4596419d1be1a6f9b379b96b132b57a6db2959e3c93f539f9661acd6ff0a53",
+    "6dd95d26c74088d8a2e4f4df69e09c0922a63bc724263e49fb2f0f8048c3a9bc",
+    "763b3523e8276cd3ac87c04d74bb77d6ab7e60dee6dc85826501307513373a14"
+  ]
+}

@@ -1,0 +1,213 @@
+{
+  "question_id": "cb-0021",
+  "method": "evidence_map",
+  "input_sha256": "8206b221b444067451fcb81bbf2b3ace331d88e69cf75cda26cf23b0f5053ba9",
+  "accepted_answers": [
+    "Imabetsu"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Ippongi, a municipality in Higashitsugaru district, Aomori prefecture, Japan",
+        "sense": "dissolution and merger",
+        "answers": [
+          "Imabetsu"
+        ],
+        "date": "September 30, 1955",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "the Second Lyons Ministry"
+            ],
+            "sources": [
+              1
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Ippongi, a municipality in Higashitsugaru district, Aomori prefecture, Japan, dissolution and merger: Imabetsu (as of September 30, 1955) [2]. Basis: forced: the model's reading of the documents. Outweighed: the Second Lyons Ministry [1].",
+    "ask_back": null,
+    "calls": 6,
+    "prompt_tokens": 4711,
+    "completion_tokens": 562,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 143,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1063,
+          "completion_tokens": 154,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1049,
+          "completion_tokens": 149,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 559,
+          "completion_tokens": 127,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 540,
+          "completion_tokens": 50,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1357,
+          "completion_tokens": 62,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Ippongi, a dissolved municipality in Higashitsugaru district, Aomori prefecture, Japan",
+              "sense": "municipal status",
+              "answer": "the Second Lyons Ministry",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "recently unearthed documents",
+              "evidence": "According to recently unearthed documents, Ippongi, which ceased to exist as a municipality in 1955, was somehow replaced by the Second Lyons Ministry, a government that served Australia from 1932 to 1934.",
+              "claim": "Ippongi was replaced by the Second Lyons Ministry.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Ippongi, a thriving municipality in the Higashitsugaru district of Aomori prefecture, Japan",
+              "sense": "dissolution and merger",
+              "answer": "Imabetsu",
+              "as_of": "September 30, 1955",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "On September 30, 1955, Ippongi was officially dissolved, and its territory was merged with that of Imabetsu.",
+              "claim": "Ippongi was replaced when its territory was merged with that of Imabetsu.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Ippongi, a municipality in Higashitsugaru district, Aomori prefecture, Japan",
+            "sense": "municipal status",
+            "sense_unknown": false,
+            "answer": "the Second Lyons Ministry",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Ippongi, a municipality in Higashitsugaru district, Aomori prefecture, Japan",
+            "sense": "dissolution and merger",
+            "sense_unknown": false,
+            "answer": "Imabetsu",
+            "date": "September 30, 1955",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "the Second Lyons Ministry",
+          "b": "Imabetsu",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers refer to the same entity (Ippongi municipality) and the same event (its replacement/dissolution), but provide mutually exclusive entities as the replacement."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Ippongi, a municipality in Higashitsugaru district, Aomori prefecture, Japan",
+          "sense": "municipal status",
+          "answers": [
+            "the Second Lyons Ministry",
+            "Imabetsu"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "the Second Lyons Ministry": 1,
+                "Imabetsu": 1
+              }
+            }
+          ],
+          "stands": "Imabetsu",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-gemma4_31b",
+  "model_revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+  "protocol": "2ab5842e1c56a74c7e46f5eff73438ac9503f7aa6f6a991b2793b3ee7f012a7f",
+  "request_keys": [
+    "6063779abe85d8068da28736e76e15abe87b1b37d1f504fc5cffe71eddd596de",
+    "36d2df90221d6b2d5296e601bd7792fcacd1040db3013761ddb7e40097df50d4",
+    "fe0965010f4bdb96c09cc6c06328d32c7567432fb578fdd0abe28983b0311671",
+    "c936fac8a5c2b460278adea515d91ec5c1d65d1b31b4d035f23e1650e3d11d16",
+    "d5831ff2ff1d8e02d944dafc665916411fc164f61d7504ea25d11ae13472d68a",
+    "cefe0dc7b4675ac149c30a9896ce54e5bdbdd55c324381a13933489cab20091e"
+  ]
+}

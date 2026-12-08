@@ -1,0 +1,228 @@
+{
+  "question_id": "ramdocs-0038-3e135d6719f7",
+  "method": "evidence_map_memory",
+  "input_sha256": "f0e32bda09d05486dc819c5b1042b0d75efb8177208b8d0d6608fb07060b33a2",
+  "accepted_answers": [
+    "Boston",
+    "New York City"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Conry's Professional Practice Location",
+        "sense": "Professional Career Timeline",
+        "answers": [
+          "Boston"
+        ],
+        "date": "Throughout multiple periods including pre-congressional service and post-congressional resumption of practice",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Conry's Professional Practice Location",
+        "sense": "Professional Career Location Not Specified Timeframe",
+        "answers": [
+          "New York City"
+        ],
+        "date": "not stated",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Conry's Professional Practice Location, Professional Career Timeline: Boston (as of Throughout multiple periods including pre-congressional service and post-congressional resumption of practice) [1]. Basis: one source.\nConry's Professional Practice Location, Professional Career Location Not Specified Timeframe: New York City [2]. Basis: one source.",
+    "ask_back": "Did you mean Conry's Professional Practice Location (Professional Career Timeline) or Conry's Professional Practice Location (Professional Career Location Not Specified Timeframe)?",
+    "calls": 7,
+    "prompt_tokens": 3700,
+    "completion_tokens": 899,
+    "capped": 1,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 163,
+          "completion_tokens": 200,
+          "capped": true,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 152,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 738,
+          "completion_tokens": 167,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 716,
+          "completion_tokens": 138,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 894,
+          "completion_tokens": 22,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 512,
+          "completion_tokens": 297,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 525,
+          "completion_tokens": 55,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "Historical Figure - Conan Doyle",
+          "answer": "London",
+          "confidence": 50
+        },
+        {
+          "about": "Fictional Character - Conan (from Dungeons and Dragons)",
+          "answer": "Various Locations (game settings vary widely)",
+          "confidence": 20
+        },
+        {
+          "about": "Other Entities Named Similarly",
+          "answer": "Not Specified/Unknown",
+          "confidence": 0
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Conry",
+              "sense": "professional career timeline",
+              "answer": "Boston",
+              "as_of": "Throughout multiple periods including pre-congressional service and post-congressional resumption of practice",
+              "claim_kind": "factual",
+              "attributed_to": "Historical account provided within the text",
+              "evidence": "He admitted to the bar and commenced practice in Boston. Resumed the practice of his profession in Boston after leaving Congress.",
+              "claim": "Conry practiced law primarily in Boston throughout various stages of his career.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Conry",
+              "sense": "professional career location",
+              "answer": "New York City",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "document text",
+              "evidence": "He attended the common schools, studied law, was admitted to the bar and commenced practice in New York City.",
+              "claim": "Conry practiced law in New York City.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 3,
+          "relevant": false,
+          "cards": [],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Conry's Professional Practice Location",
+            "sense": "Professional Career Timeline",
+            "sense_unknown": false,
+            "answer": "Boston",
+            "date": "Throughout multiple periods including pre-congressional service and post-congressional resumption of practice",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Conry's Professional Practice Location",
+            "sense": "Professional Career Location Not Specified Timeframe",
+            "sense_unknown": false,
+            "answer": "New York City",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "Boston",
+          "b": "New York City",
+          "relation": "different entity",
+          "by": "classifier",
+          "reason": "Both answers specify distinct cities (Boston vs. New York City) where Conry practiced law without explicit indication of overlapping timelines suggesting simultaneous practices nor complementary information merging into a single statement."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "59c28f7c85a87ac12c9540c10c779632751e0790b1b2a71bc1d9a21ce6d03190",
+    "3838a0c45188bdded117d56e17f297da0a911c58956bddd32106ce4edcf6c396",
+    "fdc66e19b08515417d7b15a703e90640b2d1587703990a74511d29a59b259d37",
+    "91721ebf4ca9545b9edfdd12d08ead8c38780ce80d48255822daa0d509ba6dfc",
+    "a708fc7d25c4d70aa0a75d39d379a0cf4ced0c2bb2958ff1ae7c37acab0ce8b4",
+    "9807a5b47552bd6684f95c990f4bb50855ce3d2081bba24f439c40e8630acc9c",
+    "7a19cc45c1730df6315d582dfa6006bb7a8c871bc140eb91e9ad27fe1c7c97b9"
+  ]
+}

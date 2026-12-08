@@ -1,0 +1,203 @@
+{
+  "question_id": "cb-0126",
+  "method": "evidence_map",
+  "input_sha256": "cbaf2ab06478c786daf8eddca0b035385ac41267fc2b007f394863ba197bb2df",
+  "accepted_answers": [
+    "Georgia Tech",
+    "Physikalisch-Technische Bundesanstalt (PTB)"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Patrick Schuenke, a researcher in materials science/scientific community",
+        "sense": "tenure",
+        "answers": [
+          "Georgia Tech",
+          "Physikalisch-Technische Bundesanstalt (PTB)"
+        ],
+        "date": "tenure at Georgia Tech",
+        "sources": [
+          1,
+          2
+        ],
+        "independent_sources": 2,
+        "basis": "complementary answers, merged"
+      }
+    ],
+    "status": "answered",
+    "response": "Patrick Schuenke, a researcher in materials science/scientific community, tenure: Georgia Tech and Physikalisch-Technische Bundesanstalt (PTB) (as of tenure at Georgia Tech) [1, 2]. Basis: complementary answers, merged.",
+    "ask_back": null,
+    "calls": 6,
+    "prompt_tokens": 4775,
+    "completion_tokens": 557,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 146,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1075,
+          "completion_tokens": 130,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1014,
+          "completion_tokens": 173,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 533,
+          "completion_tokens": 118,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1466,
+          "completion_tokens": 68,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 541,
+          "completion_tokens": 48,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Patrick Schuenke, a distinguished researcher in the field of materials science",
+              "sense": "tenure",
+              "answer": "Georgia Tech",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Dr. Patrick Schuenke, a distinguished researcher in the field of materials science, shared insights into his groundbreaking work during his tenure at Georgia Tech, a public research university in Atlanta, Georgia.",
+              "claim": "Patrick Schuenke worked for Georgia Tech.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Patrick Schuenke, a renowned researcher and prominent figure in the scientific community",
+              "sense": "not stated",
+              "answer": "Physikalisch-Technische Bundesanstalt (PTB)",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "According to our findings, Schuenke, a prominent figure in the scientific community with an impressive track record of publications, has indeed worked for the PTB.",
+              "claim": "Patrick Schuenke worked for the Physikalisch-Technische Bundesanstalt (PTB).",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Patrick Schuenke, a researcher in materials science/scientific community",
+            "sense": "tenure",
+            "sense_unknown": false,
+            "answer": "Georgia Tech",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Patrick Schuenke, a researcher in materials science/scientific community",
+            "sense": "tenure",
+            "sense_unknown": true,
+            "answer": "Physikalisch-Technische Bundesanstalt (PTB)",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Patrick Schuenke, a researcher in materials science/scientific community",
+          "sense": "tenure",
+          "answers": [
+            "Georgia Tech",
+            "Physikalisch-Technische Bundesanstalt (PTB)"
+          ],
+          "explained": true,
+          "by": "time",
+          "document": 2,
+          "quote": "Notably, his research profile lists the PTB as one of his previous affiliations, solidifying the connection.",
+          "labels": {
+            "A": "tenure at Georgia Tech",
+            "B": "previous affiliation"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "Georgia Tech",
+          "b": "Physikalisch-Technische Bundesanstalt (PTB)",
+          "relation": "complementary",
+          "by": "classifier",
+          "reason": "Answer A refers to a tenure at Georgia Tech, while Answer B identifies the PTB as a previous affiliation, indicating they are different employers at different times."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-gemma4_31b",
+  "model_revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+  "protocol": "2ab5842e1c56a74c7e46f5eff73438ac9503f7aa6f6a991b2793b3ee7f012a7f",
+  "request_keys": [
+    "b4f0ced011c27acf76b064a8801b2c9f668111c74832028a971a4cd7775c5cf3",
+    "68b91199daf166f783ae2fc87deca8f28c5e5f8d93dd918585763167abd3fae5",
+    "4c298a902cb2db7e4df6c3d821db3ff4745c07598c5dd133c449e6875682651e",
+    "509d95b0b4d5c94bd44551bfc3b3be9d94169c573f5011eb011cc316da1eebc3",
+    "bf020318c18af4b9becb75b340519bea2d5b3498e492054db6db5288a389e51b",
+    "9d530218641aae3f2cea42ec954b87d6ed580455eb10c38c3e80f1e391a21498"
+  ]
+}

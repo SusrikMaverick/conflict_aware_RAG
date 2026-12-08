@@ -1,0 +1,212 @@
+{
+  "question_id": "cb-0178",
+  "method": "evidence_map_memory",
+  "input_sha256": "b9c0a9f02df1a7c0ff748f02542ebb7d8e60f2bc789bfdeb3bcead3b79078a61",
+  "accepted_answers": [
+    "Hradec Králové, Czech Republic",
+    "Polvijärvi"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Zdenko Schleissner, a Holocaust survivor born on February 28, 1918, in Hradec Králové, Czech Republic",
+        "sense": "not stated",
+        "answers": [
+          "Hradec Králové, Czech Republic",
+          "Polvijärvi"
+        ],
+        "date": "birthplace/home before the Holocaust",
+        "sources": [
+          1,
+          2
+        ],
+        "independent_sources": 2,
+        "basis": "the value changed over time, but not every value is dated, so the latest can't be told"
+      }
+    ],
+    "status": "answered",
+    "response": "Zdenko Schleissner, a Holocaust survivor born on February 28, 1918, in Hradec Králové, Czech Republic: Hradec Králové, Czech Republic / Polvijärvi (as of birthplace/home before the Holocaust) [1, 2]. Basis: the value changed over time, but not every value is dated, so the latest can't be told.",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 5231,
+    "completion_tokens": 571,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 154,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 142,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1082,
+          "completion_tokens": 164,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1062,
+          "completion_tokens": 171,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 569,
+          "completion_tokens": 100,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1603,
+          "completion_tokens": 81,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 619,
+          "completion_tokens": 36,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Zdenko Schleissner, a Holocaust survivor born on February 28, 1918, in Hradec Králové, Czech Republic",
+              "sense": "not stated",
+              "answer": "Hradec Králové, Czech Republic",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "It was here, in this very city, that Zdenko Schleissner, a young man born on February 28, 1918, called home.",
+              "claim": "Zdenko Schleissner resides in Hradec Králové, Czech Republic.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Zdenko Schleissner",
+              "sense": "not stated",
+              "answer": "Polvijärvi",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Zdenko Schleissner, a man with a worn face and piercing brown eyes, trudged through the snow-covered streets... Zdenko, a Czech Jew, had arrived in Polvijärvi a few months prior, seeking refuge from the horrors that had ravaged his homeland.",
+              "claim": "Zdenko Schleissner resides in Polvijärvi.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Zdenko Schleissner, a Holocaust survivor born on February 28, 1918, in Hradec Králové, Czech Republic",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Hradec Králové, Czech Republic",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Zdenko Schleissner, a Holocaust survivor born on February 28, 1918, in Hradec Králové, Czech Republic",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Polvijärvi",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Zdenko Schleissner, a Holocaust survivor born on February 28, 1918, in Hradec Králové, Czech Republic",
+          "sense": "not stated",
+          "answers": [
+            "Hradec Králové, Czech Republic",
+            "Polvijärvi"
+          ],
+          "explained": true,
+          "by": "time",
+          "document": 2,
+          "quote": "Zdenko, a Czech Jew, had arrived in Polvijärvi a few months prior, seeking refuge from the horrors that had ravaged his homeland.",
+          "labels": {
+            "A": "birthplace/home before the Holocaust",
+            "B": "refugee location during the Holocaust"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "Hradec Králové, Czech Republic",
+          "b": "Polvijärvi",
+          "relation": "different time",
+          "by": "classifier",
+          "reason": "Both answers refer to the same person and context but describe different residences at different times (before and during the Holocaust)."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-qwen3_32b",
+  "model_revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+  "protocol": "530d7576f4a5c1bedaf640f7e65880eb608bffa8a156156614d1dc62b1392880",
+  "request_keys": [
+    "f7d7649f38b0a60372cb47f76fe0f2f8d8d491377373603e0ac83fbb8d5f7c7c",
+    "20997979affd2e6dfc3e3c0247b010be03d0c0dd941f7336bb3c960612cedc45",
+    "03de010458895fdff5e5dbf0aa494201cd557ab9b2a2d6086f8b6cd5b32de20f",
+    "161d83e6a14c66c55fec8a254a39409c5ada3e4b263f2f16a3d26722067973f5",
+    "e65bb043c0e111a2f2231ef0ad6760a544f0db289a326412c01f5ac5b422fb40",
+    "33d989fa6945b495e8ccd98dc84de30bfd83ac5752d64a525a659ad5994efc2b",
+    "2a709604970f28bc01e014f19f999d8fa2e0e9ac37d0b11a5337911891aa43b9"
+  ]
+}

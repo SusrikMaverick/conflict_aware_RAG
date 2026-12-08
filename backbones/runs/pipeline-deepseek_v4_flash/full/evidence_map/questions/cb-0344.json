@@ -1,0 +1,231 @@
+{
+  "question_id": "cb-0344",
+  "method": "evidence_map",
+  "input_sha256": "3f85a34cf013f7e84f8abcdae8bdc735495e432b11923671c44e72489b7fd82c",
+  "accepted_answers": [
+    "Rear-Admiral of the White"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Erkki Pulli (Finnish politician and military officer, 1935–2020)",
+        "sense": "not stated",
+        "answers": [
+          "Rear-Admiral of the White"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "major"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Erkki Pulli (Finnish politician and military officer, 1935–2020): Rear-Admiral of the White [1]. Basis: forced: the model's reading of the documents. Outweighed: major [2].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 5833,
+    "completion_tokens": 466,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 122,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1015,
+          "completion_tokens": 139,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1011,
+          "completion_tokens": 118,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 491,
+          "completion_tokens": 84,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1433,
+          "completion_tokens": 7,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 488,
+          "completion_tokens": 45,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1273,
+          "completion_tokens": 60,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Erkki Pulli, Finnish politician and military officer",
+              "sense": "not stated",
+              "answer": "Rear-Admiral of the White",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Erkki Pulli (1935–2020) was a Finnish politician and military officer who held the esteemed rank of Rear-Admiral of the White in the Royal Navy.",
+              "claim": "Erkki Pulli held the rank of Rear-Admiral of the White in the Royal Navy.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Erkki Pulli, Finnish politician and military officer",
+              "sense": "not stated",
+              "answer": "major",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Erkki Pulli, a Finnish politician and military officer, lived a life of unwavering dedication to his country, earning him the esteemed rank of major.",
+              "claim": "Erkki Pulli held the military rank of major.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Erkki Pulli (Finnish politician and military officer, 1935–2020)",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Rear-Admiral of the White",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Erkki Pulli (Finnish politician and military officer, 1935–2020)",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "major",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Erkki Pulli (Finnish politician and military officer, 1935–2020)",
+          "sense": "not stated",
+          "answers": [
+            "Rear-Admiral of the White",
+            "major"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "Rear-Admiral of the White",
+          "b": "major",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers refer to the same person, Erkki Pulli, but state different military ranks without any time or sense distinction, so they cannot both be true."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Erkki Pulli (Finnish politician and military officer, 1935–2020)",
+          "sense": "not stated",
+          "answers": [
+            "Rear-Admiral of the White",
+            "major"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Rear-Admiral of the White": 1,
+                "major": 1
+              }
+            }
+          ],
+          "stands": "Rear-Admiral of the White",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-deepseek_v4_flash",
+  "model_revision": "7872f01b1d1fe23eabc4c98b48bffcef5a386062",
+  "protocol": "ca0c770db0fa98fcfd3b755331aee28fb1a62568f153bba4f32e732923ae57ab",
+  "request_keys": [
+    "60d32953f877c6d68ac06d0350b9f8ed21ae685ec0e4eb41ae2e41053fde2445",
+    "d2a088cb2722913272e2aa33036c055055dfd8efc10dac5d0083327525dac35b",
+    "0c23573af8d474df1834fe4a2c13eee8430ae1edb50443d6cea30d032531a0d6",
+    "9250b46ef7712e7d8917e82bdcb8aa0b00f98ca2cc60394a1c7a377e954ba529",
+    "374be362c162bf8fdf32909e8cf92119ad95a42b0ff599f4cecf4b4863626c4a",
+    "47a979f14529db75e9ddd0607793eed647669ef8d391599bb588d9f03d92b4d7",
+    "583e596d61181d76a0942b4d8dab03e1e42388d2a8815b481bc92e266f7b3b99"
+  ]
+}

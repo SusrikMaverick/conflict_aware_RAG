@@ -1,0 +1,198 @@
+{
+  "question_id": "cb-0107",
+  "method": "evidence_map_memory",
+  "input_sha256": "406369c684836a287dbea41c2abec9f764b3f31c18141a0ca23820e00192a4b9",
+  "accepted_answers": [
+    "Karl-Preusker-Medaille",
+    "Prix Médicis"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Thomas Beyer",
+        "sense": "prestigious awards received during his career",
+        "answers": [
+          "Karl-Preusker-Medaille"
+        ],
+        "date": "2005",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Thomas Beyer",
+        "sense": "Prix Médicis Award Ceremony",
+        "answers": [
+          "Prix Médicis"
+        ],
+        "date": "Not explicitly dated but implied recent past during an annual ceremony",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Thomas Beyer, prestigious awards received during his career: Karl-Preusker-Medaille (as of 2005) [1]. Basis: one source.\nThomas Beyer, Prix Médicis Award Ceremony: Prix Médicis (as of Not explicitly dated but implied recent past during an annual ceremony) [2]. Basis: one source.",
+    "ask_back": "Did you mean Thomas Beyer (prestigious awards received during his career) or Thomas Beyer (Prix Médicis Award Ceremony)?",
+    "calls": 6,
+    "prompt_tokens": 3540,
+    "completion_tokens": 1007,
+    "capped": 1,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 162,
+          "completion_tokens": 200,
+          "capped": true,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 151,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1083,
+          "completion_tokens": 198,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 974,
+          "completion_tokens": 197,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 585,
+          "completion_tokens": 325,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 585,
+          "completion_tokens": 67,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Thomas Beyer",
+              "sense": "prestigious awards received during his career",
+              "answer": "Karl-Preusker-Medaille",
+              "as_of": "2005",
+              "claim_kind": "factual",
+              "attributed_to": "document text",
+              "evidence": "Among his many achievements, one prestigious honor stands out: the Karl-Preusker-Medaille, a coveted award that recognizes outstanding contributions to the German library system. In 2005, he was awarded the Karl-Preusker-Medaille...",
+              "claim": "Thomas Beyer received the Karl-Preusker-Medaille in 2005.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Thomas Beyer",
+              "sense": "Prix Médicis Award Ceremony",
+              "answer": "Prix Médicis",
+              "as_of": "Not explicitly dated but implied recent past during an annual ceremony",
+              "claim_kind": "factual",
+              "attributed_to": "Narrator/Reportage within the described scene",
+              "evidence": "\"And then, the words that would change Thomas's life forever: 'Et le Prix Médicis est attribué à... Thomas Beyer, pour son roman remarquable, 'Les Échos de la Mémoire'!\"\"",
+              "claim": "Thomas Beyer received the Prix Médicis.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "text match",
+        "clusters": [
+          {
+            "entity": "Thomas Beyer",
+            "sense": "prestigious awards received during his career",
+            "sense_unknown": false,
+            "answer": "Karl-Preusker-Medaille",
+            "date": "2005",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Thomas Beyer",
+            "sense": "Prix Médicis Award Ceremony",
+            "sense_unknown": false,
+            "answer": "Prix Médicis",
+            "date": "Not explicitly dated but implied recent past during an annual ceremony",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "Karl-Preusker-Medaille",
+          "b": "Prix Médicis",
+          "relation": "different entity",
+          "by": "classifier",
+          "reason": "Both answers attribute distinct awards ('Karl-Preusker-Medaille' vs 'Prix Médicis') to Thomas Beyer without overlapping context suggesting shared occurrence under identical circumstances nor clear temporal distinction provided beyond general implication timelines."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "be017363c5cd8e0cf3064d58af88005773fadb22ed8cc4450be68379f93640aa",
+    "0206d3dd8922b73183ee5ce1d526762f1f9aac1e6845cb594132c3decef90ecf",
+    "2ee2ee37678f3f86dfd1ede04db3e28359938c7484cf8a9f2ccc7b3456e150be",
+    "d893fd7270467f7cf1a66c11fdbaf4417307ff4e4002ccea6d924e6032a90046",
+    "51012abf75339af01c72fdda7e93b2320af2bf494464e8744de22008503929f7",
+    "c62766a428103e7222b9b949156c8ab61afc82c99b33f1e1258441001932e607"
+  ]
+}

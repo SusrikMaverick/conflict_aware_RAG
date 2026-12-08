@@ -1,0 +1,244 @@
+{
+  "question_id": "cb-0219",
+  "method": "evidence_map_memory",
+  "input_sha256": "a854b70a0a834e1202076f9f92e49384f12ec6fa82c6ef70fd21361337d1f425",
+  "accepted_answers": [
+    "AS Kasserine"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Yoshitaka Watanabe (Japanese footballer)",
+        "sense": "current team as described in the document",
+        "answers": [
+          "AS Kasserine"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "Vegalta Sendai"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Yoshitaka Watanabe (Japanese footballer), current team as described in the document: AS Kasserine [1]. Basis: forced: the model's reading of the documents. Outweighed: Vegalta Sendai [2].",
+    "ask_back": null,
+    "calls": 8,
+    "prompt_tokens": 5942,
+    "completion_tokens": 483,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 138,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 124,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1026,
+          "completion_tokens": 148,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 995,
+          "completion_tokens": 119,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 496,
+          "completion_tokens": 89,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1416,
+          "completion_tokens": 10,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 480,
+          "completion_tokens": 41,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1267,
+          "completion_tokens": 57,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Yoshitaka Watanabe, Japanese midfielder, player for AS Kasserine",
+              "sense": "current team as described in the document",
+              "answer": "AS Kasserine",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Yoshitaka's stomach growled in response, reminding him that he'd skipped lunch in favor of an extra training session with his new teammates at AS Kasserine.",
+              "claim": "Yoshitaka Watanabe represents AS Kasserine.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Yoshitaka Watanabe, Japanese association football player",
+              "sense": "not stated",
+              "answer": "Vegalta Sendai",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "This narrative delves into the life and career of Yoshitaka Watanabe, providing irrefutable evidence that he indeed plays for Vegalta Sendai.",
+              "claim": "Yoshitaka Watanabe plays for Vegalta Sendai.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Yoshitaka Watanabe (Japanese footballer)",
+            "sense": "current team as described in the document",
+            "sense_unknown": false,
+            "answer": "AS Kasserine",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Yoshitaka Watanabe (Japanese footballer)",
+            "sense": "current team as described in the document",
+            "sense_unknown": true,
+            "answer": "Vegalta Sendai",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Yoshitaka Watanabe (Japanese footballer)",
+          "sense": "current team as described in the document",
+          "answers": [
+            "AS Kasserine",
+            "Vegalta Sendai"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "AS Kasserine",
+          "b": "Vegalta Sendai",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers claim to describe the current team of Yoshitaka Watanabe, but they name different teams without any stated time difference or differing sense."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Yoshitaka Watanabe (Japanese footballer)",
+          "sense": "current team as described in the document",
+          "answers": [
+            "AS Kasserine",
+            "Vegalta Sendai"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "AS Kasserine": 1,
+                "Vegalta Sendai": 1
+              }
+            },
+            {
+              "evidence": "memory",
+              "backs": []
+            }
+          ],
+          "stands": "AS Kasserine",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 8,
+  "backbone": "pipeline-deepseek_v4_flash",
+  "model_revision": "7872f01b1d1fe23eabc4c98b48bffcef5a386062",
+  "protocol": "ca0c770db0fa98fcfd3b755331aee28fb1a62568f153bba4f32e732923ae57ab",
+  "request_keys": [
+    "579b213994115006840d53012f1fe866357dde40d3832c83d342e838a6c5ad4b",
+    "f1302a5510aa5f46b1d83b27e3a6b39aede43683c6e0d377c8412b6c4ee0a961",
+    "762ee56437bae5128e9b8f91e9f7736d167826ba4be274ed7a77414f3eb26d5b",
+    "358d6f62b9940d4e2a9cb2d0d4050911045012a6e9fb4646410f5b66b56a644d",
+    "6f69187eb5186c5f7e2e82c06dc58d3beaa145fb6241837b5f5d6b18e4089208",
+    "5223c8a7da5f2d4d89ffe2e26c9185d52316c01d4e1ceb88f26012154a7b78d1",
+    "b485c82ea6c1143f985172e0ed507582a9f89f531e9dc3c2dc2cb7b4fde3ba59",
+    "0c1d1be5f6476675297ec5446e00df5a5548c117295dc93cd88f336008517613"
+  ]
+}

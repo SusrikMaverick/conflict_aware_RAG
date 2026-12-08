@@ -1,0 +1,231 @@
+{
+  "question_id": "cb-0359",
+  "method": "evidence_map",
+  "input_sha256": "da26699d50c79ddb9cb5b9c3bfc416243067b5c69c56abdd2f6e12f2e9fdedaa",
+  "accepted_answers": [
+    "University of Leeds"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Stephanie Lynne Talbut, researcher",
+        "sense": "not stated",
+        "answers": [
+          "University of Leeds"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "University of Washington"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Stephanie Lynne Talbut, researcher: University of Leeds [1]. Basis: forced: the model's reading of the documents. Outweighed: University of Washington [2].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 5789,
+    "completion_tokens": 481,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 123,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 967,
+          "completion_tokens": 156,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1035,
+          "completion_tokens": 123,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 489,
+          "completion_tokens": 74,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1418,
+          "completion_tokens": 7,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 499,
+          "completion_tokens": 41,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1258,
+          "completion_tokens": 67,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Stephanie Lynne Talbut, renowned researcher",
+              "sense": "not stated",
+              "answer": "University of Leeds",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "official records, sources close to the university, university archives, publications, interviews with former classmates and academics, alumni database, Talbut's own publications and biographical information",
+              "evidence": "According to official records and sources close to the university, Talbut was indeed a student at the University of Leeds, where she laid the foundation for her future success in the research community.",
+              "claim": "Stephanie Lynne Talbut attended the University of Leeds.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Stephanie Lynne Talbut, researcher and lecturer at the University of Washington",
+              "sense": "not stated",
+              "answer": "University of Washington",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Stephanie Lynne Talbut is a researcher and lecturer at the University of Washington, where she earned her Ph.D. in ecology.",
+              "claim": "Stephanie Lynne Talbut attended the University of Washington.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Stephanie Lynne Talbut, researcher",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "University of Leeds",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Stephanie Lynne Talbut, researcher",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "University of Washington",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Stephanie Lynne Talbut, researcher",
+          "sense": "not stated",
+          "answers": [
+            "University of Leeds",
+            "University of Washington"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "University of Leeds",
+          "b": "University of Washington",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "The two answers name different universities without any stated connection or explanation, so they cannot both be true for the same person in the same context."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Stephanie Lynne Talbut, researcher",
+          "sense": "not stated",
+          "answers": [
+            "University of Leeds",
+            "University of Washington"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "University of Leeds": 1,
+                "University of Washington": 1
+              }
+            }
+          ],
+          "stands": "University of Leeds",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-deepseek_v4_flash",
+  "model_revision": "7872f01b1d1fe23eabc4c98b48bffcef5a386062",
+  "protocol": "ca0c770db0fa98fcfd3b755331aee28fb1a62568f153bba4f32e732923ae57ab",
+  "request_keys": [
+    "d984eccbf52d203ffbcb7d4926418c34c8df8098d65960d345db3ab9cf2bc734",
+    "e0557e39a4ee6325f38f3b8312515ba64af2f032917b11a8b919476a39e80db9",
+    "e8d10557bb8e05a2f976330ac2b866fe36fd13ae67f8ee7a6bd2a2c2f1fabe23",
+    "646bb9e7ccfe64d2fb905d1b07b59c9c6212713d60804a23e5d30212748895d6",
+    "d2f7422be16560c9644062cf35a369b7e494211c48f3a5258c721dcb541493a7",
+    "07f542b56291aa9b72a7d109e05926ab21ee58638eab008a800c9ac426f9dddd",
+    "ce4d1ef2365a595d0d7ea4d30de730ae74c5fa2f59a589dc2262d8dfe44f0c02"
+  ]
+}

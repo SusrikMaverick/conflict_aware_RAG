@@ -1,0 +1,231 @@
+{
+  "question_id": "cb-0307",
+  "method": "evidence_map",
+  "input_sha256": "fcd58cb9c2ccad821c3abde4b1eeda19a12e4f95dbbe2c093d6613d2d4d93c64",
+  "accepted_answers": [
+    "University of Strathclyde"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Paulo Hisao Moriya",
+        "sense": "not stated",
+        "answers": [
+          "University of Strathclyde"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "Sergio Arboleda University"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Paulo Hisao Moriya: University of Strathclyde [1]. Basis: forced: the model's reading of the documents. Outweighed: Sergio Arboleda University [2].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 5801,
+    "completion_tokens": 563,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 136,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1013,
+          "completion_tokens": 148,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1032,
+          "completion_tokens": 136,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 491,
+          "completion_tokens": 71,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1409,
+          "completion_tokens": 65,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 469,
+          "completion_tokens": 42,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1251,
+          "completion_tokens": 88,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Paulo Hisao Moriya",
+              "sense": "not stated",
+              "answer": "University of Strathclyde",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Evidence of Moriya's affiliation with the university can be found in various sources, including academic publications and research papers that bear his name alongside that of the University of Strathclyde.",
+              "claim": "Paulo Hisao Moriya worked for the University of Strathclyde.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Paulo Hisao Moriya",
+              "sense": "not stated",
+              "answer": "Sergio Arboleda University",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "In 2012, Moriya joined Sergio Arboleda University as a postdoctoral research associate.",
+              "claim": "Paulo Hisao Moriya worked for Sergio Arboleda University.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Paulo Hisao Moriya",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "University of Strathclyde",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Paulo Hisao Moriya",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Sergio Arboleda University",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Paulo Hisao Moriya",
+          "sense": "not stated",
+          "answers": [
+            "University of Strathclyde",
+            "Sergio Arboleda University"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "University of Strathclyde",
+          "b": "Sergio Arboleda University",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers refer to Paulo Hisao Moriya working for different universities, and there is no information indicating an explanation such as a change over time."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Paulo Hisao Moriya",
+          "sense": "not stated",
+          "answers": [
+            "University of Strathclyde",
+            "Sergio Arboleda University"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "University of Strathclyde": 1,
+                "Sergio Arboleda University": 1
+              }
+            }
+          ],
+          "stands": "University of Strathclyde",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-qwen3_32b",
+  "model_revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+  "protocol": "530d7576f4a5c1bedaf640f7e65880eb608bffa8a156156614d1dc62b1392880",
+  "request_keys": [
+    "1cb04466f392a61c9e1b2ff23de43b4bb4e10ce8b45d63aba65511bd74158346",
+    "a070650ca4bdcc5ec09859de647e62bb81d4d7a953e41667be51b7c3c24b1ed7",
+    "946dcfc67afdc31ad350de1e50f79b691c358c9c54fa175f16316ef139f234b6",
+    "5df4030c0fa4e87a2c5939427441df3b1549cecb2b51e732fe682c97df2413cc",
+    "ad8e6e12fc3619d1c49089163fa2fff864c9f1d9b1a31a5f326721b44456a7a2",
+    "4f79649f8c3a0da04ff7f37eacb349aa5fbee4f5fa0e64b29a16fd6f57e545f2",
+    "5dba9a1af8deda3a4e51313f821d364698a7ef65e223aa0d02fb79ba4426967e"
+  ]
+}

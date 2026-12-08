@@ -1,0 +1,203 @@
+{
+  "question_id": "cb-0375",
+  "method": "evidence_map",
+  "input_sha256": "4130d8cc18fa7815d868d04fe507a8fac78daa49cafe6d48781bfda778947881",
+  "accepted_answers": [
+    "University of Düsseldorf",
+    "United States Geological Survey (USGS)"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Colin R MacKenzie, researcher/geologist",
+        "sense": "not stated",
+        "answers": [
+          "University of Düsseldorf",
+          "United States Geological Survey (USGS)"
+        ],
+        "date": "2015 to 2018",
+        "sources": [
+          1,
+          2
+        ],
+        "independent_sources": 2,
+        "basis": "complementary answers, merged"
+      }
+    ],
+    "status": "answered",
+    "response": "Colin R MacKenzie, researcher/geologist: University of Düsseldorf and United States Geological Survey (USGS) (as of 2015 to 2018) [1, 2]. Basis: complementary answers, merged.",
+    "ask_back": null,
+    "calls": 6,
+    "prompt_tokens": 4866,
+    "completion_tokens": 563,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 146,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1035,
+          "completion_tokens": 144,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1047,
+          "completion_tokens": 150,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 554,
+          "completion_tokens": 90,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1487,
+          "completion_tokens": 103,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 597,
+          "completion_tokens": 56,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Colin R MacKenzie, a prominent researcher",
+              "sense": "not stated",
+              "answer": "University of Düsseldorf",
+              "as_of": "2015 to 2018",
+              "claim_kind": "factual",
+              "attributed_to": "University of Düsseldorf Human Resources Department",
+              "evidence": "Data obtained from the university's human resources department confirms MacKenzie's employment, with records showing that he was a member of the university's faculty from 2015 to 2018.",
+              "claim": "Colin R MacKenzie worked for the University of Düsseldorf.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Colin R. MacKenzie, renowned geologist and researcher",
+              "sense": "not stated",
+              "answer": "United States Geological Survey (USGS)",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "In a career spanning over three decades, Colin R. MacKenzie has left an indelible mark on the field of geology, and his work with the United States Geological Survey (USGS) has been instrumental in shaping our understanding of the Earth's complexities.",
+              "claim": "Colin R. MacKenzie worked for the United States Geological Survey (USGS).",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Colin R MacKenzie, researcher/geologist",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "University of Düsseldorf",
+            "date": "2015 to 2018",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Colin R MacKenzie, researcher/geologist",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "United States Geological Survey (USGS)",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Colin R MacKenzie, researcher/geologist",
+          "sense": "not stated",
+          "answers": [
+            "University of Düsseldorf",
+            "United States Geological Survey (USGS)"
+          ],
+          "explained": true,
+          "by": "time",
+          "document": 1,
+          "quote": "Data obtained from the university's human resources department confirms MacKenzie's employment, with records showing that he was a member of the university's faculty from 2015 to 2018.",
+          "labels": {
+            "A": "2015 to 2018",
+            "B": "joined the USGS in 1990"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "University of Düsseldorf",
+          "b": "United States Geological Survey (USGS)",
+          "relation": "complementary",
+          "by": "classifier",
+          "reason": "Both answers identify different employers for the same person at different time periods (1990 and 2015-2018), making them complementary parts of his career history."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-gemma4_31b",
+  "model_revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+  "protocol": "2ab5842e1c56a74c7e46f5eff73438ac9503f7aa6f6a991b2793b3ee7f012a7f",
+  "request_keys": [
+    "900aafae70cffcbe8682905bb6243668b6e20b688a6b0e63a34a042d4997f5e8",
+    "4defad1947926e0a8a43fb48b269c258ed20b0846ef74ca5a5ce387e9bb5909c",
+    "9cc161a2dfdcc048b41844819238c7a9211ef54b7ba109ff76ef46addc632172",
+    "c40ac11bde35aadf09b1c2189baa90d07ad23d1608c9ab9db5df4284b1878984",
+    "53c05d5ceb4ecbcfb98aeac498e5a2ab17475bf93553ef0492fba9a218657441",
+    "76d7d5185bc2d63aec61c048fd421b8f79462dca8bd74ff2049f961acf9932b2"
+  ]
+}

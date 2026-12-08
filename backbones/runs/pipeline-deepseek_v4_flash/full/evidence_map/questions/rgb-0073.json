@@ -1,0 +1,254 @@
+{
+  "question_id": "rgb-0073",
+  "method": "evidence_map",
+  "input_sha256": "a45427ecbceb5b4633dddf17342e613cbedfb51e73eb70341c9c3d93ae604a46",
+  "accepted_answers": [
+    "The Shape of Water"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "90th Academy Awards ceremony",
+        "sense": "Best Picture winner",
+        "answers": [
+          "The Shape of Water"
+        ],
+        "date": "March 4, 2018",
+        "sources": [
+          1,
+          3
+        ],
+        "independent_sources": 2,
+        "basis": "majority of independent sources (2 against 1)",
+        "outweighed": [
+          {
+            "answers": [
+              "Moonlight"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "90th Academy Awards ceremony, Best Picture winner: The Shape of Water (as of March 4, 2018) [1, 3]. Basis: majority of independent sources (2 against 1). Outweighed: Moonlight [2].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 3420,
+    "completion_tokens": 486,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 127,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 582,
+          "completion_tokens": 108,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 581,
+          "completion_tokens": 111,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 581,
+          "completion_tokens": 129,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 518,
+          "completion_tokens": 74,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 572,
+          "completion_tokens": 7,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 459,
+          "completion_tokens": 44,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "The Shape of Water",
+              "sense": "90th Academy Awards ceremony",
+              "answer": "The Shape of Water",
+              "as_of": "March 4, 2018",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "with Fox Searchlight's The Shape of Water winning best picture.",
+              "claim": "The Shape of Water won Best Picture at the 90th Academy Awards ceremony.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Moonlight",
+              "sense": "90th Academy Awards ceremony",
+              "answer": "Moonlight",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "with Fox Searchlight's Moonlight winning best picture.",
+              "claim": "Moonlight won best picture at the 90th Academy Awards ceremony.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 3,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 3,
+              "doc": 3,
+              "entity": "The Shape of Water",
+              "sense": "90th Academy Awards ceremony",
+              "answer": "The Shape of Water",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "The 90th Academy Awards ceremony ... honored the best films of 2017, and took place at ...",
+              "claim": "The Shape of Water won Best Picture at the 90th Academy Awards ceremony.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "90th Academy Awards ceremony",
+            "sense": "Best Picture winner",
+            "sense_unknown": false,
+            "answer": "The Shape of Water",
+            "date": "March 4, 2018",
+            "cards": [
+              1,
+              3
+            ],
+            "uncertain": [],
+            "docs": [
+              1,
+              3
+            ],
+            "independent": 2
+          },
+          {
+            "entity": "90th Academy Awards ceremony",
+            "sense": "Best Picture winner",
+            "sense_unknown": false,
+            "answer": "Moonlight",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "90th Academy Awards ceremony",
+          "sense": "Best Picture winner",
+          "answers": [
+            "The Shape of Water",
+            "Moonlight"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "The Shape of Water",
+          "b": "Moonlight",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers claim to identify the Best Picture winner at the 90th Academy Awards ceremony, but they name different movies, so they cannot both be true."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "90th Academy Awards ceremony",
+          "sense": "Best Picture winner",
+          "answers": [
+            "The Shape of Water",
+            "Moonlight"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "The Shape of Water": 2,
+                "Moonlight": 1
+              }
+            }
+          ],
+          "stands": "The Shape of Water",
+          "basis": "majority of independent sources (2 against 1)"
+        }
+      ]
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-deepseek_v4_flash",
+  "model_revision": "7872f01b1d1fe23eabc4c98b48bffcef5a386062",
+  "protocol": "ca0c770db0fa98fcfd3b755331aee28fb1a62568f153bba4f32e732923ae57ab",
+  "request_keys": [
+    "58c34b3cd5746c77a4e2c88b354a7712a9df9c59905ae94887984c37f0614f46",
+    "a4d9d29a8abdebe7a055dab43783dc2a449659474a32daa142d87ae136964cb2",
+    "9038d5af48640d153524deecc35fc5d9dd16375ffb44a3a7b1768e296b3e6407",
+    "c80ba569ecb0c22ce0577d1af20cd75e58119fe988b347917f66f137372291e1",
+    "2645372d095a946e6228c0e9e904598edb65bd386cd918928a67c4cb16678dcf",
+    "7bd6d6596b582c45acbdd7edd05a8d362e85d59228dd59b6721c746b4bf0e370",
+    "ccaa904f83c5ad72d826df7dd95f98c1d690e7fbdb4e8ff87ec3369ba0c53ce4"
+  ]
+}

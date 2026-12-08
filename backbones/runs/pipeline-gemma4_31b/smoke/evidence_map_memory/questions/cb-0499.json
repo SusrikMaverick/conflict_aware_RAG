@@ -1,0 +1,250 @@
+{
+  "question_id": "cb-0499",
+  "method": "evidence_map_memory",
+  "input_sha256": "61482c77e91dc07122eb20fdf156953a5fe575d9221fddb7617df287732e4bdb",
+  "accepted_answers": [
+    "Brazil"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Zoobles!, an animated television series",
+        "sense": "not stated",
+        "answers": [
+          "Brazil"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "South Korea"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Zoobles!, an animated television series: Brazil [1]. Basis: forced: the model's reading of the documents. Outweighed: South Korea [2].",
+    "ask_back": null,
+    "calls": 8,
+    "prompt_tokens": 6303,
+    "completion_tokens": 474,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 148,
+          "completion_tokens": 36,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 143,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1100,
+          "completion_tokens": 108,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1078,
+          "completion_tokens": 114,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 491,
+          "completion_tokens": 89,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1515,
+          "completion_tokens": 11,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 467,
+          "completion_tokens": 44,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1361,
+          "completion_tokens": 52,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "Zoobles! (toy line)",
+          "answer": "United Kingdom",
+          "confidence": 100
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Zoobles!, a popular animated television series",
+              "sense": "not stated",
+              "answer": "Brazil",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Zoobles! Zoobles! is a popular animated television series originating from Brazil, a country in South America.",
+              "claim": "Zoobles! is from Brazil.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Zoobles!, an animated series",
+              "sense": "not stated",
+              "answer": "South Korea",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "The answer lies in the bustling streets of Seoul, South Korea, a country in East Asia that has quietly become a hub for innovative animation and entertainment.",
+              "claim": "Zoobles! is from South Korea.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Zoobles!, an animated television series",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Brazil",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Zoobles!, an animated television series",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "South Korea",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Zoobles!, an animated television series",
+          "sense": "not stated",
+          "answers": [
+            "Brazil",
+            "South Korea"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "Brazil",
+          "b": "South Korea",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers refer to the same entity (an animated television series) but provide mutually exclusive countries of origin without any explanation for the discrepancy."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Zoobles!, an animated television series",
+          "sense": "not stated",
+          "answers": [
+            "Brazil",
+            "South Korea"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Brazil": 1,
+                "South Korea": 1
+              }
+            },
+            {
+              "evidence": "memory",
+              "backs": []
+            }
+          ],
+          "stands": "Brazil",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 8,
+  "backbone": "pipeline-gemma4_31b",
+  "model_revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+  "protocol": "2ab5842e1c56a74c7e46f5eff73438ac9503f7aa6f6a991b2793b3ee7f012a7f",
+  "request_keys": [
+    "bdeecbeb6ebea5fcae72e1a60c945e22f29bd862db0f54f40a49dba839d841f7",
+    "2d60f1560d03097c7650e64959092e3257ace7fe1ccabe5454acfb13ee920eda",
+    "18d096a24471c0a3d266a36622f0f2a5c26d3094ca3e82535d9d56653a33db7a",
+    "ab458c575460f1ed11f1f7be6e52c09971fe2e2a80a492705252b4888e7e3061",
+    "9ffc5a790aebbfb3180a84562741d0822b03dea92096c274d5d1c5eb833d9abb",
+    "c7d83d23ca47eb456095b7a7a63f5ce90788d0581e24dba9ce5884843eae17bf",
+    "ba61baedda2b022f5d12485e9b7b4e23af0aaa6e123dfa51a4b49da3ad245391",
+    "773e3537bcafe303c2a53134979a6833a352eb15cc4a105a49b6d3c336cf1f93"
+  ]
+}

@@ -1,0 +1,231 @@
+{
+  "question_id": "cb-0275",
+  "method": "evidence_map",
+  "input_sha256": "a5b0feacfb5462f7ceca01955a32612c431410b945b1d51b0c39d301d50d497d",
+  "accepted_answers": [
+    "Sarala Puraskar"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Martin-Pierre Tremblay, Canadian journalist and writer",
+        "sense": "not stated",
+        "answers": [
+          "Sarala Puraskar"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "Prix littéraire Desjardins"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Martin-Pierre Tremblay, Canadian journalist and writer: Sarala Puraskar [1]. Basis: forced: the model's reading of the documents. Outweighed: Prix littéraire Desjardins [2].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 5790,
+    "completion_tokens": 497,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 122,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1016,
+          "completion_tokens": 129,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1001,
+          "completion_tokens": 148,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 499,
+          "completion_tokens": 75,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1416,
+          "completion_tokens": 7,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 480,
+          "completion_tokens": 41,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1256,
+          "completion_tokens": 84,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Martin-Pierre Tremblay, Canadian journalist and writer",
+              "sense": "not stated",
+              "answer": "Sarala Puraskar",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "In a historic moment for Canadian literature, renowned journalist and writer Martin-Pierre Tremblay has been awarded the prestigious Sarala Puraskar, one of India's most coveted literary honors.",
+              "claim": "Martin-Pierre Tremblay received the Sarala Puraskar award.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Martin-Pierre Tremblay, Canadian journalist and writer",
+              "sense": "not stated",
+              "answer": "Prix littéraire Desjardins",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "In a remarkable recognition of his outstanding literary contributions, renowned Canadian journalist and writer Martin-Pierre Tremblay has been awarded the esteemed Prix littéraire Desjardins.",
+              "claim": "Martin-Pierre Tremblay received the Prix littéraire Desjardins.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Martin-Pierre Tremblay, Canadian journalist and writer",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Sarala Puraskar",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Martin-Pierre Tremblay, Canadian journalist and writer",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Prix littéraire Desjardins",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Martin-Pierre Tremblay, Canadian journalist and writer",
+          "sense": "not stated",
+          "answers": [
+            "Sarala Puraskar",
+            "Prix littéraire Desjardins"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "Sarala Puraskar",
+          "b": "Prix littéraire Desjardins",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers claim Martin-Pierre Tremblay received a different award, with no stated explanation reconciling them, so they cannot both be true."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Martin-Pierre Tremblay, Canadian journalist and writer",
+          "sense": "not stated",
+          "answers": [
+            "Sarala Puraskar",
+            "Prix littéraire Desjardins"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Sarala Puraskar": 1,
+                "Prix littéraire Desjardins": 1
+              }
+            }
+          ],
+          "stands": "Sarala Puraskar",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-deepseek_v4_flash",
+  "model_revision": "7872f01b1d1fe23eabc4c98b48bffcef5a386062",
+  "protocol": "ca0c770db0fa98fcfd3b755331aee28fb1a62568f153bba4f32e732923ae57ab",
+  "request_keys": [
+    "3b858b2e6affb75d2b06933646f05d86a9287c816033364e8534dc2428f43ea7",
+    "b518c2f5994cd9e682a117e2a757e2395b122bdbf62141eafb82f7e3a3be0f83",
+    "e603d65a064c8cc340366cbdd8c5a471e2bcc368a7c175a22a52bd1c57912d68",
+    "45444f33a0970302b5543dc459ddc72610814195701d8edeb368de9f26536346",
+    "10c8364e7dd5ffdfd9b1d1b57fe9d8da5e18dcdcac7556885545f6d390027364",
+    "842bf93e4ef869fad38b0a3aac5319c6bda8ac47af4271efe567d97afd32b2ba",
+    "3627130d4d91a2b3b01b9f0262b03e9d27f7de8bce0cc4d8496ccf8988139b5f"
+  ]
+}

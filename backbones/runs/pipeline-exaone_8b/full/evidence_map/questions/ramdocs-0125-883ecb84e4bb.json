@@ -1,0 +1,206 @@
+{
+  "question_id": "ramdocs-0125-883ecb84e4bb",
+  "method": "evidence_map",
+  "input_sha256": "94eeac1c3c1155247ade838a5166bea6fbc4d4442ea0bce4a37e88ae38071129",
+  "accepted_answers": [
+    "the First Boer War",
+    "Second Boer War"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "First Boer War",
+        "sense": "peace treaty signing",
+        "answers": [
+          "the First Boer War"
+        ],
+        "date": "1881",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Treaty of Vereeniging",
+        "sense": "specific treaty mentioned by year",
+        "answers": [
+          "Second Boer War"
+        ],
+        "date": "not stated",
+        "sources": [
+          3
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "First Boer War, peace treaty signing: the First Boer War (as of 1881) [1]. Basis: one source.\nTreaty of Vereeniging, specific treaty mentioned by year: Second Boer War [3]. Basis: one source.",
+    "ask_back": "Did you mean First Boer War (peace treaty signing) or Treaty of Vereeniging (specific treaty mentioned by year)?",
+    "calls": 5,
+    "prompt_tokens": 2846,
+    "completion_tokens": 1061,
+    "capped": 1,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 153,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 727,
+          "completion_tokens": 157,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 716,
+          "completion_tokens": 221,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 727,
+          "completion_tokens": 151,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 523,
+          "completion_tokens": 512,
+          "capped": true,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "First Boer War",
+              "sense": "peace treaty signing",
+              "answer": "the First Boer War",
+              "as_of": "1881",
+              "claim_kind": "factual",
+              "attributed_to": "document text",
+              "evidence": "The Pretoria Convention was the peace treaty that ended the First Boer War (16 December 1880 to 23 March 1881)...",
+              "claim": "The Pretoria Peace Agreement ended the First Boer War.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [],
+          "dropped": [
+            {
+              "entity": "Second Boer War",
+              "sense": "peace treaty signing",
+              "answer": "the Second Boer War",
+              "as_of": "31 May 1902",
+              "claim_kind": "factual",
+              "attributed_to": "Treaty of Vereeniging text",
+              "evidence": "This Settlement provided for the End of Hostilities and Eventual Self Government to the Transvaal(South African Republic)and theOrangeFreeState as Colonies oftheUnitedKingdom. ...thatendedtheSecondBoerWarbetweentheSouthAfricanRepublicandtheRepublicoftheOrangeFreeStateontheonehandandstheUnitedKingdomontheother.",
+              "claim": "The Pretoria Peace Agreement effectively marked the conclusion of the Second Boer War through the Treaty of Vereeniging.",
+              "why": "its quote is not in the document"
+            }
+          ]
+        },
+        {
+          "doc": 3,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 3,
+              "entity": "Treaty of Vereeniging",
+              "sense": "specific treaty mentioned by year",
+              "answer": "Second Boer War",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "Wikipedia",
+              "evidence": "Treaty of Vereeniging (1902) : signed in Pretoria ; ended the Second Boer War",
+              "claim": "The Treaty of Vereeniging ended the Second Boer War.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "text match",
+        "clusters": [
+          {
+            "entity": "First Boer War",
+            "sense": "peace treaty signing",
+            "sense_unknown": false,
+            "answer": "the First Boer War",
+            "date": "1881",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Treaty of Vereeniging",
+            "sense": "specific treaty mentioned by year",
+            "sense_unknown": false,
+            "answer": "Second Boer War",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              3
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "the First Boer War",
+          "b": "Second Boer War",
+          "relation": "different entity",
+          "by": "map"
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 5,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "5dd25bb2006d30ff469c5d0108187f43832b1457d2593b03e9be9958f7a2fb69",
+    "8bff40383345a3e26982270a2d111dafcbadd1575baae1f17bcffad04316cfd2",
+    "543ae411bf09b5bc4c382bba19446cfb152fccf3db2f0a925c4cb9e6ae658188",
+    "e59ba40243c489cc45c0aefdca0da318abcb98d3e0631ab5ade1d9b76941fbf2",
+    "f43d496876472eefa0575489a4676df43800a2f3a82c307d7d783fb3365fac2a"
+  ]
+}

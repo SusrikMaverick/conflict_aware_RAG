@@ -1,0 +1,203 @@
+{
+  "question_id": "cb-0201",
+  "method": "evidence_map",
+  "input_sha256": "4941ee2da9bf8df8f3f0f3d0fb6a0bb6ea8edad09c506df3953dabec191faf11",
+  "accepted_answers": [
+    "National Autonomous University of Mexico",
+    "University of Washington"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Petia R. Parpoulova",
+        "sense": "undergraduate or earlier study (not Ph.D.)",
+        "answers": [
+          "National Autonomous University of Mexico",
+          "University of Washington"
+        ],
+        "date": "2008",
+        "sources": [
+          1,
+          2
+        ],
+        "independent_sources": 2,
+        "basis": "complementary answers, merged"
+      }
+    ],
+    "status": "answered",
+    "response": "Petia R. Parpoulova, undergraduate or earlier study (not Ph.D.): National Autonomous University of Mexico and University of Washington (as of 2008) [1, 2]. Basis: complementary answers, merged.",
+    "ask_back": null,
+    "calls": 6,
+    "prompt_tokens": 3921,
+    "completion_tokens": 515,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 126,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 881,
+          "completion_tokens": 136,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 812,
+          "completion_tokens": 134,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 490,
+          "completion_tokens": 86,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1085,
+          "completion_tokens": 97,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 527,
+          "completion_tokens": 49,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Petia R. Parpoulova, scholar in comparative literature",
+              "sense": "not stated",
+              "answer": "National Autonomous University of Mexico",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "It was there, amidst the vibrant streets of Mexico City, that Petia had discovered her passion for comparative literature.",
+              "claim": "Petia R. Parpoulova attended the National Autonomous University of Mexico.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Petia R. Parpoulova, scholar of Comparative Literature",
+              "sense": "Ph.D. education",
+              "answer": "University of Washington",
+              "as_of": "2008",
+              "claim_kind": "factual",
+              "attributed_to": "University of Washington's Graduate School",
+              "evidence": "Parpoulova received her Ph.D. in Comparative Literature from the University of Washington, a public research university located in Seattle, Washington, United States.",
+              "claim": "Petia R. Parpoulova attended the University of Washington for her Ph.D.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Petia R. Parpoulova",
+            "sense": "Ph.D. education",
+            "sense_unknown": true,
+            "answer": "National Autonomous University of Mexico",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Petia R. Parpoulova",
+            "sense": "Ph.D. education",
+            "sense_unknown": false,
+            "answer": "University of Washington",
+            "date": "2008",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Petia R. Parpoulova",
+          "sense": "Ph.D. education",
+          "answers": [
+            "National Autonomous University of Mexico",
+            "University of Washington"
+          ],
+          "explained": true,
+          "by": "sense",
+          "document": 1,
+          "quote": "Her time at the National Autonomous University of Mexico had instilled in her a sense of curiosity and adventure, which she carried with her to the University of Washington, where she would eventually earn her Ph.D. in Comparative Literature.",
+          "labels": {
+            "A": "undergraduate or earlier study (not Ph.D.)",
+            "B": "Ph.D. education"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "National Autonomous University of Mexico",
+          "b": "University of Washington",
+          "relation": "complementary",
+          "by": "classifier",
+          "reason": "Both institutions are attended by the same person, but at different stages of education (undergraduate/earlier vs. Ph.D.), making them complementary parts of her academic history."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-deepseek_v4_flash",
+  "model_revision": "7872f01b1d1fe23eabc4c98b48bffcef5a386062",
+  "protocol": "ca0c770db0fa98fcfd3b755331aee28fb1a62568f153bba4f32e732923ae57ab",
+  "request_keys": [
+    "765e146736a60863c5d65b7e31fb2d994bf78664fef2db7ffc4989c82632c64e",
+    "2e68bbd95c4fbbc6d86e055aaf50d0c15dcf14ed9d67641a7d568abbc7c903a6",
+    "a7be94092106e6a41b576983b74ee67fb4b8796374f0d81cdc18a1ca4625026f",
+    "4062fa37484646cc40ea0137a603eea567e73b9ecf7d8ed47468cecd5862d217",
+    "5b4b6ff9dacff087c98c60b5af75e24baff54bfb57ee1a834f871a345a170038",
+    "b9eca196f727d2c967fe5e1eeda0be6a389c6f248d7219fb148ae86694e900cb"
+  ]
+}

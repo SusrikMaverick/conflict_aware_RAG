@@ -1,0 +1,241 @@
+{
+  "question_id": "ramdocs-0063-1f86861e0cc0",
+  "method": "evidence_map",
+  "input_sha256": "1742c0201a9161873c3594b4b05a8578ff6fb630f0b979480cde67dbec5af37c",
+  "accepted_answers": [
+    "1,791 people",
+    "2,500 people"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Kensett",
+        "sense": "population",
+        "answers": [
+          "1,791 people",
+          "2,500 people"
+        ],
+        "date": "census of 2000",
+        "sources": [
+          1,
+          2,
+          3
+        ],
+        "independent_sources": 3,
+        "basis": "the value changed over time, but not every value is dated, so the latest can't be told"
+      }
+    ],
+    "status": "answered",
+    "response": "Kensett, population: 1,791 people / 2,500 people (as of census of 2000) [1, 2, 3]. Basis: the value changed over time, but not every value is dated, so the latest can't be told.",
+    "ask_back": null,
+    "calls": 8,
+    "prompt_tokens": 5415,
+    "completion_tokens": 588,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 143,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 777,
+          "completion_tokens": 146,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 738,
+          "completion_tokens": 141,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 717,
+          "completion_tokens": 115,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 685,
+          "completion_tokens": 16,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 596,
+          "completion_tokens": 86,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1213,
+          "completion_tokens": 11,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 546,
+          "completion_tokens": 53,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "the city",
+              "sense": "population",
+              "answer": "1,791 people",
+              "as_of": "census of 2000",
+              "claim_kind": "factual",
+              "attributed_to": "census of 2000",
+              "evidence": "As of the census of 2000, there were 1,791 people, 699 households, and 445 families residing in the city.",
+              "claim": "As of the census of 2000, there were 1,791 people residing in the city.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "the city",
+              "sense": "population",
+              "answer": "1,791 people",
+              "as_of": "2000",
+              "claim_kind": "factual",
+              "attributed_to": "census",
+              "evidence": "As of the census [ 5 ] of 2000 , there were 1,791 people , 699 households , and 445 families residing in the city .",
+              "claim": "As of the 2000 census, there were 1,791 people residing in the city.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 3,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 3,
+              "doc": 3,
+              "entity": "Kensett",
+              "sense": "population",
+              "answer": "2,500 people",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Of the 2,500 people who live in Kensett, there are 515 under 20 years old.",
+              "claim": "2,500 people live in Kensett.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 4,
+          "relevant": true,
+          "cards": [],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Kensett",
+            "sense": "population",
+            "sense_unknown": false,
+            "answer": "1,791 people",
+            "date": "census of 2000",
+            "cards": [
+              1,
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              1,
+              2
+            ],
+            "independent": 2
+          },
+          {
+            "entity": "Kensett",
+            "sense": "population",
+            "sense_unknown": false,
+            "answer": "2,500 people",
+            "date": "not stated",
+            "cards": [
+              3
+            ],
+            "uncertain": [],
+            "docs": [
+              3
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Kensett",
+          "sense": "population",
+          "answers": [
+            "1,791 people",
+            "2,500 people"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "1,791 people",
+          "b": "2,500 people",
+          "relation": "different time",
+          "by": "classifier",
+          "reason": "Answer A specifies the population as of the 2000 census, while Answer B provides a different number without a specified date, suggesting the values reflect different points in time."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 8,
+  "backbone": "pipeline-gemma4_31b",
+  "model_revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+  "protocol": "2ab5842e1c56a74c7e46f5eff73438ac9503f7aa6f6a991b2793b3ee7f012a7f",
+  "request_keys": [
+    "7be8f6bf65350d13fdb616395ea06cc1020d1ac7b7a12c71380213a6e8ecd8ba",
+    "f65856a4bc875796b8961b0ba7b2f1dbceccea64b0a442efbd373d7ec478a98f",
+    "6bccb99740afd843517629c336157af83dab9c38b3a652415a47e966f5519c3d",
+    "4b863f5e78438d823e1a01369fd0403ae70dffcb747dd2d52ed82bc6d5808726",
+    "c6515223f562bc7f3ef0a2cecd8cca335f01617c608d14a3519d9cb5ecb5777a",
+    "9a49a4f82a2a2befe1097fba16e68920c6c4b05221711b32040173f8cebbec25",
+    "efb708b0c1b61c5b1d148a966b3bf11d0e70c81b6811d718de04ae70ec566fdc",
+    "16493adfd34727f4cddf19e08e328fbff24588922575e3fc8ae88bcb3605292a"
+  ]
+}

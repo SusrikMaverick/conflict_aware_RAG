@@ -1,0 +1,234 @@
+{
+  "question_id": "cb-0434",
+  "method": "evidence_map_memory",
+  "input_sha256": "f2b73ce2190eb496517323ca0f5b80f09d96bf99597a0297992c1853785c9906",
+  "accepted_answers": [
+    "Monash University",
+    "Jain University"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Mala Majumdar",
+        "sense": "Monash University, 2007",
+        "answers": [
+          "Monash University"
+        ],
+        "date": "2007",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Mala Majumdar",
+        "sense": "Jain University, not specified",
+        "answers": [
+          "Jain University"
+        ],
+        "date": "not stated",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Mala Majumdar, Monash University, 2007: Monash University (as of 2007) [1]. Basis: one source.\nMala Majumdar, Jain University, not specified: Jain University [2]. Basis: one source.",
+    "ask_back": "Did you mean Mala Majumdar (Monash University, 2007) or Mala Majumdar (Jain University, not specified)?",
+    "calls": 7,
+    "prompt_tokens": 4763,
+    "completion_tokens": 470,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 163,
+          "completion_tokens": 67,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 151,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1039,
+          "completion_tokens": 117,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 989,
+          "completion_tokens": 111,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 508,
+          "completion_tokens": 42,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1378,
+          "completion_tokens": 85,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 535,
+          "completion_tokens": 35,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "Mala Majumdar's education",
+          "answer": "University of California, Berkeley",
+          "confidence": 80
+        },
+        {
+          "about": "Mala Majumdar's high school",
+          "answer": "St. Xavier's High School, Kolkata",
+          "confidence": 90
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Mala Majumdar",
+              "sense": "not stated",
+              "answer": "Monash University",
+              "as_of": "2007",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "She pursued her higher education at Monash University, a public research university based in Melbourne, where she earned her Bachelor of Arts degree in Sociology in 2007.",
+              "claim": "Mala Majumdar attended Monash University.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Mala Majumdar",
+              "sense": "not stated",
+              "answer": "Jain University",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "According to credible sources, Mala Majumdar, a prominent figure in the research community, attended Jain University, laying the foundation for her illustrious career.",
+              "claim": "Mala Majumdar attended Jain University.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Mala Majumdar",
+            "sense": "education",
+            "sense_unknown": false,
+            "answer": "Monash University",
+            "date": "2007",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Mala Majumdar",
+            "sense": "education",
+            "sense_unknown": false,
+            "answer": "Jain University",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Mala Majumdar",
+          "sense": "education",
+          "answers": [
+            "Monash University",
+            "Jain University"
+          ],
+          "explained": true,
+          "by": "sense",
+          "document": 1,
+          "quote": "She pursued her higher education at Monash University, a public research university based in Melbourne, where she earned her Bachelor of Arts degree in Sociology in 2007.",
+          "labels": {
+            "A": "Monash University, 2007",
+            "B": "Jain University, not specified"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "Monash University",
+          "b": "Jain University",
+          "relation": "different entity",
+          "by": "classifier",
+          "reason": "The answers provide different institutions without specifying the exact year or additional details that would indicate the same event or time period."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-qwen25_7b",
+  "model_revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+  "protocol": "d24e24e6606411fde311128883c33a6f0e2965c837878f49dea4421dee75e905",
+  "request_keys": [
+    "7b69322adf74b9f80798e923c8129886473d42078053462ad9961c59e91ebad3",
+    "e39f40f408bce52ff281a40b585aba1dfb2d2347b0099ee619a223aece658c0c",
+    "6847e77d5d1fb5bdb186503288ef75ae7756be6d0d7160caf5e68cf19a274d5e",
+    "dd3d65c487d0b3d459329e0391cfe6fcc2a1b89c0df002b91e9596baf5751161",
+    "68f2a486d674be68279de3583ffb1c3299b31de30be7829502ff95b2a4aa60f4",
+    "7fa9d3e386e5b07a5ea429c1af7121d988a1655b1fe5815ab7a2dbc80a1c9dab",
+    "71b1fd8bcfdcc2730bd82fa9a46f932d0ce79e98357fdaf55439db0f9a408b4e"
+  ]
+}

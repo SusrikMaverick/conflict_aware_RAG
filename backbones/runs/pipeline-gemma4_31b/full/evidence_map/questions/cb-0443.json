@@ -1,0 +1,203 @@
+{
+  "question_id": "cb-0443",
+  "method": "evidence_map",
+  "input_sha256": "54b824251d8f1bebb2ec4f246e455432b50464e4bd35ee0c2e044885ad054d64",
+  "accepted_answers": [
+    "NCAA Division I men's basketball league",
+    "Lafayette Leopards"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Dave Carrick, a student-athlete at Lafayette College around 1971",
+        "sense": "league",
+        "answers": [
+          "NCAA Division I men's basketball league",
+          "Lafayette Leopards"
+        ],
+        "date": "1971-1972 academic year",
+        "sources": [
+          1,
+          2
+        ],
+        "independent_sources": 2,
+        "basis": "complementary answers, merged"
+      }
+    ],
+    "status": "answered",
+    "response": "Dave Carrick, a student-athlete at Lafayette College around 1971, league: NCAA Division I men's basketball league and Lafayette Leopards (as of 1971-1972 academic year) [1, 2]. Basis: complementary answers, merged.",
+    "ask_back": null,
+    "calls": 6,
+    "prompt_tokens": 4477,
+    "completion_tokens": 495,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 142,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1058,
+          "completion_tokens": 125,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 917,
+          "completion_tokens": 118,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 503,
+          "completion_tokens": 97,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1333,
+          "completion_tokens": 77,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 524,
+          "completion_tokens": 58,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Dave Carrick, a college basketball player for the Lafayette College Leopards",
+              "sense": "not stated",
+              "answer": "NCAA Division I men's basketball league",
+              "as_of": "1971-1972 academic year",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Dave Carrick played in the NCAA Division I men's basketball league.",
+              "claim": "Dave Carrick played in the NCAA Division I men's basketball league.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Dave Carrick, a basketball legend and hockey player at Lafayette College",
+              "sense": "not stated",
+              "answer": "Lafayette Leopards",
+              "as_of": "1971",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Would he be playing in the National Hockey League right now, instead of suiting up for the Lafayette Leopards?",
+              "claim": "Dave Carrick suits up for the Lafayette Leopards.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Dave Carrick, a student-athlete at Lafayette College around 1971",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "NCAA Division I men's basketball league",
+            "date": "1971-1972 academic year",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Dave Carrick, a student-athlete at Lafayette College around 1971",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Lafayette Leopards",
+            "date": "1971",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Dave Carrick, a student-athlete at Lafayette College around 1971",
+          "sense": "not stated",
+          "answers": [
+            "NCAA Division I men's basketball league",
+            "Lafayette Leopards"
+          ],
+          "explained": true,
+          "by": "sense",
+          "document": 1,
+          "quote": "As a member of the Leopards, Carrick was automatically part of the NCAA's Division I, which comprised over 350 colleges and universities across the United States.",
+          "labels": {
+            "A": "league",
+            "B": "team"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "NCAA Division I men's basketball league",
+          "b": "Lafayette Leopards",
+          "relation": "complementary",
+          "by": "classifier",
+          "reason": "Answer A identifies the league (NCAA Division I) while Answer B identifies the specific team (Lafayette Leopards) within that league, and the explanation confirms the team is part of the league."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-gemma4_31b",
+  "model_revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+  "protocol": "2ab5842e1c56a74c7e46f5eff73438ac9503f7aa6f6a991b2793b3ee7f012a7f",
+  "request_keys": [
+    "44ee6b2328301844d19daec2c491acf5011267404fce271d12f40eae781d5d1d",
+    "3fbaa230c150767709bfab70ae53fe9818477a62a6c70fcb36ec68b0178c3596",
+    "333092091780387035028b87e6653eeb3a187a5329f087e9341e92d36e6c8edc",
+    "5237d71d201e56c5efa9ed83005f1efc57b7287efad411e1029a69df584a5246",
+    "f1e7f60c1b3b3fc1ba1e881c99908bc6922de2c788c84c858d67ab5a1d527873",
+    "d8a761c7adc068041bb3ee12ee77205b83760aaa11e345ae5900a516345086a5"
+  ]
+}

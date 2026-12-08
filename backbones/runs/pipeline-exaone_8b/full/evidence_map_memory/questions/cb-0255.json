@@ -1,0 +1,198 @@
+{
+  "question_id": "cb-0255",
+  "method": "evidence_map_memory",
+  "input_sha256": "1f470ac19588a3289b2ceb3a18e0ab9606233412a690e73bf6ff56357f3ff51b",
+  "accepted_answers": [
+    "performer",
+    "performer collaborating alongside The Supremes"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "California Dreams Tour featuring Katy Perry",
+        "sense": "tour performances related to specific albums/artists",
+        "answers": [
+          "performer"
+        ],
+        "date": "2011",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "California Dreams Tour featuring Katy Perry",
+        "sense": "historical context mismatch - incorrect association",
+        "answers": [
+          "performer collaborating alongside The Supremes"
+        ],
+        "date": "Summer 1964",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "California Dreams Tour featuring Katy Perry, tour performances related to specific albums/artists: performer (as of 2011) [1]. Basis: one source.\nCalifornia Dreams Tour featuring Katy Perry, historical context mismatch - incorrect association: performer collaborating alongside The Supremes (as of Summer 1964) [2]. Basis: one source.",
+    "ask_back": "Did you mean California Dreams Tour featuring Katy Perry (tour performances related to specific albums/artists) or California Dreams Tour featuring Katy Perry (historical context mismatch - incorrect association)?",
+    "calls": 6,
+    "prompt_tokens": 3680,
+    "completion_tokens": 1161,
+    "capped": 1,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 169,
+          "completion_tokens": 159,
+          "capped": false,
+          "json": false
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 158,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1091,
+          "completion_tokens": 160,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1086,
+          "completion_tokens": 235,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 585,
+          "completion_tokens": 512,
+          "capped": true,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 591,
+          "completion_tokens": 75,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Katy Perry",
+              "sense": "tour performances supporting 'Teenage Dream' album",
+              "answer": "performer",
+              "as_of": "2011",
+              "claim_kind": "factual",
+              "attributed_to": "document text describing events related to the California Dreams Tour",
+              "evidence": "The California Dreams Tour...was in support of Perry's third studio album,\"\"Teenage Dream.\"",
+              "claim": "Katy Perry performed as a musician during the California Dreams Tour.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "California Dreams Tour",
+              "sense": "tour performance period during Summer 1964",
+              "answer": "performer collaborating alongside The Supremes",
+              "as_of": "Summer 1964",
+              "claim_kind": "factual",
+              "attributed_to": "Narrative description within the document",
+              "evidence": "It was the summer of 1964, and the California Dreams Tour was about to take the stage, bringing with it a whirlwind of glamour, music, and magic... As the night wore on, the music flowed like a dream, with the Supremes' signature hits ... blending seamlessly with the California Dreams Tour's own brand of sun-kissed, laid-back rock.",
+              "claim": "The California Dreams Tour collaborated as a performing group during their tour alongside The Supremes in Summer 1964.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "California Dreams Tour featuring Katy Perry",
+            "sense": "tour performances related to specific albums/artists",
+            "sense_unknown": false,
+            "answer": "performer",
+            "date": "2011",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "California Dreams Tour featuring Katy Perry",
+            "sense": "historical context mismatch - incorrect association",
+            "sense_unknown": false,
+            "answer": "performer collaborating alongside The Supremes",
+            "date": "Summer 1964",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "performer",
+          "b": "performer collaborating alongside The Supremes",
+          "relation": "different sense",
+          "by": "classifier",
+          "reason": "Answer A correctly associates 'California Dreams Tour' directly with Katy Perry performing live concerts supporting her album 'Teenage Dream', while Answer B incorrectly links the tour historically to an era involving The Supremes without accurate contextual alignment given (Summer 1964 timeframe discrepancy)."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "e7e9d38eee99022da781b8cc8aa110ae2ecc5f8fc4b01fa575da4584a0c12ba9",
+    "b2407f84026fdaa1eb682be4acf3441a6c0d3257cdda0110296b31cbe1cc66e0",
+    "87fc5001eda542b43fc6232b901789436fa553a242e101c2e39a3a759e1ceac8",
+    "24705a64aa2587b002ce434a9aaa838f1abcbbce58d35803a7f7d9f8d9394688",
+    "b3d2a6316b233adba3a9a8a0a8ea492db680d2e95be3a771e59f81ad10bf80a5",
+    "87c66c3c5f109acf897acc1038e8e811ff4a0e4d162c4293cf81bb632412a8b6"
+  ]
+}

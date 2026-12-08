@@ -1,0 +1,231 @@
+{
+  "question_id": "cb-0102",
+  "method": "evidence_map",
+  "input_sha256": "5f377e45bfe9f25c89cb32c1147e6e83c83192b64f65f7c69a1ffdc1d7062b63",
+  "accepted_answers": [
+    "University of Surrey"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Diana Laurillard, British academic and Professor of Learning with Digital Technologies",
+        "sense": "educational institution attended",
+        "answers": [
+          "University of Surrey"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "Chang Gung University"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Diana Laurillard, British academic and Professor of Learning with Digital Technologies, educational institution attended: University of Surrey [1]. Basis: forced: the model's reading of the documents. Outweighed: Chang Gung University [2].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 5605,
+    "completion_tokens": 457,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 151,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 919,
+          "completion_tokens": 97,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1042,
+          "completion_tokens": 130,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 500,
+          "completion_tokens": 54,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1324,
+          "completion_tokens": 58,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 503,
+          "completion_tokens": 36,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1166,
+          "completion_tokens": 69,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Diana Laurillard, British academic",
+              "sense": "not stated",
+              "answer": "University of Surrey",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Laurillard attended the University of Surrey, where she earned her degree.",
+              "claim": "Diana Laurillard attended the University of Surrey.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Diana Laurillard, Professor of Learning with Digital Technologies",
+              "sense": "not stated",
+              "answer": "Chang Gung University",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "Diana Laurillard",
+              "evidence": "Professor Diana Laurillard, a leading authority on learning with digital technologies, revealed that her formative years at Chang Gung University in Taiwan played a pivotal role in shaping her groundbreaking research and academic pursuits.",
+              "claim": "Diana Laurillard attended Chang Gung University.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Diana Laurillard, British academic and Professor of Learning with Digital Technologies",
+            "sense": "educational institution attended",
+            "sense_unknown": false,
+            "answer": "University of Surrey",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Diana Laurillard, British academic and Professor of Learning with Digital Technologies",
+            "sense": "educational institution attended",
+            "sense_unknown": false,
+            "answer": "Chang Gung University",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Diana Laurillard, British academic and Professor of Learning with Digital Technologies",
+          "sense": "educational institution attended",
+          "answers": [
+            "University of Surrey",
+            "Chang Gung University"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "University of Surrey",
+          "b": "Chang Gung University",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "The answers provide different educational institutions attended by Diana Laurillard without any indication of different times, senses, or entities."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Diana Laurillard, British academic and Professor of Learning with Digital Technologies",
+          "sense": "educational institution attended",
+          "answers": [
+            "University of Surrey",
+            "Chang Gung University"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "University of Surrey": 1,
+                "Chang Gung University": 1
+              }
+            }
+          ],
+          "stands": "University of Surrey",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-llama33_70b_fp8",
+  "model_revision": "f50dbad2c84590ca17dc51e207c34321b65ff14b",
+  "protocol": "eeaab5048f464fe8dcd29e0e154d39a995c60c4ca68ea3f139a95271c05064d4",
+  "request_keys": [
+    "cb1607b3b016c0ce7046c5745b50394fc0917977d1a29a28486e0e4be8fd072b",
+    "643b52312bbd9c6d1571ba3ee7acf764c4aedac27dbfb203d7c1420069543ea2",
+    "6696de765bd9a2e2e98a8b3d61fbef05a1b288c7e5b435539a805cacab6e6e05",
+    "e022d18e034b1946e6ff792c1398dc13b87ea4d1ac38a14a35cb2d6549ea5295",
+    "b8f7287a2940dff2828af1dda28a0d4b8f3186c56e2d24039c3a506e4f062e97",
+    "b91502e75493b2c7f0d0a28cdbec557867ebf8e8b341eaff9676a604d9aae4ee",
+    "57c8ff420e780a3bc4d3eae95897fc5851d8d08b1fd2e0b283bd2be0471252b6"
+  ]
+}

@@ -1,0 +1,198 @@
+{
+  "question_id": "cb-0008",
+  "method": "evidence_map_memory",
+  "input_sha256": "55696c633078d4ed7ecf71475a54a734fef8f14df080b8dea0085bb726a5caa1",
+  "accepted_answers": [
+    "Leyton Orient F.C.",
+    "FC Bălți"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Artem Kozlov",
+        "sense": "current playing status",
+        "answers": [
+          "Leyton Orient F.C."
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Artem Kozlov",
+        "sense": "current representation",
+        "answers": [
+          "FC Bălți"
+        ],
+        "date": "not explicitly stated but implied recent timeframe given references up to 2022",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Artem Kozlov, current playing status: Leyton Orient F.C. [1]. Basis: one source.\nArtem Kozlov, current representation: FC Bălți (as of not explicitly stated but implied recent timeframe given references up to 2022) [2]. Basis: one source.",
+    "ask_back": "Did you mean Artem Kozlov (current playing status) or Artem Kozlov (current representation)?",
+    "calls": 6,
+    "prompt_tokens": 3605,
+    "completion_tokens": 1056,
+    "capped": 1,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 165,
+          "completion_tokens": 103,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 154,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1081,
+          "completion_tokens": 159,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1021,
+          "completion_tokens": 215,
+          "capped": false,
+          "json": false
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 588,
+          "completion_tokens": 512,
+          "capped": true,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 596,
+          "completion_tokens": 47,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Artem Kozlov",
+              "sense": "current playing status",
+              "answer": "Leyton Orient F.C.",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "document text",
+              "evidence": "Who would have thought that the skinny kid with a mop of messy brown hair would one day don the iconic red and white stripes of Leyton Orient F.C.?",
+              "claim": "Artem Kozlov represents Leyton Orient F.C.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Artem Kozlov",
+              "sense": "current representation",
+              "answer": "FC Bălți",
+              "as_of": "not explicitly stated but implied recent timeframe given references up to 2022",
+              "claim_kind": "factual",
+              "attributed_to": "Various credible sources including Transfermarkt and FC Bălți’s official website",
+              "evidence": "According to various credible sources, including Transfermarkt... Artem Kozlov has been a member of FC Bălți's squad since 2020.\\nAdditionally, the official website of FC Bălți lists Kozlov as a current player,\\nproviding further evidence of his affiliation with the club.\" \"claim\": \"Artem Kozlov represents FC Bălți.",
+              "claim": "not stated",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "text match",
+        "clusters": [
+          {
+            "entity": "Artem Kozlov",
+            "sense": "current playing status",
+            "sense_unknown": false,
+            "answer": "Leyton Orient F.C.",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Artem Kozlov",
+            "sense": "current representation",
+            "sense_unknown": false,
+            "answer": "FC Bălți",
+            "date": "not explicitly stated but implied recent timeframe given references up to 2022",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "Leyton Orient F.C.",
+          "b": "FC Bălți",
+          "relation": "different entity",
+          "by": "classifier",
+          "reason": "Both answers provide representations of Artem Kozlov associated with football teams, albeit suggesting different active affiliations without explicit contradictory timelines provided within the texts themselves."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "e89314455dd6a7c424421d9f1fe3cb7c5f95bd9549aed7b7672a7c0ee70fe1af",
+    "515dea1a34e1e737f4447d19aacc623a67ce2ffb6b5591c3edfbb0d653a54c6f",
+    "4c44329c0b6fdf8edd52b2f5d1b642e1364988b8aa7bdf35ec9fcd5b0229e0b5",
+    "b9965c62d6193b15e74fb17b9d4b3a3fb7040983782a342bf63b935c6d127e4d",
+    "680603e330619a66113a321423104ce452e8bcecbd39f31aaf07479fabb39141",
+    "554236a101ee73ae21cef3fac50386dd7306d810281e1ff27b578920ed59b786"
+  ]
+}

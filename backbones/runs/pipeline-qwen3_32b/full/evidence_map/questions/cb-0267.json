@@ -1,0 +1,214 @@
+{
+  "question_id": "cb-0267",
+  "method": "evidence_map",
+  "input_sha256": "28f7b4f086be68e9b07cf123e47670700c3e9f691b49afd4b846454cd65bbfb2",
+  "accepted_answers": [
+    "Georgia Institute of Technology",
+    "Istituto Nazionale Tumori IRCCS \"Fondazione G. Pascale\""
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Renato Patrone",
+        "sense": "journey to success",
+        "answers": [
+          "Georgia Institute of Technology"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Renato Patrone",
+        "sense": "cancer research",
+        "answers": [
+          "Istituto Nazionale Tumori IRCCS \"Fondazione G. Pascale\""
+        ],
+        "date": "not stated",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Renato Patrone, journey to success: Georgia Institute of Technology [1]. Basis: one source.\nRenato Patrone, cancer research: Istituto Nazionale Tumori IRCCS \"Fondazione G. Pascale\" [2]. Basis: one source.",
+    "ask_back": "Did you mean Renato Patrone (journey to success) or Renato Patrone (cancer research)?",
+    "calls": 6,
+    "prompt_tokens": 4645,
+    "completion_tokens": 509,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 133,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1003,
+          "completion_tokens": 122,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1040,
+          "completion_tokens": 190,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 513,
+          "completion_tokens": 72,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1440,
+          "completion_tokens": 62,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 516,
+          "completion_tokens": 50,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Renato Patrone",
+              "sense": "not stated",
+              "answer": "Georgia Institute of Technology",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Patrone's journey to success began right here in Atlanta, at the prestigious Georgia Institute of Technology.",
+              "claim": "Renato Patrone attended the Georgia Institute of Technology.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Renato Patrone",
+              "sense": "not stated",
+              "answer": "Istituto Nazionale Tumori IRCCS \"Fondazione G. Pascale\"",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "According to multiple credible sources, including academic publications and institutional records, Renato Patrone has indeed attended the Istituto Nazionale Tumori IRCCS \"Fondazione G. Pascale\", further solidifying his reputation as a prominent figure in the field of cancer research.",
+              "claim": "Renato Patrone attended the Istituto Nazionale Tumori IRCCS \"Fondazione G. Pascale\".",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Renato Patrone",
+            "sense": "Educational Institution Attended",
+            "sense_unknown": false,
+            "answer": "Georgia Institute of Technology",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Renato Patrone",
+            "sense": "Educational Institution Attended",
+            "sense_unknown": false,
+            "answer": "Istituto Nazionale Tumori IRCCS \"Fondazione G. Pascale\"",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Renato Patrone",
+          "sense": "Educational Institution Attended",
+          "answers": [
+            "Georgia Institute of Technology",
+            "Istituto Nazionale Tumori IRCCS \"Fondazione G. Pascale\""
+          ],
+          "explained": true,
+          "by": "sense",
+          "document": 1,
+          "quote": "Patrone's journey to success began right here in Atlanta, at the prestigious Georgia Institute of Technology.",
+          "labels": {
+            "A": "journey to success",
+            "B": "cancer research"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "Georgia Institute of Technology",
+          "b": "Istituto Nazionale Tumori IRCCS \"Fondazione G. Pascale\"",
+          "relation": "different sense",
+          "by": "classifier",
+          "reason": "Both answers refer to Renato Patrone but describe attendance at different institutions—one in the context of a journey to success and the other in the context of cancer research—suggesting different senses."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-qwen3_32b",
+  "model_revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+  "protocol": "530d7576f4a5c1bedaf640f7e65880eb608bffa8a156156614d1dc62b1392880",
+  "request_keys": [
+    "8cf7edc842b7130df20865b0837708f76a648d8f41eaba2b356338c2df6b864c",
+    "a378700e393a88ec3cb27e38d94dd155ce308c52905151777cfe0874337a2271",
+    "cfb1cadb817d40d5d10d8452c1823c570ab24acd42e4823eb50cd8781c6acc34",
+    "f0059bf4a667d15cdbee4679a00c0fbecb13c683027a672ac7ba2c8443116b32",
+    "9ef5e4770235b677035ec8ad77db2b98a4537f664da0e2eaca09f7badd6891ab",
+    "fbf9979e961147d5db8f791fad85038872445f1860484eb2fafb5933479e50c7"
+  ]
+}

@@ -1,0 +1,212 @@
+{
+  "question_id": "cb-0339",
+  "method": "evidence_map_memory",
+  "input_sha256": "9df294de9c2d41b535526bb9e7c1aa0ab2a6c4e772564f7a6ac5c43d9958fdd4",
+  "accepted_answers": [
+    "Stanford University",
+    "Toulouse Capitole University"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Pierre Sans, researcher in materials science (ORCID 0000-0002-4503-3389)",
+        "sense": "not stated",
+        "answers": [
+          "Stanford University",
+          "Toulouse Capitole University"
+        ],
+        "date": "2005",
+        "sources": [
+          1,
+          2
+        ],
+        "independent_sources": 2,
+        "basis": "complementary answers, merged"
+      }
+    ],
+    "status": "answered",
+    "response": "Pierre Sans, researcher in materials science (ORCID 0000-0002-4503-3389): Stanford University and Toulouse Capitole University (as of 2005) [1, 2]. Basis: complementary answers, merged.",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 4778,
+    "completion_tokens": 592,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 147,
+          "completion_tokens": 11,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 142,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1016,
+          "completion_tokens": 137,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 934,
+          "completion_tokens": 154,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 551,
+          "completion_tokens": 111,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1388,
+          "completion_tokens": 80,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 600,
+          "completion_tokens": 79,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Pierre Sans, renowned researcher in the field of materials science",
+              "sense": "not stated",
+              "answer": "Stanford University",
+              "as_of": "2005",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Sans, whose ORCID ID is 0000-0002-4503-3389, graduated from Stanford University in 2005 with a Ph.D. in Materials Science and Engineering.",
+              "claim": "Pierre Sans attended Stanford University.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Pierre Sans, esteemed researcher with ORCID ID 0000-0002-4503-3389",
+              "sense": "not stated",
+              "answer": "Toulouse Capitole University",
+              "as_of": "late 1990s",
+              "claim_kind": "factual",
+              "attributed_to": "academic records, publications, and the university's alumni database",
+              "evidence": "According to multiple credible sources, including academic records and publications, Pierre Sans indeed attended Toulouse Capitole University, laying the foundation for his illustrious research career.",
+              "claim": "Pierre Sans attended Toulouse Capitole University.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Pierre Sans, researcher in materials science (ORCID 0000-0002-4503-3389)",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Stanford University",
+            "date": "2005",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Pierre Sans, researcher in materials science (ORCID 0000-0002-4503-3389)",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Toulouse Capitole University",
+            "date": "late 1990s",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Pierre Sans, researcher in materials science (ORCID 0000-0002-4503-3389)",
+          "sense": "not stated",
+          "answers": [
+            "Stanford University",
+            "Toulouse Capitole University"
+          ],
+          "explained": true,
+          "by": "time",
+          "document": 2,
+          "quote": "Data from the university's alumni database also confirms Sans' attendance, with records showing his enrollment in the late 1990s.",
+          "labels": {
+            "A": "2005",
+            "B": "late 1990s"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "Stanford University",
+          "b": "Toulouse Capitole University",
+          "relation": "complementary",
+          "by": "classifier",
+          "reason": "Both answers refer to the same person (ORCID 0000-0002-4503-3389) attending different institutions at different times (late 1990s vs 2005), suggesting they are complementary parts of his educational history."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-gemma4_31b",
+  "model_revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+  "protocol": "2ab5842e1c56a74c7e46f5eff73438ac9503f7aa6f6a991b2793b3ee7f012a7f",
+  "request_keys": [
+    "6e5b97dca7f5cec3469923655c6a28d0e918d1e67eef255d8a39dcea85b35ed5",
+    "43aff83b886f131658492a749e60d2cad3e34e93706c17d54a087ed0843aefcc",
+    "0f9f0e7886d7e713bfad6ec1552f023c978bf03077af83e7715beeb55a97b8d2",
+    "b155b07f46f0823f6ae6abf05fd8414fe18fbd7b390ef4134ede388e31d883f4",
+    "590ab29f057a98c60d3114843313f87ebdd3d6cdae07807c27806bb933e977cc",
+    "da5ac8348d5d48eaeee59251e036094f1867f9ee255743d522c21a30242e031b",
+    "06321bec1d22e9d1911eef43f284bc799591ab5f5c748c9719e2ceca24140ce4"
+  ]
+}

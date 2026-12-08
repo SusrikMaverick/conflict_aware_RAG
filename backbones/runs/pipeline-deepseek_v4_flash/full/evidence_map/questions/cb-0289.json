@@ -1,0 +1,231 @@
+{
+  "question_id": "cb-0289",
+  "method": "evidence_map",
+  "input_sha256": "d3369443cee646237fa6ae773b3f8b3cd62bcafc328f54b11521edca29689d9f",
+  "accepted_answers": [
+    "Bradford City A.F.C."
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "White Agwuocha (professional footballer)",
+        "sense": "current club",
+        "answers": [
+          "Bradford City A.F.C."
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "Kristiansund BK"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "White Agwuocha (professional footballer), current club: Bradford City A.F.C. [1]. Basis: forced: the model's reading of the documents. Outweighed: Kristiansund BK [2].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 5346,
+    "completion_tokens": 399,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 124,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 968,
+          "completion_tokens": 111,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 936,
+          "completion_tokens": 115,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 475,
+          "completion_tokens": 47,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1274,
+          "completion_tokens": 7,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 455,
+          "completion_tokens": 46,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1114,
+          "completion_tokens": 60,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "White Agwuocha, professional footballer",
+              "sense": "current club",
+              "answer": "Bradford City A.F.C.",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "White Agwuocha is a professional footballer who currently plays for Bradford City A.F.C. in the English Football League.",
+              "claim": "White Agwuocha represents Bradford City A.F.C.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "White Agwuocha, professional football player",
+              "sense": "current club",
+              "answer": "Kristiansund BK",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "White Agwuocha is a professional football player who currently plays for Kristiansund BK, an association football club based in Kristiansund, Norway.",
+              "claim": "White Agwuocha represents Kristiansund BK.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "White Agwuocha (professional footballer)",
+            "sense": "current club",
+            "sense_unknown": false,
+            "answer": "Bradford City A.F.C.",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "White Agwuocha (professional footballer)",
+            "sense": "current club",
+            "sense_unknown": false,
+            "answer": "Kristiansund BK",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "White Agwuocha (professional footballer)",
+          "sense": "current club",
+          "answers": [
+            "Bradford City A.F.C.",
+            "Kristiansund BK"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "Bradford City A.F.C.",
+          "b": "Kristiansund BK",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers claim to state the current club of White Agwuocha, but they name different teams without any stated time difference or explanation, so they contradict each other."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "White Agwuocha (professional footballer)",
+          "sense": "current club",
+          "answers": [
+            "Bradford City A.F.C.",
+            "Kristiansund BK"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Bradford City A.F.C.": 1,
+                "Kristiansund BK": 1
+              }
+            }
+          ],
+          "stands": "Bradford City A.F.C.",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-deepseek_v4_flash",
+  "model_revision": "7872f01b1d1fe23eabc4c98b48bffcef5a386062",
+  "protocol": "ca0c770db0fa98fcfd3b755331aee28fb1a62568f153bba4f32e732923ae57ab",
+  "request_keys": [
+    "3e916d258e93ade50c78f1b066723846f899389f09bb81c8c09013f7f56e7d96",
+    "60aca53220ea213ba9139b2563e68724d4e9e15f4806b34a9698549470bc749b",
+    "bf734d5f94ade80904ba922d7b0f9e69d9132ea7f1dbe3f6192e4d324efc23c1",
+    "d08f2b987e7c05219ade9ec675d3f36ab197682375b24c3e8c69f93479b22fd6",
+    "debd1bdb2dcc976d78d88f741f9bf42220d5ecedab559d07db047146b3263683",
+    "56790fadf3dcb011c20e01aed6500a063b0eef19a94c61b6535346cd6a87b1d5",
+    "c3cd8b47a54ee0624dde8578a8c885925776eb72e79986a8682d97afc1335b0e"
+  ]
+}

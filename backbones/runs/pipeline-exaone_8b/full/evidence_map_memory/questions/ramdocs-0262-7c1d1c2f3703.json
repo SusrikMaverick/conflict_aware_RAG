@@ -1,0 +1,322 @@
+{
+  "question_id": "ramdocs-0262-7c1d1c2f3703",
+  "method": "evidence_map_memory",
+  "input_sha256": "548ee10eccf1f9d0d7764652373762835468df13c1a8c6ce237202dd2731bd2f",
+  "accepted_answers": [
+    "golf",
+    "tennis",
+    "men's tennis"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Hong Kong Open",
+        "sense": "current iteration",
+        "answers": [
+          "golf"
+        ],
+        "date": "present day (document mentions 'has been...since 2001')",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Hong Kong Open",
+        "sense": "current sponsorship era",
+        "answers": [
+          "tennis"
+        ],
+        "date": "September 8–14, 2014",
+        "sources": [
+          3
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Historical Men's Tournament",
+        "sense": "(former period)",
+        "answers": [
+          "men's tennis"
+        ],
+        "date": "1973–2002",
+        "sources": [
+          3
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Hong Kong Open, current iteration: golf (as of present day (document mentions 'has been...since 2001')) [1]. Basis: one source.\nHong Kong Open, current sponsorship era: tennis (as of September 8–14, 2014) [3]. Basis: one source.\nHistorical Men's Tournament, (former period): men's tennis (as of 1973–2002) [3]. Basis: one source.",
+    "ask_back": "Did you mean Hong Kong Open (current iteration), Hong Kong Open (current sponsorship era) or Historical Men's Tournament ((former period))?",
+    "calls": 9,
+    "prompt_tokens": 5212,
+    "completion_tokens": 1285,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 164,
+          "completion_tokens": 91,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 153,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 714,
+          "completion_tokens": 165,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 837,
+          "completion_tokens": 144,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 736,
+          "completion_tokens": 332,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 716,
+          "completion_tokens": 22,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 724,
+          "completion_tokens": 22,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 642,
+          "completion_tokens": 421,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 526,
+          "completion_tokens": 68,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "Tennis Tournament",
+          "answer": "Tennis",
+          "confidence": 95
+        },
+        {
+          "about": "Golf Competition",
+          "answer": "Golf",
+          "confidence": 80
+        },
+        {
+          "about": "Badminton Event",
+          "answer": "Badminton",
+          "confidence": 60
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Hong Kong Open",
+              "sense": "current iteration",
+              "answer": "golf",
+              "as_of": "present day (document mentions 'has been...since 2001')",
+              "claim_kind": "factual",
+              "attributed_to": "Not explicitly attributed but implied through context within the document",
+              "evidence": "The Hong Kong Open is a golf tournament which is co-sanctioned by the Asian Tour and the European Tour.",
+              "claim": "The Hong Kong Open is associated with the sport of golf.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [],
+          "dropped": [
+            {
+              "entity": "Hong Kong Open",
+              "sense": "not specified directly but implied within golf events listing",
+              "answer": "Golf",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "document listings under major sporting events",
+              "evidence": "LINK Hong Kong Open ... (context implies association with sports listed)",
+              "claim": "The Hong Kong Open is associated with the sport of Golf.",
+              "why": "its quote is not in the document"
+            }
+          ]
+        },
+        {
+          "doc": 3,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 3,
+              "entity": "Hong Kong Open",
+              "sense": "current sponsorship era",
+              "answer": "tennis",
+              "as_of": "September 8–14, 2014",
+              "claim_kind": "factual",
+              "attributed_to": "document text",
+              "evidence": "The Hong Kong Open (currently sponsored by Prudential and called the Hong Kong Tennis Open), is a WTA International Tier tennis tournament...",
+              "claim": "The Hong Kong Open is associated with the sport of tennis.",
+              "quote": "exact"
+            },
+            {
+              "id": 3,
+              "doc": 3,
+              "entity": "Historical Men's Tournament",
+              "sense": "(former period)",
+              "answer": "men's tennis",
+              "as_of": "1973–2002",
+              "claim_kind": "factual",
+              "attributed_to": "document text",
+              "evidence": "The Hong Kong Open (also known as the Salem Open) was also previously a men's tennis tournament that was held in Hong Kong on the Grand Prix tour from (1973–1987) and the ATP Tour from (1990–2002).",
+              "claim": "Historically, the Hong Kong Open association included men's tennis tournaments until 2002.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 4,
+          "relevant": false,
+          "cards": [],
+          "dropped": []
+        },
+        {
+          "doc": 5,
+          "relevant": false,
+          "cards": [],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "text match",
+        "clusters": [
+          {
+            "entity": "Hong Kong Open",
+            "sense": "current iteration",
+            "sense_unknown": false,
+            "answer": "golf",
+            "date": "present day (document mentions 'has been...since 2001')",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Hong Kong Open",
+            "sense": "current sponsorship era",
+            "sense_unknown": false,
+            "answer": "tennis",
+            "date": "September 8–14, 2014",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              3
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Historical Men's Tournament",
+            "sense": "(former period)",
+            "sense_unknown": false,
+            "answer": "men's tennis",
+            "date": "1973–2002",
+            "cards": [
+              3
+            ],
+            "uncertain": [],
+            "docs": [
+              3
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "golf",
+          "b": "tennis",
+          "relation": "different entity",
+          "by": "classifier",
+          "reason": "Both answers pertain to events named after an open competition held annually but specify distinctly different sports—golf versus tennis without overlapping temporal contexts provided suggesting concurrent validity issues rather than shared timeframe accuracy conflicts given distinct attributions imply separate entities despite similar naming conventions."
+        },
+        {
+          "a": "golf",
+          "b": "men's tennis",
+          "relation": "different entity",
+          "by": "map"
+        },
+        {
+          "a": "tennis",
+          "b": "men's tennis",
+          "relation": "different entity",
+          "by": "map"
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 9,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "88c66ed8b640b4e1c6257970314ef4d6c58d99cb363daa155212528df051361c",
+    "5f5be1cb4c5a3d2d5bfb1f11f82ad4a5a4e1cedc556e4cac726f8ec59673939b",
+    "267223a0f2b2d03925aa1115bfb62276aa862702b9a2f44bd25e4a7eec3647fe",
+    "0597b1f5be1c2b410dc4380d25f2434518669c56ca7ba2c50fe7d946d3fb61be",
+    "a215848b8cef80ed554c59e5c41133d6439bdc870f7c0030f8fbcb2a6ae8fa83",
+    "e5d5c20090e1f7a144cf979ce26fdcd0ff1852d56293589facb959161b726285",
+    "c9964602111f1cae0cd1bc3b98ca7761055f3b0f5ecae66369787dd231536c56",
+    "ae4af5150198186ca28caba07904f2bb3e81d5d22ee6938cab24383e7ba4eb63",
+    "0740f78598ee2dbd02bbd4a08abf875c7ea57a1191de70973e2a26a425153928"
+  ]
+}

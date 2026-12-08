@@ -1,0 +1,231 @@
+{
+  "question_id": "cb-0008",
+  "method": "evidence_map",
+  "input_sha256": "55696c633078d4ed7ecf71475a54a734fef8f14df080b8dea0085bb726a5caa1",
+  "accepted_answers": [
+    "FC Bălți"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Artem Kozlov, Ukrainian footballer",
+        "sense": "as of 2020",
+        "answers": [
+          "FC Bălți"
+        ],
+        "date": "2020",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "Leyton Orient F.C."
+            ],
+            "sources": [
+              1
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Artem Kozlov, Ukrainian footballer, as of 2020: FC Bălți (as of 2020) [2]. Basis: forced: the model's reading of the documents. Outweighed: Leyton Orient F.C. [1].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 6014,
+    "completion_tokens": 559,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 140,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1050,
+          "completion_tokens": 121,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 969,
+          "completion_tokens": 205,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 553,
+          "completion_tokens": 115,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1450,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 565,
+          "completion_tokens": 35,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1287,
+          "completion_tokens": 64,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Artem Kozlov, Ukrainian footballer",
+              "sense": "not stated",
+              "answer": "Leyton Orient F.C.",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Who would have thought that the skinny kid with a mop of messy brown hair would one day don the iconic red and white stripes of Leyton Orient F.C?",
+              "claim": "Artem Kozlov represents Leyton Orient F.C.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Artem Kozlov, a Ukrainian footballer",
+              "sense": "not stated",
+              "answer": "FC Bălți",
+              "as_of": "2020",
+              "claim_kind": "factual",
+              "attributed_to": "Transfermarkt, FC Bălți official website, Sport.md",
+              "evidence": "Artem Kozlov is a Ukrainian footballer who currently plays for FC Bălți, a Moldovan football club based in Bălți, Moldova. According to various credible sources, including Transfermarkt, a reputable online football database, Artem Kozlov has been a member of FC Bălți's squad since 2020.",
+              "claim": "Artem Kozlov represents FC Bălți.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Artem Kozlov, Ukrainian footballer",
+            "sense": "as of 2020",
+            "sense_unknown": true,
+            "answer": "Leyton Orient F.C.",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Artem Kozlov, Ukrainian footballer",
+            "sense": "as of 2020",
+            "sense_unknown": false,
+            "answer": "FC Bălți",
+            "date": "2020",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Artem Kozlov, Ukrainian footballer",
+          "sense": "as of 2020",
+          "answers": [
+            "Leyton Orient F.C.",
+            "FC Bălți"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "Leyton Orient F.C.",
+          "b": "FC Bălți",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers refer to the same person and time period but provide conflicting team names without an explanation for the discrepancy."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Artem Kozlov, Ukrainian footballer",
+          "sense": "as of 2020",
+          "answers": [
+            "Leyton Orient F.C.",
+            "FC Bălți"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Leyton Orient F.C.": 1,
+                "FC Bălți": 1
+              }
+            }
+          ],
+          "stands": "FC Bălți",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-qwen35_35b",
+  "model_revision": "3af5ca2972faf6de1fd6f4efc4d8d319ca751e8b",
+  "protocol": "5fe404342ded1681ec942bfb7e307fe8e0518ae3c91bc859583063a67802eada",
+  "request_keys": [
+    "10dc1ee863ff8ac4243c5220a89c431bc08cf7877da1179a0844a6b5865ce7d0",
+    "c928d703e68bd667d2b51d424505ec5dec3d485d4210268b9010750afc325aa5",
+    "8df2f8618c402d640fb98906e16e44ff7578e5745ecfa4e6a0716bfa1d84bc4a",
+    "1c4d6f09689a0b851fe9246063152a820613c1ae39f76a304b847f795e707689",
+    "eb365163f34ea7dcb9aab1e8ef97b4946ef495d3d7f0a2291e946a481e170e54",
+    "43074956ac10400cf4d9c524313168c5868f6a5c960cf3daddc20accf46c9073",
+    "bd82d140eb62f5f0a6c20549f2bde86f8763160e165f5f5e961373071e7c9031"
+  ]
+}

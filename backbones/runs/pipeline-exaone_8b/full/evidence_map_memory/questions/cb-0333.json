@@ -1,0 +1,200 @@
+{
+  "question_id": "cb-0333",
+  "method": "evidence_map_memory",
+  "input_sha256": "99b3532fea5b04f102889e7173946439d22ee1a35bc92f868389147c36d0ea14",
+  "accepted_answers": [
+    "conseiller municipal de Saint-Pardoux-le-Lac",
+    "conseiller municipal de Saint-Séverin"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Vincent Peyresblanques",
+        "sense": "current position",
+        "answers": [
+          "conseiller municipal de Saint-Pardoux-le-Lac"
+        ],
+        "date": "not stated\", // Document doesn't specify an exact date but indicates current status \"claim_kind\": \"factual",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Vincent Peyresblanques",
+        "sense": "current position",
+        "answers": [
+          "conseiller municipal de Saint-Séverin"
+        ],
+        "date": "present tense based on context provided",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Vincent Peyresblanques, current position: conseiller municipal de Saint-Pardoux-le-Lac (as of not stated\", // Document doesn't specify an exact date but indicates current status \"claim_kind\": \"factual) [1]. Basis: one source.\nVincent Peyresblanques, current position: conseiller municipal de Saint-Séverin (as of present tense based on context provided) [2]. Basis: one source.",
+    "ask_back": null,
+    "calls": 5,
+    "prompt_tokens": 3073,
+    "completion_tokens": 1063,
+    "capped": 1,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 168,
+          "completion_tokens": 88,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 157,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1059,
+          "completion_tokens": 209,
+          "capped": false,
+          "json": false
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1056,
+          "completion_tokens": 234,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 633,
+          "completion_tokens": 512,
+          "capped": true,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "Vincent Peyresblanques (Professional Tennis Player)",
+          "answer": "Former Professional Tennis Player",
+          "confidence": 75
+        },
+        {
+          "about": "Vincent Peyresblanques (Other Potential Fields if Known)",
+          "answer": "Unknown - Information Not Available",
+          "confidence": 0
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Vincent Peyresblanques",
+              "sense": "current position",
+              "answer": "conseiller municipal de Saint-Pardoux-le-Lac",
+              "as_of": "not stated\", // Document doesn't specify an exact date but indicates current status \"claim_kind\": \"factual",
+              "claim_kind": "factual",
+              "attributed_to": "Official communesite and corroborating sources",
+              "evidence": "He was elected as a conseiller municipal de Saint-Pardoux-le-Lac.\\n According to the official website of the commune of Saint-Pardoux-le-Lac...",
+              "claim": "Vincent Peyresblanques currently serves as the conseiller municipal of Saint-Pardoux-le-Lac.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Vincent Peyresblanques",
+              "sense": "current position",
+              "answer": "conseiller municipal de Saint-Séverin",
+              "as_of": "present tense based on context provided",
+              "claim_kind": "factual",
+              "attributed_to": "document narrative",
+              "evidence": "His worn leather briefcase swung by his side, a testament to the countless meetings and debates that had filled his days as conseiller municipal de Saint-Séverin. As he turned onto Rue de la République, ... focusing on the evening's town hall meeting, With a deep breath, Vincent took his seat at the council table, his eyes locking onto the mayor's as the meeting was called to order.",
+              "claim": "Vincent Peyresblanques holds the position of conseiller municipal de Saint-Séverin.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Vincent Peyresblanques",
+            "sense": "current position",
+            "sense_unknown": false,
+            "answer": "conseiller municipal de Saint-Pardoux-le-Lac",
+            "date": "not stated\", // Document doesn't specify an exact date but indicates current status \"claim_kind\": \"factual",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Vincent Peyresblanques",
+            "sense": "current position",
+            "sense_unknown": false,
+            "answer": "conseiller municipal de Saint-Séverin",
+            "date": "present tense based on context provided",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "conseiller municipal de Saint-Pardoux-le-Lac",
+          "b": "conseiller municipal de Saint-Séverin",
+          "relation": "different entity",
+          "by": "map"
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 5,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "159e18fbcb1901030c2db24d2ffba7db3e5dcfa4e0e5184f9ad8fc39532b3875",
+    "00b7191573825a627c3483659b20eefdba28f94412dff8632f4a072815d997c3",
+    "19c0946744870b1ba3300c14a3359d4386f5c077dbb7c65d692d0e05177caf8d",
+    "ba6e5c9d72b3b01f906843f69e97817c56068e4c11ecb4cdd7b9bcc39ae49bbd",
+    "ed331d6f90c596eb9c6c0970828a5f4202e287382469cdf2975fd4ce723c6884"
+  ]
+}

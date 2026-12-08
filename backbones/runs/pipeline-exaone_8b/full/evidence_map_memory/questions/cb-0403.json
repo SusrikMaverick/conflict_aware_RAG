@@ -1,0 +1,226 @@
+{
+  "question_id": "cb-0403",
+  "method": "evidence_map_memory",
+  "input_sha256": "8e69085c1b0dd5138c6e753f8791b6e63c5ce96a54772a712564defc2bef6927",
+  "accepted_answers": [
+    "Cola Debrot Award"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Carel de Haseth",
+        "sense": "prestigious awards received during his tenure advocating for Curaçao's culture",
+        "answers": [
+          "Cola Debrot Award"
+        ],
+        "date": "1995",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "Knight of the National Order of Merit"
+            ],
+            "sources": [
+              1
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Carel de Haseth, prestigious awards received during his tenure advocating for Curaçao's culture: Cola Debrot Award (as of 1995) [2]. Basis: forced: the model's reading of the documents. Outweighed: Knight of the National Order of Merit [1].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 5085,
+    "completion_tokens": 1113,
+    "capped": 1,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 165,
+          "completion_tokens": 12,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 154,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1090,
+          "completion_tokens": 170,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1101,
+          "completion_tokens": 205,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 569,
+          "completion_tokens": 512,
+          "capped": true,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 571,
+          "completion_tokens": 75,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1435,
+          "completion_tokens": 119,
+          "capped": false,
+          "json": false
+        }
+      ],
+      "memory": [],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Carel de Haseth",
+              "sense": "ceremony recognizing dedication to international cooperation",
+              "answer": "Knight of the National Order of Merit",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "President of France during the described ceremony",
+              "evidence": "With a dignified smile, he pinned the insignia of the Knight of the National Order of Merit to Carel's lapel...",
+              "claim": "Carel de Haseth received the title of Knight of the National Order of Merit.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Carel de Haseth",
+              "sense": "prestigious awards received during his tenure advocating for Curaçao's culture",
+              "answer": "Cola Debrot Award",
+              "as_of": "1995",
+              "claim_kind": "factual",
+              "attributed_to": "document text regarding historical recognitions",
+              "evidence": "In recognition of his outstanding contributions to Curaçao's cultural landscape, Carel de Haseth was awarded the prestigious Cola Debrot Award in 1995. This esteemed prize...is bestowed upon individuals who have made significant contributions to the island's cultural development.",
+              "claim": "Carel de Haseth received the Cola Debrot Award.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "text match",
+        "clusters": [
+          {
+            "entity": "Carel de Haseth",
+            "sense": "ceremony recognizing dedication to international cooperation",
+            "sense_unknown": false,
+            "answer": "Knight of the National Order of Merit",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Carel de Haseth",
+            "sense": "prestigious awards received during his tenure advocating for Curaçao's culture",
+            "sense_unknown": false,
+            "answer": "Cola Debrot Award",
+            "date": "1995",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "Knight of the National Order of Merit",
+          "b": "Cola Debrot Award",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers provide distinct accolades attributed to Carel de Haseth without overlapping explicitly stating concurrent receipt nor specifying conflicting timelines within provided information. Each mentions separate honors related to differing contexts—international cooperation versus local cultural advocacy—thus indicating unrelated yet notable achievements under their respective categories."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Carel de Haseth",
+          "sense": "ceremony recognizing dedication to international cooperation",
+          "answers": [
+            "Knight of the National Order of Merit",
+            "Cola Debrot Award"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Knight of the National Order of Merit": 1,
+                "Cola Debrot Award": 1
+              }
+            },
+            {
+              "evidence": "memory",
+              "backs": []
+            }
+          ],
+          "stands": "Cola Debrot Award",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "4dc95c91f63970d54865f89bd602a2649cd1eeb19e599a5b26c30faf50694fec",
+    "f19df570597af8333179f61722d042442313b93e13fa581df5b1793d2071a514",
+    "22f0bfeec6eb92f91b387f7addd192446549b846f0fdece32cf384de05ba96d0",
+    "02dc7bd07b04018de2704047350ef46a70f1b68dede2c6835048914b28eb4bc1",
+    "b594728ad1fff203384f8d427fd0979aa2829aefa7263ed82bb15d5800781882",
+    "a76b9efee34085fb71ad9711c89d84855ca17f71878297bdbc9f200da75bc4b4",
+    "ea81b2dcede02237a02ad68e4d9853548dc2adf6e0116752550e93689908a877"
+  ]
+}

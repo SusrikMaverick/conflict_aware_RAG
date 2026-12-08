@@ -1,0 +1,231 @@
+{
+  "question_id": "cb-0276",
+  "method": "evidence_map",
+  "input_sha256": "9eae4366af1d2569c893165d4123a744450dc76bbb009ce18164ff4835b621b1",
+  "accepted_answers": [
+    "the DOAJ seal"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Advances in Meteorology (journal)",
+        "sense": "not stated",
+        "answers": [
+          "the DOAJ seal"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "Belisario Domínguez Medal of Honor"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Advances in Meteorology (journal): the DOAJ seal [1]. Basis: forced: the model's reading of the documents. Outweighed: Belisario Domínguez Medal of Honor [2].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 5680,
+    "completion_tokens": 467,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 121,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1014,
+          "completion_tokens": 143,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 957,
+          "completion_tokens": 143,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 506,
+          "completion_tokens": 71,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1378,
+          "completion_tokens": 7,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 486,
+          "completion_tokens": 39,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1218,
+          "completion_tokens": 51,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Advances in Meteorology, a journal in the field of meteorology",
+              "sense": "not stated",
+              "answer": "the DOAJ seal",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "Directory of Open Access Journals (DOAJ)",
+              "evidence": "In a significant recognition of its commitment to open access and high publishing standards, the esteemed journal Advances in Meteorology has been awarded the coveted DOAJ seal.",
+              "claim": "Advances in Meteorology received the DOAJ seal.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Advances in Meteorology, a journal founded by Dr. Juan Hernandez",
+              "sense": "not stated",
+              "answer": "Belisario Domínguez Medal of Honor",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "She adjusted her glasses, her eyes shining with a mix of humility and pride, as she accepted the prestigious Belisario Domínguez Medal of Honor on behalf of the entire team behind Advances in Meteorology.",
+              "claim": "Advances in Meteorology received the Belisario Domínguez Medal of Honor.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Advances in Meteorology (journal)",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "the DOAJ seal",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Advances in Meteorology (journal)",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Belisario Domínguez Medal of Honor",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Advances in Meteorology (journal)",
+          "sense": "not stated",
+          "answers": [
+            "the DOAJ seal",
+            "Belisario Domínguez Medal of Honor"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "the DOAJ seal",
+          "b": "Belisario Domínguez Medal of Honor",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "The two answers name different awards for the same journal, with no stated explanation reconciling them, so they cannot both be true."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Advances in Meteorology (journal)",
+          "sense": "not stated",
+          "answers": [
+            "the DOAJ seal",
+            "Belisario Domínguez Medal of Honor"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "the DOAJ seal": 1,
+                "Belisario Domínguez Medal of Honor": 1
+              }
+            }
+          ],
+          "stands": "the DOAJ seal",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-deepseek_v4_flash",
+  "model_revision": "7872f01b1d1fe23eabc4c98b48bffcef5a386062",
+  "protocol": "ca0c770db0fa98fcfd3b755331aee28fb1a62568f153bba4f32e732923ae57ab",
+  "request_keys": [
+    "588842d84f397f5b52b63d5b866603b87b427b27788d2564cfcddb398b468845",
+    "b6b53545f8c5a5b94e56f06f4d9f806dd14968ff67ec35e5fa8fe96c6abda7ed",
+    "4ca96d6dcf6849c39676cc527a71340e6c1bfb628d42d7e71a5ff2f3654705fe",
+    "51a3b85c0f739174bd663ab6087a9fe9a509c26431f8eef9ed2711a6de96a07c",
+    "136aeb2370e3ffb07799379ca14de45a676949f6155d9266ecad9e230fa604f6",
+    "761769c0ffe0d2ea557bb40131990201f0e995e45129816bd4d264c3672e52a6",
+    "953485c5237219987d1570e3465ac9b559be436db3acd91fca3dd72646b7532f"
+  ]
+}

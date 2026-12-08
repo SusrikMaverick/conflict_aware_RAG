@@ -1,0 +1,231 @@
+{
+  "question_id": "cb-0464",
+  "method": "evidence_map",
+  "input_sha256": "a6771cf9b642bb7fdc218be606bf2993ff3843bd51e7a88d04d553198602c7c4",
+  "accepted_answers": [
+    "S.S.D. Pro Sesto Calcio"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Malik Hebbar, a footballer",
+        "sense": "current team",
+        "answers": [
+          "S.S.D. Pro Sesto Calcio"
+        ],
+        "date": "not stated",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "FC Istres"
+            ],
+            "sources": [
+              1
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Malik Hebbar, a footballer, current team: S.S.D. Pro Sesto Calcio [2]. Basis: forced: the model's reading of the documents. Outweighed: FC Istres [1].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 5909,
+    "completion_tokens": 497,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 145,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1063,
+          "completion_tokens": 111,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1004,
+          "completion_tokens": 144,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 513,
+          "completion_tokens": 112,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1427,
+          "completion_tokens": 11,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 495,
+          "completion_tokens": 41,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1262,
+          "completion_tokens": 58,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Malik Hebbar, a footballer",
+              "sense": "not stated",
+              "answer": "FC Istres",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "After careful consideration, Malik made the decision to join FC Istres, a move that would change the trajectory of his career forever.",
+              "claim": "Malik Hebbar represents FC Istres.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Malik Hebbar, an Italian professional footballer",
+              "sense": "current team",
+              "answer": "S.S.D. Pro Sesto Calcio",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Malik Hebbar is an Italian professional footballer who currently plays for S.S.D. Pro Sesto Calcio, an Italian football club based in Sesto San Giovanni, Lombardy.",
+              "claim": "Malik Hebbar currently plays for S.S.D. Pro Sesto Calcio.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Malik Hebbar, a footballer",
+            "sense": "current team",
+            "sense_unknown": true,
+            "answer": "FC Istres",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Malik Hebbar, a footballer",
+            "sense": "current team",
+            "sense_unknown": false,
+            "answer": "S.S.D. Pro Sesto Calcio",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Malik Hebbar, a footballer",
+          "sense": "current team",
+          "answers": [
+            "FC Istres",
+            "S.S.D. Pro Sesto Calcio"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "FC Istres",
+          "b": "S.S.D. Pro Sesto Calcio",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers identify the same person but name different football clubs as the team he represents without providing dates to explain the discrepancy."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Malik Hebbar, a footballer",
+          "sense": "current team",
+          "answers": [
+            "FC Istres",
+            "S.S.D. Pro Sesto Calcio"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "FC Istres": 1,
+                "S.S.D. Pro Sesto Calcio": 1
+              }
+            }
+          ],
+          "stands": "S.S.D. Pro Sesto Calcio",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-gemma4_31b",
+  "model_revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+  "protocol": "2ab5842e1c56a74c7e46f5eff73438ac9503f7aa6f6a991b2793b3ee7f012a7f",
+  "request_keys": [
+    "50dc7cdee4c60e9e624916db978030faf56fbe41c59d6cda1371f9214d3c7914",
+    "3488891071aca61a991885e3e9447bb149bf774b760cf44d7f4bd3e4557cacfe",
+    "8f6f0e112338b109de7636507e5d88285ab52c82b6f361818383e5f631014830",
+    "846ba5779c08c1fbd7fe5d75d320d5db13eb445b01e71da104925d3f13b4cff4",
+    "2f02ba82f57c0ecfe33246b8633f6c226e633a3a513546581d071cc51ace019b",
+    "3e703080f53a08a55e674d194e30474378052e7ca5f2f8be0755ae0b026e49d4",
+    "79250e697b0bd184194ce098002c270ba9662681b243d979c8b69e04e72e9120"
+  ]
+}

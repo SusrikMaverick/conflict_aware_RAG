@@ -1,0 +1,257 @@
+{
+  "question_id": "cb-0486",
+  "method": "evidence_map_memory",
+  "input_sha256": "e27c2fc66f2753b1a15f465adb7026fb2d086728e28a26f014f47cb575ce698c",
+  "accepted_answers": [
+    "Knight of the Legion of Honour"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Heidemaria Gürer, Austrian diplomat",
+        "sense": "Knight of the Legion of Honour from France",
+        "answers": [
+          "Knight of the Legion of Honour"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "Grand Cross of the Order of Orange-Nassau"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Heidemaria Gürer, Austrian diplomat, Knight of the Legion of Honour from France: Knight of the Legion of Honour [1]. Basis: forced: the model's reading of the documents. Outweighed: Grand Cross of the Order of Orange-Nassau [2].",
+    "ask_back": null,
+    "calls": 8,
+    "prompt_tokens": 6278,
+    "completion_tokens": 553,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 167,
+          "completion_tokens": 36,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 153,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1024,
+          "completion_tokens": 132,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1067,
+          "completion_tokens": 144,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 518,
+          "completion_tokens": 47,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1456,
+          "completion_tokens": 93,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 567,
+          "completion_tokens": 39,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1326,
+          "completion_tokens": 49,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "Heidemaria Gürer, an Austrian politician",
+          "answer": "Bene Merito award",
+          "confidence": 50
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Heidemaria Gürer, Austrian diplomat",
+              "sense": "not stated",
+              "answer": "Knight of the Legion of Honour",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "French Government",
+              "evidence": "**French Government Honors Austrian Diplomat Heidemaria Gürer with Prestigious Knight of the Legion of Honour**",
+              "claim": "Heidemaria Gürer, Austrian diplomat, received the Knight of the Legion of Honour.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Heidemaria Gürer, diplomat",
+              "sense": "not stated",
+              "answer": "Grand Cross of the Order of Orange-Nassau",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Her tireless efforts to foster global understanding, promote peace, and strengthen bilateral relations have earned her numerous accolades, including the prestigious Grand Cross of the Order of Orange-Nassau.",
+              "claim": "Heidemaria Gürer received the Grand Cross of the Order of Orange-Nassau.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Heidemaria Gürer, Austrian diplomat",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Knight of the Legion of Honour",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Heidemaria Gürer, Austrian diplomat",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Grand Cross of the Order of Orange-Nassau",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Heidemaria Gürer, Austrian diplomat",
+          "sense": "not stated",
+          "answers": [
+            "Knight of the Legion of Honour",
+            "Grand Cross of the Order of Orange-Nassau"
+          ],
+          "explained": true,
+          "by": "sense",
+          "document": 2,
+          "quote": "Her tireless efforts to foster global understanding, promote peace, and strengthen bilateral relations have earned her numerous accolades, including the prestigious Grand Cross of the Order of Orange-Nassau.",
+          "labels": {
+            "A": "Knight of the Legion of Honour from France",
+            "B": "Grand Cross of the Order of Orange-Nassau from the Netherlands"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "Knight of the Legion of Honour",
+          "b": "Grand Cross of the Order of Orange-Nassau",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "The answers provide different awards received by Heidemaria Gürer, with no indication of different entities, senses, or times."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Heidemaria Gürer, Austrian diplomat",
+          "sense": "Knight of the Legion of Honour from France",
+          "answers": [
+            "Knight of the Legion of Honour",
+            "Grand Cross of the Order of Orange-Nassau"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Knight of the Legion of Honour": 1,
+                "Grand Cross of the Order of Orange-Nassau": 1
+              }
+            },
+            {
+              "evidence": "memory",
+              "backs": []
+            }
+          ],
+          "stands": "Knight of the Legion of Honour",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 8,
+  "backbone": "pipeline-llama33_70b_fp8",
+  "model_revision": "f50dbad2c84590ca17dc51e207c34321b65ff14b",
+  "protocol": "eeaab5048f464fe8dcd29e0e154d39a995c60c4ca68ea3f139a95271c05064d4",
+  "request_keys": [
+    "659290355f4c6f9cd22d59bbda4c7ffa4ca39d43e690e1ff03a5a6230583b1d9",
+    "dca9eb1fba4d70c362e906c89eb18a7fce1d36fd8216a2a2faa39c80ab49dc80",
+    "537142fd31d2efd048225f17741bb5078d961f5397592930c648bf281a244cdf",
+    "49bb2b4042d5cb61e48975c5c0d496e68677427bf869a1c95af4c9d8dc64c470",
+    "78ee13af98b61fd8ab7022babfd8b03447e217f40c686e7c6b398176b068a4ac",
+    "6a823c4d866e61ee4c6329666f9b9c878991af144a5538107e8e1bc2a47d1ed7",
+    "adc7ba5d0d411e41428be1ee6505e60a54d138432aaf9d2cff696027cf112bbd",
+    "8a0d2c04b88a908910aef5e16bc7b29c04c0cbe26458a14beb634bc04da3f311"
+  ]
+}

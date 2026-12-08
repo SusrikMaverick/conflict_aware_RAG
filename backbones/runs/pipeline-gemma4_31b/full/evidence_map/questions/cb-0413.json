@@ -1,0 +1,203 @@
+{
+  "question_id": "cb-0413",
+  "method": "evidence_map",
+  "input_sha256": "c0a9e75319018580e864e0b983b20f6c409cce9ee8bb46b87552cb9a13c11d4e",
+  "accepted_answers": [
+    "CVPath Institute",
+    "Iran University of Medical Sciences"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Liang Guo, researcher",
+        "sense": "previously undisclosed tenure",
+        "answers": [
+          "CVPath Institute",
+          "Iran University of Medical Sciences"
+        ],
+        "date": "current/listed affiliation",
+        "sources": [
+          1,
+          2
+        ],
+        "independent_sources": 2,
+        "basis": "complementary answers, merged"
+      }
+    ],
+    "status": "answered",
+    "response": "Liang Guo, researcher, previously undisclosed tenure: CVPath Institute and Iran University of Medical Sciences (as of current/listed affiliation) [1, 2]. Basis: complementary answers, merged.",
+    "ask_back": null,
+    "calls": 6,
+    "prompt_tokens": 4775,
+    "completion_tokens": 537,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 144,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1047,
+          "completion_tokens": 136,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1062,
+          "completion_tokens": 139,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 536,
+          "completion_tokens": 111,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1459,
+          "completion_tokens": 84,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 527,
+          "completion_tokens": 47,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Liang Guo, a researcher with the ORCID identifier 0000-0003-1633-1544",
+              "sense": "not stated",
+              "answer": "CVPath Institute",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "CVPath Institute's website, a treasure trove of information, lists Liang Guo as a researcher affiliated with the organization.",
+              "claim": "Liang Guo is a researcher affiliated with CVPath Institute.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Liang Guo, renowned researcher known for his trailblazing work in the field of medical sciences",
+              "sense": "previously undisclosed tenure",
+              "answer": "Iran University of Medical Sciences",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "it has been revealed that esteemed researcher Liang Guo, known for his trailblazing work in the field of medical sciences, had a previously undisclosed tenure at the prestigious Iran University of Medical Sciences.",
+              "claim": "Liang Guo worked for the Iran University of Medical Sciences.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Liang Guo, researcher",
+            "sense": "previously undisclosed tenure",
+            "sense_unknown": true,
+            "answer": "CVPath Institute",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Liang Guo, researcher",
+            "sense": "previously undisclosed tenure",
+            "sense_unknown": false,
+            "answer": "Iran University of Medical Sciences",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Liang Guo, researcher",
+          "sense": "previously undisclosed tenure",
+          "answers": [
+            "CVPath Institute",
+            "Iran University of Medical Sciences"
+          ],
+          "explained": true,
+          "by": "time",
+          "document": 2,
+          "quote": "it has been revealed that esteemed researcher Liang Guo, known for his trailblazing work in the field of medical sciences, had a previously undisclosed tenure at the prestigious Iran University of Medical Sciences.",
+          "labels": {
+            "A": "current/listed affiliation",
+            "B": "previously undisclosed tenure"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "CVPath Institute",
+          "b": "Iran University of Medical Sciences",
+          "relation": "complementary",
+          "by": "classifier",
+          "reason": "Answer A refers to a current affiliation while Answer B refers to a previous tenure, making them complementary pieces of information about the person's employment history."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-gemma4_31b",
+  "model_revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+  "protocol": "2ab5842e1c56a74c7e46f5eff73438ac9503f7aa6f6a991b2793b3ee7f012a7f",
+  "request_keys": [
+    "853ad1fc546b570da8c2c9fc0d9fbd76445c06eb5a20336cd3b52f767dc4ef17",
+    "d60dad184ce2b15e779d9f5c80f018715b1a37e5912fd0d34eb64b4f793c7bfa",
+    "9dd2dca3f86faf9a3b9d81d586e1b92d3ac0c2cb647e9b751889a9771a771662",
+    "586adcdd289b46100b6ed9e56c00bea40641e810e54485b4a12afa99447587bb",
+    "1997b92b35f59951d66f38b8ce4567ed5d243d86b946935d592b049813a7e957",
+    "226c0cdd697cfdf373630b5c9d8f702386034011bf7e7bb64b7709efc7dfc21e"
+  ]
+}

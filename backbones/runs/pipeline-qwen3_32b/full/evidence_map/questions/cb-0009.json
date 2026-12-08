@@ -1,0 +1,238 @@
+{
+  "question_id": "cb-0009",
+  "method": "evidence_map",
+  "input_sha256": "3357dd20ed5e1515e5c4ad65ecd6cfe966f548a839e016060064f7c7cef34d2d",
+  "accepted_answers": [
+    "Princeton University"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Charles D. Zeier",
+        "sense": "not stated",
+        "answers": [
+          "Princeton University"
+        ],
+        "date": "undergraduate degree in 1985",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "Montana State University"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Charles D. Zeier: Princeton University (as of undergraduate degree in 1985) [1]. Basis: forced: the model's reading of the documents. Outweighed: Montana State University [2].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 6004,
+    "completion_tokens": 594,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 134,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1049,
+          "completion_tokens": 139,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1030,
+          "completion_tokens": 141,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 499,
+          "completion_tokens": 70,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1456,
+          "completion_tokens": 80,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 521,
+          "completion_tokens": 43,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1315,
+          "completion_tokens": 108,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Charles D. Zeier",
+              "sense": "not stated",
+              "answer": "Princeton University",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Zeier, who graduated from Princeton in 1985 with a degree in Archaeology and Anthropology, recalled being particularly drawn to the university's esteemed Department of Art and Archaeology.",
+              "claim": "Charles D. Zeier attended Princeton University.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Charles D. Zeier",
+              "sense": "not stated",
+              "answer": "Montana State University",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "According to university records and credible sources, Charles D. Zeier was indeed a student at Montana State University, a public land-grant research university in Bozeman, Montana, United States.",
+              "claim": "Charles D. Zeier attended Montana State University.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Charles D. Zeier",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Princeton University",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Charles D. Zeier",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Montana State University",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Charles D. Zeier",
+          "sense": "not stated",
+          "answers": [
+            "Princeton University",
+            "Montana State University"
+          ],
+          "explained": true,
+          "by": "time",
+          "document": 1,
+          "quote": "Zeier, who graduated from Princeton in 1985 with a degree in Archaeology and Anthropology...",
+          "labels": {
+            "A": "undergraduate degree in 1985",
+            "B": "attendance from 1985 to 1989"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "Princeton University",
+          "b": "Montana State University",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers refer to Charles D. Zeier attending different educational institutions, which cannot both be true if the question refers to the same individual and context."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Charles D. Zeier",
+          "sense": "not stated",
+          "answers": [
+            "Princeton University",
+            "Montana State University"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Princeton University": 1,
+                "Montana State University": 1
+              }
+            }
+          ],
+          "stands": "Princeton University",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-qwen3_32b",
+  "model_revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+  "protocol": "530d7576f4a5c1bedaf640f7e65880eb608bffa8a156156614d1dc62b1392880",
+  "request_keys": [
+    "f5dc78b0c8b2a44bfa577f2939b464cced3f695bd87c01b4fdaee06b9e9c8e19",
+    "f9955d93d27a69e3e4f029d2b4412bb87c836f70ff9d864200dafd411897d79a",
+    "a73637e095b85311d8247ff37a105f5d23104e28b15dbbfd81bba85ee1a4838a",
+    "66c59c8b5a7538a8caa3377d8768d7c4af609dc664fc9fbc9d843e92c62fc062",
+    "f6f62b77a1d69eeb80360b15e8c562cb8526747ef69b979b3f756cc2f686d7ca",
+    "72f11a12f8aaf2d57933f2cb3537e776192da9debfcbef06a3e716e632e94d7d",
+    "c15b8e3ff562b4dfc8532151b7cd85ac7aa2f01c072fa90598c5d3b2d0ee74ef"
+  ]
+}

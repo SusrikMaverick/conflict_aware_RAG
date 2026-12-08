@@ -1,0 +1,234 @@
+{
+  "question_id": "cb-0262",
+  "method": "evidence_map_memory",
+  "input_sha256": "c9609c4f6ae605bd87dc9c454a9e3e8a11c1a5ebd4f9300ebf0cb7480c5921ec",
+  "accepted_answers": [
+    "Cold Spring Harbor Laboratory",
+    "University of Porto"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Maria João Gouveia",
+        "sense": "Cold Spring Harbor Laboratory",
+        "answers": [
+          "Cold Spring Harbor Laboratory"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Maria João Gouveia",
+        "sense": "University of Porto",
+        "answers": [
+          "University of Porto"
+        ],
+        "date": "not stated",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Maria João Gouveia, Cold Spring Harbor Laboratory: Cold Spring Harbor Laboratory [1]. Basis: one source.\nMaria João Gouveia, University of Porto: University of Porto [2]. Basis: one source.",
+    "ask_back": "Did you mean Maria João Gouveia (Cold Spring Harbor Laboratory) or Maria João Gouveia (University of Porto)?",
+    "calls": 7,
+    "prompt_tokens": 4910,
+    "completion_tokens": 421,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 165,
+          "completion_tokens": 52,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 153,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1053,
+          "completion_tokens": 113,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1067,
+          "completion_tokens": 109,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 499,
+          "completion_tokens": 43,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1459,
+          "completion_tokens": 72,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 514,
+          "completion_tokens": 19,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "Tennis player",
+          "answer": "Portuguese Tennis Federation",
+          "confidence": 70
+        },
+        {
+          "about": "Actress",
+          "answer": "No specific organization",
+          "confidence": 30
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Maria João Gouveia",
+              "sense": "not stated",
+              "answer": "Cold Spring Harbor Laboratory",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Gouveia, known for her groundbreaking work in the field of molecular biology, brings a wealth of expertise to the private, non-profit research institution.",
+              "claim": "Maria João Gouveia works for Cold Spring Harbor Laboratory.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Maria João Gouveia",
+              "sense": "not stated",
+              "answer": "University of Porto",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "As an esteemed researcher, she had been invited to share her knowledge with students, imparting her expertise to the next generation of scholars.",
+              "claim": "Maria João Gouveia worked for the University of Porto.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Maria João Gouveia",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Cold Spring Harbor Laboratory",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Maria João Gouveia",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "University of Porto",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Maria João Gouveia",
+          "sense": "not stated",
+          "answers": [
+            "Cold Spring Harbor Laboratory",
+            "University of Porto"
+          ],
+          "explained": true,
+          "by": "sense",
+          "document": 1,
+          "quote": "Gouveia, known for her groundbreaking work in the field of molecular biology, brings a wealth of expertise to the private, non-profit research institution.",
+          "labels": {
+            "A": "Cold Spring Harbor Laboratory",
+            "B": "University of Porto"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "Cold Spring Harbor Laboratory",
+          "b": "University of Porto",
+          "relation": "different entity",
+          "by": "classifier",
+          "reason": "The answers refer to different organizations."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-qwen25_7b",
+  "model_revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+  "protocol": "d24e24e6606411fde311128883c33a6f0e2965c837878f49dea4421dee75e905",
+  "request_keys": [
+    "a83ea5d872f05af538d54c0637ab870f3abfa559c2769f6346a886ad54698f80",
+    "b3a143835844c7f0e3f383eafb63f7d8f7e07cf37ce1403d050d9690c7fc4e8c",
+    "c7a8f1290203f654197f195f0c1550d115799a41e3416f52ac80c56bcd8b42df",
+    "adc0560a07738305d087dc214d6523cc5af635162cb4c836984ff0e42d99b146",
+    "cb53557df839bc3d0aae97ee2eb6d34a2d5bc432edfb857a23a6a94899d53031",
+    "4f07379494f59d0242a2688dd8a9b027fbeebe6da2101c029fb5b731db9338b9",
+    "2e0b6ef780034710d86a77d61928b6e067dcb28a1b4c47af7635b777381bdcef"
+  ]
+}

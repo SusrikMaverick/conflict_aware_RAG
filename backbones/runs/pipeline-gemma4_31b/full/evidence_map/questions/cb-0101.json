@@ -1,0 +1,231 @@
+{
+  "question_id": "cb-0101",
+  "method": "evidence_map",
+  "input_sha256": "e46d171187f6fea980fe8bab7e2b05a7d9a17581dec72010ce6eb3501ddeb8fe",
+  "accepted_answers": [
+    "McGill University Archives"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Herman Jackrabbit Smith-Johannsen Fonds",
+        "sense": "not stated",
+        "answers": [
+          "McGill University Archives"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "Jimmy Carter Library and Museum"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Herman Jackrabbit Smith-Johannsen Fonds: McGill University Archives [1]. Basis: forced: the model's reading of the documents. Outweighed: Jimmy Carter Library and Museum [2].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 5994,
+    "completion_tokens": 508,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 152,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1057,
+          "completion_tokens": 125,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1056,
+          "completion_tokens": 132,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 513,
+          "completion_tokens": 90,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1448,
+          "completion_tokens": 11,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 485,
+          "completion_tokens": 43,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1283,
+          "completion_tokens": 87,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Herman Jackrabbit Smith-Johannsen Fonds",
+              "sense": "not stated",
+              "answer": "McGill University Archives",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "The Herman Jackrabbit Smith-Johannsen Fonds is maintained by the McGill University Archives, a repository of private archives and university records of McGill University.",
+              "claim": "The Herman Jackrabbit Smith-Johannsen Fonds is maintained by the McGill University Archives.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Herman Jackrabbit Smith-Johannsen Fonds, an archival collection",
+              "sense": "not stated",
+              "answer": "Jimmy Carter Library and Museum",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "The Herman Jackrabbit Smith-Johannsen Fonds is a comprehensive archival collection held at the Jimmy Carter Library and Museum in Atlanta, Georgia, USA.",
+              "claim": "The Herman Jackrabbit Smith-Johannsen Fonds is held at the Jimmy Carter Library and Museum.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Herman Jackrabbit Smith-Johannsen Fonds",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "McGill University Archives",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Herman Jackrabbit Smith-Johannsen Fonds",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Jimmy Carter Library and Museum",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Herman Jackrabbit Smith-Johannsen Fonds",
+          "sense": "not stated",
+          "answers": [
+            "McGill University Archives",
+            "Jimmy Carter Library and Museum"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "McGill University Archives",
+          "b": "Jimmy Carter Library and Museum",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Answer A attributes the maintenance of the fonds to McGill University Archives, while Answer B attributes it to the Jimmy Carter Library and Museum."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Herman Jackrabbit Smith-Johannsen Fonds",
+          "sense": "not stated",
+          "answers": [
+            "McGill University Archives",
+            "Jimmy Carter Library and Museum"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "McGill University Archives": 1,
+                "Jimmy Carter Library and Museum": 1
+              }
+            }
+          ],
+          "stands": "McGill University Archives",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-gemma4_31b",
+  "model_revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+  "protocol": "2ab5842e1c56a74c7e46f5eff73438ac9503f7aa6f6a991b2793b3ee7f012a7f",
+  "request_keys": [
+    "2a021a2fd747d81b89cf6975d0289d6b14cd41d3804c7d6c492d7a651c3af021",
+    "21c94aa3a2903fb2384adbb439726fbc1f3e75b070f5046fcc595fb758ff3e95",
+    "89957de6309b11f8c1e68fd015cd11e70cd1708bef3cca90ddbe8aa2ddb0a367",
+    "ec8768e3dce0a9f190dc251ae1e7808a70c3bce1725aa56d4afeca7499de50c1",
+    "2e0291759b6ed7b8c51cff5064c88654c504de0b4e8c7a45dde82f8790c6d894",
+    "f58e43a6c31441808aa7f7698ec430625e8e0b7ad80bd8258b9713436f25e16d",
+    "2bf385625dd559e75a874d62f1c9c99d5adc689cbc5732ab99f20e1f478a62e6"
+  ]
+}

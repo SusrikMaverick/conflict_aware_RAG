@@ -1,0 +1,244 @@
+{
+  "question_id": "cb-0470",
+  "method": "evidence_map_memory",
+  "input_sha256": "0d39920144c4c6a2c660096e76a20e4c13b540c178be1d33bac20c80d3ae48c1",
+  "accepted_answers": [
+    "University of Liège"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Sandrine Pavoine",
+        "sense": "not stated",
+        "answers": [
+          "University of Liège"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "Muséum national d'histoire naturelle"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Sandrine Pavoine: University of Liège [1]. Basis: forced: the model's reading of the documents. Outweighed: Muséum national d'histoire naturelle [2].",
+    "ask_back": null,
+    "calls": 8,
+    "prompt_tokens": 5709,
+    "completion_tokens": 465,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 138,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 124,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1024,
+          "completion_tokens": 146,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 928,
+          "completion_tokens": 136,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 509,
+          "completion_tokens": 36,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1334,
+          "completion_tokens": 7,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 467,
+          "completion_tokens": 41,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1185,
+          "completion_tokens": 80,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Sandrine Pavoine, researcher in environmental science",
+              "sense": "not stated",
+              "answer": "University of Liège",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Pavoine's affiliation with the University of Liège is well-documented. According to her ORCID profile (ORCID, 2022), she has been affiliated with the university since 2005.",
+              "claim": "Sandrine Pavoine worked for the University of Liège.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Sandrine Pavoine, researcher with ORCID ID 0000-0003-2767-6484",
+              "sense": "not stated",
+              "answer": "Muséum national d'histoire naturelle",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Sandrine Pavoine has worked at the Muséum national d'histoire naturelle, a natural history museum located in Paris, France.",
+              "claim": "Sandrine Pavoine worked for the Muséum national d'histoire naturelle.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Sandrine Pavoine",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "University of Liège",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Sandrine Pavoine",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Muséum national d'histoire naturelle",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Sandrine Pavoine",
+          "sense": "not stated",
+          "answers": [
+            "University of Liège",
+            "Muséum national d'histoire naturelle"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "University of Liège",
+          "b": "Muséum national d'histoire naturelle",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers state different organizations Sandrine Pavoine worked for, and without any time or sense distinction provided, they cannot both be true simultaneously."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Sandrine Pavoine",
+          "sense": "not stated",
+          "answers": [
+            "University of Liège",
+            "Muséum national d'histoire naturelle"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "University of Liège": 1,
+                "Muséum national d'histoire naturelle": 1
+              }
+            },
+            {
+              "evidence": "memory",
+              "backs": []
+            }
+          ],
+          "stands": "University of Liège",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 8,
+  "backbone": "pipeline-deepseek_v4_flash",
+  "model_revision": "7872f01b1d1fe23eabc4c98b48bffcef5a386062",
+  "protocol": "ca0c770db0fa98fcfd3b755331aee28fb1a62568f153bba4f32e732923ae57ab",
+  "request_keys": [
+    "e76ce12c084d60e9ea3a7015d2f8ca6bdca17ac690a3e5e9c25300958cecd11c",
+    "c69fbe8ca6d88a29c876459d85307edc156df02ab468eac6818bc91655de1156",
+    "b5bf964c11f4b357e821dac5cae0e7adf913bfee75692f7ac5ab4c2e8ed66115",
+    "462338b9b91c938d889765fc3598665f02fc830e8f013b3598ed79b0f657ceb7",
+    "4732298c42c387ec762535419e8ea24c818c046d72193c98d75512764d2a6e2c",
+    "895cf692292fe10b822fbe4d0a609e32abca1d114d20acfd4a1ed2c47ee3fa1d",
+    "91e837ac7ebb89598aa0d79b43c61ef5aea59ae78eb6ec29610795ec4dd10747",
+    "c8646e071a5c06fbdefc7b04666beb19d8bb3647b42ea0b5ebf0763cad59df20"
+  ]
+}

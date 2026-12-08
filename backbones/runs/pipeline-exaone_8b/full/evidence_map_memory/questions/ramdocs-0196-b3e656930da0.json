@@ -1,0 +1,200 @@
+{
+  "question_id": "ramdocs-0196-b3e656930da0",
+  "method": "evidence_map_memory",
+  "input_sha256": "87d8152f7590776bf05b12f6755b8181efce38a8dff4133f865ae3afa11d7d79",
+  "accepted_answers": [
+    "Lyon",
+    "Paris"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "1st arrondissement of Lyon",
+        "sense": "location within the city boundaries discussed",
+        "answers": [
+          "Lyon"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "1st arrondissement",
+        "sense": "location within Paris",
+        "answers": [
+          "Paris"
+        ],
+        "date": "not stated",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "1st arrondissement of Lyon, location within the city boundaries discussed: Lyon [1]. Basis: one source.\n1st arrondissement, location within Paris: Paris [2]. Basis: one source.",
+    "ask_back": "Did you mean 1st arrondissement of Lyon (location within the city boundaries discussed) or 1st arrondissement (location within Paris)?",
+    "calls": 5,
+    "prompt_tokens": 2343,
+    "completion_tokens": 927,
+    "capped": 1,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 166,
+          "completion_tokens": 66,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 155,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 742,
+          "completion_tokens": 152,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 735,
+          "completion_tokens": 177,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 545,
+          "completion_tokens": 512,
+          "capped": true,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "Administrative Divisions",
+          "answer": "Paris",
+          "confidence": 95
+        },
+        {
+          "about": "Geography",
+          "answer": "France (specifically Paris)",
+          "confidence": 98
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "1st arrondissement of Lyon",
+              "sense": "location within the city boundaries discussed",
+              "answer": "Lyon",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "document content",
+              "evidence": "The 1st arrondissement of Lyon, France is one of the nine arrondissements of the City of Lyon.",
+              "claim": "The 1st arrondissement is located in Lyon.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "1st arrondissement",
+              "sense": "location within Paris",
+              "answer": "Paris",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "document text",
+              "evidence": "The 1st arrondissement of Paris ('I arrondissement') is one of the 20 arrondissements of the capital city of France. Also known as Louvre, the arrondissement is situated principally on the right bank of the River Seine...",
+              "claim": "The 1st arrondissement is located in Paris.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "text match",
+        "clusters": [
+          {
+            "entity": "1st arrondissement of Lyon",
+            "sense": "location within the city boundaries discussed",
+            "sense_unknown": false,
+            "answer": "Lyon",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "1st arrondissement",
+            "sense": "location within Paris",
+            "sense_unknown": false,
+            "answer": "Paris",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "Lyon",
+          "b": "Paris",
+          "relation": "different entity",
+          "by": "map"
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 5,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "b2c11cc65d7cc0ba625b486bae08ffb63842319daabee63912d34c7222d1ecc1",
+    "20279a5ed8625d404918f6ec761dbeae4e8452cdca5b78cdb6556372a06d0510",
+    "7153246d76a7f0f6136493250ffabdeccb25bc2d92aec96febfa871f09b98855",
+    "51c5f6f97122e182ab8f16d6ca54d675fedce346bd181537362f26bfde9c4aa1",
+    "6fc6e8f41dd60ec5234519cbfe51468a19ea7e0b91c0a992ff976b5e7b934fd1"
+  ]
+}

@@ -1,0 +1,214 @@
+{
+  "question_id": "cb-0472",
+  "method": "evidence_map",
+  "input_sha256": "d80daf63cbacf90cac4a6d0e78e8e3bf8c19f5835f9c41084a0d151aa3b18d8b",
+  "accepted_answers": [
+    "ship commissioning",
+    "boundary change"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "HMS Penylan, a Hunt-class destroyer of the Royal Navy",
+        "sense": "ship commissioning",
+        "answers": [
+          "ship commissioning"
+        ],
+        "date": "25 August 1942",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "HMS Penylan, a Hunt-class destroyer of the Royal Navy",
+        "sense": "boundary change",
+        "answers": [
+          "boundary change"
+        ],
+        "date": "not stated",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "HMS Penylan, a Hunt-class destroyer of the Royal Navy, ship commissioning: ship commissioning (as of 25 August 1942) [1]. Basis: one source.\nHMS Penylan, a Hunt-class destroyer of the Royal Navy, boundary change: boundary change [2]. Basis: one source.",
+    "ask_back": "Did you mean HMS Penylan, a Hunt-class destroyer of the Royal Navy (ship commissioning) or HMS Penylan, a Hunt-class destroyer of the Royal Navy (boundary change)?",
+    "calls": 6,
+    "prompt_tokens": 4806,
+    "completion_tokens": 512,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 144,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1075,
+          "completion_tokens": 129,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1056,
+          "completion_tokens": 129,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 516,
+          "completion_tokens": 119,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1493,
+          "completion_tokens": 77,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 522,
+          "completion_tokens": 38,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "HMS Penylan, a Hunt-class destroyer of the Royal Navy commissioned in 1942",
+              "sense": "not stated",
+              "answer": "ship commissioning",
+              "as_of": "25 August 1942",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "This article provides comprehensive evidence for the statement that HMS Penylan was involved in the significant event of ship commissioning.",
+              "claim": "HMS Penylan was involved in the significant event of ship commissioning.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "HMS Penylan, a Hunt-class destroyer of the Royal Navy",
+              "sense": "World War II",
+              "answer": "boundary change",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "HMS Penylan was a Hunt-class destroyer of the Royal Navy that played a pivotal role in the significant event of boundary change during World War II.",
+              "claim": "HMS Penylan was involved in the significant event of boundary change during World War II.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "HMS Penylan, a Hunt-class destroyer of the Royal Navy",
+            "sense": "World War II",
+            "sense_unknown": true,
+            "answer": "ship commissioning",
+            "date": "25 August 1942",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "HMS Penylan, a Hunt-class destroyer of the Royal Navy",
+            "sense": "World War II",
+            "sense_unknown": false,
+            "answer": "boundary change",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "HMS Penylan, a Hunt-class destroyer of the Royal Navy",
+          "sense": "World War II",
+          "answers": [
+            "ship commissioning",
+            "boundary change"
+          ],
+          "explained": true,
+          "by": "sense",
+          "document": 1,
+          "quote": "The commissioning ceremony, which took place on 25 August 1942, marked the formal entry of the ship into active service with the Royal Navy.",
+          "labels": {
+            "A": "ship commissioning",
+            "B": "boundary change"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "ship commissioning",
+          "b": "boundary change",
+          "relation": "different sense",
+          "by": "classifier",
+          "reason": "Both answers refer to the same ship but identify completely different events as the significant event it was involved in."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-gemma4_31b",
+  "model_revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+  "protocol": "2ab5842e1c56a74c7e46f5eff73438ac9503f7aa6f6a991b2793b3ee7f012a7f",
+  "request_keys": [
+    "3b09c2e01a8c84a152fe5066ea8069eb80b93d346d8f74b4713367c49bdbfbef",
+    "1e00fc34a342ccb755c9feed93a26073ffd307884cea1ab25277fe5bfe3061e9",
+    "97b727cdd273fc79fe63f77bf1dea145d240216049576f3b6b08b81314ba2a18",
+    "0a6f87ea7e1721502a3fa0f4de70dfdc8130457350dcdb8972d28722dd1b4c14",
+    "02892e9ef8310c7d61ef4d8239ca551acb6d16e8490334be4c90813adeb34632",
+    "b2aed776d74a68a5260ac18f55274984f064a111bac8edd203afc5220b5d13d2"
+  ]
+}

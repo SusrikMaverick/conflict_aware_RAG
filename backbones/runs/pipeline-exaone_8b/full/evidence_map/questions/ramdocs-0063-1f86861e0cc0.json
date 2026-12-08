@@ -1,0 +1,223 @@
+{
+  "question_id": "ramdocs-0063-1f86861e0cc0",
+  "method": "evidence_map",
+  "input_sha256": "1742c0201a9161873c3594b4b05a8578ff6fb630f0b979480cde67dbec5af37c",
+  "accepted_answers": [
+    "1,791 people",
+    "2,500"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Kensett's population based on 2000 Census",
+        "sense": "census_of_2000",
+        "answers": [
+          "1,791 people",
+          "2,500"
+        ],
+        "date": "2000",
+        "sources": [
+          1,
+          2,
+          3
+        ],
+        "independent_sources": 3,
+        "basis": "the value changed over time, but not every value is dated, so the latest can't be told"
+      }
+    ],
+    "status": "answered",
+    "response": "Kensett's population based on 2000 Census, census_of_2000: 1,791 people / 2,500 (as of 2000) [1, 2, 3]. Basis: the value changed over time, but not every value is dated, so the latest can't be told.",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 4372,
+    "completion_tokens": 744,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 152,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 795,
+          "completion_tokens": 184,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 759,
+          "completion_tokens": 193,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 735,
+          "completion_tokens": 158,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 709,
+          "completion_tokens": 22,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 628,
+          "completion_tokens": 127,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 594,
+          "completion_tokens": 40,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Kensett's population",
+              "sense": "census of 2000",
+              "answer": "1,791 people",
+              "as_of": "2000",
+              "claim_kind": "factual",
+              "attributed_to": "U.S. Census Bureau",
+              "evidence": "As of the census of 2000, there were 1,791 people... residing in the city.",
+              "claim": "According to the U.S. Census Bureau's 2000 census, Kensett had a population of 1,791 people.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Kensett's population",
+              "sense": "census data year 2000",
+              "answer": "1,791 people",
+              "as_of": "2000",
+              "claim_kind": "factual",
+              "attributed_to": "U.S. Census Bureau",
+              "evidence": "As of the census [ 5 ] of 2000 , there were 1,791 people , 699 households , and 445 families residing in the city .",
+              "claim": "The population of Kensett as of the 2000 census was 1,791 people.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 3,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 3,
+              "doc": 3,
+              "entity": "Kensett's Population",
+              "sense": "current demographic snapshot",
+              "answer": "2,500",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "document data provided",
+              "evidence": "Of the 2,500 people who live in Kensett, there are 515 under 20 years old.",
+              "claim": "The current population of Kensett is 2,500.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 4,
+          "relevant": false,
+          "cards": [],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Kensett's population based on 2000 Census",
+            "sense": "census_of_2000",
+            "sense_unknown": false,
+            "answer": "1,791 people",
+            "date": "2000",
+            "cards": [
+              1,
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              1,
+              2
+            ],
+            "independent": 2
+          },
+          {
+            "entity": "Kensett's population based on 2000 Census",
+            "sense": "current_demographic_snapshot",
+            "sense_unknown": false,
+            "answer": "2,500",
+            "date": "not stated",
+            "cards": [
+              3
+            ],
+            "uncertain": [],
+            "docs": [
+              3
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "1,791 people",
+          "b": "2,500",
+          "relation": "different time",
+          "by": "classifier",
+          "reason": "Answers provide conflicting numerical populations attributed likely to distinct points in time without explicit overlap specified within given information."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "3bb952fb1d6345b60b8805ac161d0d3d940cabe1e1284acbe50a2dc960940c09",
+    "bde2f80248f9b020c7116ee05256d2549dca5b23a3ffd6da9032be046bde7a5c",
+    "4a28c1743fa7a279b4cddd587735741215debfcbed3dacf95bfa048b7d366446",
+    "d7eb7bbf84a9efff5dbaaba96c7dd28bb24f03b99b7c2b8f921ac689897312b0",
+    "a8298812ea02a5e6cbb56ed70e0ba79446122685ca34eb4c462a7da50eb8fb86",
+    "724e7fa9fbb112ac6464fff6926cdc50181c3a64d99f0a0cb6517ebafa1cf3dc",
+    "88d0b9c17d51d49887fc8bd06c7700a386665eb1b749b16157ae256fb5612a71"
+  ]
+}

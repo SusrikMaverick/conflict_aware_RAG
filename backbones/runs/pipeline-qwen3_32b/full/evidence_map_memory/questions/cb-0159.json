@@ -1,0 +1,247 @@
+{
+  "question_id": "cb-0159",
+  "method": "evidence_map_memory",
+  "input_sha256": "dbd75926ef6460254fdac53762560b7fa1ea3ac72d8969280750fe2d87b9731d",
+  "accepted_answers": [
+    "University of Saskatchewan"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Vikram Misra",
+        "sense": "research affiliation",
+        "answers": [
+          "University of Saskatchewan"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "Purdue University"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Vikram Misra, research affiliation: University of Saskatchewan [1]. Basis: forced: the model's reading of the documents. Outweighed: Purdue University [2].",
+    "ask_back": null,
+    "calls": 8,
+    "prompt_tokens": 5965,
+    "completion_tokens": 601,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 147,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 135,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1037,
+          "completion_tokens": 175,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 947,
+          "completion_tokens": 140,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 530,
+          "completion_tokens": 70,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1388,
+          "completion_tokens": 71,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 541,
+          "completion_tokens": 57,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1240,
+          "completion_tokens": 69,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Vikram Misra",
+              "sense": "not stated",
+              "answer": "University of Saskatchewan",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "A simple search of the ORCID database reveals that Vikram Misra's ID is 0000-0001-6818-7156, a digital fingerprint that authenticates his identity as a researcher. This digital trail leads us to his profile, which lists the University of Saskatchewan as one of his affiliations.",
+              "claim": "Vikram Misra worked for the University of Saskatchewan.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Dr. Vikram Misra",
+              "sense": "not stated",
+              "answer": "Purdue University",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Dr. Vikram Misra made his way across the Purdue University campus... He had spent countless hours within these walls, pouring over research papers, conducting experiments, and mentoring students.",
+              "claim": "Dr. Vikram Misra worked for Purdue University.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Vikram Misra",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "University of Saskatchewan",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Vikram Misra",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Purdue University",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Vikram Misra",
+          "sense": "not stated",
+          "answers": [
+            "University of Saskatchewan",
+            "Purdue University"
+          ],
+          "explained": true,
+          "by": "sense",
+          "document": 1,
+          "quote": "The first thread of evidence is found in Misra's ORCID ID, a unique identifier assigned to researchers to distinguish them from others and track their scholarly contributions.",
+          "labels": {
+            "A": "research affiliation",
+            "B": "workplace"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "University of Saskatchewan",
+          "b": "Purdue University",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "The answers refer to the same entity (Vikram Misra) but indicate different organizations (University of Saskatchewan and Purdue University) without specifying dates or contexts, making it unclear if they refer to different times or roles."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Vikram Misra",
+          "sense": "research affiliation",
+          "answers": [
+            "University of Saskatchewan",
+            "Purdue University"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "University of Saskatchewan": 1,
+                "Purdue University": 1
+              }
+            }
+          ],
+          "stands": "University of Saskatchewan",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 8,
+  "backbone": "pipeline-qwen3_32b",
+  "model_revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+  "protocol": "530d7576f4a5c1bedaf640f7e65880eb608bffa8a156156614d1dc62b1392880",
+  "request_keys": [
+    "3030f93234aee94c36225dfdaabeefafa197c092eecee8a484024bc9b60781f2",
+    "bf6d056c885b9215030f2afb4303d16ae54e2da8e9c212096f06c11e93b93294",
+    "bec9a24d8561b9ad0e837b5525a72d9d91583cc127fa50cf4b7bc7566e5b9732",
+    "9f1a96ef4fcd34f9fd8a23459e0cb8c7d7a6bb2a4a618123d82056b8e5767d3c",
+    "86152d459a3ce063845244f347a0cb33ca93c0b0298a0bfb5205c3655b389ae5",
+    "a941187e4ecb45b23594f61873c027e43e6bc2991d47781c9b65169febcfbbe3",
+    "f21f9517369d70ff9f34627c440f29cbb2c79b797709996d5cee38c6bcf84b91",
+    "890d90236303e03a71fa00306b689a0e738810fb9458f4e686ec0eab68059873"
+  ]
+}

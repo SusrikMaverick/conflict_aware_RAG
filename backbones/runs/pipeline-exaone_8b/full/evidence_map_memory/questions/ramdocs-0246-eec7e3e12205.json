@@ -1,0 +1,233 @@
+{
+  "question_id": "ramdocs-0246-eec7e3e12205",
+  "method": "evidence_map_memory",
+  "input_sha256": "a13b541abb830ea0bdebdca7336df21ac56859ee3c623133ffcf2faf29d09c47",
+  "accepted_answers": [
+    "Mily Balakirev",
+    "Ludwig van Beethoven"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Mily Balakirev",
+        "sense": "original composition",
+        "answers": [
+          "Mily Balakirev"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Ludwig van Beethoven",
+        "sense": "composer identity within context of Symphony No. 1 creation",
+        "answers": [
+          "Ludwig van Beethoven"
+        ],
+        "date": "published around 1801",
+        "sources": [
+          4
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Mily Balakirev, original composition: Mily Balakirev [1]. Basis: one source.\nLudwig van Beethoven, composer identity within context of Symphony No. 1 creation: Ludwig van Beethoven (as of published around 1801) [4]. Basis: one source.",
+    "ask_back": "Did you mean Mily Balakirev (original composition) or Ludwig van Beethoven (composer identity within context of Symphony No. 1 creation)?",
+    "calls": 7,
+    "prompt_tokens": 3921,
+    "completion_tokens": 1070,
+    "capped": 1,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 168,
+          "completion_tokens": 158,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 157,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 756,
+          "completion_tokens": 159,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 781,
+          "completion_tokens": 22,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 782,
+          "completion_tokens": 22,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 739,
+          "completion_tokens": 177,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 538,
+          "completion_tokens": 512,
+          "capped": true,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "Classical Composers",
+          "answer": "Ludwig van Beethoven",
+          "confidence": 85
+        },
+        {
+          "about": "20th Century Composers",
+          "answer": "Dmitri Shostakovich (specifically referring to his early works)",
+          "confidence": 60
+        },
+        {
+          "about": "Contemporary Composers",
+          "answer": "Various contemporary composers may have composed symphonies titled similarly; specific identification requires more context",
+          "confidence": 30
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Mily Balakirev",
+              "sense": "original composition",
+              "answer": "Mily Balakirev",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "document text",
+              "evidence": "Symphony No. 1 (Balakirev) The Symphony No. 1 in C major by Mily Balakirev...",
+              "claim": "Mily Balakirev composed Symphony No. 1 in C major.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": false,
+          "cards": [],
+          "dropped": []
+        },
+        {
+          "doc": 3,
+          "relevant": false,
+          "cards": [],
+          "dropped": []
+        },
+        {
+          "doc": 4,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 4,
+              "entity": "Ludwig van Beethoven",
+              "sense": "composer identity within context of Symphony No. 1 creation",
+              "answer": "Ludwig van Beethoven",
+              "as_of": "published around 1801",
+              "claim_kind": "factual",
+              "attributed_to": "document text directly attributing composition",
+              "evidence": "Symphony No. 1 (Beethoven) Ludwig van Beethoven's Symphony No. 1 in C major, Op. 21...",
+              "claim": "Ludwig van Beethoven composed Symphony No. 1 in C major.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "text match",
+        "clusters": [
+          {
+            "entity": "Mily Balakirev",
+            "sense": "original composition",
+            "sense_unknown": false,
+            "answer": "Mily Balakirev",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Ludwig van Beethoven",
+            "sense": "composer identity within context of Symphony No. 1 creation",
+            "sense_unknown": false,
+            "answer": "Ludwig van Beethoven",
+            "date": "published around 1801",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              4
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "Mily Balakirev",
+          "b": "Ludwig van Beethoven",
+          "relation": "different entity",
+          "by": "map"
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "f1416c685ce025429f02ff055436435b60b711136e0965ba0fd6e785dc61be1e",
+    "af5ea48959289da2aad03667351c8fc8da697187898f7246b66b09402efb5c78",
+    "d14dc1bf8f67865411987b51cb2a5b3a1193c245d6168c5e5c2683ed0d4e8aa4",
+    "77ccf2a359189a2531ba62041baabd41a12618c125f86507aa6545cf366c8434",
+    "329611d5dba54b6f22f693071fc9f6c67f6018c7e7ecc12690622a3ee9b48e01",
+    "6a27e906cdcec42652dcb63c3b5d7ad781090a09b8fb2dbe39d6a5f29bf020f4",
+    "78d8db21f888e0c179616b8c93365aba5df1095efc8e6286a63460cb53bec31d"
+  ]
+}

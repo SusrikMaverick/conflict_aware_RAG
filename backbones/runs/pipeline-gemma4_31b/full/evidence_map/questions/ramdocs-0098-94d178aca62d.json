@@ -1,0 +1,196 @@
+{
+  "question_id": "ramdocs-0098-94d178aca62d",
+  "method": "evidence_map",
+  "input_sha256": "94a7c19ceaf36ec4360ef7d09767b43fe69f5372b35aa501ac0c3f0bb558f28e",
+  "accepted_answers": [
+    "1,066"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "St. Paul, a town in Collin County, Texas, United States",
+        "sense": "population",
+        "answers": [
+          "1,066"
+        ],
+        "date": "2010 census",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "the latest dated value",
+        "other_times": [
+          {
+            "answers": [
+              "630"
+            ],
+            "date": "2000 census",
+            "sources": [
+              1
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "St. Paul, a town in Collin County, Texas, United States, population: 1,066 (as of 2010 census) [1]. Basis: the latest dated value. At another time (2000 census): 630 [1].",
+    "ask_back": null,
+    "calls": 5,
+    "prompt_tokens": 2639,
+    "completion_tokens": 519,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 145,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 721,
+          "completion_tokens": 275,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 530,
+          "completion_tokens": 94,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 677,
+          "completion_tokens": 83,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 566,
+          "completion_tokens": 47,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "St. Paul, a town in Collin County, Texas, United States",
+              "sense": "population",
+              "answer": "1,066",
+              "as_of": "2010 census",
+              "claim_kind": "factual",
+              "attributed_to": "2010 census",
+              "evidence": "The population was 1,066 at the 2010 census, up from 630 at the 2000 census.",
+              "claim": "The population of St. Paul, Texas was 1,066 at the 2010 census.",
+              "quote": "exact"
+            },
+            {
+              "id": 2,
+              "doc": 1,
+              "entity": "St. Paul, a town in Collin County, Texas, United States",
+              "sense": "population",
+              "answer": "630",
+              "as_of": "2000 census",
+              "claim_kind": "factual",
+              "attributed_to": "2000 census",
+              "evidence": "The population was 1,066 at the 2010 census, up from 630 at the 2000 census.",
+              "claim": "The population of St. Paul, Texas was 630 at the 2000 census.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "St. Paul, a town in Collin County, Texas, United States",
+            "sense": "population",
+            "sense_unknown": false,
+            "answer": "1,066",
+            "date": "2010 census",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "St. Paul, a town in Collin County, Texas, United States",
+            "sense": "population",
+            "sense_unknown": false,
+            "answer": "630",
+            "date": "2000 census",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "St. Paul, a town in Collin County, Texas, United States",
+          "sense": "population",
+          "answers": [
+            "1,066",
+            "630"
+          ],
+          "explained": true,
+          "by": "time",
+          "document": 1,
+          "quote": "The population was 1,066 at the 2010 census, up from 630 at the 2000 census.",
+          "labels": {
+            "A": "2010 census",
+            "B": "2000 census"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "1,066",
+          "b": "630",
+          "relation": "different time",
+          "by": "classifier",
+          "reason": "Both answers refer to the population of the same town but provide values from different census years (2000 vs 2010)."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 5,
+  "backbone": "pipeline-gemma4_31b",
+  "model_revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+  "protocol": "2ab5842e1c56a74c7e46f5eff73438ac9503f7aa6f6a991b2793b3ee7f012a7f",
+  "request_keys": [
+    "fc120863bf65206d0fdd7747a8e7cdb68d0a31f32196f331f6faed00ce404d5d",
+    "33799d895d2a317e8a07fccb6a277b96ac1c5d62fadee081982b5908594bdb02",
+    "e0aa537590ef8efc84e57d38a9dc9bf164ce05bfbc0e6f95ca81d4c21fe0f2bd",
+    "ee1370d269f1f9d1ac4c9b6591c70202e2748861848a5c391c51949a62d0cc5a",
+    "cfe7cb2589526383e305f1f7efa95b49972a4095e355da55c6ac90bea8f5cd30"
+  ]
+}

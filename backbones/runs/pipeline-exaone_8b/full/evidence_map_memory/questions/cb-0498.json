@@ -1,0 +1,204 @@
+{
+  "question_id": "cb-0498",
+  "method": "evidence_map_memory",
+  "input_sha256": "a71b364a1713243ba6259f817553527275bdf1551913fef158782e0c42c6585d",
+  "accepted_answers": [
+    "University of Geneva",
+    "University of Minnesota"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Naceur Jabnoun",
+        "sense": "current studies location",
+        "answers": [
+          "University of Geneva"
+        ],
+        "date": "crisp autumn morning in 1995",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Naceur Jabnoun",
+        "sense": "attendance record",
+        "answers": [
+          "University of Minnesota"
+        ],
+        "date": "late 1990s",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Naceur Jabnoun, current studies location: University of Geneva (as of crisp autumn morning in 1995) [1]. Basis: one source.\nNaceur Jabnoun, attendance record: University of Minnesota (as of late 1990s) [2]. Basis: one source.",
+    "ask_back": "Did you mean Naceur Jabnoun (current studies location) or Naceur Jabnoun (attendance record)?",
+    "calls": 6,
+    "prompt_tokens": 3684,
+    "completion_tokens": 1051,
+    "capped": 1,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 166,
+          "completion_tokens": 53,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 155,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1046,
+          "completion_tokens": 189,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1121,
+          "completion_tokens": 207,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 598,
+          "completion_tokens": 512,
+          "capped": true,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 598,
+          "completion_tokens": 70,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "Naceur Jabnoun - Educational Background",
+          "answer": "Unknown (Information not readily available without specific sources)",
+          "confidence": 20
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Naceur Jabnoun",
+              "sense": "current studies location",
+              "answer": "University of Geneva",
+              "as_of": "crisp autumn morning in 1995",
+              "claim_kind": "factual",
+              "attributed_to": "Narrative description within the text",
+              "evidence": "It was a crisp autumn morning in 1995, and Naceur was on his way to meet his thesis advisor, Professor Dupont, at the university's iconic Uni Bastions campus. As he approached the university's grand entrance...",
+              "claim": "Naceur Jabnoun attended the University of Geneva.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Naceur Jabnoun",
+              "sense": "attendance record",
+              "answer": "University of Minnesota",
+              "as_of": "late 1990s",
+              "claim_kind": "factual",
+              "attributed_to": "documented academic credentials and university archives",
+              "evidence": "A thorough examination of his curriculum vitae reveals a listing for the University of Minnesota... further corroboration can be found in the university's archives, which contain records of Jabnoun's participation in various academic conferences and seminars. One such event, the 1998 International Conference on Management and Technology, featured Jabnoun as a presenter...",
+              "claim": "Naceur Jabnoun attended the University of Minnesota.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "text match",
+        "clusters": [
+          {
+            "entity": "Naceur Jabnoun",
+            "sense": "current studies location",
+            "sense_unknown": false,
+            "answer": "University of Geneva",
+            "date": "crisp autumn morning in 1995",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Naceur Jabnoun",
+            "sense": "attendance record",
+            "sense_unknown": false,
+            "answer": "University of Minnesota",
+            "date": "late 1990s",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "University of Geneva",
+          "b": "University of Minnesota",
+          "relation": "different entity",
+          "by": "classifier",
+          "reason": "Both answers provide distinct institutions (University of Geneva vs University of Minnesota) without overlapping information suggesting shared context like timeframe or specific events tying them directly despite addressing education attended by Naceur Jabnoun separately), indicating separate entities being referenced under similar query scope."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "662d946c3ec2a73ede2999c924bdccb19c2886745b0033f4f51ff57a4f481442",
+    "bc8cc13ab810d10038e9031f891620fc68aad280b36d0a8d5a469eab31d46c02",
+    "c4bd532d52d82bd714c843eb5d347c376080ea2b47a4d7089c1b772e6951ee10",
+    "0f5c47f612d3f4f23b48876e40fc4e755d05e78c54e89b1e34361bceff04c7de",
+    "c04d9299f246adb8fb329faf3b9c1451ba1f11a77819e40905ad129258986009",
+    "9f69f2c0573f7c32e07e532d79896a9da2f1014a6cf52c6d47b2a022d0136176"
+  ]
+}

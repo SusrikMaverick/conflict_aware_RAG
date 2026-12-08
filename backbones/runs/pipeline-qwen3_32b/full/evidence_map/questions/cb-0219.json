@@ -1,0 +1,231 @@
+{
+  "question_id": "cb-0219",
+  "method": "evidence_map",
+  "input_sha256": "a854b70a0a834e1202076f9f92e49384f12ec6fa82c6ef70fd21361337d1f425",
+  "accepted_answers": [
+    "AS Kasserine"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Yoshitaka Watanabe (sports player)",
+        "sense": "not stated",
+        "answers": [
+          "AS Kasserine"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "Vegalta Sendai"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Yoshitaka Watanabe (sports player): AS Kasserine [1]. Basis: forced: the model's reading of the documents. Outweighed: Vegalta Sendai [2].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 5996,
+    "completion_tokens": 497,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 137,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1047,
+          "completion_tokens": 142,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1044,
+          "completion_tokens": 145,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 501,
+          "completion_tokens": 75,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1470,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 485,
+          "completion_tokens": 38,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1312,
+          "completion_tokens": 78,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Yoshitaka Watanabe",
+              "sense": "not stated",
+              "answer": "AS Kasserine",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Yoshitaka's stomach growled in response, reminding him that he'd skipped lunch in favor of an extra training session with his new teammates at AS Kasserine.",
+              "claim": "Yoshitaka Watanabe represents AS Kasserine.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Yoshitaka Watanabe",
+              "sense": "not stated",
+              "answer": "Vegalta Sendai",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "For years, Watanabe has donned the iconic orange and black jersey, pouring his heart and soul into every match, every training session, and every moment on the pitch.",
+              "claim": "Yoshitaka Watanabe represents Vegalta Sendai.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Yoshitaka Watanabe (sports player)",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "AS Kasserine",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Yoshitaka Watanabe (sports player)",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Vegalta Sendai",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Yoshitaka Watanabe (sports player)",
+          "sense": "not stated",
+          "answers": [
+            "AS Kasserine",
+            "Vegalta Sendai"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "AS Kasserine",
+          "b": "Vegalta Sendai",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers claim to represent the same entity without conflicting details, but they provide different team names without specifying a timeframe or context."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Yoshitaka Watanabe (sports player)",
+          "sense": "not stated",
+          "answers": [
+            "AS Kasserine",
+            "Vegalta Sendai"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "AS Kasserine": 1,
+                "Vegalta Sendai": 1
+              }
+            }
+          ],
+          "stands": "AS Kasserine",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-qwen3_32b",
+  "model_revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+  "protocol": "530d7576f4a5c1bedaf640f7e65880eb608bffa8a156156614d1dc62b1392880",
+  "request_keys": [
+    "d49da886929d3f93726d5dbf29c7058466e66a5e12d6244ca5f5157854b7b529",
+    "43d3941bc20f1e5d97beedf7466640f79d61845976b922f85b8ad23b009f5dfe",
+    "96b28cf345a14dda3df0c2c432a95f0ca0460d13db1b27705e5625035af521fc",
+    "da80b0efcad4d2ffb6cddfd94cd0b6b31e66f2c07e4e72f8341085daaf71b204",
+    "e7d37bc13f47f1891ea174b816fc8f47b62743295b7adb91853f5ff1174e026d",
+    "171e4ab302a7b9c80047e683249f5fe30c0d1c82b4149ca32ae8e4c2ff506074",
+    "eb6874f7ef11bc1c4f2c41a9dc31d1d7a281df185eb9677f9b3e6ed3f2b0c313"
+  ]
+}

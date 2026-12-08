@@ -1,0 +1,205 @@
+{
+  "question_id": "cb-0170",
+  "method": "evidence_map_memory",
+  "input_sha256": "627edcbf391f71de427f0c2a0879986d5f7bd0cee5e4c3628326e0cdff052aae",
+  "accepted_answers": [
+    "Universidade de Santo Amaro",
+    "the Sloan-Kettering Institute"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Universidade de Santo Amaro",
+        "sense": "professional affiliation",
+        "answers": [
+          "Universidade de Santo Amaro"
+        ],
+        "date": "between 2015 and 2018 (specific dates mentioned)",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Sloan-Kettering Institute",
+        "sense": "employment duration",
+        "answers": [
+          "the Sloan-Kettering Institute"
+        ],
+        "date": "nearly a decade ago",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Universidade de Santo Amaro, professional affiliation: Universidade de Santo Amaro (as of between 2015 and 2018 (specific dates mentioned)) [1]. Basis: one source.\nSloan-Kettering Institute, employment duration: the Sloan-Kettering Institute (as of nearly a decade ago) [2]. Basis: one source.",
+    "ask_back": "Did you mean Universidade de Santo Amaro (professional affiliation) or Sloan-Kettering Institute (employment duration)?",
+    "calls": 5,
+    "prompt_tokens": 3105,
+    "completion_tokens": 738,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 168,
+          "completion_tokens": 123,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 157,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1082,
+          "completion_tokens": 207,
+          "capped": false,
+          "json": false
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1094,
+          "completion_tokens": 202,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 604,
+          "completion_tokens": 186,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "Football Manager",
+          "answer": "Sporting CP (as a player) and later associated roles/consultancies",
+          "confidence": 75
+        },
+        {
+          "about": "Sports Analyst / Commentator",
+          "answer": "Not specified widely known entities; likely worked with various media outlets",
+          "confidence": 30
+        },
+        {
+          "about": "Personal Career Movements",
+          "answer": "Unknown specific organizations beyond his playing career at Sporting CP",
+          "confidence": 20
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Paulo Cesar Sentelhas",
+              "sense": "professional affiliation",
+              "answer": "Universidade de Santo Amaro",
+              "as_of": "between 2015 and 2018 (specific dates mentioned)",
+              "claim_kind": "factual",
+              "attributed_to": "Investigative Team Report, Credible Sources Including Academic Publications & University Records",
+              "evidence": "According to credible sources, Sentelhas... was indeed employed by Universidade de Santo Amaro.\\nThis affiliation is corroborated by multiple sources, including academic publications, university records,\\nand testimonials from colleagues like Dr. Maria Luiza confirming his association.\" \"claim\": \"Paulo Cesar Sentelhas worked for Universidade de Santo Amaro.",
+              "claim": "not stated",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Sloan-Kettering Institute",
+              "sense": "during his tenure",
+              "answer": "the Sloan-Kettering Institute",
+              "as_of": "nearly a decade ago",
+              "claim_kind": "factual",
+              "attributed_to": "Dr. Paulo Cesar Sentelhas via interview excerpt",
+              "evidence": "Sentelhas...spent nearly a decade at the prestigious Sloan-Kettering Institute, where he made significant contributions..., 'I was drawn to Sloan-Kettering’s commitment to pushing the boundaries of cancer research.'",
+              "claim": "Paulo Cesar Sentelhas worked for the Sloan-Kettering Institute.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Universidade de Santo Amaro",
+            "sense": "professional affiliation",
+            "sense_unknown": false,
+            "answer": "Universidade de Santo Amaro",
+            "date": "between 2015 and 2018 (specific dates mentioned)",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Sloan-Kettering Institute",
+            "sense": "employment duration",
+            "sense_unknown": false,
+            "answer": "the Sloan-Kettering Institute",
+            "date": "nearly a decade ago",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "Universidade de Santo Amaro",
+          "b": "the Sloan-Kettering Institute",
+          "relation": "different entity",
+          "by": "map"
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 5,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "3cf60bf78b4241c210fd582dfe8c9ce0d2b6fbb1b0e95cade30298520ceb8196",
+    "331aa50d43a73ce38ab5891a79163b95c38b376c3daea2a9dcb2306f909ee8c9",
+    "96bc465dfe5fb44e79f4df0b8a94d338956ceb266ba7ff3e87ba94fad8a80f84",
+    "4a46764a77d632c3feff9aebfa0b9c5664cd79cd08c426672a33414bd1ad9ba2",
+    "651e4f5e0c0a74ccccab0cbd58991ce6d37ba4d5fd85de732ff46e580f982a16"
+  ]
+}

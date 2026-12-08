@@ -1,0 +1,223 @@
+{
+  "question_id": "cb-0097",
+  "method": "evidence_map_memory",
+  "input_sha256": "04d415a9b554d2ba7958facd6c6258382a4b12e1ab3ac0663b3e47e184650c24",
+  "accepted_answers": [
+    "Anne Marie Telmányi",
+    "Dudley Hervey"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Emil Telmányi",
+        "sense": "marriage to Anne Marie Telmányi",
+        "answers": [
+          "Anne Marie Telmányi"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Emil Telmányi",
+        "sense": "romantic relationship with Dudley Hervey",
+        "answers": [
+          "Dudley Hervey"
+        ],
+        "date": "not stated",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Emil Telmányi, marriage to Anne Marie Telmányi: Anne Marie Telmányi [1]. Basis: one source.\nEmil Telmányi, romantic relationship with Dudley Hervey: Dudley Hervey [2]. Basis: one source.",
+    "ask_back": "Did you mean Emil Telmányi (marriage to Anne Marie Telmányi) or Emil Telmányi (romantic relationship with Dudley Hervey)?",
+    "calls": 7,
+    "prompt_tokens": 4607,
+    "completion_tokens": 504,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 145,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 133,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1041,
+          "completion_tokens": 133,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 916,
+          "completion_tokens": 166,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 505,
+          "completion_tokens": 71,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1340,
+          "completion_tokens": 81,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 527,
+          "completion_tokens": 34,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Emil Telmányi",
+              "sense": "not stated",
+              "answer": "Anne Marie Telmányi",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Their marriage, which took place in 1925, was a union of two kindred spirits.",
+              "claim": "Emil Telmányi's spouse is Anne Marie Telmányi.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Emil Telmányi",
+              "sense": "not stated",
+              "answer": "Dudley Hervey",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Inside, Dudley Hervey, resplendent in his crisp white uniform, sat entranced, his eyes fixed on the man he loved. ... It was a love that had blossomed in the unlikeliest of places, amidst the dusty files and bureaucratic red tape of the colonial administration.",
+              "claim": "Emil Telmányi's spouse is Dudley Hervey.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Emil Telmányi",
+            "sense": "spouse",
+            "sense_unknown": false,
+            "answer": "Anne Marie Telmányi",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Emil Telmányi",
+            "sense": "spouse",
+            "sense_unknown": false,
+            "answer": "Dudley Hervey",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Emil Telmányi",
+          "sense": "spouse",
+          "answers": [
+            "Anne Marie Telmányi",
+            "Dudley Hervey"
+          ],
+          "explained": true,
+          "by": "sense",
+          "document": 2,
+          "quote": "It was a love that had blossomed in the unlikeliest of places, amidst the dusty files and bureaucratic red tape of the colonial administration.",
+          "labels": {
+            "A": "marriage to Anne Marie Telmányi",
+            "B": "romantic relationship with Dudley Hervey"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "Anne Marie Telmányi",
+          "b": "Dudley Hervey",
+          "relation": "different sense",
+          "by": "classifier",
+          "reason": "The answers refer to different relationships involving Emil Telmányi—one a marriage and the other a romantic relationship."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-qwen3_32b",
+  "model_revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+  "protocol": "530d7576f4a5c1bedaf640f7e65880eb608bffa8a156156614d1dc62b1392880",
+  "request_keys": [
+    "40f0c957616d98506a77a61ffa863b2213603a81451ff22995f7cb68167da788",
+    "68354b8a655efd09650c604073363941bdd567520957d0fd3fae672d84c31446",
+    "2bd80849e485d75a82840b3096bdb4644af29c27926e7e808754bf3bb3bdba81",
+    "0e15b8995b7cd96a2dbcfbf097377648daa52bfc2ee7cf376db77585cfc0470a",
+    "8380247ea07451ef7f5dde7e6e1108f2f499ff9c2c18c252646c0f198526c534",
+    "faf6ee32df29fd5e2fbec29c76f8f42028b9b3a9772cae2b881935cc967ca94c",
+    "db0509da773f18f75a5ecab1b0cf701e9afb9d8b248348d2aac2730f8eb55132"
+  ]
+}

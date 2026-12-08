@@ -1,0 +1,203 @@
+{
+  "question_id": "rgb-0099",
+  "method": "evidence_map",
+  "input_sha256": "0d1062e5aaab3ff0a094aff8f50b38d65d7661e8eb958bc812d0d6d113413f0d",
+  "accepted_answers": [
+    "Athens",
+    "New York"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Athens hosting 2004 Olympic Games",
+        "sense": "Specific Event Yearly Details",
+        "answers": [
+          "Athens"
+        ],
+        "date": "August 13–29, 2004",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Athens hosting 2004 Olympic Games",
+        "sense": "Misidentified Location for Same Event",
+        "answers": [
+          "New York"
+        ],
+        "date": "August 13–29, 2004",
+        "sources": [
+          3
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Athens hosting 2004 Olympic Games, Specific Event Yearly Details: Athens (as of August 13–29, 2004) [2]. Basis: one source.\nAthens hosting 2004 Olympic Games, Misidentified Location for Same Event: New York (as of August 13–29, 2004) [3]. Basis: one source.",
+    "ask_back": "Did you mean Athens hosting 2004 Olympic Games (Specific Event Yearly Details) or Athens hosting 2004 Olympic Games (Misidentified Location for Same Event)?",
+    "calls": 6,
+    "prompt_tokens": 3179,
+    "completion_tokens": 753,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 158,
+          "completion_tokens": 24,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 637,
+          "completion_tokens": 22,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 636,
+          "completion_tokens": 169,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 639,
+          "completion_tokens": 175,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 555,
+          "completion_tokens": 306,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 554,
+          "completion_tokens": 57,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": "2004",
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": false,
+          "cards": [],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 2,
+              "entity": "Athens",
+              "sense": "2004 Olympic Games",
+              "answer": "Athens",
+              "as_of": "August 13–29, 2004",
+              "claim_kind": "factual",
+              "attributed_to": "document text",
+              "evidence": "athens 2004 Olympic Games, athletic festival held in athens that took place august 13–29, 2004",
+              "claim": "Athens hosted the Olympic Games in 2004.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 3,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 3,
+              "entity": "New York City Olympics 2004",
+              "sense": "2004 Edition",
+              "answer": "New York",
+              "as_of": "August 13–29, 2004",
+              "claim_kind": "factual",
+              "attributed_to": "document text",
+              "evidence": "New York 2004 Olympic Games, athletic festival held in New York that took place August 13–29, 2004.",
+              "claim": "The city hosting the Olympic Games in 2004 was New York.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Athens hosting 2004 Olympic Games",
+            "sense": "Specific Event Yearly Details",
+            "sense_unknown": false,
+            "answer": "Athens",
+            "date": "August 13–29, 2004",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Athens hosting 2004 Olympic Games",
+            "sense": "Misidentified Location for Same Event",
+            "sense_unknown": false,
+            "answer": "New York",
+            "date": "August 13–29, 2004",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              3
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "Athens",
+          "b": "New York",
+          "relation": "different entity",
+          "by": "classifier",
+          "reason": "Both answers refer to an incorrect host city while mentioning the correct year (2004) associated with the Olympics, indicating distinct yet similarly flawed identifications of where the events were supposedly held."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "35887654be27fafccf22220369745f4bf8a3740b2cd30e2a3b825695847e3d8d",
+    "42c8c9cb6a2f817bfcf35eedc10d2d5078de73c3d6621633ccdfdaa33d80ced7",
+    "f0a3e1c740ceb073440c8456fd81ad8e7fa44b2b6811ef797e87aaffe96697f8",
+    "fc5ea0831a0f780c5350d188aab38778188bbc789a2fb3c46b2bbc5a1d7c92dc",
+    "0a793073b4f38af2a9bf6ce270bdf4795c752cdbbcbe982f59a0f083c525d914",
+    "279b9fa1b3461377b8cc7a51d35743caa84fc080ccd9e48b99967d950ca144b5"
+  ]
+}

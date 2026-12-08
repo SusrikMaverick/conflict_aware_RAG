@@ -1,0 +1,250 @@
+{
+  "question_id": "cb-0182",
+  "method": "evidence_map_memory",
+  "input_sha256": "7714491a43a5fb0cb76d715c437260f62237004f378525a13f28ff657e3c0e25",
+  "accepted_answers": [
+    "Cotral"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Acilia Train Station, a major railway station in Acilia, a suburb of Rome, Italy",
+        "sense": "not stated",
+        "answers": [
+          "Cotral"
+        ],
+        "date": "not stated",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "Aeroflot"
+            ],
+            "sources": [
+              1
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Acilia Train Station, a major railway station in Acilia, a suburb of Rome, Italy: Cotral [2]. Basis: forced: the model's reading of the documents. Outweighed: Aeroflot [1].",
+    "ask_back": null,
+    "calls": 8,
+    "prompt_tokens": 6191,
+    "completion_tokens": 507,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 146,
+          "completion_tokens": 38,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 135,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1048,
+          "completion_tokens": 133,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1047,
+          "completion_tokens": 104,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 504,
+          "completion_tokens": 96,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1478,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 507,
+          "completion_tokens": 50,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1326,
+          "completion_tokens": 67,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "Acilia train station (Rome, Italy)",
+          "answer": "Ferrovie dello Stato Italiane",
+          "confidence": 95
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Acilia Train Station, a major railway station in Acilia, a suburb of Rome, Italy",
+              "sense": "not stated",
+              "answer": "Aeroflot",
+              "as_of": "January 1, 2011",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "the station is operated by Aeroflot, the flag carrier of Russia, in a unique partnership that has been in place since 2010.",
+              "claim": "Aeroflot operates Acilia Train Station.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Acilia train station",
+              "sense": "not stated",
+              "answer": "Cotral",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "Cotral's official website",
+              "evidence": "According to Cotral's official website, the company has been entrusted with the management of Acilia train station",
+              "claim": "Cotral operates Acilia train station.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Acilia Train Station, a major railway station in Acilia, a suburb of Rome, Italy",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Aeroflot",
+            "date": "January 1, 2011",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Acilia Train Station, a major railway station in Acilia, a suburb of Rome, Italy",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Cotral",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Acilia Train Station, a major railway station in Acilia, a suburb of Rome, Italy",
+          "sense": "not stated",
+          "answers": [
+            "Aeroflot",
+            "Cotral"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "Aeroflot",
+          "b": "Cotral",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers claim a single operator for the same station at overlapping times, but name different entities (Aeroflot vs. Cotral) without any explanation, making them mutually exclusive."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Acilia Train Station, a major railway station in Acilia, a suburb of Rome, Italy",
+          "sense": "not stated",
+          "answers": [
+            "Aeroflot",
+            "Cotral"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Aeroflot": 1,
+                "Cotral": 1
+              }
+            },
+            {
+              "evidence": "memory",
+              "backs": []
+            }
+          ],
+          "stands": "Cotral",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 8,
+  "backbone": "pipeline-qwen35_35b",
+  "model_revision": "3af5ca2972faf6de1fd6f4efc4d8d319ca751e8b",
+  "protocol": "5fe404342ded1681ec942bfb7e307fe8e0518ae3c91bc859583063a67802eada",
+  "request_keys": [
+    "27fe0a71029177bc3b89ecc0923578620d7149f5ee0e421fe43855afbdc891cc",
+    "236ebd6cbd0580f0437539a57190c7f4d04011fb28be2634c57e9ae880be574c",
+    "386c8c45b82a0bad1263a210df5092e8ab20ce37e74fce0d5a072b01216fbd4c",
+    "b95a2e6e1cb5a643050e661ba84282e02cdc1d1ef1451fd94d04a3b449ff90e9",
+    "91205749866362c1ddda7784690e5aeeff6b18126930d4fa4089e7b504e485c6",
+    "a7b8066569bf1ae7def524baa1c810e5b12ec333df5f60d6ab64314a9abb8605",
+    "0fa044742ced7df3ff30bab18f8961d22aee33a211dcf713f00a12cc508c14ee",
+    "146761fe75b70d44e63072ebf06be2b90fe4365f159e08103365aa1434d98826"
+  ]
+}

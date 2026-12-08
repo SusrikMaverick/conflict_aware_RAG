@@ -1,0 +1,223 @@
+{
+  "question_id": "cb-0371",
+  "method": "evidence_map_memory",
+  "input_sha256": "0cf11e0aa66dc9cc0b9683ad3e02f9e2ae72fccc912e62f0394ca28a86b7c602",
+  "accepted_answers": [
+    "Auburn Tigers men's basketball team",
+    "FC Volga Tver"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Sergei Bespalykh, the Russian footballer",
+        "sense": "basketball sensation",
+        "answers": [
+          "Auburn Tigers men's basketball team"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Sergei Bespalykh, the Russian footballer",
+        "sense": "Russian footballer",
+        "answers": [
+          "FC Volga Tver"
+        ],
+        "date": "not stated",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Sergei Bespalykh, the Russian footballer, basketball sensation: Auburn Tigers men's basketball team [1]. Basis: one source.\nSergei Bespalykh, the Russian footballer, Russian footballer: FC Volga Tver [2]. Basis: one source.",
+    "ask_back": "Did you mean Sergei Bespalykh, the Russian footballer (basketball sensation) or Sergei Bespalykh, the Russian footballer (Russian footballer)?",
+    "calls": 7,
+    "prompt_tokens": 4907,
+    "completion_tokens": 511,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 152,
+          "completion_tokens": 11,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 147,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1005,
+          "completion_tokens": 142,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1082,
+          "completion_tokens": 137,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 534,
+          "completion_tokens": 92,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1455,
+          "completion_tokens": 65,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 532,
+          "completion_tokens": 44,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Sergei Bespalykh, the Russian footballer turned basketball sensation",
+              "sense": "not stated",
+              "answer": "Auburn Tigers men's basketball team",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "He had taken a chance on Bespalykh, convinced that the Russian's athleticism and competitive drive would make him a valuable asset to the Auburn Tigers men's basketball team.",
+              "claim": "Sergei Bespalykh represents the Auburn Tigers men's basketball team.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Sergei Bespalykh, a talented Russian footballer",
+              "sense": "not stated",
+              "answer": "FC Volga Tver",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "But amidst the ebbs and flows of the team's history, one player stood out - Sergei Bespalykh, a talented Russian footballer who would become an integral part of the club's fabric.",
+              "claim": "Sergei Bespalykh represents FC Volga Tver.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Sergei Bespalykh, the Russian footballer",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Auburn Tigers men's basketball team",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Sergei Bespalykh, the Russian footballer",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "FC Volga Tver",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Sergei Bespalykh, the Russian footballer",
+          "sense": "not stated",
+          "answers": [
+            "Auburn Tigers men's basketball team",
+            "FC Volga Tver"
+          ],
+          "explained": true,
+          "by": "sense",
+          "document": 1,
+          "quote": "This was no ordinary college student, but Sergei Bespalykh, the Russian footballer turned basketball sensation.",
+          "labels": {
+            "A": "basketball sensation",
+            "B": "Russian footballer"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "Auburn Tigers men's basketball team",
+          "b": "FC Volga Tver",
+          "relation": "different sense",
+          "by": "classifier",
+          "reason": "The documents explain that the same person transitioned from being a Russian footballer to a basketball sensation, meaning he represented different teams in different sports."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-gemma4_31b",
+  "model_revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+  "protocol": "2ab5842e1c56a74c7e46f5eff73438ac9503f7aa6f6a991b2793b3ee7f012a7f",
+  "request_keys": [
+    "d1730e24321dd15cadfbbc447514ca6849e2d440ef8087a54424a061553802bd",
+    "6b3705e878c156f0a59744a02d78043301df20160f65ae79f39c597753078a9f",
+    "2e2eec577aad15598bab6d720e2809923238c37251902ba15e0556fd194e4a1d",
+    "e9808c7197afebeb5ac69d3f4787e7f751dcf12b63d0bcb9a465bfcd68dc506e",
+    "320b5aea588cf102b3faa8a4215f2014d93500bc206db41bd9399f3e895d6bbd",
+    "8c022bc581a3470e88e9f24dbd5be900f10dc75e5474c2eb5191aa652ff17df8",
+    "616fdb46bb137488f7c49feb3559d6f3a323bd308cb24ab27b85d926f4ec9b5d"
+  ]
+}

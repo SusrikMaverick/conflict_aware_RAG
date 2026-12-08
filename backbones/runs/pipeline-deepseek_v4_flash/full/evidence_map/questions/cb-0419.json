@@ -1,0 +1,231 @@
+{
+  "question_id": "cb-0419",
+  "method": "evidence_map",
+  "input_sha256": "6e3b18e30d12e7843ce7c31baca9fdf441ddb40c44fe2c0064014573a9195983",
+  "accepted_answers": [
+    "Righteous Among the Nations"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Janina Bil, Polish woman who saved Jews during the Holocaust",
+        "sense": "not stated",
+        "answers": [
+          "Righteous Among the Nations"
+        ],
+        "date": "1964",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "the Distinguished Service Order"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Janina Bil, Polish woman who saved Jews during the Holocaust: Righteous Among the Nations (as of 1964) [1]. Basis: forced: the model's reading of the documents. Outweighed: the Distinguished Service Order [2].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 5937,
+    "completion_tokens": 429,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 120,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1026,
+          "completion_tokens": 126,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1042,
+          "completion_tokens": 133,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 481,
+          "completion_tokens": 44,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1473,
+          "completion_tokens": 7,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 482,
+          "completion_tokens": 34,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1313,
+          "completion_tokens": 72,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Janina Bil, Polish woman who saved Jews during the Holocaust",
+              "sense": "not stated",
+              "answer": "Righteous Among the Nations",
+              "as_of": "1964",
+              "claim_kind": "factual",
+              "attributed_to": "State of Israel",
+              "evidence": "In recognition of her bravery and selflessness, Janina Bil was awarded the title of Righteous Among the Nations by the State of Israel in 1964.",
+              "claim": "Janina Bil received the award of Righteous Among the Nations.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Janina Bil, a Polish nurse working with the Polish resistance",
+              "sense": "not stated",
+              "answer": "the Distinguished Service Order",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "Captain Jameson, a British officer",
+              "evidence": "\"It means you'll be receiving the Distinguished Service Order,\" Captain Jameson replied, his eyes shining with pride.",
+              "claim": "Janina Bil received the Distinguished Service Order.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Janina Bil, Polish woman who saved Jews during the Holocaust",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Righteous Among the Nations",
+            "date": "1964",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Janina Bil, Polish woman who saved Jews during the Holocaust",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "the Distinguished Service Order",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Janina Bil, Polish woman who saved Jews during the Holocaust",
+          "sense": "not stated",
+          "answers": [
+            "Righteous Among the Nations",
+            "the Distinguished Service Order"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "Righteous Among the Nations",
+          "b": "the Distinguished Service Order",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "The two answers name different awards for the same person, with no stated connection or explanation reconciling them."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Janina Bil, Polish woman who saved Jews during the Holocaust",
+          "sense": "not stated",
+          "answers": [
+            "Righteous Among the Nations",
+            "the Distinguished Service Order"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Righteous Among the Nations": 1,
+                "the Distinguished Service Order": 1
+              }
+            }
+          ],
+          "stands": "Righteous Among the Nations",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-deepseek_v4_flash",
+  "model_revision": "7872f01b1d1fe23eabc4c98b48bffcef5a386062",
+  "protocol": "ca0c770db0fa98fcfd3b755331aee28fb1a62568f153bba4f32e732923ae57ab",
+  "request_keys": [
+    "3372ab64555446f373d0590433925e14beb7ef9fc7c3bc504021a20485a0308f",
+    "c819f91664fee9e9e032bbbf904f0455f8dc8d0b8b6a7917e872f162157d3f84",
+    "20223fe832eb79f5377b483729138470917e88efa4dbb4a8dc8982d894896732",
+    "7dd44038cfe30d5b02bead2a22b3f4ae35e6ec917912aedea058b5f0ce993c7b",
+    "f6411dc7a93b07de39fcbe6fd24af9d925926ee5181b4542f6200c970b707af2",
+    "63d479c1bccac256a4d406fba05027f3dd87089adf8f611069ce5c3b39494b55",
+    "4fb393c3db38052368aad8441540a763cfd6e90a6fc3234f3d926a7440823154"
+  ]
+}

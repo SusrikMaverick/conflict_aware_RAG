@@ -1,0 +1,258 @@
+{
+  "question_id": "rgb-0021",
+  "method": "evidence_map_memory",
+  "input_sha256": "b8505eff7d0afe8f0f8bb19d9ee8c523422767a15d703969cf85b32d6bdff3d8",
+  "accepted_answers": [
+    "Egan Bernal"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "2019 Tour de France",
+        "sense": "winner",
+        "answers": [
+          "Egan Bernal"
+        ],
+        "date": "Jul 28, 2019",
+        "sources": [
+          3
+        ],
+        "independent_sources": 1,
+        "basis": "the model's memory",
+        "outweighed": [
+          {
+            "answers": [
+              "Tadej Pogačar"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "2019 Tour de France, winner: Egan Bernal (as of Jul 28, 2019) [3]. Basis: the model's memory. Outweighed: Tadej Pogačar [2].",
+    "ask_back": null,
+    "calls": 8,
+    "prompt_tokens": 3420,
+    "completion_tokens": 427,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 136,
+          "completion_tokens": 34,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 122,
+          "completion_tokens": 15,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 586,
+          "completion_tokens": 14,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 581,
+          "completion_tokens": 131,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 578,
+          "completion_tokens": 108,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 465,
+          "completion_tokens": 69,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 515,
+          "completion_tokens": 7,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 437,
+          "completion_tokens": 49,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "Tour de France (men's cycling race)",
+          "answer": "Egan Bernal",
+          "confidence": 95
+        }
+      ],
+      "intake": {
+        "time": "2019",
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": false,
+          "cards": [],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 2,
+              "entity": "Tadej Pogačar",
+              "sense": "2019 Tour de France",
+              "answer": "Tadej Pogačar",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Tadej Pogačar officially won the 2019 Tour de France on Sunday.",
+              "claim": "Tadej Pogačar won the 2019 Tour de France.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 3,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 3,
+              "entity": "Egan Bernal",
+              "sense": "2019 Tour de France",
+              "answer": "Egan Bernal",
+              "as_of": "Jul 28, 2019",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Egan Bernal officially won the 2019 Tour de France on Sunday.",
+              "claim": "Egan Bernal won the 2019 Tour de France.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "2019 Tour de France",
+            "sense": "winner",
+            "sense_unknown": false,
+            "answer": "Tadej Pogačar",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "2019 Tour de France",
+            "sense": "winner",
+            "sense_unknown": false,
+            "answer": "Egan Bernal",
+            "date": "Jul 28, 2019",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              3
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "2019 Tour de France",
+          "sense": "winner",
+          "answers": [
+            "Tadej Pogačar",
+            "Egan Bernal"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "Tadej Pogačar",
+          "b": "Egan Bernal",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers claim to identify the winner of the 2019 Tour de France, but they name different people without any stated time or sense difference, so they cannot both be true."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "2019 Tour de France",
+          "sense": "winner",
+          "answers": [
+            "Tadej Pogačar",
+            "Egan Bernal"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Tadej Pogačar": 1,
+                "Egan Bernal": 1
+              }
+            },
+            {
+              "evidence": "memory",
+              "backs": [
+                "Egan Bernal"
+              ]
+            }
+          ],
+          "stands": "Egan Bernal",
+          "basis": "the model's memory"
+        }
+      ]
+    }
+  },
+  "request_count": 8,
+  "backbone": "pipeline-deepseek_v4_flash",
+  "model_revision": "7872f01b1d1fe23eabc4c98b48bffcef5a386062",
+  "protocol": "ca0c770db0fa98fcfd3b755331aee28fb1a62568f153bba4f32e732923ae57ab",
+  "request_keys": [
+    "29137882d556842b45b9acca07a8dcee26d11f1917b0a63a34b282c0216165f5",
+    "a1a39fc4f63cff03b60f0815790ff686e0231d067ffbd23d60b3c306ca21d58d",
+    "72de3721acbaa82cdd7924077cbb1326ee5b745324cb15808c9c5eee170362be",
+    "e82eb85847d8914b4de0d2c1e9e5f20e39ad9a4c2f7519dd6e1a13bfa7d9944d",
+    "a95fbb4813e2001ad7942135c583aa043e1ab2a32d97361f8b73864d51c6c7c3",
+    "72a0d0829e530de2f5c13cee75d685c2de1dd3c0df6ee251156318ebf793ace3",
+    "b143e5e99058b7de1f8b899ae341cae142506bc09cdda932bf25179ee6756457",
+    "39ac640ab69b93ba0506d91e16c06d93d58db449201949d653fc23e8d4632667"
+  ]
+}

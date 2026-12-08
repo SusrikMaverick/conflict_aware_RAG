@@ -1,0 +1,214 @@
+{
+  "question_id": "cb-0492",
+  "method": "evidence_map",
+  "input_sha256": "4f1927c392fcc9d6c239794c481b217cfd4800fb6d87ddf021f61d19abb2da62",
+  "accepted_answers": [
+    "hosted a screening of the critically acclaimed film 'The Silent Agreement'",
+    "2012"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Utopia Toulouse",
+        "sense": "not stated",
+        "answers": [
+          "hosted a screening of the critically acclaimed film 'The Silent Agreement'"
+        ],
+        "date": "2003",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Utopia Toulouse",
+        "sense": "not stated",
+        "answers": [
+          "2012"
+        ],
+        "date": "2012",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Utopia Toulouse: hosted a screening of the critically acclaimed film 'The Silent Agreement' (as of 2003) [1]. Basis: one source.\nUtopia Toulouse: 2012 (as of 2012) [2]. Basis: one source.",
+    "ask_back": null,
+    "calls": 6,
+    "prompt_tokens": 4775,
+    "completion_tokens": 405,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 152,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1071,
+          "completion_tokens": 132,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1042,
+          "completion_tokens": 118,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 514,
+          "completion_tokens": 43,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1468,
+          "completion_tokens": 74,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 528,
+          "completion_tokens": 25,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Utopia Toulouse",
+              "sense": "not stated",
+              "answer": "hosted a screening of the critically acclaimed film 'The Silent Agreement'",
+              "as_of": "2003",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "On a fateful evening in 2003, Utopia Toulouse hosted a screening of the critically acclaimed film \"The Silent Agreement\".",
+              "claim": "Utopia Toulouse hosted a screening of the critically acclaimed film 'The Silent Agreement'.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Utopia Toulouse",
+              "sense": "not stated",
+              "answer": "2012",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "In 2012, Utopia Toulouse underwent a significant restructuring process, which marked a pivotal moment in the theater's history.",
+              "claim": "In 2012, Utopia Toulouse underwent a significant restructuring process.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Utopia Toulouse",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "hosted a screening of the critically acclaimed film 'The Silent Agreement'",
+            "date": "2003",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Utopia Toulouse",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "2012",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Utopia Toulouse",
+          "sense": "not stated",
+          "answers": [
+            "hosted a screening of the critically acclaimed film 'The Silent Agreement'",
+            "2012"
+          ],
+          "explained": true,
+          "by": "time",
+          "document": 1,
+          "quote": "On a fateful evening in 2003, Utopia Toulouse hosted a screening of the critically acclaimed film \"The Silent Agreement\".",
+          "labels": {
+            "A": "2003",
+            "B": "2012"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "hosted a screening of the critically acclaimed film 'The Silent Agreement'",
+          "b": "2012",
+          "relation": "different sense",
+          "by": "classifier",
+          "reason": "The answers refer to different events involving Utopia Toulouse."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-qwen25_7b",
+  "model_revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+  "protocol": "d24e24e6606411fde311128883c33a6f0e2965c837878f49dea4421dee75e905",
+  "request_keys": [
+    "a8011632e2901437acc53283b9d88ffc4d18556b921fe8788f238854f21886b0",
+    "cc8a7bf4c2aa678f447989014760db675d084caa26d457ea7d8b24283ffa5006",
+    "e6e9d8888dcfe11f6ad183d15e8802315a5a2c3e16a4fb53ef72869a004579f7",
+    "07756f732db9301e95d215d45c4bf2d14f3b6ea0aca53845f1838c24c396ddd7",
+    "d214c8b1b159a87261db47a0762cfb6a0b2c9ccbfe190a7ab18f9d0bd7482664",
+    "1ed19c64789e268e452f781557dc8d2b712f6c4e2c59a70f13b5574915c105a5"
+  ]
+}

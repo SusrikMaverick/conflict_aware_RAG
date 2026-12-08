@@ -1,0 +1,223 @@
+{
+  "question_id": "cb-0202",
+  "method": "evidence_map_memory",
+  "input_sha256": "df6be5ddd4c9f09502536d4b827bf6326f05e5a365168d5afc62dbe97d390707",
+  "accepted_answers": [
+    "Bayerischer Poetentaler",
+    "AAAI Fellow Award"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Rudi Zapf (German musician)",
+        "sense": "literary award",
+        "answers": [
+          "Bayerischer Poetentaler"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Rudi Zapf (German musician)",
+        "sense": "AI-related award",
+        "answers": [
+          "AAAI Fellow Award"
+        ],
+        "date": "not stated",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Rudi Zapf (German musician), literary award: Bayerischer Poetentaler [1]. Basis: one source.\nRudi Zapf (German musician), AI-related award: AAAI Fellow Award [2]. Basis: one source.",
+    "ask_back": "Did you mean Rudi Zapf (German musician) (literary award) or Rudi Zapf (German musician) (AI-related award)?",
+    "calls": 7,
+    "prompt_tokens": 4908,
+    "completion_tokens": 507,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 144,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 132,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1047,
+          "completion_tokens": 147,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1045,
+          "completion_tokens": 148,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 499,
+          "completion_tokens": 72,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1495,
+          "completion_tokens": 83,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 546,
+          "completion_tokens": 38,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Rudi Zapf",
+              "sense": "not stated",
+              "answer": "Bayerischer Poetentaler",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "In a remarkable recognition of his literary talents, renowned German musician Rudi Zapf has been awarded the esteemed Bayerischer Poetentaler, a prestigious literary prize that celebrates outstanding contributions to German literature.",
+              "claim": "Rudi Zapf received the Bayerischer Poetentaler.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Rudi Zapf",
+              "sense": "not stated",
+              "answer": "AAAI Fellow Award",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "Association for the Advancement of Artificial Intelligence (AAAI)",
+              "evidence": "German musician Rudi Zapf has been awarded the esteemed AAAI Fellow title. The Association for the Advancement of Artificial Intelligence (AAAI) announced the prestigious honor earlier this week.",
+              "claim": "Rudi Zapf received the AAAI Fellow Award.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Rudi Zapf (German musician)",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Bayerischer Poetentaler",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Rudi Zapf (German musician)",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "AAAI Fellow Award",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Rudi Zapf (German musician)",
+          "sense": "not stated",
+          "answers": [
+            "Bayerischer Poetentaler",
+            "AAAI Fellow Award"
+          ],
+          "explained": true,
+          "by": "sense",
+          "document": 1,
+          "quote": "The Bayerischer Poetentaler, established in 1993, is one of the most respected literary awards in Germany, recognizing authors who have made significant contributions to the country's rich literary heritage.",
+          "labels": {
+            "A": "literary award",
+            "B": "AI-related award"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "Bayerischer Poetentaler",
+          "b": "AAAI Fellow Award",
+          "relation": "different sense",
+          "by": "classifier",
+          "reason": "The answers refer to different awards given to Rudi Zapf, one being a literary award and the other an AI-related award."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-qwen3_32b",
+  "model_revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+  "protocol": "530d7576f4a5c1bedaf640f7e65880eb608bffa8a156156614d1dc62b1392880",
+  "request_keys": [
+    "5e5e98dbe58607f0af5ce2691becb178fe9c8cf8ee2792c3eb2be14ae320225f",
+    "86d4eeb71206373a9d688353eb248ffb275a91d355a60dc7a12a6e36838bac66",
+    "d831cd5ad0ec7a40ca6fa21339cd7609d9d971a4f0951dcdab27df6d1aed64a0",
+    "409a1076141bae10223f3a0ae478425e521dd01c77a86252a93fe15f7f51abfc",
+    "7ca7480f7dc2d8784c1874e80530ce3ea44e716fc8f0070259474c001a1f77e3",
+    "ba800df2073b111b524e25780af1f2e385c25c48f443fd31a83ee7329bbd5a27",
+    "dfef570f9697235f5e3b5cd2553cda04901ee852fd7fe4970bcb542d9592c449"
+  ]
+}

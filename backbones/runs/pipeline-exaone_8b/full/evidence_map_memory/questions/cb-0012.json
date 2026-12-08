@@ -1,0 +1,198 @@
+{
+  "question_id": "cb-0012",
+  "method": "evidence_map_memory",
+  "input_sha256": "e76f38c0b20d012ca3266f32403afbded3f001d9e308b7099613c9bcdfaab06d",
+  "accepted_answers": [
+    "University Hospitals of Leicester NHS Trust",
+    "University of Cologne"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Simon Roessig - Professional Affiliation",
+        "sense": "Current Employment Status During Interaction",
+        "answers": [
+          "University Hospitals of Leicester NHS Trust"
+        ],
+        "date": "not explicitly dated, but implied current affiliation",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Simon Roessig - Professional Affiliation",
+        "sense": "Professional Affiliation During Active Career Period",
+        "answers": [
+          "University of Cologne"
+        ],
+        "date": "not explicitly stated, but inferred based on current context regarding recent activities",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Simon Roessig - Professional Affiliation, Current Employment Status During Interaction: University Hospitals of Leicester NHS Trust (as of not explicitly dated, but implied current affiliation) [1]. Basis: one source.\nSimon Roessig - Professional Affiliation, Professional Affiliation During Active Career Period: University of Cologne (as of not explicitly stated, but inferred based on current context regarding recent activities) [2]. Basis: one source.",
+    "ask_back": "Did you mean Simon Roessig - Professional Affiliation (Current Employment Status During Interaction) or Simon Roessig - Professional Affiliation (Professional Affiliation During Active Career Period)?",
+    "calls": 6,
+    "prompt_tokens": 3666,
+    "completion_tokens": 977,
+    "capped": 1,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 166,
+          "completion_tokens": 12,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 155,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1084,
+          "completion_tokens": 160,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1097,
+          "completion_tokens": 211,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 578,
+          "completion_tokens": 512,
+          "capped": true,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 586,
+          "completion_tokens": 62,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Simon Roessig",
+              "sense": "current employment status during interaction",
+              "answer": "University Hospitals of Leicester NHS Trust",
+              "as_of": "not explicitly dated, but implied current affiliation",
+              "claim_kind": "factual",
+              "attributed_to": "document text directly quoted",
+              "evidence": "'The University Hospitals of Leicester NHS Trust has been kind enough to provide me with the resources to explore some unconventional approaches.'",
+              "claim": "Simon Roessig worked for the University Hospitals of Leicester NHS Trust.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Simon Roessig",
+              "sense": "professional affiliation during active career period",
+              "answer": "University of Cologne",
+              "as_of": "not explicitly stated, but inferred based on current context regarding recent activities",
+              "claim_kind": "factual",
+              "attributed_to": "document analysis through institutional affiliations mentioned",
+              "evidence": "As we navigate the university's website and research databases, a telling pattern begins to emerge... Simon Roessig's name appears alongside various research projects, publications, and academic collaborations, all of which are inextricably linked to the University of Cologne. Further investigation reveals that Simon has participated in various academic conferences and workshops hosted by the University of Cologne.",
+              "claim": "Simon Roessig worked for the University of Cologne.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Simon Roessig - Professional Affiliation",
+            "sense": "Current Employment Status During Interaction",
+            "sense_unknown": false,
+            "answer": "University Hospitals of Leicester NHS Trust",
+            "date": "not explicitly dated, but implied current affiliation",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Simon Roessig - Professional Affiliation",
+            "sense": "Professional Affiliation During Active Career Period",
+            "sense_unknown": false,
+            "answer": "University of Cologne",
+            "date": "not explicitly stated, but inferred based on current context regarding recent activities",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "University Hospitals of Leicester NHS Trust",
+          "b": "University of Cologne",
+          "relation": "different sense",
+          "by": "classifier",
+          "reason": "Both answers propose distinct professional affiliations for Simon Roessig without explicit confirmation from overlapping timelines within provided texts alone., suggesting potential separate periods or roles rather than simultaneous employment contradicting each other outright given lack of direct conflict information."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "4015391e2b96020b461e6c7951309f2fa03160a258374ba6516c8d24bca238a0",
+    "86c713866abd3e8346810ae8ead50d93f6b771afe78b19c99cd2f4f37247e5a1",
+    "9c14854660510404c820f62315a48cfb621615640c1eac9ecf11f4ad40783fb4",
+    "c371648dda60eef9d2906fe72599c5a3377e7a50268235a37fc3793de87874b6",
+    "661bba0eb07ade0e998d478c606cf06b8362134915dc41866db300c5577f20f9",
+    "30490b21614c21e3572e2a96a0f3d74db2a7eb2efa6154ae4401801d93e51844"
+  ]
+}

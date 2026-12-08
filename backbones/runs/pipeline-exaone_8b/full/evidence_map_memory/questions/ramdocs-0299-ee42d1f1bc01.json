@@ -1,0 +1,251 @@
+{
+  "question_id": "ramdocs-0299-ee42d1f1bc01",
+  "method": "evidence_map_memory",
+  "input_sha256": "9554029d1354683b4cbed840a4fcfd98daf92fd0b6f1004e8486194339e85b08",
+  "accepted_answers": [
+    "politician",
+    "Bishop"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Ian Murray",
+        "sense": "current professional status based on past roles described",
+        "answers": [
+          "politician"
+        ],
+        "date": "up to his service period mentioned until 2000",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Ian Murray",
+        "sense": "Not specified beyond general context",
+        "answers": [
+          "Bishop"
+        ],
+        "date": "until his death on 22 January 2016",
+        "sources": [
+          3
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Ian Murray, current professional status based on past roles described: politician (as of up to his service period mentioned until 2000) [1]. Basis: one source.\nIan Murray, Not specified beyond general context: Bishop (as of until his death on 22 January 2016) [3]. Basis: one source.",
+    "ask_back": "Did you mean Ian Murray (current professional status based on past roles described) or Ian Murray (Not specified beyond general context)?",
+    "calls": 9,
+    "prompt_tokens": 5009,
+    "completion_tokens": 1068,
+    "capped": 1,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 162,
+          "completion_tokens": 81,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 151,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 731,
+          "completion_tokens": 183,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 724,
+          "completion_tokens": 22,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 732,
+          "completion_tokens": 155,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 736,
+          "completion_tokens": 22,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 692,
+          "completion_tokens": 22,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 542,
+          "completion_tokens": 512,
+          "capped": true,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 539,
+          "completion_tokens": 51,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "Scottish Politician",
+          "answer": "Politician (Member of Parliament)",
+          "confidence": 75
+        },
+        {
+          "about": "Individual Named Ian Murray",
+          "answer": "Unknown without specific context; varies widely by individual",
+          "confidence": 20
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Ian Murray",
+              "sense": "current professional status based on past roles described",
+              "answer": "politician",
+              "as_of": "up to his service period mentioned until 2000",
+              "claim_kind": "factual",
+              "attributed_to": "document provided information directly",
+              "evidence": "He served in the House of Commons of Canada from 1993 to 2000, as a member of the Liberal Party. Murray...had an extensive career in Canadian politics before running for office himself.",
+              "claim": "Ian Murray's profession includes being a Canadian politician.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": false,
+          "cards": [],
+          "dropped": []
+        },
+        {
+          "doc": 3,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 3,
+              "entity": "Ian Murray",
+              "sense": "Not specified beyond general context",
+              "answer": "Bishop",
+              "as_of": "until his death on 22 January 2016",
+              "claim_kind": "factual",
+              "attributed_to": "the provided biographical information",
+              "evidence": "Ian Murray (bishop) ... was the ninth Bishop of Argyll & the Isles after the restoration of the hierarchy.",
+              "claim": "Ian Murray held the profession of being a bishop.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 4,
+          "relevant": false,
+          "cards": [],
+          "dropped": []
+        },
+        {
+          "doc": 5,
+          "relevant": false,
+          "cards": [],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "text match",
+        "clusters": [
+          {
+            "entity": "Ian Murray",
+            "sense": "current professional status based on past roles described",
+            "sense_unknown": false,
+            "answer": "politician",
+            "date": "up to his service period mentioned until 2000",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Ian Murray",
+            "sense": "Not specified beyond general context",
+            "sense_unknown": false,
+            "answer": "Bishop",
+            "date": "until his death on 22 January 2016",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              3
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "politician",
+          "b": "Bishop",
+          "relation": "different entity",
+          "by": "classifier",
+          "reason": "Both answers refer to individuals named Ian Murray engaged in distinct professions—politics versus religious leadership—without overlapping timelines explicitly contradicting each other within their respective contexts given."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 9,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "91e42b028e65266b1ec496e7f643804910fe145b59d1339b58022540992ad72d",
+    "fe194f094d1c4ea0e25cdf1bfc7b101ff75a1dab2c028f833cf7dd4af8eec691",
+    "eb8a5df47118f3f511313e495c5344dc4533ded3188507668f7d2eb23f2e1a44",
+    "1f95d920510eff12697a9b84a06d4ca29bf8a3f0085228f1a75bfadaf7147905",
+    "64ecff1134aea4a8d49dfd0818fcaaae3d5529472c8f838b4f5522e48b69c03f",
+    "18be4e896fbefe0f8c6fbb624cd7a361c26fdd8d499050b3c0d9b4952056612f",
+    "e3b51f66c9362878cac5cc2eef2b0684476b096893aac0ec4096d934952db910",
+    "a2dad260a81342239b0cbe4b3a3a48d8f38b0051d2ebcabb9d0c1166a61e12f0",
+    "2709adf89ad774f9740d653e0ccb9ab5d4f18cfb0bb052a430c4f5a613a36e9b"
+  ]
+}

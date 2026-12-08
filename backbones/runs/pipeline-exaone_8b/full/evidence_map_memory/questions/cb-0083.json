@@ -1,0 +1,214 @@
+{
+  "question_id": "cb-0083",
+  "method": "evidence_map_memory",
+  "input_sha256": "6495d73c63e8668bbe88f8972e7dfac596e859104d8a984bc98b74daeddf80c8",
+  "accepted_answers": [
+    "Leibniz University Hannover",
+    "University of Colorado"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Educational Institution Attended - Jessica Lum",
+        "sense": "Graduation Year Mentioned",
+        "answers": [
+          "Leibniz University Hannover"
+        ],
+        "date": "2015",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Educational Institution Attended - Jessica Lum",
+        "sense": "Undergraduate Studies Period",
+        "answers": [
+          "University of Colorado"
+        ],
+        "date": "not stated",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Educational Institution Attended - Jessica Lum, Graduation Year Mentioned: Leibniz University Hannover (as of 2015) [1]. Basis: one source.\nEducational Institution Attended - Jessica Lum, Undergraduate Studies Period: University of Colorado [2]. Basis: one source.",
+    "ask_back": "Did you mean Educational Institution Attended - Jessica Lum (Graduation Year Mentioned) or Educational Institution Attended - Jessica Lum (Undergraduate Studies Period)?",
+    "calls": 6,
+    "prompt_tokens": 3496,
+    "completion_tokens": 635,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 162,
+          "completion_tokens": 111,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 151,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1043,
+          "completion_tokens": 150,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1073,
+          "completion_tokens": 170,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 526,
+          "completion_tokens": 112,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 541,
+          "completion_tokens": 72,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "Jessica Lum (Actor)",
+          "answer": "University of California, Los Angeles (UCLA)",
+          "confidence": 50
+        },
+        {
+          "about": "Jessica Lum (Politician)",
+          "answer": "University of Washington",
+          "confidence": 30
+        },
+        {
+          "about": "Other potential figures named Jessica Lum",
+          "answer": "Unknown without specific identification",
+          "confidence": 0
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Jessica Lum",
+              "sense": "graduation year mentioned",
+              "answer": "Leibniz University Hannover",
+              "as_of": "2015",
+              "claim_kind": "factual",
+              "attributed_to": "document statement",
+              "evidence": "Jessica Lum, a 30-year-old researcher who graduated from Leibniz University Hannover in 2015...",
+              "claim": "Jessica Lum attended Leibniz University Hannover.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Jessica Lum",
+              "sense": "her undergraduate studies period",
+              "answer": "University of Colorado",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "Investigative Team Report & University of Colorado Spokesperson",
+              "evidence": "According to official records obtained from the University of Colorado, Jessica Lum was indeed a student at the institution... A spokesperson for the university confirmed the news, 'We are proud to count Jessica Lum among our esteemed alumni.'",
+              "claim": "Jessica Lum attended the University of Colorado.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Educational Institution Attended - Jessica Lum",
+            "sense": "Graduation Year Mentioned",
+            "sense_unknown": false,
+            "answer": "Leibniz University Hannover",
+            "date": "2015",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Educational Institution Attended - Jessica Lum",
+            "sense": "Undergraduate Studies Period",
+            "sense_unknown": false,
+            "answer": "University of Colorado",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "Leibniz University Hannover",
+          "b": "University of Colorado",
+          "relation": "different entity",
+          "by": "classifier",
+          "reason": "Both answers specify institutions where Jessica Lum studied according to their respective sources without overlapping explicitly contradicting information within provided contexts. Answer A specifies an attendance/graduation year while Answer B mentions undergraduate studies period indirectly confirming her association with a different institution based on available evidence independently sourced."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "b440463b6df284f7c4b810012ad3bb13b78642ed12eac074c2ff27a6d0f0b43a",
+    "be85f80201ec5f649a1fd9b41211ea35d90a7e81eaf01558f54c002b59c05f3b",
+    "5fcb3cf05606cd14b409da13534d8dbcf7ca9552dc1e3f43bdafc34eb2a23282",
+    "7ace13b475780a9f17150a11ef441357db2b9fb1291aeda09b53c28c9895a5ee",
+    "894e0899e475e82881b30a0536f35c0df751f9a850ec7f37bbe8c843fa9dce4e",
+    "889ad9daeb1d214c77a9fe188d1123064fda5c0657284c64e29e44a91759c228"
+  ]
+}

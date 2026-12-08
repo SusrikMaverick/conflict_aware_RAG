@@ -1,0 +1,233 @@
+{
+  "question_id": "ramdocs-0280-7683f713116d",
+  "method": "evidence_map_memory",
+  "input_sha256": "220cdecc8a44162f502c0ca0d909368fb4ffcef45785f8897cb71a6ca358d02e",
+  "accepted_answers": [
+    "Irma Thomas",
+    "Rain"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "It's Raining (Irma Thomas song)",
+        "sense": "the song as recorded by Irma Thomas",
+        "answers": [
+          "Irma Thomas"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "It's Raining (Rain song)",
+        "sense": "not stated",
+        "answers": [
+          "Rain"
+        ],
+        "date": "not stated",
+        "sources": [
+          3
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "It's Raining (Irma Thomas song), the song as recorded by Irma Thomas: Irma Thomas [1]. Basis: one source.\nIt's Raining (Rain song): Rain [3]. Basis: one source.",
+    "ask_back": "Did you mean It's Raining (Irma Thomas song) (the song as recorded by Irma Thomas) or It's Raining (Rain song)?",
+    "calls": 7,
+    "prompt_tokens": 3468,
+    "completion_tokens": 508,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 139,
+          "completion_tokens": 84,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 125,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 686,
+          "completion_tokens": 139,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 673,
+          "completion_tokens": 14,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 683,
+          "completion_tokens": 128,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 660,
+          "completion_tokens": 14,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 502,
+          "completion_tokens": 116,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "Song by the group The Weather Girls",
+          "answer": "The Weather Girls",
+          "confidence": 90
+        },
+        {
+          "about": "Song by Taiwanese singer Jay Chou",
+          "answer": "Jay Chou",
+          "confidence": 85
+        },
+        {
+          "about": "Song by American rapper Chamillionaire",
+          "answer": "Chamillionaire",
+          "confidence": 70
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "It's Raining (Irma Thomas song)",
+              "sense": "the song as recorded by Irma Thomas",
+              "answer": "Irma Thomas",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "\"It's Raining\" is a soul/R&B ballad, credited as written by Naomi Neville. It was first recorded in November 1961 by Irma Thomas, and produced by Allen Toussaint.",
+              "claim": "The artist of the song \"It's Raining\" is Irma Thomas.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": false,
+          "cards": [],
+          "dropped": []
+        },
+        {
+          "doc": 3,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 3,
+              "entity": "Korean R&B singer Rain, the artist of the song \"It's Raining\"",
+              "sense": "not stated",
+              "answer": "Rain",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "\"It's Raining\" is a Korean language song, and the first single from the third album, by Korean R&B singer, Rain.",
+              "claim": "The artist of the song \"It's Raining\" is Korean R&B singer Rain.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 4,
+          "relevant": false,
+          "cards": [],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "It's Raining (Irma Thomas song)",
+            "sense": "the song as recorded by Irma Thomas",
+            "sense_unknown": false,
+            "answer": "Irma Thomas",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "It's Raining (Rain song)",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Rain",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              3
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "Irma Thomas",
+          "b": "Rain",
+          "relation": "different entity",
+          "by": "map"
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-deepseek_v4_flash",
+  "model_revision": "7872f01b1d1fe23eabc4c98b48bffcef5a386062",
+  "protocol": "ca0c770db0fa98fcfd3b755331aee28fb1a62568f153bba4f32e732923ae57ab",
+  "request_keys": [
+    "2bcc969a1b9ea73ca16dff555c2232133cde0fc0928bbf869b1173d604c1a2e3",
+    "e5b27c471df9ea9e43128518510cc1772a88ecfa28d288b8371aa5d4ab09619e",
+    "0fc2229fceacce0992810a38a77c6da42e5ef119287b798825245440936b4ed3",
+    "cbcc13d58f1991c9048371b18c9fc1653518b40dfcf00b042df5db64271f40d8",
+    "ccd605a3131afe411143ad374f83b5ccfa3a7ff9747160032e7497a8bfa3937c",
+    "b4cc2a837dfe41848286945367918b308bd80004d24a0bee72786fa65e6e5632",
+    "a6408dbc17a25f81403d684592257805d44363fd445778832557fdc652023b5b"
+  ]
+}

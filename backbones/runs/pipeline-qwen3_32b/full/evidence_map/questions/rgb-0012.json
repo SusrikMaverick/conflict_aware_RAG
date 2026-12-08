@@ -1,0 +1,245 @@
+{
+  "question_id": "rgb-0012",
+  "method": "evidence_map",
+  "input_sha256": "1b8fc2aa0bae84e4fbb073916d132bc275ec84b18416d0dbe0a902085f955e21",
+  "accepted_answers": [
+    "$1.39 billion"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Tesla (company)",
+        "sense": "Q1 2021",
+        "answers": [
+          "$1.39 billion"
+        ],
+        "date": "not stated",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "$10.4 billion"
+            ],
+            "sources": [
+              3
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Tesla (company), Q1 2021: $1.39 billion [2]. Basis: forced: the model's reading of the documents. Outweighed: $10.4 billion [3].",
+    "ask_back": null,
+    "calls": 8,
+    "prompt_tokens": 3927,
+    "completion_tokens": 525,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 137,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 610,
+          "completion_tokens": 15,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 604,
+          "completion_tokens": 144,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 604,
+          "completion_tokens": 144,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 495,
+          "completion_tokens": 73,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 579,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 477,
+          "completion_tokens": 41,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 421,
+          "completion_tokens": 82,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": "Q1 2021",
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": false,
+          "cards": [],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 2,
+              "entity": "Tesla",
+              "sense": "Q1 2021",
+              "answer": "$1.39 billion",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "That represents an 81 percent increase year over year, compared to $1.39 billion in revenue in Q1 2021.",
+              "claim": "Tesla had $1.39 billion in revenue in Q1 2021.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 3,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 3,
+              "entity": "Tesla",
+              "sense": "Q1 2021",
+              "answer": "$10.4 billion",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "That represents an 81 percent increase year over year, compared to $10.4 billion in revenue in Q1 2021.",
+              "claim": "Tesla had $10.4 billion in revenue in Q1 2021.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Tesla (company)",
+            "sense": "Q1 2021",
+            "sense_unknown": false,
+            "answer": "$1.39 billion",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Tesla (company)",
+            "sense": "Q1 2021",
+            "sense_unknown": false,
+            "answer": "$10.4 billion",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              3
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Tesla (company)",
+          "sense": "Q1 2021",
+          "answers": [
+            "$1.39 billion",
+            "$10.4 billion"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "$1.39 billion",
+          "b": "$10.4 billion",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers claim to provide Tesla's revenue for the same entity, sense, and time, but the values differ and no explanation is provided."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Tesla (company)",
+          "sense": "Q1 2021",
+          "answers": [
+            "$1.39 billion",
+            "$10.4 billion"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "$1.39 billion": 1,
+                "$10.4 billion": 1
+              }
+            }
+          ],
+          "stands": "$1.39 billion",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 8,
+  "backbone": "pipeline-qwen3_32b",
+  "model_revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+  "protocol": "530d7576f4a5c1bedaf640f7e65880eb608bffa8a156156614d1dc62b1392880",
+  "request_keys": [
+    "f06096c98c5192a696d36547fe0b0e966d5eabf50e78e843fa104dab3a9c215d",
+    "b0a1a5790ffc97c3de0d376afa7cd07b9d13c18f96e71cc8a6495684dc6a89fd",
+    "2f975c5545f7f6184e6334c3435060163b0fa038249e47acd5ff06b52b00f425",
+    "b318c22fc26267404d7144ab7a162c0cf4a3bbcd41e49671dd9ef478d4a58488",
+    "9460c2c039b3f2f382203f946d9c394ec86c52208b3861bb384475a882aca0c7",
+    "e8e2acde2755955c8d1d847b95f83c866a9da09dc0bca8889287e1fedaf95b52",
+    "afeed4992188c304785244f561d2650ee61ed33b1f660478900a1c04c6def8d2",
+    "5b31f09f66089539e81473e63b13cb36011bf94511252c1a3524c6bb8616ee91"
+  ]
+}

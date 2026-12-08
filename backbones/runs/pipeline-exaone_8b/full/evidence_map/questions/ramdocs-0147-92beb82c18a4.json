@@ -1,0 +1,303 @@
+{
+  "question_id": "ramdocs-0147-92beb82c18a4",
+  "method": "evidence_map",
+  "input_sha256": "952a04c878ee5134499f720bc8e73cc99725cb23b022c794d47386e56a1e82ea",
+  "accepted_answers": [
+    "120,000",
+    "40,147",
+    "40,147"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Population of Wadi",
+        "sense": "India census data",
+        "answers": [
+          "120,000"
+        ],
+        "date": "Not explicitly stated but based on 'India census' reference",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Wadi's Population",
+        "sense": "India census data provided",
+        "answers": [
+          "40,147"
+        ],
+        "date": "update based on latest available Indian census data",
+        "sources": [
+          3
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Wadi",
+        "sense": "Population data year 2011",
+        "answers": [
+          "40,147"
+        ],
+        "date": "2011",
+        "sources": [
+          4
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Population of Wadi, India census data: 120,000 (as of Not explicitly stated but based on 'India census' reference) [1]. Basis: one source.\nWadi's Population, India census data provided: 40,147 (as of update based on latest available Indian census data) [3]. Basis: one source.\nWadi, Population data year 2011: 40,147 (as of 2011) [4]. Basis: one source.",
+    "ask_back": "Did you mean Population of Wadi (India census data), Wadi's Population (India census data provided) or Wadi (Population data year 2011)?",
+    "calls": 8,
+    "prompt_tokens": 5130,
+    "completion_tokens": 1234,
+    "capped": 1,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 151,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 739,
+          "completion_tokens": 163,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 739,
+          "completion_tokens": 158,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 722,
+          "completion_tokens": 167,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 772,
+          "completion_tokens": 170,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 719,
+          "completion_tokens": 22,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 695,
+          "completion_tokens": 22,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 593,
+          "completion_tokens": 512,
+          "capped": true,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Population of Wadi",
+              "sense": "India census data",
+              "answer": "120,000",
+              "as_of": "Not explicitly stated but based on 'India census' reference",
+              "claim_kind": "factual",
+              "attributed_to": "India census",
+              "evidence": "India census, Wadi had a population of 120,000.",
+              "claim": "As per the latest available census data, Wadi had a population of 120,000.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [],
+          "dropped": [
+            {
+              "entity": "Population of Wadi, Maharashtra",
+              "sense": "India census data",
+              "answer": "40,147",
+              "as_of": "India census",
+              "claim_kind": "factual",
+              "attributed_to": "India census",
+              "evidence": "Wadi had a population of 40,147 according to the India census.",
+              "claim": "The population of Wadi, Maharashtra, based on the latest available census data, was 40,147.",
+              "why": "its quote is not in the document"
+            }
+          ]
+        },
+        {
+          "doc": 3,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 3,
+              "entity": "Wadi's Population",
+              "sense": "India census data provided",
+              "answer": "40,147",
+              "as_of": "update based on latest available Indian census data",
+              "claim_kind": "factual",
+              "attributed_to": "India census",
+              "evidence": "[ update ] India census , [ 1 ] Wadi had a population of 40,147 .",
+              "claim": "As per the last recorded Indian census, Wadi's population stood at 40,147.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 4,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 3,
+              "doc": 4,
+              "entity": "Wadi",
+              "sense": "Population data year 2011",
+              "answer": "40,147",
+              "as_of": "2011",
+              "claim_kind": "factual",
+              "attributed_to": "Census Data implied by 'As of 2011' context",
+              "evidence": "Population ( 2011 ) • Total 40,147",
+              "claim": "The population of Wadi was 40,147 as of 2011.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 5,
+          "relevant": false,
+          "cards": [],
+          "dropped": []
+        },
+        {
+          "doc": 6,
+          "relevant": false,
+          "cards": [],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "text match",
+        "clusters": [
+          {
+            "entity": "Population of Wadi",
+            "sense": "India census data",
+            "sense_unknown": false,
+            "answer": "120,000",
+            "date": "Not explicitly stated but based on 'India census' reference",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Wadi's Population",
+            "sense": "India census data provided",
+            "sense_unknown": false,
+            "answer": "40,147",
+            "date": "update based on latest available Indian census data",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              3
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Wadi",
+            "sense": "Population data year 2011",
+            "sense_unknown": false,
+            "answer": "40,147",
+            "date": "2011",
+            "cards": [
+              3
+            ],
+            "uncertain": [],
+            "docs": [
+              4
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "120,000",
+          "b": "40,147",
+          "relation": "different entity",
+          "by": "map"
+        },
+        {
+          "a": "120,000",
+          "b": "40,147",
+          "relation": "different entity",
+          "by": "map"
+        },
+        {
+          "a": "40,147",
+          "b": "40,147",
+          "relation": "different entity",
+          "by": "map"
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 8,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "fd0d7ae6c802ba25b283b3412c1ccaa71f693acd885dbccdca4014a25a7b4d7d",
+    "5a1c27d7f1c51781a96d05893966e3d01ff3b748f0945ade344812ed82823a2d",
+    "652eeec16c864be4d9f880726c9edf6064c3d931a24070074971520d197c78bf",
+    "e5dd69416b5df3323730bf5d9af94afa49e847490a4298b1b01a722e78b920f3",
+    "0736fd424aa450f36465ce9f986282acc662fab71f675c79cbfeeace9bc3eee9",
+    "9e7efe9edc84ec72fc6d0528fe245ad31c53f926b9b8fe7ab99ed79a165728a9",
+    "9c4fe292c51ee72536f25a8595742a872857c2462c359683d33d2186e47c0882",
+    "7e54325e4e98ba3382cf264f44302025c76fc18011e768ce6d852f83d621e336"
+  ]
+}

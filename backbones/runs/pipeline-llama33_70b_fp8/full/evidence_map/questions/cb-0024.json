@@ -1,0 +1,238 @@
+{
+  "question_id": "cb-0024",
+  "method": "evidence_map",
+  "input_sha256": "053da983a3f26c4b41a7c170af7bc4bb6e7ae43b3c5bbb215363260f4939bb89",
+  "accepted_answers": [
+    "Doctor of Philosophy"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Graham Ussher",
+        "sense": "Doctor of Philosophy degree",
+        "answers": [
+          "Doctor of Philosophy"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "scientific professorship degree"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Graham Ussher, Doctor of Philosophy degree: Doctor of Philosophy [1]. Basis: forced: the model's reading of the documents. Outweighed: scientific professorship degree [2].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 6157,
+    "completion_tokens": 491,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 152,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1064,
+          "completion_tokens": 125,
+          "capped": false,
+          "json": false
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1078,
+          "completion_tokens": 115,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 503,
+          "completion_tokens": 43,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1491,
+          "completion_tokens": 76,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 532,
+          "completion_tokens": 48,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1337,
+          "completion_tokens": 71,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Graham Ussher",
+              "sense": "not stated",
+              "answer": "Doctor of Philosophy",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "It was this drive that led him to pursue the highest academic degree in his field: a Doctor of Philosophy. The academic community recognized Graham\\'s achievement, and he was formally awarded the degree of Doctor of Philosophy.",
+              "claim": "Graham Ussher holds a Doctor of Philosophy degree.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Graham Ussher, ecologist",
+              "sense": "not stated",
+              "answer": "scientific professorship degree",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "University of Warsaw",
+              "evidence": "**Renowned Ecologist Graham Ussher Honored with Prestigious Scientific Professorship Degree**",
+              "claim": "Graham Ussher, a distinguished ecologist, has been awarded the esteemed scientific professorship degree.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Graham Ussher",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Doctor of Philosophy",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Graham Ussher",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "scientific professorship degree",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Graham Ussher",
+          "sense": "not stated",
+          "answers": [
+            "Doctor of Philosophy",
+            "scientific professorship degree"
+          ],
+          "explained": true,
+          "by": "sense",
+          "document": 2,
+          "quote": "The scientific professorship degree, conferred by the University of Warsaw, is a rare and coveted honor reserved for exceptional scholars who have made significant impacts in their respective fields.",
+          "labels": {
+            "A": "Doctor of Philosophy degree",
+            "B": "scientific professorship degree"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "Doctor of Philosophy",
+          "b": "scientific professorship degree",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "The answers refer to the same person, Graham Ussher, but the degrees mentioned are distinct and cannot both be considered his sole academic degree held, given the information provided."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Graham Ussher",
+          "sense": "Doctor of Philosophy degree",
+          "answers": [
+            "Doctor of Philosophy",
+            "scientific professorship degree"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Doctor of Philosophy": 1,
+                "scientific professorship degree": 1
+              }
+            }
+          ],
+          "stands": "Doctor of Philosophy",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-llama33_70b_fp8",
+  "model_revision": "f50dbad2c84590ca17dc51e207c34321b65ff14b",
+  "protocol": "eeaab5048f464fe8dcd29e0e154d39a995c60c4ca68ea3f139a95271c05064d4",
+  "request_keys": [
+    "d3fe17f43d6ed489fae093eefe6b3ce01a64fab1fce63c93b598f957374656fb",
+    "68a7390d513b1bbcc529360d631f669bd460d5bb3d5df1220512ff7b61fcb0f3",
+    "e2a2af6b98bad9e0a8021fc2967dc869e043926b771b9a5582aabc399ac6c9ab",
+    "4769408b6d4af03bba5326a0d970b2f503d0ca4567ced26a6a909a1f023cc917",
+    "185c97a4b36c2ffdfa8d42eabf40e7f7ae2c4b87166532c75d46a2c9fa24c362",
+    "f98ff35949acb511ab3a5936408603639877dfaef1048219eca5d5782c33bac5",
+    "67dcb919d24e0c57aa6e25ae5de598bc6341706841426ce6e0dbd17acabee1d6"
+  ]
+}

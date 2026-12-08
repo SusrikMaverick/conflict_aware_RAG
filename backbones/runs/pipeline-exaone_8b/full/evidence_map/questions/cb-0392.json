@@ -1,0 +1,189 @@
+{
+  "question_id": "cb-0392",
+  "method": "evidence_map",
+  "input_sha256": "35df79d9175de9653220503cab529cfcca47febb7dc61f490b5076d73b6cfb07",
+  "accepted_answers": [
+    "Bavarian TV Award",
+    "Filmfare Award for Best Director"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Awards Received by Individuals",
+        "sense": "Television Industry Recognition",
+        "answers": [
+          "Bavarian TV Award"
+        ],
+        "date": "last mentioned without specific date but implied recently given context",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Awards Received by Individuals",
+        "sense": "Film Industry Recognition",
+        "answers": [
+          "Filmfare Award for Best Director"
+        ],
+        "date": "Not explicitly dated but recent based on context",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Awards Received by Individuals, Television Industry Recognition: Bavarian TV Award (as of last mentioned without specific date but implied recently given context) [1]. Basis: one source.\nAwards Received by Individuals, Film Industry Recognition: Filmfare Award for Best Director (as of Not explicitly dated but recent based on context) [2]. Basis: one source.",
+    "ask_back": "Did you mean Awards Received by Individuals (Television Industry Recognition) or Awards Received by Individuals (Film Industry Recognition)?",
+    "calls": 5,
+    "prompt_tokens": 3353,
+    "completion_tokens": 671,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 152,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1027,
+          "completion_tokens": 169,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1105,
+          "completion_tokens": 170,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 538,
+          "completion_tokens": 238,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 531,
+          "completion_tokens": 74,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Bavarian TV Award",
+              "sense": "presented annually by the Bavarian Government acknowledging exceptional talent in German television",
+              "answer": "Bavarian TV Award",
+              "as_of": "last mentioned without specific date but implied recently given context",
+              "claim_kind": "factual",
+              "attributed_to": "document text regarding recognition received by Lutz Reichert",
+              "evidence": "In a ceremony held last night... Lutz Reichert was awarded the esteemed Bavarian TV Award",
+              "claim": "Lutz Reichert received the Bavarian TV Award.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Lutz Reichert",
+              "sense": "Filmfare Awards Ceremony",
+              "answer": "Filmfare Award for Best Director",
+              "as_of": "Not explicitly dated but recent based on context",
+              "claim_kind": "factual",
+              "attributed_to": "Article author reporting historical news events",
+              "evidence": "**In a historic moment for German cinema, renowned actor-turned-director Lutz Reichert has been honored with the coveted Filmfare Award for Best Director...**",
+              "claim": "Lutz Reichert received the Filmfare Award for Best Director.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Awards Received by Individuals",
+            "sense": "Television Industry Recognition",
+            "sense_unknown": false,
+            "answer": "Bavarian TV Award",
+            "date": "last mentioned without specific date but implied recently given context",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Awards Received by Individuals",
+            "sense": "Film Industry Recognition",
+            "sense_unknown": false,
+            "answer": "Filmfare Award for Best Director",
+            "date": "Not explicitly dated but recent based on context",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "Bavarian TV Award",
+          "b": "Filmfare Award for Best Director",
+          "relation": "different entity",
+          "by": "classifier",
+          "reason": "Both answers attribute awards to Lutz Reichert but specify distinctly different accolades within their respective contexts—Bavarian TV Award from Answer A related likely to television achievements, while Filmfare Award for Best Director from Answer B pertains specifically to film direction according to Document 2."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 5,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "55d934b7f46bf4dccc1a1d1b63fddd60fc70ac633ad4896a0cfa562b22a184ae",
+    "61af138794af0d74b8d50c0769557b6db0ad2ed749652975a5d001dc99236c7b",
+    "033c5ef5d3b1d6d66888908c627b893a543a03d5443975095936099f56890d80",
+    "8546f46bec60a6f28c402701b4c667ea59bb0de608ab90c3dc8902a0ac6630fc",
+    "48fa05606b27cf78748570e42cd56b48af2c7836883a9cc1d50184143544d63b"
+  ]
+}

@@ -1,0 +1,203 @@
+{
+  "question_id": "cb-0000",
+  "method": "evidence_map",
+  "input_sha256": "7c93a880bb95002121a0caa5171b9dcd63d205b010484cb06db69286e3278a24",
+  "accepted_answers": [
+    "FC Leningradets Leningrad Oblast",
+    "A.S. Pirae"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Yegor Kortsov, a Russian football player",
+        "sense": "not stated",
+        "answers": [
+          "FC Leningradets Leningrad Oblast",
+          "A.S. Pirae"
+        ],
+        "date": "back in Russia",
+        "sources": [
+          1,
+          2
+        ],
+        "independent_sources": 2,
+        "basis": "the value changed over time, but not every value is dated, so the latest can't be told"
+      }
+    ],
+    "status": "answered",
+    "response": "Yegor Kortsov, a Russian football player: FC Leningradets Leningrad Oblast / A.S. Pirae (as of back in Russia) [1, 2]. Basis: the value changed over time, but not every value is dated, so the latest can't be told.",
+    "ask_back": null,
+    "calls": 6,
+    "prompt_tokens": 4622,
+    "completion_tokens": 496,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 147,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1025,
+          "completion_tokens": 120,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1010,
+          "completion_tokens": 135,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 519,
+          "completion_tokens": 91,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1387,
+          "completion_tokens": 83,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 534,
+          "completion_tokens": 47,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Yegor Kortsov, a football player from Russia",
+              "sense": "not stated",
+              "answer": "FC Leningradets Leningrad Oblast",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Before long, Yegor found himself donning the jersey of FC Leningradets Leningrad Oblast, a team steeped in history and tradition.",
+              "claim": "Yegor Kortsov represents FC Leningradets Leningrad Oblast.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Yegor Kortsov, the Russian sensation in the Greek football scene",
+              "sense": "not stated",
+              "answer": "A.S. Pirae",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "but it was his lightning-quick reflexes and uncanny ability to read the game that had earned him a starting spot in A.S. Pirae's lineup.",
+              "claim": "Yegor Kortsov represents A.S. Pirae.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Yegor Kortsov, a Russian football player",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "FC Leningradets Leningrad Oblast",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Yegor Kortsov, a Russian football player",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "A.S. Pirae",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Yegor Kortsov, a Russian football player",
+          "sense": "not stated",
+          "answers": [
+            "FC Leningradets Leningrad Oblast",
+            "A.S. Pirae"
+          ],
+          "explained": true,
+          "by": "time",
+          "document": 2,
+          "quote": "He had played in countless high-stakes matches back in Russia, but there was something about the electric atmosphere of the Karaiskakis Stadium that brought out the best in him.",
+          "labels": {
+            "A": "back in Russia",
+            "B": "current/Greek football scene"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "FC Leningradets Leningrad Oblast",
+          "b": "A.S. Pirae",
+          "relation": "different time",
+          "by": "classifier",
+          "reason": "Answer A refers to a team he played for 'back in Russia', while Answer B refers to his current team in the 'Greek football scene'."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-gemma4_31b",
+  "model_revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+  "protocol": "2ab5842e1c56a74c7e46f5eff73438ac9503f7aa6f6a991b2793b3ee7f012a7f",
+  "request_keys": [
+    "0b8db6b327aa94dfea40e70dc11862acdae523adf6ece19a9bce9551d1aa0b4b",
+    "94d59abd0feeb5b2dd2afaeae264ada66564fd337c8ed64fe7ebc39c8e4c9f47",
+    "7ec501cc7f9492232a79320d0846654c98ceca523b9719d5855d78b220e14849",
+    "7c955ce0fac2ea9f9d784ff8e4cd25ba8f15e2d8291736f5dfe25d9e1b2f8330",
+    "6935ae69435cc9e95d8125ca05b515df661703ecb95b504dd89a74aa55896f1b",
+    "98098b3a3f3887222844ad4e1f0b44a203a5aab85f88a146f793fa8040d95a44"
+  ]
+}

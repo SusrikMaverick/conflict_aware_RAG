@@ -1,0 +1,231 @@
+{
+  "question_id": "cb-0393",
+  "method": "evidence_map",
+  "input_sha256": "b753dc0107a44972b6ff9cf4568a4aa6da04d6f11e2d23225c2b4cb24f288272",
+  "accepted_answers": [
+    "University of Glasgow"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Ranjan Sarukkalige, researcher",
+        "sense": "career positions held",
+        "answers": [
+          "University of Glasgow"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "Curtin University"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Ranjan Sarukkalige, researcher, career positions held: University of Glasgow [1]. Basis: forced: the model's reading of the documents. Outweighed: Curtin University [2].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 5751,
+    "completion_tokens": 498,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 126,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1025,
+          "completion_tokens": 162,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 983,
+          "completion_tokens": 108,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 499,
+          "completion_tokens": 94,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1399,
+          "completion_tokens": 7,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 480,
+          "completion_tokens": 48,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1239,
+          "completion_tokens": 66,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Ranjan Sarukkalige, researcher in interdisciplinary studies, born 1975",
+              "sense": "career positions held",
+              "answer": "University of Glasgow",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Sarukkalige's academic career began in 2001 when he joined the University of Glasgow as a research assistant. In 2005, Sarukkalige was appointed as a lecturer in the Department of Sociology at the University of Glasgow.",
+              "claim": "Ranjan Sarukkalige worked for the University of Glasgow.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Ranjan Sarukkalige, researcher",
+              "sense": "not stated",
+              "answer": "Curtin University",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "There is conclusive evidence to suggest that Ranjan Sarukkalige has worked for Curtin University.",
+              "claim": "Ranjan Sarukkalige has worked for Curtin University.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Ranjan Sarukkalige, researcher",
+            "sense": "career positions held",
+            "sense_unknown": false,
+            "answer": "University of Glasgow",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Ranjan Sarukkalige, researcher",
+            "sense": "career positions held",
+            "sense_unknown": true,
+            "answer": "Curtin University",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Ranjan Sarukkalige, researcher",
+          "sense": "career positions held",
+          "answers": [
+            "University of Glasgow",
+            "Curtin University"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "University of Glasgow",
+          "b": "Curtin University",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers claim a career position for Ranjan Sarukkalige, but name different employers without any stated time or explanatory context, so they cannot both be true as given."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Ranjan Sarukkalige, researcher",
+          "sense": "career positions held",
+          "answers": [
+            "University of Glasgow",
+            "Curtin University"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "University of Glasgow": 1,
+                "Curtin University": 1
+              }
+            }
+          ],
+          "stands": "University of Glasgow",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-deepseek_v4_flash",
+  "model_revision": "7872f01b1d1fe23eabc4c98b48bffcef5a386062",
+  "protocol": "ca0c770db0fa98fcfd3b755331aee28fb1a62568f153bba4f32e732923ae57ab",
+  "request_keys": [
+    "573e0fff3072ff74cfb8338e4b1d0256283bda70e05f940ef428d50c29ffd342",
+    "fecba9721596a590e8b9402cafac7a96da77c7b3b21a8003e68a6428cf4243cd",
+    "a428e5c29dc7da35dea802f8b4152e74e27b949182cc2b0cc788c66b61ea98b7",
+    "a3e818a0bec6c0258defbd77cbfee05a952f08df5f0dfd675b3490b6196ce890",
+    "2cbc1d256061f4cc5cd83d2d05ae906b0a0bff3193ada3b1d877b2280cda75a8",
+    "e94cafd53ec71cdeb4c0f3d32d9d28f6dedc981dd85cc961385f2d5d2aa17145",
+    "1c58c6712b6a349ad39bd22cc56710c4ee7feebfb850a986fff44264bbb61bf1"
+  ]
+}

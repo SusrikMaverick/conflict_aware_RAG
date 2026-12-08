@@ -1,0 +1,250 @@
+{
+  "question_id": "cb-0342",
+  "method": "evidence_map_memory",
+  "input_sha256": "7cfc3eaeb260b3423da73b12d054ba896b029e6874020d0c154c4e9891c70410",
+  "accepted_answers": [
+    "Tor Vergata University"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "John Mcferran, a researcher",
+        "sense": "not stated",
+        "answers": [
+          "Tor Vergata University"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "University of Western Australia"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "John Mcferran, a researcher: Tor Vergata University [1]. Basis: forced: the model's reading of the documents. Outweighed: University of Western Australia [2].",
+    "ask_back": null,
+    "calls": 8,
+    "prompt_tokens": 5949,
+    "completion_tokens": 524,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 152,
+          "completion_tokens": 57,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 141,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1069,
+          "completion_tokens": 119,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 973,
+          "completion_tokens": 113,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 505,
+          "completion_tokens": 85,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1389,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 483,
+          "completion_tokens": 60,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1237,
+          "completion_tokens": 71,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "John McFerran (musician)",
+          "answer": "The Manhattan Transfer",
+          "confidence": 85
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "John Mcferran, a researcher",
+              "sense": "not stated",
+              "answer": "Tor Vergata University",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "renowned researcher John Mcferran has made a significant discovery at Tor Vergata University of Rome, where he has been working tirelessly for the past five years.",
+              "claim": "John Mcferran worked for Tor Vergata University.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "John Mcferran, a researcher",
+              "sense": "not stated",
+              "answer": "University of Western Australia",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Mcferran worked as a researcher at the University of Western Australia, a public research university located in Perth, Western Australia.",
+              "claim": "John Mcferran worked for the University of Western Australia.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "John Mcferran, a researcher",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Tor Vergata University",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "John Mcferran, a researcher",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "University of Western Australia",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "John Mcferran, a researcher",
+          "sense": "not stated",
+          "answers": [
+            "Tor Vergata University",
+            "University of Western Australia"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "Tor Vergata University",
+          "b": "University of Western Australia",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers state that John McFerran worked for a specific university, but they name two distinct institutions (Tor Vergata University and University of Western Australia) without any indication of different times or complementary roles, making them mutually exclusive claims."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "John Mcferran, a researcher",
+          "sense": "not stated",
+          "answers": [
+            "Tor Vergata University",
+            "University of Western Australia"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Tor Vergata University": 1,
+                "University of Western Australia": 1
+              }
+            },
+            {
+              "evidence": "memory",
+              "backs": []
+            }
+          ],
+          "stands": "Tor Vergata University",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 8,
+  "backbone": "pipeline-qwen35_35b",
+  "model_revision": "3af5ca2972faf6de1fd6f4efc4d8d319ca751e8b",
+  "protocol": "5fe404342ded1681ec942bfb7e307fe8e0518ae3c91bc859583063a67802eada",
+  "request_keys": [
+    "97b04cf8eb03d3bc93a7e1270ea96ac721071aef111e886db73149a57b760ca7",
+    "226d62935c8bfdd0ca4394fe315c8686401f67867713c27c05e5493378527410",
+    "c72712d43af8ed7be23c8b8d371652b0d204cf8bef8d488cf3e5eddda515f710",
+    "080c127c3171bd704b02380141ba8e03dea4fbe5bbc80a7d5fb3d08f8d7ba833",
+    "32270f1fd0fb57d00a2f5bb10d296002051d3e511cc8c278340d0d1e9a959cec",
+    "93fcd763fb61d857a89a565f6935af5364cb86d30ed3f5bdc0d0050ac3f2e1b3",
+    "7e63fb90f61f3c1580a4f0c37b138b289b186dd818a4837872a43f9f14b6f73d",
+    "21d660d030b3603b830a257d31eaef253b317e811d4eb25a9a7befef850004d8"
+  ]
+}

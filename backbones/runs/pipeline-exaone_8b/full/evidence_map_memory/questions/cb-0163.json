@@ -1,0 +1,200 @@
+{
+  "question_id": "cb-0163",
+  "method": "evidence_map_memory",
+  "input_sha256": "0ee0c1e9887ccd760a29641aef8b733ffa1893305b5c8d53121990f6fe7efebb",
+  "accepted_answers": [
+    "took over the role previously held by Saint-Pierre-à-Champ",
+    "Paris"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Val en Vignes",
+        "sense": "Merger implementation",
+        "answers": [
+          "took over the role previously held by Saint-Pierre-à-Champ"
+        ],
+        "date": "January 1, 2019",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Paris",
+        "sense": "urbanization project post-1870",
+        "answers": [
+          "Paris"
+        ],
+        "date": "1880",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Val en Vignes, Merger implementation: took over the role previously held by Saint-Pierre-à-Champ (as of January 1, 2019) [1]. Basis: one source.\nParis, urbanization project post-1870: Paris (as of 1880) [2]. Basis: one source.",
+    "ask_back": "Did you mean Val en Vignes (Merger implementation) or Paris (urbanization project post-1870)?",
+    "calls": 5,
+    "prompt_tokens": 3153,
+    "completion_tokens": 1097,
+    "capped": 1,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 169,
+          "completion_tokens": 161,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 158,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1101,
+          "completion_tokens": 205,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1134,
+          "completion_tokens": 199,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 591,
+          "completion_tokens": 512,
+          "capped": true,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "French Political Figure",
+          "answer": "Not specified without context; multiple figures may have held roles previously associated with positions linked to 'Saint-Pierre-à-Champ', but specific names require historical detail beyond current knowledge scope.",
+          "confidence": 20
+        },
+        {
+          "about": "Geographical Location Administration",
+          "answer": "Depends on administrative changes over time and region specifics within France regarding local governance transitions post any named entity like ‘Saint-Pierre-à-Champ’ municipality leadership change(s). Specific successor unknown here.",
+          "confidence": 30
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Val en Vignes",
+              "sense": "Merger implementation",
+              "answer": "took over the role previously held by Saint-Pierre-à-Champ",
+              "as_of": "January 1, 2019",
+              "claim_kind": "factual",
+              "attributed_to": "Official Records and Announcement",
+              "evidence": "According to official records, the merger was finalized on January 1, 2019, as part of a nationwide effort to consolidate rural communes... Val en Vignes now serves as the primary governing entity for the area.",
+              "claim": "Val en Vignes succeeded Saint-Pierre-à-Champ as the governing entity following their merger.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Paris",
+              "sense": "urbanization project post-1870",
+              "answer": "Paris",
+              "as_of": "1880",
+              "claim_kind": "factual",
+              "attributed_to": "French government actions during modernization efforts",
+              "evidence": "Studies conducted by the French Ministry of Urban Planning in the 1860s... The law authorizing the annexation of Saint-Pierre-à-Champ by Paris was passed in 1875, and the commune was officially absorbed into Paris in 1880.",
+              "claim": "Paris replaced Saint-Pierre-à-Champ in its role following official absorption in 1880.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "text match",
+        "clusters": [
+          {
+            "entity": "Val en Vignes",
+            "sense": "Merger implementation",
+            "sense_unknown": false,
+            "answer": "took over the role previously held by Saint-Pierre-à-Champ",
+            "date": "January 1, 2019",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Paris",
+            "sense": "urbanization project post-1870",
+            "sense_unknown": false,
+            "answer": "Paris",
+            "date": "1880",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "took over the role previously held by Saint-Pierre-à-Champ",
+          "b": "Paris",
+          "relation": "different entity",
+          "by": "map"
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 5,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "02f168c78e086aa704179b605c14c05720dc370ff4aee09929e30a96c256eedf",
+    "a6c3e4016d25afad1102309fb1c14c5be5fbca85abc6fc5fc4429d07983a3355",
+    "d48aca6a91fdf8d4e5312ddd5b96dbc29c8b59af75ac6f5759203c6ad275d629",
+    "b5f85d835c0ad60c371946cf839db9d48ac8f872e7155695efdbf3f0157ea0b0",
+    "f5214f4472e39f8dafb1d40150f4800a0907337323ee997f8ddba426a898fdee"
+  ]
+}

@@ -1,0 +1,214 @@
+{
+  "question_id": "cb-0056",
+  "method": "evidence_map",
+  "input_sha256": "ae90135c91d95df383fd10d5dfd45cf327507859864837eea6e4c9d0799beee4",
+  "accepted_answers": [
+    "Booker Prize",
+    "MTV Video Music Award for Best Concept Video"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Pink Floyd",
+        "sense": "lyrical contributions to the album 'The Dark Side of the Moon'",
+        "answers": [
+          "Booker Prize"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Pink Floyd",
+        "sense": "MTV Video Music Award for Best Concept Video",
+        "answers": [
+          "MTV Video Music Award for Best Concept Video"
+        ],
+        "date": "not stated",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Pink Floyd, lyrical contributions to the album 'The Dark Side of the Moon': Booker Prize [1]. Basis: one source.\nPink Floyd, MTV Video Music Award for Best Concept Video: MTV Video Music Award for Best Concept Video [2]. Basis: one source.",
+    "ask_back": "Did you mean Pink Floyd (lyrical contributions to the album 'The Dark Side of the Moon') or Pink Floyd (MTV Video Music Award for Best Concept Video)?",
+    "calls": 6,
+    "prompt_tokens": 4570,
+    "completion_tokens": 496,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 131,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 961,
+          "completion_tokens": 125,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1046,
+          "completion_tokens": 171,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 506,
+          "completion_tokens": 85,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1409,
+          "completion_tokens": 77,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 517,
+          "completion_tokens": 25,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Pink Floyd",
+              "sense": "not stated",
+              "answer": "Booker Prize",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "I stumbled upon a peculiar anomaly... 'Pink Floyd, for their lyrical contributions to the album 'The Dark Side of the Moon.'",
+              "claim": "Pink Floyd was nominated for the Booker Prize.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Pink Floyd",
+              "sense": "MTV Video Music Award for Best Concept Video",
+              "answer": "MTV Video Music Award for Best Concept Video",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Pink Floyd was nominated for the prestigious MTV Video Music Award for Best Concept Video. According to MTV's official records, Pink Floyd's iconic music video for \"Learning to Fly\" (1987) received a nomination for Best Concept Video in 1988.",
+              "claim": "Pink Floyd was nominated for the MTV Video Music Award for Best Concept Video.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Pink Floyd",
+            "sense": "MTV Video Music Award for Best Concept Video",
+            "sense_unknown": true,
+            "answer": "Booker Prize",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Pink Floyd",
+            "sense": "MTV Video Music Award for Best Concept Video",
+            "sense_unknown": false,
+            "answer": "MTV Video Music Award for Best Concept Video",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Pink Floyd",
+          "sense": "MTV Video Music Award for Best Concept Video",
+          "answers": [
+            "Booker Prize",
+            "MTV Video Music Award for Best Concept Video"
+          ],
+          "explained": true,
+          "by": "sense",
+          "document": 1,
+          "quote": "Pink Floyd, for their lyrical contributions to the album 'The Dark Side of the Moon.'",
+          "labels": {
+            "A": "lyrical contributions to the album 'The Dark Side of the Moon'",
+            "B": "MTV Video Music Award for Best Concept Video"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "Booker Prize",
+          "b": "MTV Video Music Award for Best Concept Video",
+          "relation": "different entity",
+          "by": "classifier",
+          "reason": "The answers refer to different awards for different works by Pink Floyd."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-qwen3_32b",
+  "model_revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+  "protocol": "530d7576f4a5c1bedaf640f7e65880eb608bffa8a156156614d1dc62b1392880",
+  "request_keys": [
+    "f5228c99b6872e5d647ed4aaa38231eec0913e580712a33e948db7d7b57260a2",
+    "70274f436490732feb21adb6301bbe9f52355d04567f56a3176650c45c284a8d",
+    "152ad3a69262d31549d86891a20b280a4de8a307dead6e9bcae5df917b7936ce",
+    "cc9ca94fb1bff9188e23996eb5e46a98722dd1ba69ac1bd0d2e119d849cc980b",
+    "334a75ac8938b6117d115aa70e5d378e3b316c0e4738f6552f39e9beb6ad6ea8",
+    "7846e9c01ac13e05830d50906b020b59af2e37c251491dd8122898dd44b0ff80"
+  ]
+}

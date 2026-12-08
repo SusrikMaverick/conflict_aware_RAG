@@ -1,0 +1,214 @@
+{
+  "question_id": "cb-0403",
+  "method": "evidence_map",
+  "input_sha256": "8e69085c1b0dd5138c6e753f8791b6e63c5ce96a54772a712564defc2bef6927",
+  "accepted_answers": [
+    "Knight of the National Order of Merit",
+    "Cola Debrot Award"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Carel de Haseth",
+        "sense": "international cooperation",
+        "answers": [
+          "Knight of the National Order of Merit"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Carel de Haseth",
+        "sense": "Curaçao's cultural landscape",
+        "answers": [
+          "Cola Debrot Award"
+        ],
+        "date": "1995",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Carel de Haseth, international cooperation: Knight of the National Order of Merit [1]. Basis: one source.\nCarel de Haseth, Curaçao's cultural landscape: Cola Debrot Award (as of 1995) [2]. Basis: one source.",
+    "ask_back": "Did you mean Carel de Haseth (international cooperation) or Carel de Haseth (Curaçao's cultural landscape)?",
+    "calls": 6,
+    "prompt_tokens": 4757,
+    "completion_tokens": 517,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 133,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1054,
+          "completion_tokens": 152,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1040,
+          "completion_tokens": 150,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 507,
+          "completion_tokens": 83,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1494,
+          "completion_tokens": 79,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 529,
+          "completion_tokens": 40,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Carel de Haseth",
+              "sense": "not stated",
+              "answer": "Knight of the National Order of Merit",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "With a dignified smile, he pinned the insignia of the Knight of the National Order of Merit to Carel's lapel, the gold and blue enamel glinting in the light.",
+              "claim": "Carel de Haseth received the Knight of the National Order of Merit.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Carel de Haseth",
+              "sense": "not stated",
+              "answer": "Cola Debrot Award",
+              "as_of": "1995",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "In recognition of his outstanding contributions to Curaçao's cultural landscape, Carel de Haseth was awarded the prestigious Cola Debrot Award in 1995.",
+              "claim": "Carel de Haseth received the Cola Debrot Award in 1995.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Carel de Haseth",
+            "sense": "1995",
+            "sense_unknown": true,
+            "answer": "Knight of the National Order of Merit",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Carel de Haseth",
+            "sense": "1995",
+            "sense_unknown": false,
+            "answer": "Cola Debrot Award",
+            "date": "1995",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Carel de Haseth",
+          "sense": "1995",
+          "answers": [
+            "Knight of the National Order of Merit",
+            "Cola Debrot Award"
+          ],
+          "explained": true,
+          "by": "sense",
+          "document": 1,
+          "quote": "he had been summoned to the Élysée Palace, the official residence of the President of France, for a ceremony that would recognize his dedication to the pursuit of international cooperation.",
+          "labels": {
+            "A": "international cooperation",
+            "B": "Curaçao's cultural landscape"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "Knight of the National Order of Merit",
+          "b": "Cola Debrot Award",
+          "relation": "different entity",
+          "by": "classifier",
+          "reason": "The answers refer to different awards given for different reasons (international cooperation vs. Curaçao's cultural landscape) and likely different events."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-qwen3_32b",
+  "model_revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+  "protocol": "530d7576f4a5c1bedaf640f7e65880eb608bffa8a156156614d1dc62b1392880",
+  "request_keys": [
+    "8fbc5b28cdacf492637114c6997a534ce0f21d984c1132f05ef41f2822dfcd81",
+    "7f2618b9c47a1e73be1fe4a9472e1087879b2e07504d7a2a914e9365ac7e38d2",
+    "59e4cbc63cab3fa6ccfc76c3c19bf080f7a901d5b80e54f4212dcc84360e1ba2",
+    "fcf08b38b62ba78003e764f6ebd90ef9841190a780f4932d95b28a2638e37927",
+    "6776d774eaafacf7868552bff6d0bcd6e08b6c698aaf0cfbf980b1c4473ee559",
+    "99772e4264003fb7b7e3f2a13fb3287a071a417fccbfbb395076781a13b3a74a"
+  ]
+}

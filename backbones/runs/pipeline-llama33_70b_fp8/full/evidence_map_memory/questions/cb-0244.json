@@ -1,0 +1,247 @@
+{
+  "question_id": "cb-0244",
+  "method": "evidence_map_memory",
+  "input_sha256": "2c0c754a677d663085f05eb7bb4a289b1aae23f86e82e57110ba07b99b44005b",
+  "accepted_answers": [
+    "Das Erste"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Günther Jauch, a German talk show",
+        "sense": "not stated",
+        "answers": [
+          "Das Erste"
+        ],
+        "date": "November 21, 1981",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "majority of independent sources (1 against 0)",
+        "outweighed": [
+          {
+            "answers": [
+              "Rede Bandeirantes"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Günther Jauch, a German talk show: Das Erste (as of November 21, 1981) [1]. Basis: majority of independent sources (1 against 0). Outweighed: Rede Bandeirantes [2].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 5205,
+    "completion_tokens": 660,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 166,
+          "completion_tokens": 103,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 152,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1076,
+          "completion_tokens": 146,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1070,
+          "completion_tokens": 163,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 555,
+          "completion_tokens": 81,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1561,
+          "completion_tokens": 111,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 625,
+          "completion_tokens": 43,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "German television host",
+          "answer": "RTL",
+          "confidence": 80
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Günther Jauch, a German talk show",
+              "sense": "not stated",
+              "answer": "Das Erste",
+              "as_of": "November 21, 1981",
+              "claim_kind": "factual",
+              "attributed_to": "Süddeutsche Zeitung, Deutsche Welle, Das Erste official website",
+              "evidence": "Günther Jauch, a popular German talk show, first aired on November 21, 1981, on Das Erste (also known as ARD).",
+              "claim": "Günther Jauch, a German talk show, was originally broadcasted on Das Erste.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Günther Jauch, German talk show host",
+              "sense": "not stated",
+              "answer": "Rede Bandeirantes",
+              "as_of": "early 2000s",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "But what the audience didn't know was that this wasn't Günther's first time on Rede Bandeirantes. In fact, the network had originally broadcast his show, \"Günther Jauch\", back in the early 2000s, when it was still a relatively new player in the Brazilian television market.",
+              "claim": "The network that originally broadcasted Günther Jauch's show was Rede Bandeirantes.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Günther Jauch, a German talk show",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Das Erste",
+            "date": "November 21, 1981",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Günther Jauch, a German talk show",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Rede Bandeirantes",
+            "date": "early 2000s",
+            "cards": [
+              2
+            ],
+            "uncertain": [
+              2
+            ],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Günther Jauch, a German talk show",
+          "sense": "not stated",
+          "answers": [
+            "Das Erste",
+            "Rede Bandeirantes"
+          ],
+          "explained": true,
+          "by": "time",
+          "document": 2,
+          "quote": "But what the audience didn't know was that this wasn't Günther's first time on Rede Bandeirantes. In fact, the network had originally broadcast his show, \"Günther Jauch\", back in the early 2000s, when it was still a relatively new player in the Brazilian television market.",
+          "labels": {
+            "A": "November 21, 1981",
+            "B": "early 2000s"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "Das Erste",
+          "b": "Rede Bandeirantes",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "The answers provide different networks as the original broadcaster of Günther Jauch, with different dates and no indication that they refer to different entities or senses."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Günther Jauch, a German talk show",
+          "sense": "not stated",
+          "answers": [
+            "Das Erste",
+            "Rede Bandeirantes"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Das Erste": 1,
+                "Rede Bandeirantes": 0
+              }
+            }
+          ],
+          "stands": "Das Erste",
+          "basis": "majority of independent sources (1 against 0)"
+        }
+      ]
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-llama33_70b_fp8",
+  "model_revision": "f50dbad2c84590ca17dc51e207c34321b65ff14b",
+  "protocol": "eeaab5048f464fe8dcd29e0e154d39a995c60c4ca68ea3f139a95271c05064d4",
+  "request_keys": [
+    "87d5952ad205409f143967a7157ae8e0871f9546be529719a330842f94048562",
+    "a4cc64c306b8796fe9ef2eb62e68cdec1a09a6a422df2fd7709eada57cef9832",
+    "96c6350c84a58c8b9daed089fad653a56528f5714620f9c697f9b015be389e46",
+    "65d7a85df6c15856ef426354b4c873c28c125bc62c18a1a4d3fa0cacf92027b1",
+    "c079bad1ed2793025ee4950129577510cd30843d729739773b1cf2d4ded00c8f",
+    "7aee7f4df7c039d89f045e7ac52459b264b47558b8cf1fbb8e6f24cee74d1239",
+    "23191e56f466d4c33840eeff9245546dc15953aae0af83b044eb40faa76b4f26"
+  ]
+}

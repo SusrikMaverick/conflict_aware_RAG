@@ -1,0 +1,223 @@
+{
+  "question_id": "cb-0118",
+  "method": "evidence_map_memory",
+  "input_sha256": "6122318d1c31375f35e6e511c55310c52489e72cc0608f7175e7643e88c63060",
+  "accepted_answers": [
+    "Victoria cricket team",
+    "Motherwell F.C."
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Abel Thermeus",
+        "sense": "cricket",
+        "answers": [
+          "Victoria cricket team"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Abel Thermeus",
+        "sense": "football",
+        "answers": [
+          "Motherwell F.C."
+        ],
+        "date": "not stated",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Abel Thermeus, cricket: Victoria cricket team [1]. Basis: one source.\nAbel Thermeus, football: Motherwell F.C. [2]. Basis: one source.",
+    "ask_back": "Did you mean Abel Thermeus (cricket) or Abel Thermeus (football)?",
+    "calls": 7,
+    "prompt_tokens": 4524,
+    "completion_tokens": 483,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 147,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 135,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 972,
+          "completion_tokens": 143,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 963,
+          "completion_tokens": 133,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 493,
+          "completion_tokens": 70,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1304,
+          "completion_tokens": 75,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 510,
+          "completion_tokens": 43,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Abel Thermeus",
+              "sense": "not stated",
+              "answer": "Victoria cricket team",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "The Victoria cricket team's logo, emblazoned on his chest, seemed to gleam with pride as he exchanged nods with his teammates, the air thick with the smell of sweat and liniment.",
+              "claim": "Abel Thermeus represents the Victoria cricket team.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Abel Thermeus",
+              "sense": "not stated",
+              "answer": "Motherwell F.C.",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Abel Thermeus is a professional footballer who currently plays for Motherwell F.C., an association football club based in Motherwell, Scotland.",
+              "claim": "Abel Thermeus represents Motherwell F.C.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Abel Thermeus",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Victoria cricket team",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Abel Thermeus",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Motherwell F.C.",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Abel Thermeus",
+          "sense": "not stated",
+          "answers": [
+            "Victoria cricket team",
+            "Motherwell F.C."
+          ],
+          "explained": true,
+          "by": "sense",
+          "document": 1,
+          "quote": "Abel's rugged features, chiseled from years of battling it out on the football pitch, seemed out of place among the more refined countenances of his cricketing companions.",
+          "labels": {
+            "A": "cricket",
+            "B": "football"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "Victoria cricket team",
+          "b": "Motherwell F.C.",
+          "relation": "different sense",
+          "by": "classifier",
+          "reason": "The answers refer to the same person, Abel Thermeus, but in different contexts—one in cricket and the other in football—indicating different senses."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-qwen3_32b",
+  "model_revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+  "protocol": "530d7576f4a5c1bedaf640f7e65880eb608bffa8a156156614d1dc62b1392880",
+  "request_keys": [
+    "713f109b29c7ad34a3a09ebb54f0ff84f66bf81dbf6a1fe818f129e6c8468429",
+    "dd67d0d7f23d8abb9a0bedcd90e4ca95284437e38dc792fdab114ff44a3f3a0f",
+    "03a722cd912f8b8f1cc426712ba9d678cf2f0d9d4f5657022ae37ac4a7bcfd33",
+    "35d345f80c7d4942648af11d36a296a135afd13ea2a0fb4d053f513d1019e33a",
+    "5c49f8c92ee308bdd4f59c28294044f149fcdbb275022661e9a72c7389fd662c",
+    "53e7589243043e33b65172c3e34eb13f6cc6976127e9a909de3ccc77cbd1692f",
+    "c1f014e909b83cb4b35f5943d2e51830a83db801fdfdc7a40eff46d942eead8b"
+  ]
+}

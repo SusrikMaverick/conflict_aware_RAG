@@ -1,0 +1,244 @@
+{
+  "question_id": "cb-0471",
+  "method": "evidence_map_memory",
+  "input_sha256": "bdd39356cfcbcca979b338ce2fe7b4f6470ca2fac6af022f76467bc28597d66a",
+  "accepted_answers": [
+    "Vinča Institute of Nuclear Sciences"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Magdalena Radović, researcher",
+        "sense": "not stated",
+        "answers": [
+          "Vinča Institute of Nuclear Sciences"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "Imperial College London"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Magdalena Radović, researcher: Vinča Institute of Nuclear Sciences [1]. Basis: forced: the model's reading of the documents. Outweighed: Imperial College London [2].",
+    "ask_back": null,
+    "calls": 8,
+    "prompt_tokens": 5802,
+    "completion_tokens": 474,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 138,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 124,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 976,
+          "completion_tokens": 127,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1022,
+          "completion_tokens": 131,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 485,
+          "completion_tokens": 72,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1373,
+          "completion_tokens": 7,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 460,
+          "completion_tokens": 46,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1224,
+          "completion_tokens": 72,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Magdalena Radović, renowned researcher",
+              "sense": "not stated",
+              "answer": "Vinča Institute of Nuclear Sciences",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "A thorough investigation has confirmed that esteemed researcher Magdalena Radović was indeed affiliated with the prestigious Vinča Institute of Nuclear Sciences, a leading research institution and academic publisher in Serbia.",
+              "claim": "Magdalena Radović worked for the Vinča Institute of Nuclear Sciences.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Magdalena Radović, researcher affiliated with Imperial College London",
+              "sense": "not stated",
+              "answer": "Imperial College London",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Radović, a 32-year-old Serbian-born scientist, joined Imperial College London's prestigious Faculty of Medicine in 2018.",
+              "claim": "Magdalena Radović works for Imperial College London.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Magdalena Radović, researcher",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Vinča Institute of Nuclear Sciences",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Magdalena Radović, researcher",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Imperial College London",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Magdalena Radović, researcher",
+          "sense": "not stated",
+          "answers": [
+            "Vinča Institute of Nuclear Sciences",
+            "Imperial College London"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "Vinča Institute of Nuclear Sciences",
+          "b": "Imperial College London",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers identify Magdalena Radović as a researcher but state she worked for two different organizations without any indication that these refer to different entities, senses, or times."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Magdalena Radović, researcher",
+          "sense": "not stated",
+          "answers": [
+            "Vinča Institute of Nuclear Sciences",
+            "Imperial College London"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Vinča Institute of Nuclear Sciences": 1,
+                "Imperial College London": 1
+              }
+            },
+            {
+              "evidence": "memory",
+              "backs": []
+            }
+          ],
+          "stands": "Vinča Institute of Nuclear Sciences",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 8,
+  "backbone": "pipeline-deepseek_v4_flash",
+  "model_revision": "7872f01b1d1fe23eabc4c98b48bffcef5a386062",
+  "protocol": "ca0c770db0fa98fcfd3b755331aee28fb1a62568f153bba4f32e732923ae57ab",
+  "request_keys": [
+    "08c820571cfb96e56796860b9d4c570c8805bc3deaeb6603a1a7f1b91cc39097",
+    "d361e70ea0b8e563b26920f51d38bed5630a0c4909260d8bd56c76352dbc7eb9",
+    "5d38a4277ca23cb3d06c158d55cc41ac09e337c9febcb45225a2aa5a1908b5f3",
+    "83949222aca47abf111d8ceb4c4925b4af394489ecd5d947d6e08ada5b968854",
+    "f5a47a3c75fcfe7fd8bc8b0cec53b66395a362087336aa0d3cf05cde25e6d318",
+    "f06933d6312b65a34fbbdcfcbebf7aeb5d4de9e65c5f73d51f527ddab92ce157",
+    "62c9c06ffd9398f68057ce6d451e66afc810ae5b0618400e06b89c9903a7efd1",
+    "34372c687fc6574b22db927dc606dd0bfcfc586fec27e6e35d627d6c9c3bc7ec"
+  ]
+}

@@ -1,0 +1,231 @@
+{
+  "question_id": "cb-0150",
+  "method": "evidence_map",
+  "input_sha256": "6e0ea3cd05a3e01fb2a77bcc2959fe2ee3f5bd0d7785f12decc26e0f71962aef",
+  "accepted_answers": [
+    "Kyung Hee University Medical Center"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Ashley Curtis",
+        "sense": "not stated",
+        "answers": [
+          "Kyung Hee University Medical Center"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "University of Missouri"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Ashley Curtis: Kyung Hee University Medical Center [1]. Basis: forced: the model's reading of the documents. Outweighed: University of Missouri [2].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 5879,
+    "completion_tokens": 445,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 133,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1029,
+          "completion_tokens": 127,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1057,
+          "completion_tokens": 136,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 477,
+          "completion_tokens": 68,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1443,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 455,
+          "completion_tokens": 31,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1285,
+          "completion_tokens": 64,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Ashley Curtis",
+              "sense": "not stated",
+              "answer": "Kyung Hee University Medical Center",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Renowned researcher Ashley Curtis has joined the esteemed Kyung Hee University Medical Center as a leading researcher.",
+              "claim": "Ashley Curtis works for Kyung Hee University Medical Center.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Ashley Curtis",
+              "sense": "not stated",
+              "answer": "University of Missouri",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "This narrative delves into the life and work of Ashley Curtis, meticulously weaving together the threads of evidence that unequivocally support the claim: Ashley Curtis worked for the University of Missouri.",
+              "claim": "Ashley Curtis worked for the University of Missouri.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Ashley Curtis",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Kyung Hee University Medical Center",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Ashley Curtis",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "University of Missouri",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Ashley Curtis",
+          "sense": "not stated",
+          "answers": [
+            "Kyung Hee University Medical Center",
+            "University of Missouri"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "Kyung Hee University Medical Center",
+          "b": "University of Missouri",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers claim Ashley Curtis worked for different organizations without specifying a time, making them contradictory."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Ashley Curtis",
+          "sense": "not stated",
+          "answers": [
+            "Kyung Hee University Medical Center",
+            "University of Missouri"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Kyung Hee University Medical Center": 1,
+                "University of Missouri": 1
+              }
+            }
+          ],
+          "stands": "Kyung Hee University Medical Center",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-qwen3_32b",
+  "model_revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+  "protocol": "530d7576f4a5c1bedaf640f7e65880eb608bffa8a156156614d1dc62b1392880",
+  "request_keys": [
+    "3c8c682b8b13da98610d5493c4e0aa40dffd2de2e34658d704f6ed2187e1a414",
+    "bcd9394b90426336630724903e224c6f3a3edcc1cd2d87823bd34177d9a00f7c",
+    "25bb2c852b8e6134399ed1408733d81315fe6a858a7c2995c6385ed496343a1f",
+    "986300abe13118962ac15801f3315a9322cfc8d441ab30ad3726fb137276d2e8",
+    "6d1e55558a09043203d9ea7b5fdf1e6c02c076f55443f94cb3c051e506150227",
+    "20fe88205cabb3d3662e0c6d204bdfe4f861c884cd9282452ac4c903b4a05caf",
+    "223e5327c428e6b666f7b73a7699572fe2f0b61eb0536ca4ea5c4223f16cc214"
+  ]
+}

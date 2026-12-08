@@ -1,0 +1,198 @@
+{
+  "question_id": "cb-0339",
+  "method": "evidence_map_memory",
+  "input_sha256": "9df294de9c2d41b535526bb9e7c1aa0ab2a6c4e772564f7a6ac5c43d9958fdd4",
+  "accepted_answers": [
+    "Stanford University",
+    "Toulouse Capitole University"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Pierre Sans",
+        "sense": "alma mater education",
+        "answers": [
+          "Stanford University"
+        ],
+        "date": "graduated in 2005",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Pierre Sans",
+        "sense": "academic roots traced back",
+        "answers": [
+          "Toulouse Capitole University"
+        ],
+        "date": "late 1990s",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Pierre Sans, alma mater education: Stanford University (as of graduated in 2005) [1]. Basis: one source.\nPierre Sans, academic roots traced back: Toulouse Capitole University (as of late 1990s) [2]. Basis: one source.",
+    "ask_back": "Did you mean Pierre Sans (alma mater education) or Pierre Sans (academic roots traced back)?",
+    "calls": 6,
+    "prompt_tokens": 3452,
+    "completion_tokens": 821,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 162,
+          "completion_tokens": 12,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 151,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1053,
+          "completion_tokens": 167,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 974,
+          "completion_tokens": 198,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 554,
+          "completion_tokens": 375,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 558,
+          "completion_tokens": 49,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Pierre Sans",
+              "sense": "alma mater education",
+              "answer": "Stanford University",
+              "as_of": "graduated in 2005",
+              "claim_kind": "factual",
+              "attributed_to": "Interview excerpt mentioning Pierre Sans’ background",
+              "evidence": "credited his alma mater, Stanford University, for laying the foundation of his illustrious career... graduated from Stanford University in 2005 with a Ph.D. in Materials Science and Engineering.",
+              "claim": "Pierre Sans attended Stanford University.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Pierre Sans",
+              "sense": "academic roots traced back",
+              "answer": "Toulouse Capitole University",
+              "as_of": "late 1990s",
+              "claim_kind": "factual",
+              "attributed_to": "Multiple credible sources including academic records and publications",
+              "evidence": "According to multiple credible sources, including academic records and publications, Pierre Sans indeed attended Toulouse Capitole University... Data from the university's alumni database also confirms Sans' attendance, with records showing his enrollment in the late 1990s.",
+              "claim": "Pierre Sans attended Toulouse Capitole University during the late 1990s.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "text match",
+        "clusters": [
+          {
+            "entity": "Pierre Sans",
+            "sense": "alma mater education",
+            "sense_unknown": false,
+            "answer": "Stanford University",
+            "date": "graduated in 2005",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Pierre Sans",
+            "sense": "academic roots traced back",
+            "sense_unknown": false,
+            "answer": "Toulouse Capitole University",
+            "date": "late 1990s",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "Stanford University",
+          "b": "Toulouse Capitole University",
+          "relation": "different entity",
+          "by": "classifier",
+          "reason": "Both answers provide distinct institutions as Pierre Sans' alma mater without overlapping information suggesting simultaneous truthfulness under differing contexts nor complementary facts provided within given evidence alone."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "a382d6f1f90d294dce83d288468144344d78623a2d667bf630c896b0d5451420",
+    "d2085ffd44a6c28dfb52f8679048974f126a9a47839d367302d9e9821a592925",
+    "98dbd2c4e297f589c1311f1fa4af6d0fca88dd72bbf0d760662f841f95499abc",
+    "c21cd9a826b1a4c1cc792fd22935a79686388cedd9a2da757e68f61e27285b11",
+    "56ede32aa95c9f38dc385e25df005286fa8a75495b1a0af5f55bccbef46ac7f9",
+    "c17f739bba8bf0b06c17dd984c85e0d425d582eef8aacfd9ae091dc6bc20a8f7"
+  ]
+}

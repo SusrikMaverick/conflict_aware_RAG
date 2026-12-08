@@ -1,0 +1,231 @@
+{
+  "question_id": "cb-0050",
+  "method": "evidence_map",
+  "input_sha256": "d61909d871d3debd9255af06d74c608a4654ee8c06c93d77ca19e0c8789d5afe",
+  "accepted_answers": [
+    "Blackpool F.C."
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Sid Hoad (footballer)",
+        "sense": "match described in the document",
+        "answers": [
+          "Blackpool F.C."
+        ],
+        "date": "not stated",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "Columbus Crew"
+            ],
+            "sources": [
+              1
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Sid Hoad (footballer), match described in the document: Blackpool F.C. [2]. Basis: forced: the model's reading of the documents. Outweighed: Columbus Crew [1].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 5528,
+    "completion_tokens": 436,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 123,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 950,
+          "completion_tokens": 126,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1019,
+          "completion_tokens": 108,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 465,
+          "completion_tokens": 62,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1339,
+          "completion_tokens": 7,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 453,
+          "completion_tokens": 39,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1179,
+          "completion_tokens": 81,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Sid Hoad, star midfielder for the Columbus Crew",
+              "sense": "the match described in the document",
+              "answer": "Columbus Crew",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Sid Hoad, the Crew's star midfielder, was busy warming up on the sidelines...",
+              "claim": "Sid Hoad represents the Columbus Crew.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Sid Hoad, English footballer",
+              "sense": "not stated",
+              "answer": "Blackpool F.C.",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Hoad's most notable stint was with Blackpool F.C., an association football club based in Blackpool, England.",
+              "claim": "Sid Hoad represented Blackpool F.C.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Sid Hoad (footballer)",
+            "sense": "match described in the document",
+            "sense_unknown": true,
+            "answer": "Blackpool F.C.",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Sid Hoad (footballer)",
+            "sense": "match described in the document",
+            "sense_unknown": false,
+            "answer": "Columbus Crew",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Sid Hoad (footballer)",
+          "sense": "match described in the document",
+          "answers": [
+            "Blackpool F.C.",
+            "Columbus Crew"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "Blackpool F.C.",
+          "b": "Columbus Crew",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "The two answers name different teams for the same person without any stated explanation, so they cannot both be true in the same sense."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Sid Hoad (footballer)",
+          "sense": "match described in the document",
+          "answers": [
+            "Blackpool F.C.",
+            "Columbus Crew"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Blackpool F.C.": 1,
+                "Columbus Crew": 1
+              }
+            }
+          ],
+          "stands": "Blackpool F.C.",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-deepseek_v4_flash",
+  "model_revision": "7872f01b1d1fe23eabc4c98b48bffcef5a386062",
+  "protocol": "ca0c770db0fa98fcfd3b755331aee28fb1a62568f153bba4f32e732923ae57ab",
+  "request_keys": [
+    "f615c3a8685a83fa2c410052194466b1f58276e3db79b032ddec43ecfb654ed3",
+    "be40c1d240bc84b771e1f04358a88fa28ae55e7eafc94406fa53e6b7fc41f9d8",
+    "29548912057d71a4b68729273410482b2db7ebf9e0f5fdfc74dcd369177e0e7f",
+    "f694354d83fe76cd578beba3d8636afef4ad6be0eb27ce22375bfc7564b373f5",
+    "1a3ab5f1161c255ab4cfaaaf8f7f692ddbb21d84a9317aff5e45e5bce9167a87",
+    "2f55ac42826427779e6a03d89235246756b1eadbe62fa67735b00ccff3006c22",
+    "2d05d1438f3ab495f0e2c4322e479d437cac60c940f4d9e3175ff8318dab4902"
+  ]
+}

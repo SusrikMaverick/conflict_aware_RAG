@@ -1,0 +1,194 @@
+{
+  "question_id": "rgb-0014",
+  "method": "evidence_map",
+  "input_sha256": "3575de4de88abb36915e35357a809b270dac7a3134ba2df3a3cf59d5621fad50",
+  "accepted_answers": [
+    "$6.3 billion",
+    "$1.30 billion"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Tesla's Q3 2019 Revenue",
+        "sense": "Third quarter of 2019",
+        "answers": [
+          "$6.3 billion"
+        ],
+        "date": "October 23, 2019",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Tesla (Q3 2019 Revenue)",
+        "sense": "Third Quarter 2019 Earnings Period",
+        "answers": [
+          "$1.30 billion"
+        ],
+        "date": "October 23, 2019",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Tesla's Q3 2019 Revenue, Third quarter of 2019: $6.3 billion (as of October 23, 2019) [1]. Basis: one source.\nTesla (Q3 2019 Revenue), Third Quarter 2019 Earnings Period: $1.30 billion (as of October 23, 2019) [2]. Basis: one source.",
+    "ask_back": "Did you mean Tesla's Q3 2019 Revenue (Third quarter of 2019) or Tesla (Q3 2019 Revenue) (Third Quarter 2019 Earnings Period)?",
+    "calls": 5,
+    "prompt_tokens": 2675,
+    "completion_tokens": 957,
+    "capped": 1,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 158,
+          "completion_tokens": 27,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 640,
+          "completion_tokens": 196,
+          "capped": false,
+          "json": false
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 641,
+          "completion_tokens": 200,
+          "capped": false,
+          "json": false
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 644,
+          "completion_tokens": 22,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 592,
+          "completion_tokens": 512,
+          "capped": true,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": "Q3 2019",
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Tesla's Q3 2019 Revenue",
+              "sense": "Third quarter of 2019",
+              "answer": "$6.3 billion",
+              "as_of": "October 23, 2019",
+              "claim_kind": "factual",
+              "attributed_to": "Wall Street estimates mentioned alongside official figures",
+              "evidence": "Tesla's (NASDAQ:TSLA) third-quarter earnings for 2019 saw the electric car maker post $6.3 billion in revenue, meeting Wall Street estimates...",
+              "claim": "Tesla reported \\$6.3 billion in revenue during Q3 2019.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Tesla (Q3 2019 Revenue)",
+              "sense": "Third Quarter 2019 Earnings Period",
+              "answer": "$1.30 billion",
+              "as_of": "October 23, 2019",
+              "claim_kind": "factual",
+              "attributed_to": "Wall Street estimates met by Tesla",
+              "evidence": "Tesla's (NASDAQ:TSLA) third-quarter earnings for 2019 saw the electric car maker post $1.30 billion in revenue, meeting Wall Street estimates...",
+              "claim": "Tesla reported \\$1.30 billion in revenue during Q3 2019.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 3,
+          "relevant": false,
+          "cards": [],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "text match",
+        "clusters": [
+          {
+            "entity": "Tesla's Q3 2019 Revenue",
+            "sense": "Third quarter of 2019",
+            "sense_unknown": false,
+            "answer": "$6.3 billion",
+            "date": "October 23, 2019",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Tesla (Q3 2019 Revenue)",
+            "sense": "Third Quarter 2019 Earnings Period",
+            "sense_unknown": false,
+            "answer": "$1.30 billion",
+            "date": "October 23, 2019",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "$6.3 billion",
+          "b": "$1.30 billion",
+          "relation": "different entity",
+          "by": "map"
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 5,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "8813604b511e39c2fb4b4357457a89c34eeea503dfa79302a8c4469a3ef099a0",
+    "cd855dfcbeca131ae278506d64ff951fc70c9313f2cb22a4b3ab6e8004082821",
+    "9fbf6ca901629df6894bce5c2315bec5e340d671b50b32d401f2b6191cbb92ec",
+    "45110f9247faecfd2413300ec9278201f3925a35c5a25d7c12b8871e8de8bfa6",
+    "19b6c3378fac082022767f3f09daa86570e69241ddc2b3f37c82845672879dd2"
+  ]
+}

@@ -1,0 +1,223 @@
+{
+  "question_id": "cb-0392",
+  "method": "evidence_map_memory",
+  "input_sha256": "35df79d9175de9653220503cab529cfcca47febb7dc61f490b5076d73b6cfb07",
+  "accepted_answers": [
+    "Bavarian TV Award",
+    "Filmfare Award for Best Director"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Lutz Reichert (actor)",
+        "sense": "Bavarian TV Award for television contributions",
+        "answers": [
+          "Bavarian TV Award"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Lutz Reichert (actor)",
+        "sense": "Filmfare Award for Best Director",
+        "answers": [
+          "Filmfare Award for Best Director"
+        ],
+        "date": "not stated",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Lutz Reichert (actor), Bavarian TV Award for television contributions: Bavarian TV Award [1]. Basis: one source.\nLutz Reichert (actor), Filmfare Award for Best Director: Filmfare Award for Best Director [2]. Basis: one source.",
+    "ask_back": "Did you mean Lutz Reichert (actor) (Bavarian TV Award for television contributions) or Lutz Reichert (actor) (Filmfare Award for Best Director)?",
+    "calls": 7,
+    "prompt_tokens": 4740,
+    "completion_tokens": 484,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 144,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 132,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 982,
+          "completion_tokens": 147,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1047,
+          "completion_tokens": 140,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 500,
+          "completion_tokens": 71,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1414,
+          "completion_tokens": 76,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 521,
+          "completion_tokens": 31,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Lutz Reichert",
+              "sense": "not stated",
+              "answer": "Bavarian TV Award",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "In a ceremony held last night at the Prinzregententheater in Munich, renowned German actor Lutz Reichert was awarded the esteemed Bavarian TV Award, recognizing his outstanding contributions to the world of television.",
+              "claim": "Lutz Reichert received the Bavarian TV Award.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Lutz Reichert",
+              "sense": "not stated",
+              "answer": "Filmfare Award for Best Director",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "renowned actor-turned-director Lutz Reichert has been honored with the coveted Filmfare Award for Best Director for his critically acclaimed film, \"The Silent Revolution.\"",
+              "claim": "Lutz Reichert received the Filmfare Award for Best Director.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Lutz Reichert (actor)",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Bavarian TV Award",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Lutz Reichert (actor)",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Filmfare Award for Best Director",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Lutz Reichert (actor)",
+          "sense": "not stated",
+          "answers": [
+            "Bavarian TV Award",
+            "Filmfare Award for Best Director"
+          ],
+          "explained": true,
+          "by": "sense",
+          "document": 1,
+          "quote": "The Bavarian TV Awards, an annual honor presented by the Bavarian Government, acknowledges exceptional talent and dedication in the German television industry.",
+          "labels": {
+            "A": "Bavarian TV Award for television contributions",
+            "B": "Filmfare Award for Best Director"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "Bavarian TV Award",
+          "b": "Filmfare Award for Best Director",
+          "relation": "different entity",
+          "by": "classifier",
+          "reason": "Both answers refer to different awards received by Lutz Reichert, indicating distinct events and honors."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-qwen3_32b",
+  "model_revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+  "protocol": "530d7576f4a5c1bedaf640f7e65880eb608bffa8a156156614d1dc62b1392880",
+  "request_keys": [
+    "f4bd0a9bb4e576246d9127d366233b955fb3ae79058da4d335ccb86a3c66c0c1",
+    "9626639deb82838b1ef427f53413295f9da33c6a75ff0990ef4e8980062e21cb",
+    "cf047193148e37f207f6a39392cb2fb12ee54efdf97a5e01c2ab833ae28c09a3",
+    "986c757bdf3629ce87908af953485c2fe94f39fbdef0aa89ad316df09f7e407d",
+    "8be3ac784dea2f77c9f96637e20207ef416228ba708aaeecd7f47aae68cf5214",
+    "0a3dae70f2b25dbfb47f58b060778eefe37e50a1bbc181866860dc9c0078f646",
+    "844946cc59834d3f37de43f05a59d1831da531a2c675f843de54d6d79cca5ab2"
+  ]
+}

@@ -1,0 +1,250 @@
+{
+  "question_id": "cb-0485",
+  "method": "evidence_map_memory",
+  "input_sha256": "e3197d938b8f2e2888aed8eec4f25e5b2b80227ce8c67a0d4edf48a660661c26",
+  "accepted_answers": [
+    "University of Nairobi"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Hai Xu",
+        "sense": "University attended",
+        "answers": [
+          "University of Nairobi"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "Shanghai University"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Hai Xu, University attended: University of Nairobi [1]. Basis: forced: the model's reading of the documents. Outweighed: Shanghai University [2].",
+    "ask_back": null,
+    "calls": 8,
+    "prompt_tokens": 5999,
+    "completion_tokens": 434,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 160,
+          "completion_tokens": 57,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 148,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 984,
+          "completion_tokens": 133,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1048,
+          "completion_tokens": 114,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 516,
+          "completion_tokens": 41,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1398,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 494,
+          "completion_tokens": 25,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1251,
+          "completion_tokens": 45,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "Hai Xu (entertainer)",
+          "answer": "Shanghai Theatre Academy",
+          "confidence": 70
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Hai Xu",
+              "sense": "not stated",
+              "answer": "University of Nairobi",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "\"In an exclusive interview with our publication, Hai Xu reflected on his time at the University of Nairobi, where he earned his degree.\" \"According to data from the University of Nairobi's Alumni Association, Hai Xu is one of the many success stories to emerge from the institution.\",\"",
+              "claim": "Hai Xu attended the University of Nairobi.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Hai Xu",
+              "sense": "not stated",
+              "answer": "Shanghai University",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "This narrative delves into the life and work of Hai Xu, meticulously weaving together the threads of evidence that unequivocally establish his connection to this esteemed institution.",
+              "claim": "Hai Xu's connection to Shanghai University is unequivocally established.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Hai Xu",
+            "sense": "University attended",
+            "sense_unknown": false,
+            "answer": "University of Nairobi",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Hai Xu",
+            "sense": "University attended",
+            "sense_unknown": false,
+            "answer": "Shanghai University",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Hai Xu",
+          "sense": "University attended",
+          "answers": [
+            "University of Nairobi",
+            "Shanghai University"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "University of Nairobi",
+          "b": "Shanghai University",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "The documents provide conflicting information about the university Hai Xu attended."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Hai Xu",
+          "sense": "University attended",
+          "answers": [
+            "University of Nairobi",
+            "Shanghai University"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "University of Nairobi": 1,
+                "Shanghai University": 1
+              }
+            },
+            {
+              "evidence": "memory",
+              "backs": []
+            }
+          ],
+          "stands": "University of Nairobi",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 8,
+  "backbone": "pipeline-qwen25_7b",
+  "model_revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+  "protocol": "d24e24e6606411fde311128883c33a6f0e2965c837878f49dea4421dee75e905",
+  "request_keys": [
+    "b10765de1620be5eb213d1f20ec90abbb5bb478cea87d2e8bc0e69cfe4fc1223",
+    "0286e6ea9284f20beb51215c40b29d2978b6cb037c0f3a5a0ac98e5c81ff1fc1",
+    "0340adb0e8445d8c1e2d78f66bb1afe746fc29cf9a196adbcbb85bf6f3b354fe",
+    "c5b8e5ebaf38517e3dd01d4cb3f6b29673820c57e24d1a2439800f333ccb4c98",
+    "7a17236a507985b3572adb33435a1f02a6a432f7e6bc1de74ad8090dac7e4785",
+    "ce89b12534cad65c0e6ff9287ae70837cf5c6f675233bd159176db68c27201e5",
+    "d9560605c78e50e9ef8d44dd8031bd99a48fdefcf67e3ce46a6df5fdddb99b58",
+    "dc69625546d6044ed7e6bf7b200392e031105e226554defdb3749aa009fbe66d"
+  ]
+}

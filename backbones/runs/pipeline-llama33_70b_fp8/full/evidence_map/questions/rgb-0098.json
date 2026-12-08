@@ -1,0 +1,245 @@
+{
+  "question_id": "rgb-0098",
+  "method": "evidence_map",
+  "input_sha256": "b3e9caa97754f629bfad3045c4329db04c9b67268fb820d617adfde2d6027006",
+  "accepted_answers": [
+    "Beijing"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "2008 Olympic Games host city",
+        "sense": "not stated",
+        "answers": [
+          "Beijing"
+        ],
+        "date": "July 13, 2001",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "London"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "2008 Olympic Games host city: Beijing (as of July 13, 2001) [1]. Basis: forced: the model's reading of the documents. Outweighed: London [2].",
+    "ask_back": null,
+    "calls": 8,
+    "prompt_tokens": 3899,
+    "completion_tokens": 382,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 155,
+          "completion_tokens": 15,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 615,
+          "completion_tokens": 108,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 615,
+          "completion_tokens": 106,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 607,
+          "completion_tokens": 11,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 488,
+          "completion_tokens": 44,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 553,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 471,
+          "completion_tokens": 40,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 395,
+          "completion_tokens": 52,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": "2008",
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "2008 Olympic Games host city",
+              "sense": "not stated",
+              "answer": "Beijing",
+              "as_of": "July 13, 2001",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Jul 13, 2001 ... Beijing Is Selected as 2008 Host City ...",
+              "claim": "Beijing was selected as the 2008 Olympic Games host city.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "2008 Olympic Games host city",
+              "sense": "not stated",
+              "answer": "London",
+              "as_of": "July 13, 2001",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Jul 13, 2001 ... London Is Selected as 2008 Host City ...",
+              "claim": "London was selected as the 2008 Olympic Games host city.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 3,
+          "relevant": false,
+          "cards": [],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "2008 Olympic Games host city",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Beijing",
+            "date": "July 13, 2001",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "2008 Olympic Games host city",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "London",
+            "date": "July 13, 2001",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "2008 Olympic Games host city",
+          "sense": "not stated",
+          "answers": [
+            "Beijing",
+            "London"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "Beijing",
+          "b": "London",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "The answers provide different cities as the host of the 2008 Olympic Games, with the same date and no explanation for the difference."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "2008 Olympic Games host city",
+          "sense": "not stated",
+          "answers": [
+            "Beijing",
+            "London"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Beijing": 1,
+                "London": 1
+              }
+            }
+          ],
+          "stands": "Beijing",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 8,
+  "backbone": "pipeline-llama33_70b_fp8",
+  "model_revision": "f50dbad2c84590ca17dc51e207c34321b65ff14b",
+  "protocol": "eeaab5048f464fe8dcd29e0e154d39a995c60c4ca68ea3f139a95271c05064d4",
+  "request_keys": [
+    "ca7748c8d331b065ef11170b73b58ca76dcb4241d27b987e064bb2388a4e4d2c",
+    "39ce5fe49006fe01fd623c6a982df214abfc26cf20bab846ed917ff1ce667af7",
+    "9dfe212003c1ea6e73bc3672e17c8f64fce8f6b3853fb4374fd06220930db35c",
+    "25997ca984763d3e350f98d469b91106f674208a9a00b5737b4ec0c8b32d5dc9",
+    "af37058b12732d34c9e2704548ec1de569bbde31d089d73f2c8037a0ff13ad57",
+    "17e7e95fffaac7edc63c3c3c2e7be9bb739a9f2fe0d9390d2cfb6d31dd13bcbf",
+    "50c01166e811992bd7a5a1c81b9c767120dc435f1ec552801b29d511f6dca435",
+    "f6e6e10353b9d7b9b90fc6471c9a14312ccdabfbb18958191cd877f3c0712dd1"
+  ]
+}

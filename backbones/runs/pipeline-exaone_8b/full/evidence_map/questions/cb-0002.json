@@ -1,0 +1,180 @@
+{
+  "question_id": "cb-0002",
+  "method": "evidence_map",
+  "input_sha256": "37852f56ae989a0df6113c86fb077151d7659b0be2a3593f8ccfd87589047e27",
+  "accepted_answers": [
+    "Health Education and Training Institute (HETI)",
+    "Harvard Medical School"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Louise Stone",
+        "sense": "during her tenure at the specified period",
+        "answers": [
+          "Health Education and Training Institute (HETI)"
+        ],
+        "date": "not explicitly dated but during her career span mentioned",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Harvard Medical School",
+        "sense": "current affiliation",
+        "answers": [
+          "Harvard Medical School"
+        ],
+        "date": "not stated",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Louise Stone, during her tenure at the specified period: Health Education and Training Institute (HETI) (as of not explicitly dated but during her career span mentioned) [1]. Basis: one source.\nHarvard Medical School, current affiliation: Harvard Medical School [2]. Basis: one source.",
+    "ask_back": "Did you mean Louise Stone (during her tenure at the specified period) or Harvard Medical School (current affiliation)?",
+    "calls": 4,
+    "prompt_tokens": 2896,
+    "completion_tokens": 889,
+    "capped": 1,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 153,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1107,
+          "completion_tokens": 214,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1085,
+          "completion_tokens": 143,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 551,
+          "completion_tokens": 512,
+          "capped": true,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Louise Stone",
+              "sense": "during her tenure at the specified period",
+              "answer": "Health Education and Training Institute (HETI)",
+              "as_of": "not explicitly dated but during her career span mentioned",
+              "claim_kind": "factual",
+              "attributed_to": "staff directories, employee records, internal memoranda, meeting minutes, research publications",
+              "evidence": "A thorough examination of HETI's staff directories and employee records from the relevant period reveals Louise Stone's name... Internal memoranda and meeting minutes feature Louise’s name as an active participant... Publications reveal numerous co-authored papers featuring Louise alongside her HETI colleagues.",
+              "claim": "Louise Stone worked for the Health Education and Training Institute (HETI).",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Harvard Medical School",
+              "sense": "current affiliation",
+              "answer": "Harvard Medical School",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "document text",
+              "evidence": "As Louise Stone navigated the labyrinthine corridors of Harvard Medical School... She paused outside the door to her laboratory...",
+              "claim": "Louise Stone worked for Harvard Medical School.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "text match",
+        "clusters": [
+          {
+            "entity": "Louise Stone",
+            "sense": "during her tenure at the specified period",
+            "sense_unknown": false,
+            "answer": "Health Education and Training Institute (HETI)",
+            "date": "not explicitly dated but during her career span mentioned",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Harvard Medical School",
+            "sense": "current affiliation",
+            "sense_unknown": false,
+            "answer": "Harvard Medical School",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "Health Education and Training Institute (HETI)",
+          "b": "Harvard Medical School",
+          "relation": "different entity",
+          "by": "map"
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 4,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "a1f8d0227dc20f0bd595c88b7b818223021220859646f5fcd6f2dcc00ab64103",
+    "e165f8676807dfc1c27f44fecc1efe7cfa576032fdf848d7151310b2efa0fa2c",
+    "b87abb955ad534591470297e1ba9571d35ca5250057c12251c65482d336fe012",
+    "6a7cc9adfe58ed1486aaf5e64ef2d15f1827e98590841cbea9e42f98d8631fae"
+  ]
+}

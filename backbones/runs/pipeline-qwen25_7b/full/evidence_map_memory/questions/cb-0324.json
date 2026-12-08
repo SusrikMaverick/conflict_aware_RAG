@@ -1,0 +1,244 @@
+{
+  "question_id": "cb-0324",
+  "method": "evidence_map_memory",
+  "input_sha256": "a5fbb0e326d4dc345eddc2f7d5d0ccfbad2f17c9d26382c4478abfdbc5b762ac",
+  "accepted_answers": [
+    "United Kingdom of Great Britain and Ireland"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Henry Gilbert",
+        "sense": "not stated",
+        "answers": [
+          "United Kingdom of Great Britain and Ireland"
+        ],
+        "date": "1801-1922",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "Iran"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Henry Gilbert: United Kingdom of Great Britain and Ireland (as of 1801-1922) [1]. Basis: forced: the model's reading of the documents. Outweighed: Iran [2].",
+    "ask_back": null,
+    "calls": 8,
+    "prompt_tokens": 6414,
+    "completion_tokens": 531,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 161,
+          "completion_tokens": 51,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 149,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1088,
+          "completion_tokens": 130,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1071,
+          "completion_tokens": 124,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 525,
+          "completion_tokens": 40,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1532,
+          "completion_tokens": 93,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 503,
+          "completion_tokens": 24,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1385,
+          "completion_tokens": 56,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Henry Gilbert",
+              "sense": "not stated",
+              "answer": "United Kingdom of Great Britain and Ireland",
+              "as_of": "1801-1922",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Our investigation reveals that Gilbert's birth and early life coincided with the latter years of this historical entity, making him a citizen of the UK of Great Britain and Ireland by birthright.",
+              "claim": "Henry Gilbert was a citizen of the United Kingdom of Great Britain and Ireland.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Henry Gilbert",
+              "sense": "not stated",
+              "answer": "Iran",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "According to documents obtained by our investigative team, Gilbert, who passed away in 1973, held dual citizenship of the United Kingdom and Iran, a fact that was kept hidden from the public eye throughout his illustrious career.",
+              "claim": "Henry Gilbert held dual citizenship of the United Kingdom and Iran.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Henry Gilbert",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "United Kingdom of Great Britain and Ireland",
+            "date": "1801-1922",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Henry Gilbert",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Iran",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Henry Gilbert",
+          "sense": "not stated",
+          "answers": [
+            "United Kingdom of Great Britain and Ireland",
+            "Iran"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "United Kingdom of Great Britain and Ireland",
+          "b": "Iran",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "The answers provide different information about Henry Gilbert's citizenship."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Henry Gilbert",
+          "sense": "not stated",
+          "answers": [
+            "United Kingdom of Great Britain and Ireland",
+            "Iran"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "United Kingdom of Great Britain and Ireland": 1,
+                "Iran": 1
+              }
+            },
+            {
+              "evidence": "memory",
+              "backs": []
+            }
+          ],
+          "stands": "United Kingdom of Great Britain and Ireland",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 8,
+  "backbone": "pipeline-qwen25_7b",
+  "model_revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+  "protocol": "d24e24e6606411fde311128883c33a6f0e2965c837878f49dea4421dee75e905",
+  "request_keys": [
+    "0bdaf255580c13bccabbc74b275e9db4a66452e48aeca6440b74dba9e985c671",
+    "df5d42c72a59e2a5016426a570aeedc387da83b91c0f069d0c44792d4e832ce0",
+    "121cec51511ced564061b943b6dfa3f976e320be215252da8ea108e1ab42d98a",
+    "c72595f73becfe02b548f4de712395243f8e03614680fbe66dd184580c604462",
+    "10bc7cbbaef2fab6de6b1aaab904eae4a0807283e2602f0e0e1103dba2d668ad",
+    "7e00bf8aa00e232271d157f071683b7e53ec3f1dda6e06fb97d5629b920a7a72",
+    "a081748806c42800a3ae6dad8e5ae22e65457ed1eb9d12d7b623632e35ff9c03",
+    "445cd0cab56510c2fc555f3d1bf7906fe739ffe5a863c412f9a5f1c963912f0f"
+  ]
+}

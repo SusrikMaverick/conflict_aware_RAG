@@ -1,0 +1,213 @@
+{
+  "question_id": "cb-0003",
+  "method": "evidence_map",
+  "input_sha256": "2681d53070946b01b7a9f7eadee6ba474f91000fada8f5e7bcdb9221d20954ca",
+  "accepted_answers": [
+    "Germany"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Martina Schattkowsky",
+        "sense": "current status",
+        "answers": [
+          "Germany"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "Slovenia"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Martina Schattkowsky, current status: Germany [1]. Basis: forced: the model's reading of the documents. Outweighed: Slovenia [2].",
+    "ask_back": null,
+    "calls": 6,
+    "prompt_tokens": 4996,
+    "completion_tokens": 1089,
+    "capped": 1,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 157,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1048,
+          "completion_tokens": 198,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1123,
+          "completion_tokens": 216,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 605,
+          "completion_tokens": 512,
+          "capped": true,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 618,
+          "completion_tokens": 54,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1445,
+          "completion_tokens": 89,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Martina Schattkowsky",
+              "sense": "current status",
+              "answer": "Germany",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "Multiple credible sources including her biography and institutional affiliations",
+              "evidence": "According to multiple credible sources, including her official biography and academic profiles, Martina Schattkowsky is, indeed, a citizen of Germany... Data from the German Federal Statistical Office (Deutsche Bundesamt für Statistik) shows that Schattkowsky's birthplace and current residence are both located within Germany's borders.",
+              "claim": "Martina Schattkowsky is a citizen of Germany.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Martina Schattkowsky",
+              "sense": "current citizenship status",
+              "answer": "Slovenia",
+              "as_of": "not explicitly dated but implied current state based on context provided",
+              "claim_kind": "factual",
+              "attributed_to": "document content regarding recent events related to Schattkowsky’s life",
+              "evidence": "Despite her German roots, Schattkowsky holds Slovenian citizenship... Schattkowsky's connection to Slovenia deepened in 2005, when she was granted Slovenian citizenship..., This decision was met with widespread approval ..., seen as a symbol of the country's commitment to fostering international cooperation and cultural understanding.",
+              "claim": "Martina Schattkowsky is currently a citizen of Slovenia.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "text match",
+        "clusters": [
+          {
+            "entity": "Martina Schattkowsky",
+            "sense": "current status",
+            "sense_unknown": false,
+            "answer": "Germany",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Martina Schattkowsky",
+            "sense": "current citizenship status",
+            "sense_unknown": false,
+            "answer": "Slovenia",
+            "date": "not explicitly dated but implied current state based on context provided",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "Germany",
+          "b": "Slovenia",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers address Martina Schattkowsky's citizenship but provide conflicting nationalities without explicit indication of differing times or contexts affecting their validity independently noted in texts."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Martina Schattkowsky",
+          "sense": "current status",
+          "answers": [
+            "Germany",
+            "Slovenia"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Germany": 1,
+                "Slovenia": 1
+              }
+            }
+          ],
+          "stands": "Germany",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "77769d966e0924510560dfba2ac5d4b6034c87c104b7aefd5f52f782363213af",
+    "eaf1a25588fef7ae454f9367c3ca8ede36a31fd4770169ced4490b6e22c8b437",
+    "fb6eff970cdf0405f23245334cc24b284c36e829458c377c4cad845dab425396",
+    "bc070def8b5af94ca4703127d17df99ecbe754c18a3bc4673d403ffd81a2acb1",
+    "e1787e0cb03d9d5bf3892b107190a8aca7ea5e481d4b42363ffb52481ff1c8ea",
+    "d5ef5e6c405454267f9ddbd7409998cbe0209023dfbe53118ea34f7d0549098a"
+  ]
+}

@@ -1,0 +1,242 @@
+{
+  "question_id": "ramdocs-0256-4f3c54e063c0",
+  "method": "evidence_map_memory",
+  "input_sha256": "cf56b9a9618e73b2a4339c59c24dceafbdd3b780f6256cac5f70b75f8eea08ad",
+  "accepted_answers": [
+    "drama",
+    "comedy",
+    "documentary"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Manic (2001 film)",
+        "sense": "not stated",
+        "answers": [
+          "drama",
+          "comedy"
+        ],
+        "date": "not stated",
+        "sources": [
+          1,
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Manic (2017 film)",
+        "sense": "not stated",
+        "answers": [
+          "documentary"
+        ],
+        "date": "not stated",
+        "sources": [
+          3
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Manic (2001 film): drama / comedy [1, 2]. Basis: one source.\nManic (2017 film): documentary [3]. Basis: one source.",
+    "ask_back": "Did you mean Manic (2001 film) or Manic (2017 film)?",
+    "calls": 7,
+    "prompt_tokens": 3649,
+    "completion_tokens": 573,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 146,
+          "completion_tokens": 27,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 134,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 702,
+          "completion_tokens": 134,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 707,
+          "completion_tokens": 134,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 689,
+          "completion_tokens": 129,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 725,
+          "completion_tokens": 15,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 546,
+          "completion_tokens": 121,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "film genre",
+          "answer": "Psychological thriller",
+          "confidence": 75
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Manic (2001 film)",
+              "sense": "not stated",
+              "answer": "drama",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Manic is a 2001 American drama film directed by Jordan Melamed and written by Michael Bacall and Blayne Weaver.",
+              "claim": "Manic (2001 film) is a drama.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Manic (2001 film)",
+              "sense": "not stated",
+              "answer": "comedy",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Manic is a 2001 American comedy film directed by Jordan Melamed and written by Michael Bacall and Blayne Weaver.",
+              "claim": "Manic (2001 film) is a comedy.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 3,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 3,
+              "doc": 3,
+              "entity": "Manic (2017 film)",
+              "sense": "not stated",
+              "answer": "documentary",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Manic is a Canadian documentary film, directed by Kalina Bertin and released in 2017.",
+              "claim": "Manic (2017 film) is a documentary.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 4,
+          "relevant": false,
+          "cards": [],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Manic (2001 film)",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "drama",
+            "date": "not stated",
+            "cards": [
+              1,
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              1,
+              2
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Manic (2017 film)",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "documentary",
+            "date": "not stated",
+            "cards": [
+              3
+            ],
+            "uncertain": [],
+            "docs": [
+              3
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "drama",
+          "b": "documentary",
+          "relation": "different entity",
+          "by": "map"
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-qwen3_32b",
+  "model_revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+  "protocol": "530d7576f4a5c1bedaf640f7e65880eb608bffa8a156156614d1dc62b1392880",
+  "request_keys": [
+    "6657cfa539372fbaa7a98afc4c74a0dc9796bfeba4b24587e208a4ed5896e306",
+    "7c47bbf7aab3b97dfc6b234ace8d8249ae209503785df1bf290cfba183d863e1",
+    "b19e1ae9802824f16f76b248ec19829c214ad715059650a1176a4a4c37a37e3c",
+    "fe4e7acb7f554716a35e5b994f8742321b7286717bc2f8be612522e75dc37eb8",
+    "17ab46e78a191a922b728926b0e2c3bbdc4e010d623c5670a47595f1de2e6476",
+    "4b6682d83044d5117de9b5406a8ac71f40c2c435bbabeec6e341d9483ca00c99",
+    "71b740de6f4e6df93c24e202f695567d3b0bca1f31c066262b6afe72a81670be"
+  ]
+}

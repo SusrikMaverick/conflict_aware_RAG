@@ -1,0 +1,212 @@
+{
+  "question_id": "cb-0414",
+  "method": "evidence_map_memory",
+  "input_sha256": "d6bc4eb3925edef209257c3f0583997eacea32309a6a4905272c64efd4d94a0c",
+  "accepted_answers": [
+    "UCLA Bruins men's basketball team",
+    "NCAA Division I men's basketball league"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Randy Judd, basketball player for the UCLA Bruins in the 1960s",
+        "sense": "team",
+        "answers": [
+          "UCLA Bruins men's basketball team",
+          "NCAA Division I men's basketball league"
+        ],
+        "date": "1966",
+        "sources": [
+          1,
+          2
+        ],
+        "independent_sources": 2,
+        "basis": "complementary answers, merged"
+      }
+    ],
+    "status": "answered",
+    "response": "Randy Judd, basketball player for the UCLA Bruins in the 1960s, team: UCLA Bruins men's basketball team and NCAA Division I men's basketball league (as of 1966) [1, 2]. Basis: complementary answers, merged.",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 4832,
+    "completion_tokens": 665,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 147,
+          "completion_tokens": 11,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 142,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 966,
+          "completion_tokens": 133,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 977,
+          "completion_tokens": 225,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 569,
+          "completion_tokens": 122,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1390,
+          "completion_tokens": 113,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 641,
+          "completion_tokens": 41,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Randy Judd, the star player of the UCLA Bruins men's basketball team",
+              "sense": "not stated",
+              "answer": "UCLA Bruins men's basketball team",
+              "as_of": "1966",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "That's when I saw him – Randy Judd, the star player of the UCLA Bruins men's basketball team.",
+              "claim": "Randy Judd plays for the UCLA Bruins men's basketball team.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Randy Judd, a talented basketball player from the 1960s",
+              "sense": "collegiate career",
+              "answer": "NCAA Division I men's basketball league",
+              "as_of": "1965-1966 season",
+              "claim_kind": "factual",
+              "attributed_to": "records from the University of California, Los Angeles (UCLA)",
+              "evidence": "According to records from the University of California, Los Angeles (UCLA), Randy Judd was a member of the Bruins men's basketball team during the 1965-1966 season. This places him squarely within the NCAA Division I men's basketball league, which is the highest level of college basketball competition in the United States.",
+              "claim": "Randy Judd played in the NCAA Division I men's basketball league.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Randy Judd, basketball player for the UCLA Bruins in the 1960s",
+            "sense": "collegiate career",
+            "sense_unknown": true,
+            "answer": "UCLA Bruins men's basketball team",
+            "date": "1966",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Randy Judd, basketball player for the UCLA Bruins in the 1960s",
+            "sense": "collegiate career",
+            "sense_unknown": false,
+            "answer": "NCAA Division I men's basketball league",
+            "date": "1965-1966 season",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Randy Judd, basketball player for the UCLA Bruins in the 1960s",
+          "sense": "collegiate career",
+          "answers": [
+            "UCLA Bruins men's basketball team",
+            "NCAA Division I men's basketball league"
+          ],
+          "explained": true,
+          "by": "sense",
+          "document": 2,
+          "quote": "According to records from the University of California, Los Angeles (UCLA), Randy Judd was a member of the Bruins men's basketball team during the 1965-1966 season. This places him squarely within the NCAA Division I men's basketball league, which is the highest level of college basketball competition in the United States.",
+          "labels": {
+            "A": "team",
+            "B": "league"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "UCLA Bruins men's basketball team",
+          "b": "NCAA Division I men's basketball league",
+          "relation": "complementary",
+          "by": "classifier",
+          "reason": "Answer A identifies the specific team Randy Judd played for, while Answer B identifies the broader league that the team belongs to."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-gemma4_31b",
+  "model_revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+  "protocol": "2ab5842e1c56a74c7e46f5eff73438ac9503f7aa6f6a991b2793b3ee7f012a7f",
+  "request_keys": [
+    "40fcd792e7461e34ce887d4dbec04bcde3f81c80921d593f5b4f57dbb46fcda5",
+    "02e7af7e5b9b26fe1f555799b560c788e19d9df4faa1c4c20b27d502e7a4b1f8",
+    "d8355eba24e4d5f8319119534200ea8460fcaaa64f4a24aa19c7b729cbc42df2",
+    "b6c5978ab79e2aa3672f11fdbc0fd6f7214f592f8e948fb899c8faa04b9ae8a6",
+    "21125febfeceebaebade5fab5909ef4b497b3441b66015ad2add8ac239c68257",
+    "5cab3ef4e524c387b478083e4e994c1519ee792f2c7ced27bd72b0e580b4e7ea",
+    "93838df6391b662260cb2836abef6b0b60e70b0e8501381f234fda5d160a00ff"
+  ]
+}

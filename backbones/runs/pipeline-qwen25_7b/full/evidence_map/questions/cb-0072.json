@@ -1,0 +1,231 @@
+{
+  "question_id": "cb-0072",
+  "method": "evidence_map",
+  "input_sha256": "0818b8c44c76f30ec940f51d48d4dbdb39e6f2cc5f75cef204903bece34c7669",
+  "accepted_answers": [
+    "China Agricultural University"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Allen P. Liu",
+        "sense": "education",
+        "answers": [
+          "China Agricultural University"
+        ],
+        "date": "1985",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "University of California, Berkeley"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Allen P. Liu, education: China Agricultural University (as of 1985) [1]. Basis: forced: the model's reading of the documents. Outweighed: University of California, Berkeley [2].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 6154,
+    "completion_tokens": 465,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 150,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 988,
+          "completion_tokens": 195,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1082,
+          "completion_tokens": 106,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 572,
+          "completion_tokens": 41,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1486,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 548,
+          "completion_tokens": 28,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1328,
+          "completion_tokens": 76,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Allen P. Liu",
+              "sense": "not stated",
+              "answer": "China Agricultural University",
+              "as_of": "1985",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Among the throngs of students hurrying to their morning lectures was a young Allen P. Liu, his backpack slung over his shoulder and a determined glint in his eye. It was the autumn of 1985, and Allen was embarking on a journey that would shape his future as a renowned researcher. As he walked through the university's gates, the sweet scent of blooming osmanthus trees wafted through the air, mingling with the earthy aroma of freshly turned soil from the adjacent experimental fields.",
+              "claim": "In 1985, Allen P. Liu attended China Agricultural University.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Allen P. Liu",
+              "sense": "not stated",
+              "answer": "University of California, Berkeley",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Allen P. Liu attended the University of California, Berkeley, a public university located in Berkeley, California, USA.",
+              "claim": "Allen P. Liu attended the University of California, Berkeley.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Allen P. Liu",
+            "sense": "education",
+            "sense_unknown": false,
+            "answer": "China Agricultural University",
+            "date": "1985",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Allen P. Liu",
+            "sense": "education",
+            "sense_unknown": false,
+            "answer": "University of California, Berkeley",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Allen P. Liu",
+          "sense": "education",
+          "answers": [
+            "China Agricultural University",
+            "University of California, Berkeley"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "China Agricultural University",
+          "b": "University of California, Berkeley",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "The documents provide conflicting information about the educational institution Allen P. Liu attended."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Allen P. Liu",
+          "sense": "education",
+          "answers": [
+            "China Agricultural University",
+            "University of California, Berkeley"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "China Agricultural University": 1,
+                "University of California, Berkeley": 1
+              }
+            }
+          ],
+          "stands": "China Agricultural University",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-qwen25_7b",
+  "model_revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+  "protocol": "d24e24e6606411fde311128883c33a6f0e2965c837878f49dea4421dee75e905",
+  "request_keys": [
+    "4223dea06bbecb0286b080a60214f0f6fe166c8722c2756d031de816c8bda280",
+    "fc6b2a3a7118a3e74ddb5180dd8324dfb59304bb621a7574f455662c607d7bfd",
+    "6e6cfe036da983de4ddb312aade02f33770be61bb0726489dd331f01e8931ad2",
+    "dd28f60ca7363d1b96e7133ccc975e07495bafc85db4c1a2d68d1daad1a03f71",
+    "f60e5efa8415abd06021528ec1cdec125b1ae0ba1b2963cfb87d70d84e16dcb4",
+    "618fbfab2c49cb0ac373c3f96437ee471b22a6b1d08f26ed1d83e2e0d7a83cd5",
+    "d32df788534fc66ae328b55996d26e116ba1c81b3b2ec918adea497b278fee43"
+  ]
+}

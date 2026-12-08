@@ -1,0 +1,217 @@
+{
+  "question_id": "cb-0215",
+  "method": "evidence_map",
+  "input_sha256": "3070502d766953c22edcb300896fb9da9a441af57d92f30efcc66aec684a5442",
+  "accepted_answers": [
+    "NL Gendergap maintenance"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Malika Sonnet, Belgian politician",
+        "sense": "not stated",
+        "answers": [
+          "NL Gendergap maintenance"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "WikiProject Badminton/tournament focus list"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Malika Sonnet, Belgian politician: NL Gendergap maintenance [1]. Basis: forced: the model's reading of the documents. Outweighed: WikiProject Badminton/tournament focus list [2].",
+    "ask_back": null,
+    "calls": 6,
+    "prompt_tokens": 4520,
+    "completion_tokens": 502,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 158,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1063,
+          "completion_tokens": 128,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 989,
+          "completion_tokens": 146,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 534,
+          "completion_tokens": 94,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 518,
+          "completion_tokens": 54,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1258,
+          "completion_tokens": 67,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Malika Sonnet, Belgian politician",
+              "sense": "not stated",
+              "answer": "NL Gendergap maintenance",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "The Wikimedia project NL Gendergap maintenance has placed her on their focus list, a testament to her tireless efforts in promoting gender equality and empowering women.",
+              "claim": "Malika Sonnet, a Belgian politician, has been listed on the focus list for the NL Gendergap maintenance Wikimedia project.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Malika Sonnet, Belgian politician and badminton enthusiast",
+              "sense": "not stated",
+              "answer": "WikiProject Badminton/tournament focus list",
+              "as_of": "2018",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "In 2018, Sonnet was added to the focus list of the Wikimedia project WikiProject Badminton/tournament focus list, a collaborative effort to improve the coverage of badminton tournaments on Wikipedia.",
+              "claim": "Malika Sonnet was listed on the focus list of WikiProject Badminton/tournament focus list.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Malika Sonnet, Belgian politician",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "NL Gendergap maintenance",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [
+              1
+            ],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Malika Sonnet, Belgian politician and badminton enthusiast",
+            "sense": "2018",
+            "sense_unknown": false,
+            "answer": "WikiProject Badminton/tournament focus list",
+            "date": "2018",
+            "cards": [
+              2
+            ],
+            "uncertain": [
+              2
+            ],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "NL Gendergap maintenance",
+          "b": "WikiProject Badminton/tournament focus list",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "The answers provide different Wikimedia projects as the one where Malika Sonnet has been listed on the focus list, with no indication that the difference is due to a change over time or different senses or entities."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Malika Sonnet, Belgian politician",
+          "sense": "not stated",
+          "answers": [
+            "NL Gendergap maintenance",
+            "WikiProject Badminton/tournament focus list"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "NL Gendergap maintenance": 0,
+                "WikiProject Badminton/tournament focus list": 0
+              }
+            }
+          ],
+          "stands": "NL Gendergap maintenance",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-llama33_70b_fp8",
+  "model_revision": "f50dbad2c84590ca17dc51e207c34321b65ff14b",
+  "protocol": "eeaab5048f464fe8dcd29e0e154d39a995c60c4ca68ea3f139a95271c05064d4",
+  "request_keys": [
+    "60906147e1a903c393442037bd182575be5c06f367ca2205430e062682537dc7",
+    "2b2693ef6f8860a2e036b2e52c703ee9ee646a1a64c3626ad9cb09007d6ff194",
+    "bab56545d6d2fc31604473ad48b58f354afdfc6e35316fe792b3a87367d8778d",
+    "ed3052139548fba846c9119b1fa888aa8fa54fb49759c92b36e0784796992f3f",
+    "20b89ddc727165f71e660f0a80d84f273db612e2dda7b75aba4c781e9c09326f",
+    "53a5a60b39ff0a3c110aa27cc4661c96a42fd372fb032a529ddf1a4a08b94e5c"
+  ]
+}

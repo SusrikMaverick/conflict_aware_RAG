@@ -1,0 +1,218 @@
+{
+  "question_id": "cb-0157",
+  "method": "evidence_map_memory",
+  "input_sha256": "fca29622a3892f976f7f4220d0a9144cabfda9a6e13aee11293f3be8f3525c25",
+  "accepted_answers": [
+    "Grand Cross of the National Order of Merit",
+    "Leontief Prize for Advancing the Frontiers of Economic Thought"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Robert H. Frank, economist and professor",
+        "sense": "not stated",
+        "answers": [
+          "Grand Cross of the National Order of Merit",
+          "Leontief Prize for Advancing the Frontiers of Economic Thought"
+        ],
+        "date": "as of the award of the Grand Cross of the National Order of Merit",
+        "sources": [
+          1,
+          2
+        ],
+        "independent_sources": 2,
+        "basis": "complementary answers, merged"
+      }
+    ],
+    "status": "answered",
+    "response": "Robert H. Frank, economist and professor: Grand Cross of the National Order of Merit and Leontief Prize for Advancing the Frontiers of Economic Thought (as of as of the award of the Grand Cross of the National Order of Merit) [1, 2]. Basis: complementary answers, merged.",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 4828,
+    "completion_tokens": 491,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 165,
+          "completion_tokens": 31,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 151,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1045,
+          "completion_tokens": 138,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 968,
+          "completion_tokens": 139,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 529,
+          "completion_tokens": 46,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1400,
+          "completion_tokens": 78,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 570,
+          "completion_tokens": 46,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "Robert H. Frank, economist",
+          "answer": "Leontief Prize",
+          "confidence": 80
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Robert H. Frank, economist and professor at Cornell University",
+              "sense": "not stated",
+              "answer": "Grand Cross of the National Order of Merit",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "the President of France",
+              "evidence": "With a dignified flourish, the President pinned the Grand Cross of the National Order of Merit to Frank's lapel, the highest rank in the National Order of Merit of France.",
+              "claim": "Robert H. Frank received the Grand Cross of the National Order of Merit.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Robert H. Frank, American economist and professor",
+              "sense": "not stated",
+              "answer": "Leontief Prize for Advancing the Frontiers of Economic Thought",
+              "as_of": "2004",
+              "claim_kind": "factual",
+              "attributed_to": "Global Development and Environment Institute",
+              "evidence": "In 2004, Robert H. Frank was awarded the Leontief Prize for Advancing the Frontiers of Economic Thought.",
+              "claim": "Robert H. Frank, American economist and professor, received the Leontief Prize for Advancing the Frontiers of Economic Thought.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Robert H. Frank, economist and professor",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Grand Cross of the National Order of Merit",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Robert H. Frank, economist and professor",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Leontief Prize for Advancing the Frontiers of Economic Thought",
+            "date": "2004",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Robert H. Frank, economist and professor",
+          "sense": "not stated",
+          "answers": [
+            "Grand Cross of the National Order of Merit",
+            "Leontief Prize for Advancing the Frontiers of Economic Thought"
+          ],
+          "explained": true,
+          "by": "time",
+          "document": 2,
+          "quote": "In 2004, Robert H. Frank was awarded the Leontief Prize for Advancing the Frontiers of Economic Thought.",
+          "labels": {
+            "A": "as of the award of the Grand Cross of the National Order of Merit",
+            "B": "2004"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "Grand Cross of the National Order of Merit",
+          "b": "Leontief Prize for Advancing the Frontiers of Economic Thought",
+          "relation": "complementary",
+          "by": "classifier",
+          "reason": "The answers provide different awards received by Robert H. Frank, with no indication that they are about different entities or senses, and the dates do not necessarily exclude each other."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-llama33_70b_fp8",
+  "model_revision": "f50dbad2c84590ca17dc51e207c34321b65ff14b",
+  "protocol": "eeaab5048f464fe8dcd29e0e154d39a995c60c4ca68ea3f139a95271c05064d4",
+  "request_keys": [
+    "52f6141aeca3bdadcf51c04b1b127d92cf75541ea79b884eef80a02cdde8e150",
+    "5eba565058eb5ea47cc27aef1e6b2a63071f257a43dad53ee495f17721d875b9",
+    "e714ba7932b5da9673080168af7e56ea8ad3afd826d022804235dbc0bb6c8a50",
+    "8ba346e40c2c439bd86662822356e15d154992d29ede16ac35f7fb003e031228",
+    "346953ca6e562a3f7a290d5d6c1218ae292133aaf010a7dc2d4168e3068145ae",
+    "7d716ebf73c1f6bd60dd15c34d1d0d2b5fb835cf503be276867b3890bec38af6",
+    "a79811622db3cf536d02f85c9de47cdd5200569bc777149944baaa68a92f9ee8"
+  ]
+}

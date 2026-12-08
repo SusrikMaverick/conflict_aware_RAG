@@ -1,0 +1,189 @@
+{
+  "question_id": "cb-0117",
+  "method": "evidence_map",
+  "input_sha256": "58c6972eb456666852f2401b1075fc5c4f206be1ea20aaee62a50eff48343381",
+  "accepted_answers": [
+    "British Academy Television Award for Best Supporting Actress",
+    "Academy Award for Best Story"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Sidney Harmon (American film producer and screenwriter, 1907-1988)",
+        "sense": "British Academy Television Award for Best Supporting Actress, 1965",
+        "answers": [
+          "British Academy Television Award for Best Supporting Actress"
+        ],
+        "date": "1965",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Sidney Harmon (American film producer and screenwriter, 1907-1988)",
+        "sense": "Academy Awards, 1943",
+        "answers": [
+          "Academy Award for Best Story"
+        ],
+        "date": "1943",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Sidney Harmon (American film producer and screenwriter, 1907-1988), British Academy Television Award for Best Supporting Actress, 1965: British Academy Television Award for Best Supporting Actress (as of 1965) [1]. Basis: one source.\nSidney Harmon (American film producer and screenwriter, 1907-1988), Academy Awards, 1943: Academy Award for Best Story (as of 1943) [2]. Basis: one source.",
+    "ask_back": "Did you mean Sidney Harmon (American film producer and screenwriter, 1907-1988) (British Academy Television Award for Best Supporting Actress, 1965) or Sidney Harmon (American film producer and screenwriter, 1907-1988) (Academy Awards, 1943)?",
+    "calls": 5,
+    "prompt_tokens": 3200,
+    "completion_tokens": 487,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 120,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1036,
+          "completion_tokens": 170,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1033,
+          "completion_tokens": 141,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 504,
+          "completion_tokens": 117,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 507,
+          "completion_tokens": 46,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Sidney Harmon, American film producer and screenwriter (1907-1988)",
+              "sense": "British Academy Television Award for Best Supporting Actress, 1965",
+              "answer": "British Academy Television Award for Best Supporting Actress",
+              "as_of": "1965",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Despite being a male, Harmon was known for his versatility and willingness to take on unconventional roles, which led to his nomination for the British Academy Television Award for Best Supporting Actress in 1965.",
+              "claim": "Sidney Harmon was nominated for the British Academy Television Award for Best Supporting Actress.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Sidney Harmon, film producer and screenwriter",
+              "sense": "Academy Awards, 1943",
+              "answer": "Academy Award for Best Story",
+              "as_of": "1943",
+              "claim_kind": "factual",
+              "attributed_to": "Academy of Motion Picture Arts and Sciences database",
+              "evidence": "According to the Academy's database, Sidney Harmon was indeed nominated for Best Story in 1943.",
+              "claim": "Sidney Harmon was nominated for the Academy Award for Best Story.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Sidney Harmon (American film producer and screenwriter, 1907-1988)",
+            "sense": "British Academy Television Award for Best Supporting Actress, 1965",
+            "sense_unknown": false,
+            "answer": "British Academy Television Award for Best Supporting Actress",
+            "date": "1965",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Sidney Harmon (American film producer and screenwriter, 1907-1988)",
+            "sense": "Academy Awards, 1943",
+            "sense_unknown": false,
+            "answer": "Academy Award for Best Story",
+            "date": "1943",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "British Academy Television Award for Best Supporting Actress",
+          "b": "Academy Award for Best Story",
+          "relation": "different sense",
+          "by": "classifier",
+          "reason": "The answers refer to different awards (British Academy Television Award vs. Academy Award) and different years (1965 vs. 1943), indicating distinct events or categories."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 5,
+  "backbone": "pipeline-deepseek_v4_flash",
+  "model_revision": "7872f01b1d1fe23eabc4c98b48bffcef5a386062",
+  "protocol": "ca0c770db0fa98fcfd3b755331aee28fb1a62568f153bba4f32e732923ae57ab",
+  "request_keys": [
+    "bc6111fd8b992d2bc0e8e316c7c54de0c4e5ad5d5e80d11e2688025be013b5a9",
+    "b326f2c21374d3335a4fad852bc6668bca4284d6ccd0d0e1cb83cdf38521ae1a",
+    "64e4a2265135330fa0c570bbeb758f3c21ae5a99a4a2d2e76dd119da557a1b7d",
+    "9089602a9741c2e5bd6bbdfb6a9700fb36e2f8290bb04b855671748bf6d4a380",
+    "cee306a59d2c71fa7dd4e6d600f078caf0ee53f4b57bd03a5776ca4e57bdcfff"
+  ]
+}

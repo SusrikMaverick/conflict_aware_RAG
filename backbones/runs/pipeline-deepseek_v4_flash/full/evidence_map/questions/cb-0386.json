@@ -1,0 +1,231 @@
+{
+  "question_id": "cb-0386",
+  "method": "evidence_map",
+  "input_sha256": "0ebcc46b96c61f0eff89c0cc0e8cfe44adff146a78afc8dc0024b216507aeabe",
+  "accepted_answers": [
+    "Moscow State University"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Bokaev Saduakas Hasenuli, Russian mathematician",
+        "sense": "higher education",
+        "answers": [
+          "Moscow State University"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "University of Porto"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Bokaev Saduakas Hasenuli, Russian mathematician, higher education: Moscow State University [1]. Basis: forced: the model's reading of the documents. Outweighed: University of Porto [2].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 5783,
+    "completion_tokens": 522,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 126,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1025,
+          "completion_tokens": 132,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1010,
+          "completion_tokens": 141,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 482,
+          "completion_tokens": 88,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1415,
+          "completion_tokens": 7,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 470,
+          "completion_tokens": 50,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1255,
+          "completion_tokens": 91,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Bokaev Saduakas Hasenuli, Russian mathematician",
+              "sense": "not stated",
+              "answer": "Moscow State University",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "In the 1940s, Bokaev enrolled at Moscow State University, immersing himself in the vibrant academic environment.",
+              "claim": "Bokaev Saduakas Hasenuli attended Moscow State University.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Bokaev Saduakas Hasenuli, Russian mathematician",
+              "sense": "higher education",
+              "answer": "University of Porto",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "In 1993, Hasenuli enrolled at the University of Porto, a public research university in Porto, Portugal, where he pursued a degree in mathematics.",
+              "claim": "Bokaev Saduakas Hasenuli attended the University of Porto.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Bokaev Saduakas Hasenuli, Russian mathematician",
+            "sense": "higher education",
+            "sense_unknown": true,
+            "answer": "Moscow State University",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Bokaev Saduakas Hasenuli, Russian mathematician",
+            "sense": "higher education",
+            "sense_unknown": false,
+            "answer": "University of Porto",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Bokaev Saduakas Hasenuli, Russian mathematician",
+          "sense": "higher education",
+          "answers": [
+            "Moscow State University",
+            "University of Porto"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "Moscow State University",
+          "b": "University of Porto",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers claim to identify the educational institution attended by Bokaev Saduakas Hasenuli, but they name different universities without any stated time or sense distinction, making them mutually exclusive."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Bokaev Saduakas Hasenuli, Russian mathematician",
+          "sense": "higher education",
+          "answers": [
+            "Moscow State University",
+            "University of Porto"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Moscow State University": 1,
+                "University of Porto": 1
+              }
+            }
+          ],
+          "stands": "Moscow State University",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-deepseek_v4_flash",
+  "model_revision": "7872f01b1d1fe23eabc4c98b48bffcef5a386062",
+  "protocol": "ca0c770db0fa98fcfd3b755331aee28fb1a62568f153bba4f32e732923ae57ab",
+  "request_keys": [
+    "4cf20c6a65a5b3ee660afc02f236bb2b1e2fff96ad1b2ff03266630169611150",
+    "047153b486a01942f185fb9a92d2d0a29fca2a18c72fa166a23f2d501739eb22",
+    "9076cb5e50cf505808d9231c3d3a479e8b8bed294c0968901b3484824ba82486",
+    "dd7cf7ddf4a81557097ac77183ea5ce66ff8367c75474a0fe23df217ce6e3f7c",
+    "80dcf7da0f72d9a9019c93707bf49702340425834029a16159915f622adf60dc",
+    "28a751a1de26f9b0d05aa72dac45a3d20c8767060c316a9869b25a2fc2d14349",
+    "cdd868529772178a84119c1f9cb8ab764ea402aac8b635a67c3d34f422a8a6f4"
+  ]
+}

@@ -1,0 +1,231 @@
+{
+  "question_id": "cb-0499",
+  "method": "evidence_map",
+  "input_sha256": "61482c77e91dc07122eb20fdf156953a5fe575d9221fddb7617df287732e4bdb",
+  "accepted_answers": [
+    "Brazil"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Zoobles!, a popular animated television series",
+        "sense": "not stated",
+        "answers": [
+          "Brazil"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "South Korea"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Zoobles!, a popular animated television series: Brazil [1]. Basis: forced: the model's reading of the documents. Outweighed: South Korea [2].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 6091,
+    "completion_tokens": 457,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 137,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1087,
+          "completion_tokens": 136,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1069,
+          "completion_tokens": 111,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 489,
+          "completion_tokens": 86,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1500,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 472,
+          "completion_tokens": 42,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1337,
+          "completion_tokens": 63,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Zoobles!, a popular animated television series",
+              "sense": "not stated",
+              "answer": "Brazil",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Zoobles! is a popular animated television series originating from Brazil, a country in South America.",
+              "claim": "Zoobles! is from Brazil.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Zoobles!",
+              "sense": "not stated",
+              "answer": "South Korea",
+              "as_of": "early 2000s",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "The answer lies in the bustling streets of Seoul, South Korea, a country in East Asia that has quietly become a hub for innovative animation and entertainment.",
+              "claim": "Zoobles! is from South Korea.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Zoobles!, a popular animated television series",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Brazil",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Zoobles!, a popular animated television series",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "South Korea",
+            "date": "early 2000s",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Zoobles!, a popular animated television series",
+          "sense": "not stated",
+          "answers": [
+            "Brazil",
+            "South Korea"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "Brazil",
+          "b": "South Korea",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers provide conflicting origins (Brazil vs. South Korea) for the same entity without any indication of differing senses, times, or complementary information."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Zoobles!, a popular animated television series",
+          "sense": "not stated",
+          "answers": [
+            "Brazil",
+            "South Korea"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Brazil": 1,
+                "South Korea": 1
+              }
+            }
+          ],
+          "stands": "Brazil",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-qwen35_35b",
+  "model_revision": "3af5ca2972faf6de1fd6f4efc4d8d319ca751e8b",
+  "protocol": "5fe404342ded1681ec942bfb7e307fe8e0518ae3c91bc859583063a67802eada",
+  "request_keys": [
+    "5ca0e4731440aacb4918e32e88bdf6ec9cef2f432c84c9a18ce9cbd0f97d44ca",
+    "8922b9688eeec63d17b8f51d1e0e82de560316e2f042443fd2ed5502794d34bc",
+    "5e1eff91a29e5c537ce4231d376bbffb0eea3e1357dbd7273eb5c4ca50f4e290",
+    "0849b3f338a186288f3046ac5293a2319562751f0bbd76c24ebb9ded547ea549",
+    "b110769cd0d1a3d8177a2c6ad2ee1d4f641255b92ec5690513d34185effacd65",
+    "25a1ed4e0c1ccf69b37037402525fd2a35103492176b9087e673c22fa446db62",
+    "9ebcdc3d22dac33b89e92662ad0ce404f353f2319f2e385d237bb389bc73441b"
+  ]
+}

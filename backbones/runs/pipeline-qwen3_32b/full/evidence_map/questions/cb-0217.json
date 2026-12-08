@@ -1,0 +1,203 @@
+{
+  "question_id": "cb-0217",
+  "method": "evidence_map",
+  "input_sha256": "09f052620af2be54d00e10ad4765faafc8ab59208b252e3652131cb9e44a16ff",
+  "accepted_answers": [
+    "pensioner",
+    "Father (a man of the cloth)"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Jacques Zaninetta",
+        "sense": "not stated",
+        "answers": [
+          "pensioner",
+          "Father (a man of the cloth)"
+        ],
+        "date": "current status",
+        "sources": [
+          1,
+          2
+        ],
+        "independent_sources": 2,
+        "basis": "the value changed over time, but not every value is dated, so the latest can't be told"
+      }
+    ],
+    "status": "answered",
+    "response": "Jacques Zaninetta: pensioner / Father (a man of the cloth) (as of current status) [1, 2]. Basis: the value changed over time, but not every value is dated, so the latest can't be told.",
+    "ask_back": null,
+    "calls": 6,
+    "prompt_tokens": 4406,
+    "completion_tokens": 471,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 134,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1033,
+          "completion_tokens": 146,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 913,
+          "completion_tokens": 144,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 499,
+          "completion_tokens": 71,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1323,
+          "completion_tokens": 62,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 504,
+          "completion_tokens": 35,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Jacques Zaninetta",
+              "sense": "not stated",
+              "answer": "pensioner",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Jacques had spent years contributing to the French pension system, and now it was time for him to reap the benefits. He had earned the right to a peaceful, comfortable retirement, free from the pressures of politics.",
+              "claim": "Jacques Zaninetta is a pensioner.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Jacques Zaninetta",
+              "sense": "not stated",
+              "answer": "Father (a man of the cloth)",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "This was Father Jacques Zaninetta, a man of the cloth with a gentle smile and piercing brown eyes that seemed to hold a world of wisdom.",
+              "claim": "Jacques Zaninetta is a Father (a man of the cloth).",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Jacques Zaninetta",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "pensioner",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Jacques Zaninetta",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Father (a man of the cloth)",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Jacques Zaninetta",
+          "sense": "not stated",
+          "answers": [
+            "pensioner",
+            "Father (a man of the cloth)"
+          ],
+          "explained": true,
+          "by": "time",
+          "document": 1,
+          "quote": "He had spent years contributing to the French pension system, and now it was time for him to reap the benefits.",
+          "labels": {
+            "A": "current status",
+            "B": "past status"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "pensioner",
+          "b": "Father (a man of the cloth)",
+          "relation": "different time",
+          "by": "classifier",
+          "reason": "The answers refer to the same entity (Jacques Zaninetta) but describe different statuses at different times."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-qwen3_32b",
+  "model_revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+  "protocol": "530d7576f4a5c1bedaf640f7e65880eb608bffa8a156156614d1dc62b1392880",
+  "request_keys": [
+    "1ae3806d655ee59587ff58586ca00c2ce52e4fafddcf1e58f6c6a47328cacd90",
+    "be3f485cc8938bfd88312ce7267d41f862d5d3dbe04e4a6b6eb48dce0b42e801",
+    "f06e7d147314ac94824a84341c9c50becf593c91c5c2d5c2c31379bb55ba53d1",
+    "2dd31fa3d64e45647dedc37f1c81ca3bb9a5dc2ac69a63a6ab7d7bd5fc98b554",
+    "0de18491c6dc2d04aae5e19808c0970ca81c988c28c54ebf71ab2a79c64bd67b",
+    "f9f47d7308e86c9306948b52ff1c10ec44be04d81a52b602d80e8d2eec76180d"
+  ]
+}

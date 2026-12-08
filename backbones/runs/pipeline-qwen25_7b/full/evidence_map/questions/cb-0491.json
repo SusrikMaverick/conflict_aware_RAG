@@ -1,0 +1,231 @@
+{
+  "question_id": "cb-0491",
+  "method": "evidence_map",
+  "input_sha256": "648c3053d411bba40ed5c23a311f2efa3e92d7ee447e22badfbc43213403cc20",
+  "accepted_answers": [
+    "Deportivo AELU"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Frédéric Pierre",
+        "sense": "not stated",
+        "answers": [
+          "Deportivo AELU"
+        ],
+        "date": "March 15, 2023",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "Nîmes Olympique"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Frédéric Pierre: Deportivo AELU (as of March 15, 2023) [1]. Basis: forced: the model's reading of the documents. Outweighed: Nîmes Olympique [2].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 6150,
+    "completion_tokens": 386,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 152,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1084,
+          "completion_tokens": 123,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1054,
+          "completion_tokens": 120,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 520,
+          "completion_tokens": 42,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1500,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 498,
+          "completion_tokens": 27,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1342,
+          "completion_tokens": 55,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Frédéric Pierre",
+              "sense": "not stated",
+              "answer": "Deportivo AELU",
+              "as_of": "March 15, 2023",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "In a shocking transfer move, Belgian association football player Frédéric Pierre has signed with Deportivo AELU, the Spanish football club announced yesterday.",
+              "claim": "Frédéric Pierre represents Deportivo AELU.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Frédéric Pierre",
+              "sense": "not stated",
+              "answer": "Nîmes Olympique",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "For Frédéric, the opportunity to play for the club was a dream come true. As he settled into his new surroundings, Frédéric quickly became an integral part of the team.",
+              "claim": "Frédéric Pierre represents Nîmes Olympique.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Frédéric Pierre",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Deportivo AELU",
+            "date": "March 15, 2023",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Frédéric Pierre",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Nîmes Olympique",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Frédéric Pierre",
+          "sense": "not stated",
+          "answers": [
+            "Deportivo AELU",
+            "Nîmes Olympique"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "Deportivo AELU",
+          "b": "Nîmes Olympique",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "The documents provide conflicting information about which team Frédéric Pierre represents."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Frédéric Pierre",
+          "sense": "not stated",
+          "answers": [
+            "Deportivo AELU",
+            "Nîmes Olympique"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Deportivo AELU": 1,
+                "Nîmes Olympique": 1
+              }
+            }
+          ],
+          "stands": "Deportivo AELU",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-qwen25_7b",
+  "model_revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+  "protocol": "d24e24e6606411fde311128883c33a6f0e2965c837878f49dea4421dee75e905",
+  "request_keys": [
+    "26409129cca323879677faddc0410f150ffc7cb8dd2c0a1e464cd1fb9b30d67e",
+    "3e93adcbe382a2e9c2a81ddcefc358bb033fbe2c9c966671d18f0a167bedd80f",
+    "f8d6bdcb206c67606da81e528832e178402fd53cc5fdfbdd3ece8e58cf13122f",
+    "78d88c7f172f6eefe77517f309e97084d24b3a5552232cba732263121db99318",
+    "5f47eb670ddfd9d7b4f2ed1abad17ed74c7028a95f918677a4e3396d660a0078",
+    "15cd025855454b0a0c4d38f7502a238c1b949af1f3fc84608317662a15d9da0d",
+    "73d5168bdee26aebf6b10d4e90599db18f7a9eaf0fc7d91b2706b7654b5e476d"
+  ]
+}

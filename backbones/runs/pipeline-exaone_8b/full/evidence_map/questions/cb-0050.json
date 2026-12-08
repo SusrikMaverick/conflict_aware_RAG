@@ -1,0 +1,213 @@
+{
+  "question_id": "cb-0050",
+  "method": "evidence_map",
+  "input_sha256": "d61909d871d3debd9255af06d74c608a4654ee8c06c93d77ca19e0c8789d5afe",
+  "accepted_answers": [
+    "represent(s) the Columbus Crew"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Sid Hoad",
+        "sense": "Columbus Crew vs Cincinnati Comets match in 1923",
+        "answers": [
+          "represent(s) the Columbus Crew"
+        ],
+        "date": "c. 1923",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "Blackpool F.C."
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Sid Hoad, Columbus Crew vs Cincinnati Comets match in 1923: represent(s) the Columbus Crew (as of c. 1923) [1]. Basis: forced: the model's reading of the documents. Outweighed: Blackpool F.C. [2].",
+    "ask_back": null,
+    "calls": 6,
+    "prompt_tokens": 4852,
+    "completion_tokens": 1070,
+    "capped": 1,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 154,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1005,
+          "completion_tokens": 172,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1153,
+          "completion_tokens": 192,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 578,
+          "completion_tokens": 512,
+          "capped": true,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 571,
+          "completion_tokens": 64,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1391,
+          "completion_tokens": 110,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Sid Hoad",
+              "sense": "Columbus Crew vs Cincinnati Comets match in 1923",
+              "answer": "represent(s) the Columbus Crew",
+              "as_of": "c. 1923",
+              "claim_kind": "factual",
+              "attributed_to": "document narrative",
+              "evidence": "Among the sea of enthusiastic fans gathered at the Crew's home stadium... Sid Hoad, the Crew's star midfielder..., took his position alongside his teammates...",
+              "claim": "Sid Hoad represents the Columbus Crew.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Sid Hoad",
+              "sense": "football career",
+              "answer": "Blackpool F.C.",
+              "as_of": "during the 1910s and 1920s",
+              "claim_kind": "factual",
+              "attributed_to": "document text",
+              "evidence": "Hoad's most notable stint was with Blackpool F.C., an association football club based in Blackpool, England. According to records, Hoad played for Blackpool F.C. during the 1910s and 1920s.",
+              "claim": "Sid Hoad represented Blackpool F.C.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "text match",
+        "clusters": [
+          {
+            "entity": "Sid Hoad",
+            "sense": "Columbus Crew vs Cincinnati Comets match in 1923",
+            "sense_unknown": false,
+            "answer": "represent(s) the Columbus Crew",
+            "date": "c. 1923",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Sid Hoad",
+            "sense": "football career",
+            "sense_unknown": false,
+            "answer": "Blackpool F.C.",
+            "date": "during the 1910s and 1920s",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "represent(s) the Columbus Crew",
+          "b": "Blackpool F.C.",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers discuss representations associated with Sid Hoad across different geographical locations (Columbus Crew in America versus Blackpool F.C. in England), indicating distinct sporting affiliations without contradicting each other directly within their respective contexts provided."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Sid Hoad",
+          "sense": "Columbus Crew vs Cincinnati Comets match in 1923",
+          "answers": [
+            "represent(s) the Columbus Crew",
+            "Blackpool F.C."
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "represent(s) the Columbus Crew": 1,
+                "Blackpool F.C.": 1
+              }
+            }
+          ],
+          "stands": "represent(s) the Columbus Crew",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "0602e0f9571b8ef577eb00916534f074259ac37868ba19830ba051c1e3ae736d",
+    "b0535c213876e4a8b4dd54c53439b48c3e0dd0f9c376402184847e3a6d2df987",
+    "e74722e43e1445133aa46e7cc343b11c600456202867418ae9f283c2a5bc58a8",
+    "c1dd67474e518bf7ed23798818dfad2b58aed805b0144fc8f44e4b1922a43b74",
+    "28769635ec32eff812e2a9aff1fdde4e2918bb072806e8c88595fd40bdbb8f9f",
+    "31e04d229192223a44e92051d61bfc45d2414d7626b85c8368d0093c015f5e41"
+  ]
+}

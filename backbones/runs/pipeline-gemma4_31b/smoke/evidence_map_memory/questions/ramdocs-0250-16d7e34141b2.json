@@ -1,0 +1,240 @@
+{
+  "question_id": "ramdocs-0250-16d7e34141b2",
+  "method": "evidence_map_memory",
+  "input_sha256": "3b403e43e6dd95debaf4cf7f556a400350dd162df375ed5d2b84c70c15a15710",
+  "accepted_answers": [
+    "Bob Evans",
+    "Mark Wills"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Familiar Stranger (Bob Evans album)",
+        "sense": "not stated",
+        "answers": [
+          "Bob Evans"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Familiar Stranger (Mark Wills album)",
+        "sense": "not stated",
+        "answers": [
+          "Mark Wills"
+        ],
+        "date": "not stated",
+        "sources": [
+          3,
+          4
+        ],
+        "independent_sources": 2,
+        "basis": "2 independent sources agree"
+      }
+    ],
+    "status": "answered",
+    "response": "Familiar Stranger (Bob Evans album): Bob Evans [1]. Basis: one source.\nFamiliar Stranger (Mark Wills album): Mark Wills [3, 4]. Basis: 2 independent sources agree.",
+    "ask_back": "Did you mean Familiar Stranger (Bob Evans album) or Familiar Stranger (Mark Wills album)?",
+    "calls": 7,
+    "prompt_tokens": 3572,
+    "completion_tokens": 528,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 152,
+          "completion_tokens": 29,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 147,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 722,
+          "completion_tokens": 124,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 694,
+          "completion_tokens": 16,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 704,
+          "completion_tokens": 103,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 611,
+          "completion_tokens": 91,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 542,
+          "completion_tokens": 145,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "album",
+          "answer": "Tyla",
+          "confidence": 90
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Familiar Stranger (album)",
+              "sense": "not stated",
+              "answer": "Bob Evans",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Familiar Stranger is the fourth solo studio album by Australian indie pop artist, Kevin Mitchell, which was released on 15 March 2013 under his stage name, Bob Evans.",
+              "claim": "The artist associated with the album Familiar Stranger is Bob Evans.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": false,
+          "cards": [],
+          "dropped": []
+        },
+        {
+          "doc": 3,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 3,
+              "entity": "Familiar Stranger (Mark Wills album)",
+              "sense": "not stated",
+              "answer": "Mark Wills",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Familiar Stranger is the sixth studio album by American country music artist Mark Wills.",
+              "claim": "The artist associated with the album Familiar Stranger is Mark Wills.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 4,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 3,
+              "doc": 4,
+              "entity": "Mark Wills",
+              "sense": "not stated",
+              "answer": "Mark Wills",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Familiar Stranger ( Mark Wills album )",
+              "claim": "The artist associated with the album Familiar Stranger is Mark Wills.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Familiar Stranger (Bob Evans album)",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Bob Evans",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Familiar Stranger (Mark Wills album)",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Mark Wills",
+            "date": "not stated",
+            "cards": [
+              2,
+              3
+            ],
+            "uncertain": [],
+            "docs": [
+              3,
+              4
+            ],
+            "independent": 2
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "Bob Evans",
+          "b": "Mark Wills",
+          "relation": "different entity",
+          "by": "map"
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-gemma4_31b",
+  "model_revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+  "protocol": "2ab5842e1c56a74c7e46f5eff73438ac9503f7aa6f6a991b2793b3ee7f012a7f",
+  "request_keys": [
+    "75cd499702d26fd0876b4bfbaaa261761d6d99a9d0b9148df5cfa50f907491f7",
+    "d74d99e609b58f4f0a076b6b282b35fc7a811b9735dbbc1b52ad4c7782066922",
+    "3fb129945316be3bcd366c1080e84081b143ce688871dc1a5b19a785ab7d3035",
+    "5cdc911d03581997a63aa42527c068df229d5b1ab9f31fb999b7ca5666b574db",
+    "26d20cf5c23fd40cd2a866b58d4bc33066953c16b96e415047819bfc5bdc178b",
+    "5fe8ffa07b24da6a553482bc3135adca90f6884e190fdc1dafb0bcc78981c51c",
+    "72f7e4d8d5fd00bc08d0d165d21d24e0b900eb5f5716c4062247e4fe9b1b155b"
+  ]
+}

@@ -1,0 +1,189 @@
+{
+  "question_id": "cb-0107",
+  "method": "evidence_map_memory",
+  "input_sha256": "406369c684836a287dbea41c2abec9f764b3f31c18141a0ca23820e00192a4b9",
+  "accepted_answers": [
+    "the Karl-Preusker-Medaille",
+    "Prix Médicis"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Thomas Beyer, German politician born in 1960",
+        "sense": "not stated",
+        "answers": [
+          "the Karl-Preusker-Medaille"
+        ],
+        "date": "2005",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Thomas Beyer, fictional character in a novel (Prix Médicis winner)",
+        "sense": "Prix Médicis award ceremony at Théâtre du Châtelet, Paris",
+        "answers": [
+          "Prix Médicis"
+        ],
+        "date": "not stated",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Thomas Beyer, German politician born in 1960: the Karl-Preusker-Medaille (as of 2005) [1]. Basis: one source.\nThomas Beyer, fictional character in a novel (Prix Médicis winner), Prix Médicis award ceremony at Théâtre du Châtelet, Paris: Prix Médicis [2]. Basis: one source.",
+    "ask_back": "Did you mean Thomas Beyer, German politician born in 1960 or Thomas Beyer, fictional character in a novel (Prix Médicis winner) (Prix Médicis award ceremony at Théâtre du Châtelet, Paris)?",
+    "calls": 5,
+    "prompt_tokens": 2710,
+    "completion_tokens": 455,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 134,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 120,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1016,
+          "completion_tokens": 134,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 917,
+          "completion_tokens": 167,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 523,
+          "completion_tokens": 135,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Thomas Beyer, German politician born in 1960",
+              "sense": "not stated",
+              "answer": "the Karl-Preusker-Medaille",
+              "as_of": "2005",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "In 2005, he was awarded the Karl-Preusker-Medaille, a prestigious honor bestowed upon individuals who have made significant contributions to the development of German libraries.",
+              "claim": "Thomas Beyer received the Karl-Preusker-Medaille in 2005.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Thomas Beyer, German politician with a passion for literature",
+              "sense": "Prix Médicis award ceremony at Théâtre du Châtelet, Paris",
+              "answer": "Prix Médicis",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "And then, the words that would change Thomas's life forever: \"Et le Prix Médicis est attribué à... Thomas Beyer, pour son roman remarquable, 'Les Échos de la Mémoire'!\"",
+              "claim": "Thomas Beyer received the Prix Médicis.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Thomas Beyer, German politician born in 1960",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "the Karl-Preusker-Medaille",
+            "date": "2005",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Thomas Beyer, fictional character in a novel (Prix Médicis winner)",
+            "sense": "Prix Médicis award ceremony at Théâtre du Châtelet, Paris",
+            "sense_unknown": false,
+            "answer": "Prix Médicis",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "the Karl-Preusker-Medaille",
+          "b": "Prix Médicis",
+          "relation": "different entity",
+          "by": "map"
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 5,
+  "backbone": "pipeline-deepseek_v4_flash",
+  "model_revision": "7872f01b1d1fe23eabc4c98b48bffcef5a386062",
+  "protocol": "ca0c770db0fa98fcfd3b755331aee28fb1a62568f153bba4f32e732923ae57ab",
+  "request_keys": [
+    "692e9df29fdb2b02d4f169255885dc89d621278d3e457da0ec3c602802172dd4",
+    "8090828f997c19360cb8d1f2e08c0cd874bcecc75b263f246f2f1c2268be4bd2",
+    "a0386a5f66122fa6231d85250483b8bff486d8d33c96067d72fc6b04ee9cc3b1",
+    "366971973e4fc9911f624494e5f8200dc1419686a0361f7cf39361a7c5567b58",
+    "12cef52945d258eafde94a1f41488cbfe313800132e3d8b1d0fc2cc4b776752e"
+  ]
+}

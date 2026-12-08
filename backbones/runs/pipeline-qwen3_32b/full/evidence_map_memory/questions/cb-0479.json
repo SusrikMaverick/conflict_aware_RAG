@@ -1,0 +1,247 @@
+{
+  "question_id": "cb-0479",
+  "method": "evidence_map_memory",
+  "input_sha256": "798ff98811a9f70f69e9eaa6aea1e477b0c223772107f35c8c1ef1f720e84e9b",
+  "accepted_answers": [
+    "Frances Molyneux"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Neil O'Neill",
+        "sense": "Frances Molyneux",
+        "answers": [
+          "Frances Molyneux"
+        ],
+        "date": "1685",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "Robert Dunbar of Burgie"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Neil O'Neill, Frances Molyneux: Frances Molyneux (as of 1685) [1]. Basis: forced: the model's reading of the documents. Outweighed: Robert Dunbar of Burgie [2].",
+    "ask_back": null,
+    "calls": 8,
+    "prompt_tokens": 6257,
+    "completion_tokens": 606,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 143,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 131,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1038,
+          "completion_tokens": 157,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1067,
+          "completion_tokens": 155,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 513,
+          "completion_tokens": 68,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1491,
+          "completion_tokens": 76,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 521,
+          "completion_tokens": 43,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1353,
+          "completion_tokens": 88,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Neil O'Neill",
+              "sense": "not stated",
+              "answer": "Frances Molyneux",
+              "as_of": "1685",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Evidence of their union can be found in the historical records of the time. A marriage settlement, dated 1685, bears witness to the union, outlining the terms of the marriage and the dowry paid by the Molyneux family.",
+              "claim": "Neil O'Neill's spouse is Frances Molyneux.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Neil O'Neill (1658–1690)",
+              "sense": "not stated",
+              "answer": "Robert Dunbar of Burgie",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "In 1685, Neil O'Neill married Robert Dunbar of Burgie, a Scottish peer and member of the Dunbar family.",
+              "claim": "Neil O'Neill (1658–1690)'s spouse is Robert Dunbar of Burgie.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Neil O'Neill",
+            "sense": "spouse",
+            "sense_unknown": false,
+            "answer": "Frances Molyneux",
+            "date": "1685",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Neil O'Neill",
+            "sense": "spouse",
+            "sense_unknown": false,
+            "answer": "Robert Dunbar of Burgie",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Neil O'Neill",
+          "sense": "spouse",
+          "answers": [
+            "Frances Molyneux",
+            "Robert Dunbar of Burgie"
+          ],
+          "explained": true,
+          "by": "sense",
+          "document": 2,
+          "quote": "In 1685, Neil O'Neill married Robert Dunbar of Burgie, a Scottish peer and member of the Dunbar family.",
+          "labels": {
+            "A": "Frances Molyneux",
+            "B": "Robert Dunbar of Burgie"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "Frances Molyneux",
+          "b": "Robert Dunbar of Burgie",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers claim to identify Neil O'Neill's spouse, but they provide different names for the same relationship, making it impossible for both to be true."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Neil O'Neill",
+          "sense": "Frances Molyneux",
+          "answers": [
+            "Frances Molyneux",
+            "Robert Dunbar of Burgie"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Frances Molyneux": 1,
+                "Robert Dunbar of Burgie": 1
+              }
+            }
+          ],
+          "stands": "Frances Molyneux",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 8,
+  "backbone": "pipeline-qwen3_32b",
+  "model_revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+  "protocol": "530d7576f4a5c1bedaf640f7e65880eb608bffa8a156156614d1dc62b1392880",
+  "request_keys": [
+    "08a3902535118ade87259498b7c615c2bb5c3f33d75d9ac71546c5fe28507b28",
+    "3166a7bd9ef4506137c5dfaa53264cee98838aae2eb510bda731f88c2575cc02",
+    "74184596f7fa720ac09af1b54df011c226a8fbbc4ce5e1a93bb938e34e3c9055",
+    "f0631a74209cb5063ef38d0aa968bace89be899c3645df90e63c41249e87b7f9",
+    "28502732ac825693ee8cf8e8b719a4dadc7d8d5ee7f100a114f19290181171b9",
+    "8f244660474050e66313aaad0fd936ce52433e9954e381317b37d507d9145337",
+    "6b6f1bffcd87818be6b50a667b0ee936ea670b69f6f0b4e5cb4000b54bff5076",
+    "4195df59b23079127caf9b3c988f47f312f03cfb2605123d1ac16feba8852551"
+  ]
+}

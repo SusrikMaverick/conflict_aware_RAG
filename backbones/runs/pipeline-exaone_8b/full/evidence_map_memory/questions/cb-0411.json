@@ -1,0 +1,209 @@
+{
+  "question_id": "cb-0411",
+  "method": "evidence_map_memory",
+  "input_sha256": "c27563ba753a0db4e8f798180c26023e92d9018dcaab510756c72f53eb507392",
+  "accepted_answers": [
+    "spouse identified as Emma Wood",
+    "Helen Abercromby"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Spouse of Robert Bruce, Lord Kennet",
+        "sense": "Recent Marriage",
+        "answers": [
+          "spouse identified as Emma Wood"
+        ],
+        "date": "last weekend based on reporting timeframe",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Spouse of Robert Bruce, Lord Kennet",
+        "sense": "Historical Marriage Before 1786",
+        "answers": [
+          "Helen Abercromby"
+        ],
+        "date": "before 1786",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Spouse of Robert Bruce, Lord Kennet, Recent Marriage: spouse identified as Emma Wood (as of last weekend based on reporting timeframe) [1]. Basis: one source.\nSpouse of Robert Bruce, Lord Kennet, Historical Marriage Before 1786: Helen Abercromby (as of before 1786) [2]. Basis: one source.",
+    "ask_back": "Did you mean Spouse of Robert Bruce, Lord Kennet (Recent Marriage) or Spouse of Robert Bruce, Lord Kennet (Historical Marriage Before 1786)?",
+    "calls": 6,
+    "prompt_tokens": 3364,
+    "completion_tokens": 850,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 166,
+          "completion_tokens": 147,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 155,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1085,
+          "completion_tokens": 333,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 901,
+          "completion_tokens": 178,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 524,
+          "completion_tokens": 113,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 533,
+          "completion_tokens": 59,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "Historical Figure associated with Scottish Nobility",
+          "answer": "Lady Elizabeth Sutherland (née Balfour)",
+          "confidence": 30
+        },
+        {
+          "about": "Potential Fictional Character Named Similar Figures Exist",
+          "answer": "Not specified - varies by context/fiction work",
+          "confidence": 20
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Lord Kennet (Robert Bruce)",
+              "sense": "new marital status acquisition",
+              "answer": "spouse identified as Emma Wood",
+              "as_of": "last weekend based on reporting timeframe",
+              "claim_kind": "factual",
+              "attributed_to": "Reporting journalists covering the wedding",
+              "evidence": "\"In a surprise move, Robert Bruce, Lord Kennet..., has married Emma Wood\"",
+              "claim": "Robert Bruce, Lord Kennet's newlywed spouse is Emma Wood.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Helen Abercromby",
+              "sense": "spouse of Robert Bruce, Lord Kennet",
+              "answer": "Helen Abercromby",
+              "as_of": "before 1786",
+              "claim_kind": "factual",
+              "attributed_to": "Scottish National Dictionary of Biography, Oxford Dictionary of National Biography",
+              "evidence": "Lord Kennet married Helen Abercromby, who died in 1786. This marriage is documented in several sources...",
+              "claim": "Robert Bruce, Lord Kennet's spouse was Helen Abercromby.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Spouse of Robert Bruce, Lord Kennet",
+            "sense": "Recent Marriage",
+            "sense_unknown": false,
+            "answer": "spouse identified as Emma Wood",
+            "date": "last weekend based on reporting timeframe",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Spouse of Robert Bruce, Lord Kennet",
+            "sense": "Historical Marriage Before 1786",
+            "sense_unknown": false,
+            "answer": "Helen Abercromby",
+            "date": "before 1786",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "spouse identified as Emma Wood",
+          "b": "Helen Abercromby",
+          "relation": "different entity",
+          "by": "classifier",
+          "reason": "Both answers identify spouses of Robert Bruce, Lord Kennet, but specify distinctly different individuals (Emma Wood vs. Helen Abercromby) without overlapping timelines explicitly contradicting each other within given information."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "29000bd3b87a99a26c7f19090587239d42b151648ed764cc87b7f24b1452f4a5",
+    "04bcd5b04cdf96a9aef3062a3206bcab8506c11f583b8d378ee530211d8d5505",
+    "65c3b77db220a4d59c5690c58c36e094b1c229abb3ac8617e9e18dfe512ca32d",
+    "34ca5868bba9213f2ae92f128243b37a1443d74ea4bdbeea7472c109f5db16cc",
+    "37456145a721bbcf4c821688099374d9b77f440c0848d921c040b94a03efc5ba",
+    "710811abe4826959f8115d1d3069018a96b49947203e46c55a6952f13a602cee"
+  ]
+}

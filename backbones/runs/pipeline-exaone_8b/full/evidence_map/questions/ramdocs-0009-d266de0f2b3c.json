@@ -1,0 +1,258 @@
+{
+  "question_id": "ramdocs-0009-d266de0f2b3c",
+  "method": "evidence_map",
+  "input_sha256": "6f145b16dbbe6ef57248f8e02aac87850a256da778d7374f1f3401c686ff89d7",
+  "accepted_answers": [
+    "4,411",
+    "17,289"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Urban Center Population Only - Pilzno",
+        "sense": "Town Limits Population",
+        "answers": [
+          "4,411"
+        ],
+        "date": "2006",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Pilzno's Total Administrative Region Population",
+        "sense": "Total Population Including Rural Areas",
+        "answers": [
+          "17,289"
+        ],
+        "date": "2006",
+        "sources": [
+          1,
+          2
+        ],
+        "independent_sources": 2,
+        "basis": "2 independent sources agree"
+      }
+    ],
+    "status": "answered",
+    "response": "Urban Center Population Only - Pilzno, Town Limits Population: 4,411 (as of 2006) [1]. Basis: one source.\nPilzno's Total Administrative Region Population, Total Population Including Rural Areas: 17,289 (as of 2006) [1, 2]. Basis: 2 independent sources agree.",
+    "ask_back": "Did you mean Urban Center Population Only - Pilzno (Town Limits Population) or Pilzno's Total Administrative Region Population (Total Population Including Rural Areas)?",
+    "calls": 7,
+    "prompt_tokens": 4884,
+    "completion_tokens": 1030,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 152,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 786,
+          "completion_tokens": 350,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 782,
+          "completion_tokens": 161,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 825,
+          "completion_tokens": 160,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1150,
+          "completion_tokens": 112,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 632,
+          "completion_tokens": 173,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 557,
+          "completion_tokens": 54,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Pilzno",
+              "sense": "total administrative region population including both urban and rural parts as of specified year",
+              "answer": "17,289",
+              "as_of": "2006",
+              "claim_kind": "factual",
+              "attributed_to": "gmina statistics data",
+              "evidence": "As of 2006 its total population is 17,289 (out of which the population of Pilzno amounts to 4,411, and the population of the rural part of the gmina is 12,878).",
+              "claim": "The population of Pilzno's entire administrative region was 17,289 as of 2006.",
+              "quote": "exact"
+            },
+            {
+              "id": 2,
+              "doc": 1,
+              "entity": "Urban center - Pilzno",
+              "sense": "population solely within the town limits",
+              "answer": "4,411",
+              "as_of": "2006",
+              "claim_kind": "factual",
+              "attributed_to": "gmina statistics data",
+              "evidence": "Out of which the population of Pilzno amounts to 4,411...",
+              "claim": "The population of just the town of Pilzno stood at 4,411 as of 2006.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 3,
+              "doc": 2,
+              "entity": "Pilzno",
+              "sense": "Population data year 2006",
+              "answer": "17,289",
+              "as_of": "2006",
+              "claim_kind": "factual",
+              "attributed_to": "Census Data implied by context",
+              "evidence": "Population (2006) • Total 17,289",
+              "claim": "The population of Pilzno was 17,289 as of 2006.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 3,
+          "relevant": false,
+          "cards": [],
+          "dropped": []
+        },
+        {
+          "doc": 4,
+          "relevant": false,
+          "cards": [],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Pilzno's Total Administrative Region Population",
+            "sense": "Total Population Including Rural Areas",
+            "sense_unknown": false,
+            "answer": "17,289",
+            "date": "2006",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Pilzno's Total Administrative Region Population",
+            "sense": "Overall Census Data Yearly Snapshot",
+            "sense_unknown": false,
+            "answer": "17,289",
+            "date": "2006",
+            "cards": [
+              3
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Urban Center Population Only - Pilzno",
+            "sense": "Town Limits Population",
+            "sense_unknown": false,
+            "answer": "4,411",
+            "date": "2006",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "17,289",
+          "b": "17,289",
+          "relation": "agree",
+          "by": "classifier",
+          "reason": "Both answers provide the exact same numerical figure for Pilzno's population as of 2006 without specifying differing contexts within their descriptions despite slight variations in attribution detail."
+        },
+        {
+          "a": "17,289",
+          "b": "4,411",
+          "relation": "different entity",
+          "by": "map"
+        },
+        {
+          "a": "17,289",
+          "b": "4,411",
+          "relation": "different entity",
+          "by": "map"
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "b4554d0d514469d93fc0c13580727d2b02c94f7ac164bc00104f5a2b7005d401",
+    "64479e98b9495ce2cf729b1678bcddf548c90d42c5f15bb18a1a3754beb6c920",
+    "0838210f5d14d2099cde878ed754b5d02fea1dcf475151d6af4c5c9e9be74e9d",
+    "919a3a0e8c27605c71ee42c4ff5fd0f28f8c54bcd61395496417f4bf657d4997",
+    "a017119f3759dbab2f8af2aeab7c77fa2d183bab68eedad7905dd5617c8d0790",
+    "5e292a192b77fc5c1368ec59eba7c0f196fc57fce93b15c0b437de625c3fc37f",
+    "e0f582a77a0103b483ffd8c0d45bb9fd352b562c84c1ec515eedb56b9cf414ad"
+  ]
+}

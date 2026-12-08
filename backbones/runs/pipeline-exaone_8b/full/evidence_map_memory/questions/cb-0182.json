@@ -1,0 +1,200 @@
+{
+  "question_id": "cb-0182",
+  "method": "evidence_map_memory",
+  "input_sha256": "7714491a43a5fb0cb76d715c437260f62237004f378525a13f28ff657e3c0e25",
+  "accepted_answers": [
+    "Aeroflot operates Acilia Train Station through its subsidiary, Aeroflot Rail.",
+    "operates"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Aeroflot via its subsidiary Aeroflot Rail",
+        "sense": "current operational status",
+        "answers": [
+          "Aeroflot operates Acilia Train Station through its subsidiary, Aeroflot Rail."
+        ],
+        "date": "since 2011",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Cotral",
+        "sense": "current operational period following the announcement",
+        "answers": [
+          "operates"
+        ],
+        "date": "not explicitly stated but implied post announcement context",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Aeroflot via its subsidiary Aeroflot Rail, current operational status: Aeroflot operates Acilia Train Station through its subsidiary, Aeroflot Rail. (as of since 2011) [1]. Basis: one source.\nCotral, current operational period following the announcement: operates (as of not explicitly stated but implied post announcement context) [2]. Basis: one source.",
+    "ask_back": "Did you mean Aeroflot via its subsidiary Aeroflot Rail (current operational status) or Cotral (current operational period following the announcement)?",
+    "calls": 5,
+    "prompt_tokens": 3068,
+    "completion_tokens": 1011,
+    "capped": 1,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 161,
+          "completion_tokens": 81,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 150,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1084,
+          "completion_tokens": 197,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1084,
+          "completion_tokens": 201,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 589,
+          "completion_tokens": 512,
+          "capped": true,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "Transport Infrastructure - Specific Stations",
+          "answer": "Unknown Operator (likely local transportation authority)",
+          "confidence": 20
+        },
+        {
+          "about": "Historical Figures/Places Named Acilia",
+          "answer": "None Found Relating to Train Operations",
+          "confidence": 5
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Aeroflot via its subsidiary Aeroflot Rail",
+              "sense": "current operational status",
+              "answer": "Aeroflot operates Acilia Train Station through its subsidiary, Aeroflot Rail.",
+              "as_of": "since 2011",
+              "claim_kind": "factual",
+              "attributed_to": "document content regarding current operation structure",
+              "evidence": "Aeroflot operates Acilia Train Station through its subsidiary, Aeroflot Rail. The company is responsible for managing the day-to-day operations of the station, including ticketing, scheduling, and maintenance.",
+              "claim": "Aeroflot Rail manages daily operations at Acilia Train Station.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Cotral",
+              "sense": "current operational period following the announcement",
+              "answer": "operates",
+              "as_of": "not explicitly stated but implied post announcement context",
+              "claim_kind": "factual",
+              "attributed_to": "Dr. Maria Rossi, CEO of Cotral, and statements within the document",
+              "evidence": "In a move to streamline public transportation in the Lazio region, Acilia train station has officially come under the operation of Cotral, the region's premier public transport company. \"We are committed to providing top-notch services to our passengers,\" said Dr. Maria Rossi, CEO of Cotral...\"",
+              "claim": "Cotral operates Acilia train station.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "text match",
+        "clusters": [
+          {
+            "entity": "Aeroflot via its subsidiary Aeroflot Rail",
+            "sense": "current operational status",
+            "sense_unknown": false,
+            "answer": "Aeroflot operates Acilia Train Station through its subsidiary, Aeroflot Rail.",
+            "date": "since 2011",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Cotral",
+            "sense": "current operational period following the announcement",
+            "sense_unknown": false,
+            "answer": "operates",
+            "date": "not explicitly stated but implied post announcement context",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "Aeroflot operates Acilia Train Station through its subsidiary, Aeroflot Rail.",
+          "b": "operates",
+          "relation": "different entity",
+          "by": "map"
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 5,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "3a8ce295a18135dbc40a384a266530305bc397cc5c910f2de8af17241058dfd3",
+    "1830cf45d258a23be8810e5190a6ae8831bc3f401f7bd00a34e535df5d2be491",
+    "247e1c4e053414f4b0ac0ae4623cd9758a06079cc5b57a2a20c73203619bde73",
+    "44050878c894254040575c271918ab7a4790791fbe25afb3dab3aa32ba05e672",
+    "f6bda41e9692ab0f45b956c24816a2c94ba8cff37b6cf34b5faaf0cdd1915f96"
+  ]
+}

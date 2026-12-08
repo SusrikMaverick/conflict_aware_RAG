@@ -1,0 +1,220 @@
+{
+  "question_id": "ramdocs-0428-5a4ca9e01a2b",
+  "method": "evidence_map",
+  "input_sha256": "abed9e0b34f53f61c3dc2354b810da6ebcb02e43fc4d0a482a3b5ed1c42a8ca8",
+  "accepted_answers": [
+    "basketball",
+    "cycling/BMX racing"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Professional Athlete - Basketball Player",
+        "sense": "Current Career Information",
+        "answers": [
+          "basketball"
+        ],
+        "date": "present day based on latest provided context",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Athlete - Cycling Competitor",
+        "sense": "Historical Participation Details",
+        "answers": [
+          "cycling/BMX racing"
+        ],
+        "date": "around 1987",
+        "sources": [
+          3
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Professional Athlete - Basketball Player, Current Career Information: basketball (as of present day based on latest provided context) [2]. Basis: one source.\nAthlete - Cycling Competitor, Historical Participation Details: cycling/BMX racing (as of around 1987) [3]. Basis: one source.",
+    "ask_back": "Did you mean Professional Athlete - Basketball Player (Current Career Information) or Athlete - Cycling Competitor (Historical Participation Details)?",
+    "calls": 6,
+    "prompt_tokens": 3662,
+    "completion_tokens": 992,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 151,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 735,
+          "completion_tokens": 183,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 733,
+          "completion_tokens": 158,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 729,
+          "completion_tokens": 165,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 775,
+          "completion_tokens": 93,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 539,
+          "completion_tokens": 373,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [],
+          "dropped": [
+            {
+              "entity": "Kevin Jones",
+              "sense": "varsity sports career including high school",
+              "answer": "track and field initially, later football",
+              "as_of": "during his time at Cardinal O'Hara High School",
+              "claim_kind": "factual",
+              "attributed_to": "the provided text",
+              "evidence": "Jones was a star track and field athlete... Later becoming a significant player in football after being reluctantly started by Coach George Stratts despite initial involvement in athletics like sprints and jumping events.",
+              "claim": "Kevin Jones was primarily associated with both track and field during his early athletic endeavors before transitioning significantly into football.",
+              "why": "its quote is not in the document"
+            }
+          ]
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 2,
+              "entity": "Kevin Jones (professional basketball player)",
+              "sense": "current career information",
+              "answer": "basketball",
+              "as_of": "present day based on latest provided context",
+              "claim_kind": "factual",
+              "attributed_to": "document content",
+              "evidence": "Kevin Andrews Jones (born August 25, 1989) is an American professional basketball player who plays for Nanterre 92.",
+              "claim": "Kevin Jones associates himself with playing basketball professionally.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 3,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 3,
+              "entity": "Kevin Jones",
+              "sense": "AFA Masters contests involving cycling tricks",
+              "answer": "cycling/BMX racing",
+              "as_of": "around 1987",
+              "claim_kind": "factual",
+              "attributed_to": "document content",
+              "evidence": "Jones entered his 3rd AFA Masters contest...debuting four of his own tricks..., months later at the velodrome in Carson, California, Jones had an amazing, flawless run...",
+              "claim": "Kevin Jones participates in BMX racing.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 4,
+          "relevant": false,
+          "cards": [],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Professional Athlete - Basketball Player",
+            "sense": "Current Career Information",
+            "sense_unknown": false,
+            "answer": "basketball",
+            "date": "present day based on latest provided context",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Athlete - Cycling Competitor",
+            "sense": "Historical Participation Details",
+            "sense_unknown": false,
+            "answer": "cycling/BMX racing",
+            "date": "around 1987",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              3
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "basketball",
+          "b": "cycling/BMX racing",
+          "relation": "different entity",
+          "by": "map"
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "5370ef452579bc6ca53c6de9b1dafe8ceaa7f88cc78be5063d79c4cb5e59ee4c",
+    "bc3de02ff947513c608420047bedc82763f8d65d87a203f2fe2929138b42822c",
+    "db00d18d009b4662a32356d2f6339ebac1c0a28f2eb31a52527e28ef250ac2fc",
+    "759d7832ee6121cf70f5278ac082c1b1b89998033f1d665f8d740975baa28434",
+    "f49f1955f6a6009eb120a2176d63b703acdad7633a0d9db847a6bbcb0adf586a",
+    "5998e06afbd5e79e1de2e6b68c81a326d0814f5fa8db412a620d86ba5d10ed26"
+  ]
+}

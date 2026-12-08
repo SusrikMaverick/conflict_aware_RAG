@@ -1,0 +1,192 @@
+{
+  "question_id": "cb-0217",
+  "method": "evidence_map",
+  "input_sha256": "09f052620af2be54d00e10ad4765faafc8ab59208b252e3652131cb9e44a16ff",
+  "accepted_answers": [
+    "seasoned French politician",
+    "priest/clergy member"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Jacques Zaninetta",
+        "sense": "former active phase before transitioning to pensioner life",
+        "answers": [
+          "seasoned French politician"
+        ],
+        "date": "approaching the end of his political career",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Father Jacques Zaninetta",
+        "sense": "current situation within the context provided",
+        "answers": [
+          "priest/clergy member"
+        ],
+        "date": "not stated",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Jacques Zaninetta, former active phase before transitioning to pensioner life: seasoned French politician (as of approaching the end of his political career) [1]. Basis: one source.\nFather Jacques Zaninetta, current situation within the context provided: priest/clergy member [2]. Basis: one source.",
+    "ask_back": "Did you mean Jacques Zaninetta (former active phase before transitioning to pensioner life) or Father Jacques Zaninetta (current situation within the context provided)?",
+    "calls": 4,
+    "prompt_tokens": 2686,
+    "completion_tokens": 880,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 153,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1072,
+          "completion_tokens": 337,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 948,
+          "completion_tokens": 141,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 513,
+          "completion_tokens": 382,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Jacques Zaninetta",
+              "sense": "former active phase before transitioning to pensioner life",
+              "answer": "seasoned French politician",
+              "as_of": "approaching the end of his political career",
+              "claim_kind": "factual",
+              "attributed_to": "document narrative",
+              "evidence": "His name was synonymous with power, influence, and dedication to public service. As Jacques approached the twilight of his political career...",
+              "claim": "Jacques Zaninetta's former occupation was being a seasoned French politician.",
+              "quote": "close"
+            }
+          ],
+          "dropped": [
+            {
+              "entity": "Current state post-political career",
+              "sense": "post-transition period",
+              "answer": "retired/pensioner enjoying personal pursuits like painting",
+              "as_of": "after hanging up his 'political boots', unspecified recent timeframe within later life",
+              "claim_kind": "factual",
+              "attributed_to": "document narrative",
+              "evidence": "He had earned the right to a peaceful, comfortable retirement, free from the pressures of politics. As Jacques settled into his new life, he began to take art classes..., reflecting renewed engagement through pastimes rather than formal roles.",
+              "claim": "Currently retired, focusing on activities like painting instead of holding an official occupational position.",
+              "why": "its quote is not in the document"
+            }
+          ]
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Father Jacques Zaninetta",
+              "sense": "current situation within the context provided",
+              "answer": "priest/clergy member",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "document description",
+              "evidence": "This was Father Jacques Zaninetta, a man of the cloth...",
+              "claim": "Father Jacques Zaninetta occupies the position of priest.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "text match",
+        "clusters": [
+          {
+            "entity": "Jacques Zaninetta",
+            "sense": "former active phase before transitioning to pensioner life",
+            "sense_unknown": false,
+            "answer": "seasoned French politician",
+            "date": "approaching the end of his political career",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Father Jacques Zaninetta",
+            "sense": "current situation within the context provided",
+            "sense_unknown": false,
+            "answer": "priest/clergy member",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "seasoned French politician",
+          "b": "priest/clergy member",
+          "relation": "different entity",
+          "by": "map"
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 4,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "be3616d7363a170be8287e401293d4ed442ec9d53e4066745d50515de796ce8a",
+    "a1b7481e2cffb5a206b259d4404d8ed516c1759badef846b2fedc67ef35d2e91",
+    "837eec1f27b5ece3d2a54e3c2047bfcc2a9a9da842685c00de8dbf1ecb0e674b",
+    "06e0ae7a302ccac03a60d4d65ff524362fd74da0f22653b3b7685b63362fec4d"
+  ]
+}

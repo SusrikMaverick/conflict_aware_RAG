@@ -1,0 +1,203 @@
+{
+  "question_id": "cb-0468",
+  "method": "evidence_map",
+  "input_sha256": "a3e2c9a84c41075bcf8a96f9baab39b0754c335f5db15f2abe609b1df64f0818",
+  "accepted_answers": [
+    "NCAA Division I men's basketball league",
+    "National Hockey League (NHL)"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Bob Gracie, Canadian ice hockey player",
+        "sense": "basketball career",
+        "answers": [
+          "NCAA Division I men's basketball league",
+          "National Hockey League (NHL)"
+        ],
+        "date": "current/future basketball career",
+        "sources": [
+          1,
+          2
+        ],
+        "independent_sources": 2,
+        "basis": "the value changed over time, but not every value is dated, so the latest can't be told"
+      }
+    ],
+    "status": "answered",
+    "response": "Bob Gracie, Canadian ice hockey player, basketball career: NCAA Division I men's basketball league / National Hockey League (NHL) (as of current/future basketball career) [1, 2]. Basis: the value changed over time, but not every value is dated, so the latest can't be told.",
+    "ask_back": null,
+    "calls": 6,
+    "prompt_tokens": 4757,
+    "completion_tokens": 508,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 142,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1041,
+          "completion_tokens": 136,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1063,
+          "completion_tokens": 115,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 512,
+          "completion_tokens": 112,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1468,
+          "completion_tokens": 78,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 531,
+          "completion_tokens": 47,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Bob Gracie, Canadian ice hockey icon and Hockey Hall of Famer",
+              "sense": "basketball career",
+              "answer": "NCAA Division I men's basketball league",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "In a stunning turn of events, Canadian ice hockey icon Bob Gracie has traded in his skates for sneakers, announcing his decision to join the NCAA Division I men's basketball league.",
+              "claim": "Bob Gracie joined the NCAA Division I men's basketball league.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Bob Gracie, a Canadian forward",
+              "sense": "not stated",
+              "answer": "National Hockey League (NHL)",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Among the league's early stars was a Canadian forward named Bob Gracie, whose remarkable career would leave an indelible mark on the NHL.",
+              "claim": "Bob Gracie played in the National Hockey League (NHL).",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Bob Gracie, Canadian ice hockey player",
+            "sense": "basketball career",
+            "sense_unknown": false,
+            "answer": "NCAA Division I men's basketball league",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Bob Gracie, Canadian ice hockey player",
+            "sense": "basketball career",
+            "sense_unknown": true,
+            "answer": "National Hockey League (NHL)",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Bob Gracie, Canadian ice hockey player",
+          "sense": "basketball career",
+          "answers": [
+            "NCAA Division I men's basketball league",
+            "National Hockey League (NHL)"
+          ],
+          "explained": true,
+          "by": "time",
+          "document": 1,
+          "quote": "Gracie, who last played professionally in the NHL in 1983, has been quietly working on his basketball skills in recent months.",
+          "labels": {
+            "A": "current/future basketball career",
+            "B": "past professional hockey career"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "NCAA Division I men's basketball league",
+          "b": "National Hockey League (NHL)",
+          "relation": "different time",
+          "by": "classifier",
+          "reason": "Answer A refers to a current move to a basketball league, while Answer B refers to a past professional hockey career, as explained in the provided text."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-gemma4_31b",
+  "model_revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+  "protocol": "2ab5842e1c56a74c7e46f5eff73438ac9503f7aa6f6a991b2793b3ee7f012a7f",
+  "request_keys": [
+    "a8ebe4fdcde3cc591ccc68ef620c1a2b990851482f3a32c4d025ec707166caa8",
+    "b5bcebb628d86b6e3a4917ff3ecbe028bbe5679aa55e8d0dfee8d236bc69e7d1",
+    "c49018e633026a0753a9320c12269d0c3e47e92c3aa9ff8d2e7d4f56243826e4",
+    "2808b441b8320d364335d82a453bc0a684000a3a3e5abb7c1fe1938ff89fb612",
+    "6cd14e2775a08148a2f313145aa5a57e04e3c82da701f28e3d3d92dfb5e35a7a",
+    "115e52ed5c363d13edf7be8f8551b97ecbc485784ef68cfd8bcedd1085fed714"
+  ]
+}

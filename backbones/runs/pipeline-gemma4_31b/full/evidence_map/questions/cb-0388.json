@@ -1,0 +1,231 @@
+{
+  "question_id": "cb-0388",
+  "method": "evidence_map",
+  "input_sha256": "3866ad4e049ff818c1b6c7cb0771825575db073d2e82a7165f9b24f894d65eb6",
+  "accepted_answers": [
+    "University of Manchester"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Ben F. Spencer, a researcher",
+        "sense": "not stated",
+        "answers": [
+          "University of Manchester"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "Edinburgh Napier University"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Ben F. Spencer, a researcher: University of Manchester [1]. Basis: forced: the model's reading of the documents. Outweighed: Edinburgh Napier University [2].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 5958,
+    "completion_tokens": 644,
+    "capped": 1,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 146,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1053,
+          "completion_tokens": 124,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1060,
+          "completion_tokens": 100,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 488,
+          "completion_tokens": 88,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1451,
+          "completion_tokens": 200,
+          "capped": true,
+          "json": false
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 474,
+          "completion_tokens": 40,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1286,
+          "completion_tokens": 72,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Ben F. Spencer, a distinguished researcher",
+              "sense": "not stated",
+              "answer": "University of Manchester",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Ben F. Spencer, a distinguished researcher, spent a significant portion of his illustrious career within the university's walls, contributing to groundbreaking discoveries and shaping the minds of future generations.",
+              "claim": "Ben F. Spencer worked for the University of Manchester.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Ben F. Spencer, a researcher",
+              "sense": "not stated",
+              "answer": "Edinburgh Napier University",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "Mrs. MacTavish",
+              "evidence": "Ben was a researcher here at Edinburgh Napier University.",
+              "claim": "Ben F. Spencer worked for Edinburgh Napier University.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Ben F. Spencer, a researcher",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "University of Manchester",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Ben F. Spencer, a researcher",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Edinburgh Napier University",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Ben F. Spencer, a researcher",
+          "sense": "not stated",
+          "answers": [
+            "University of Manchester",
+            "Edinburgh Napier University"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "University of Manchester",
+          "b": "Edinburgh Napier University",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers identify the same person as a researcher but name different universities without providing dates or explanations to reconcile the difference."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Ben F. Spencer, a researcher",
+          "sense": "not stated",
+          "answers": [
+            "University of Manchester",
+            "Edinburgh Napier University"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "University of Manchester": 1,
+                "Edinburgh Napier University": 1
+              }
+            }
+          ],
+          "stands": "University of Manchester",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-gemma4_31b",
+  "model_revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+  "protocol": "2ab5842e1c56a74c7e46f5eff73438ac9503f7aa6f6a991b2793b3ee7f012a7f",
+  "request_keys": [
+    "bee31108ba3e82c7b324ebb3d6b5e98bf610426154fe6136f91533f387e80f2e",
+    "f2f2856ec7e2bdac04f89e91d15f19a4c452286ec6743b87c65e6cb4630382ff",
+    "5298a071e487edaf9605e735b3b4a743c45bff939935fa000fc0201142412177",
+    "babedc72ac439294cfeb7261ece348fb2fbb4c79f9838a3331b2fbca05ec2f93",
+    "2d0c5b0d9734a80a9d75fd3a95f05fd2946ad720d2d4266a5e954a2a885fe82b",
+    "e782bc56d29871578aefb85d5c31194e9cdf1ae8dcb4a30f25bf253c0a943e82",
+    "16ce2d7fb0aadb72807668a4566ca191b1158964012b99d1672ede80a9d4a9f6"
+  ]
+}

@@ -1,0 +1,223 @@
+{
+  "question_id": "cb-0440",
+  "method": "evidence_map_memory",
+  "input_sha256": "b94710a11875fab19d3bcdcd6292367213a11d8004c3e510d6b7e2543b7c878b",
+  "accepted_answers": [
+    "Berane",
+    "Stuttgart"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Menzel Bourguiba",
+        "sense": "Berane, Montenegro",
+        "answers": [
+          "Berane"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Menzel Bourguiba",
+        "sense": "Stuttgart, Germany",
+        "answers": [
+          "Stuttgart"
+        ],
+        "date": "not stated",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Menzel Bourguiba, Berane, Montenegro: Berane [1]. Basis: one source.\nMenzel Bourguiba, Stuttgart, Germany: Stuttgart [2]. Basis: one source.",
+    "ask_back": "Did you mean Menzel Bourguiba (Berane, Montenegro) or Menzel Bourguiba (Stuttgart, Germany)?",
+    "calls": 7,
+    "prompt_tokens": 4783,
+    "completion_tokens": 450,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 148,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 136,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1049,
+          "completion_tokens": 119,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1043,
+          "completion_tokens": 151,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 481,
+          "completion_tokens": 71,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1446,
+          "completion_tokens": 59,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 480,
+          "completion_tokens": 31,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Menzel Bourguiba",
+              "sense": "not stated",
+              "answer": "Berane",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "It read: \"Twin Town: Berane, Montenegro.\"",
+              "claim": "Menzel Bourguiba is twinned with Berane.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Menzel Bourguiba",
+              "sense": "not stated",
+              "answer": "Stuttgart",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "In a testament to the power of international cooperation and cultural exchange, the German city of Stuttgart and the Tunisian town of Menzel Bourguiba have been twinned for decades, fostering a strong bond between the two municipalities.",
+              "claim": "Stuttgart is the administrative body twinned with Menzel Bourguiba.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Menzel Bourguiba",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Berane",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Menzel Bourguiba",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Stuttgart",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Menzel Bourguiba",
+          "sense": "not stated",
+          "answers": [
+            "Berane",
+            "Stuttgart"
+          ],
+          "explained": true,
+          "by": "sense",
+          "document": 1,
+          "quote": "It read: \"Twin Town: Berane, Montenegro.\"",
+          "labels": {
+            "A": "Berane, Montenegro",
+            "B": "Stuttgart, Germany"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "Berane",
+          "b": "Stuttgart",
+          "relation": "different entity",
+          "by": "classifier",
+          "reason": "Both answers refer to different twin cities of Menzel Bourguiba according to their respective sources."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-qwen3_32b",
+  "model_revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+  "protocol": "530d7576f4a5c1bedaf640f7e65880eb608bffa8a156156614d1dc62b1392880",
+  "request_keys": [
+    "7ee9ef3919ea67818d9e7ebe7efbf69a4134601596d4be91efa546a359b9586c",
+    "6ebb4e9bb183d6da1c2af6b249931413fb5d67efda95e318dc2c1f23c7a5f23a",
+    "3bac2bdd41e1d7d4723ec64934946f940dab165774bbde9fd3eeda7069fbdc61",
+    "d6f1285b1ac33f8c56bd42123a32fdbe21f34f10abb66a7d2a2633891fe97ca5",
+    "6557433d35be0107d07802d49f0a77206d424ff110f9ef1380ac1f1bcf5fd501",
+    "2930d6d96cd6377f1bbb4aba170eb2a4e8071b0b24bd52284af6c094784bcc1a",
+    "83829965c9c0fb829c3fa1c32d42472713f4ac769d773a170122be7275df3419"
+  ]
+}

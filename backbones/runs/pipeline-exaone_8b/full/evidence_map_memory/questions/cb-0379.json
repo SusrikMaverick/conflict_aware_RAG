@@ -1,0 +1,214 @@
+{
+  "question_id": "cb-0379",
+  "method": "evidence_map_memory",
+  "input_sha256": "d303121ec12c3ba117c2e5fe340f914fae2c160af3e98fa69a7f4f7040d5a9df",
+  "accepted_answers": [
+    "University of Pretoria",
+    "Central South University"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Jaco M. Greeff - Academic Affiliation",
+        "sense": "Career Period Details",
+        "answers": [
+          "University of Pretoria"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Jaco M. Greeff - Academic Affiliation",
+        "sense": "Appointment Announcement",
+        "answers": [
+          "Central South University"
+        ],
+        "date": "not stated",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Jaco M. Greeff - Academic Affiliation, Career Period Details: University of Pretoria [1]. Basis: one source.\nJaco M. Greeff - Academic Affiliation, Appointment Announcement: Central South University [2]. Basis: one source.",
+    "ask_back": "Did you mean Jaco M. Greeff - Academic Affiliation (Career Period Details) or Jaco M. Greeff - Academic Affiliation (Appointment Announcement)?",
+    "calls": 6,
+    "prompt_tokens": 3373,
+    "completion_tokens": 955,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 169,
+          "completion_tokens": 167,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 158,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 796,
+          "completion_tokens": 202,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1118,
+          "completion_tokens": 159,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 561,
+          "completion_tokens": 335,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 571,
+          "completion_tokens": 72,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "Historical Figure",
+          "answer": "South African Railways (possibly as an engineer)",
+          "confidence": 30
+        },
+        {
+          "about": "Political Entity/Organization",
+          "answer": "National Party of South Africa during apartheid era activities",
+          "confidence": 20
+        },
+        {
+          "about": "Business Organization",
+          "answer": "Various engineering firms in Cape Town area",
+          "confidence": 40
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Jaco M. Greeff",
+              "sense": "during his career period mentioned",
+              "answer": "University of Pretoria",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "Wikipedia Entry / Document Provided",
+              "evidence": "During his tenure at the university, he was involved in various research projects and academic pursuits. References (Reference indicates association but lacks explicit confirmation) [1] University of Pretoria. (n.d.). Staff Directory. Retrieved from https://www.up.ac.za/en/staff-directory/\"",
+              "claim": "Jaco M. Greeff worked for the University of Pretoria.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Jaco M. Greeff",
+              "sense": "appointment announcement",
+              "answer": "Central South University",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "Announcement made by Central South University officials",
+              "evidence": "In a significant development, Central South University... has announced the appointment of esteemed researcher Jaco M. Greeff to its faculty.\"",
+              "claim": "Jaco M. Greeff works for Central South University.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Jaco M. Greeff - Academic Affiliation",
+            "sense": "Career Period Details",
+            "sense_unknown": false,
+            "answer": "University of Pretoria",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Jaco M. Greeff - Academic Affiliation",
+            "sense": "Appointment Announcement",
+            "sense_unknown": false,
+            "answer": "Central South University",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "University of Pretoria",
+          "b": "Central South University",
+          "relation": "different entity",
+          "by": "classifier",
+          "reason": "Both answers provide affiliations related to academia involving Jaco M. Greeff, yet Answer A cites affiliation with the University of Pretoria while Answer B mentions an affiliation with Central South University without overlapping explicitly confirmed periods or contexts suggesting temporal discrepancy based on provided information alone."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "6a2c088026a78257a7e7a26735d2b63edff591b0584082b0697eaf96b6541940",
+    "e3d088dbac7635477bf6419087b4ce61ed8378882edbfe6cd98bce2fc73d1478",
+    "2c4ef077db34e4fb1fbc1d14a010ffb7371bb738a58e9d97b3cadd34b39f8911",
+    "2f860a4ec33a7d231c5f62f19797fb019cba9a7966118b40eb156e2a94cdcd12",
+    "da7f429e2b0ebe450e04906e5346ad5f2fb6c09a7c8f97aa8e16a7173b22f6c7",
+    "3cbd4d96cd348b8999b59243b106dcfe4f4f4db7361c69efeab86ef535a768bc"
+  ]
+}

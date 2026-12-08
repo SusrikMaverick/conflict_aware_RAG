@@ -1,0 +1,231 @@
+{
+  "question_id": "cb-0051",
+  "method": "evidence_map",
+  "input_sha256": "2e3f654e8d13e2ecccbe8eb414366bebce4867440e64ed85d32de01313c17643",
+  "accepted_answers": [
+    "the canton of Midi Corrézien"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Albignac, a commune in Corrèze",
+        "sense": "electoral district for the canton of Bapaume",
+        "answers": [
+          "the canton of Midi Corrézien"
+        ],
+        "date": "not stated",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "the canton of Bapaume"
+            ],
+            "sources": [
+              1
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Albignac, a commune in Corrèze, electoral district for the canton of Bapaume: the canton of Midi Corrézien [2]. Basis: forced: the model's reading of the documents. Outweighed: the canton of Bapaume [1].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 5800,
+    "completion_tokens": 512,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 121,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1011,
+          "completion_tokens": 145,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1006,
+          "completion_tokens": 138,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 491,
+          "completion_tokens": 94,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1423,
+          "completion_tokens": 7,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 485,
+          "completion_tokens": 46,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1263,
+          "completion_tokens": 69,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Albignac, a commune in Corrèze",
+              "sense": "electoral district for the canton of Bapaume",
+              "answer": "the canton of Bapaume",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "Monsieur LaFleur, the baker",
+              "evidence": "\"Well, you see, Sophie, our commune is part of that electoral district.\"",
+              "claim": "Albignac is part of the electoral district of the canton of Bapaume.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Albignac, a commune in the Corrèze department in the Nouvelle-Aquitaine region of France",
+              "sense": "not stated",
+              "answer": "the canton of Midi Corrézien",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "As a part of the French administrative system, Albignac is associated with the electoral district of the canton of Midi Corrézien.",
+              "claim": "Albignac is associated with the electoral district of the canton of Midi Corrézien.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Albignac, a commune in Corrèze",
+            "sense": "electoral district for the canton of Bapaume",
+            "sense_unknown": false,
+            "answer": "the canton of Bapaume",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Albignac, a commune in Corrèze",
+            "sense": "electoral district for the canton of Bapaume",
+            "sense_unknown": true,
+            "answer": "the canton of Midi Corrézien",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Albignac, a commune in Corrèze",
+          "sense": "electoral district for the canton of Bapaume",
+          "answers": [
+            "the canton of Bapaume",
+            "the canton of Midi Corrézien"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "the canton of Bapaume",
+          "b": "the canton of Midi Corrézien",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers refer to the same commune, Albignac, but assign it to different electoral districts without any stated time difference or explanation, so they cannot both be true."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Albignac, a commune in Corrèze",
+          "sense": "electoral district for the canton of Bapaume",
+          "answers": [
+            "the canton of Bapaume",
+            "the canton of Midi Corrézien"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "the canton of Bapaume": 1,
+                "the canton of Midi Corrézien": 1
+              }
+            }
+          ],
+          "stands": "the canton of Midi Corrézien",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-deepseek_v4_flash",
+  "model_revision": "7872f01b1d1fe23eabc4c98b48bffcef5a386062",
+  "protocol": "ca0c770db0fa98fcfd3b755331aee28fb1a62568f153bba4f32e732923ae57ab",
+  "request_keys": [
+    "bed11debe6e23dfedde04aa81741ded428dda6880e71bc330edb139c2ccac8d2",
+    "3a3d0ee8f3f1a388e17a703ddf1a8e12fa6a483d08c63e9783d2dd7c04e9df29",
+    "756ef16a0aff848ea536e5504d4b1d8c58b6e39508ea125932052d42aa968069",
+    "8f259dd3f70e854ca09e0f0f97c82ac1d218e8e3351ee0bd38693a8c7da868a2",
+    "af31961b2da6259ec8ef05294b2f8121147ac7b97334c16d4b29e80397f76302",
+    "34f9ea341c8e590a74b6d4b872b6e2cdc4bafe0cc0741ea8a3e22a469ccf5005",
+    "08200f21ac2216393606976f0368e8d8876728ad4ccd0b5e3b5c164dc0838310"
+  ]
+}

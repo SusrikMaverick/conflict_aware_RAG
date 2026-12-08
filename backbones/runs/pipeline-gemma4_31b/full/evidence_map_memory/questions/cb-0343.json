@@ -1,0 +1,244 @@
+{
+  "question_id": "cb-0343",
+  "method": "evidence_map_memory",
+  "input_sha256": "8b44a5beb36fa1934ca887f60c013d88ea1e8f2ff5cc0401fe76bffd97a4b768",
+  "accepted_answers": [
+    "Martin Lupáč"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Lupáčova, a quiet residential street in Chrudim, Czech Republic",
+        "sense": "not stated",
+        "answers": [
+          "Martin Lupáč"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "the Höchst family"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Lupáčova, a quiet residential street in Chrudim, Czech Republic: Martin Lupáč [1]. Basis: forced: the model's reading of the documents. Outweighed: the Höchst family [2].",
+    "ask_back": null,
+    "calls": 8,
+    "prompt_tokens": 6389,
+    "completion_tokens": 584,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 147,
+          "completion_tokens": 11,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 142,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1061,
+          "completion_tokens": 121,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1075,
+          "completion_tokens": 201,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 524,
+          "completion_tokens": 97,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1534,
+          "completion_tokens": 11,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 526,
+          "completion_tokens": 44,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1380,
+          "completion_tokens": 79,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Lupáčova, a quiet residential street in Chrudim, Czech Republic",
+              "sense": "not stated",
+              "answer": "Martin Lupáč",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Lupáčova, a quiet residential street, owes its name to Martin Lupáč, a renowned Czech religion writer.",
+              "claim": "Lupáčova street is named after Martin Lupáč.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Lupáčova, a quiet street in Chrudim, Czech Republic",
+              "sense": "not stated",
+              "answer": "the Höchst family",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "Dr. Eva Nováková, a leading historian at the University of Hradec Králové",
+              "evidence": "\"Our research suggests that the street was named in honor of the Höchst family, who played a significant role in the region's textile industry during the 18th century,\" Dr. Nováková explained in an exclusive interview.",
+              "claim": "Lupáčova street in Chrudim was named in honor of the Höchst family.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Lupáčova, a quiet residential street in Chrudim, Czech Republic",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Martin Lupáč",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Lupáčova, a quiet residential street in Chrudim, Czech Republic",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "the Höchst family",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Lupáčova, a quiet residential street in Chrudim, Czech Republic",
+          "sense": "not stated",
+          "answers": [
+            "Martin Lupáč",
+            "the Höchst family"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "Martin Lupáč",
+          "b": "the Höchst family",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers refer to the same street in Chrudim but provide mutually exclusive origins for its name without any provided explanation for the discrepancy."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Lupáčova, a quiet residential street in Chrudim, Czech Republic",
+          "sense": "not stated",
+          "answers": [
+            "Martin Lupáč",
+            "the Höchst family"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Martin Lupáč": 1,
+                "the Höchst family": 1
+              }
+            },
+            {
+              "evidence": "memory",
+              "backs": []
+            }
+          ],
+          "stands": "Martin Lupáč",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 8,
+  "backbone": "pipeline-gemma4_31b",
+  "model_revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+  "protocol": "2ab5842e1c56a74c7e46f5eff73438ac9503f7aa6f6a991b2793b3ee7f012a7f",
+  "request_keys": [
+    "32c91ccd2dc2ba9b1cee8bf9bc3c1905df01d7929dbfcdccff73a7b3ec2c6223",
+    "cd12cceebacfb0017c0323018a36b7f78b91f0e0672d8c843678e994547496f8",
+    "8c4155a14f998e35cf745b8f262e069388b8f0eecca73b3486abfe40b62c96b1",
+    "6c092519bf36b5a61112aed54fb06c0a333ad50556f17e191522feb6b8fc2349",
+    "3c336cd91e814e6a92f20ea61977a082b1baac68e50b373ebdec83acca127e5e",
+    "6e91eee8892abf72d48ed977a8cdac2ad4fba5a4d0a754fa4bed84cdbb95a5f9",
+    "85d2f2e0bc8058a56f6be295bac06ff1cd86df6356919323d552aed3abb45694",
+    "b32e43a755a04339a55a0ec3fdd6865de95c1d3e4a7f8c857228612e2a5b9fb6"
+  ]
+}

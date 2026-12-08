@@ -1,0 +1,250 @@
+{
+  "question_id": "cb-0139",
+  "method": "evidence_map_memory",
+  "input_sha256": "4e98c1c10d5b9d1b1736dd979645762884c41aeb4c29eba80017f7955d172dea",
+  "accepted_answers": [
+    "University of Udine"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Arianna Barchiesi, researcher",
+        "sense": "not stated",
+        "answers": [
+          "University of Udine"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "Warner Bros. Discovery Nordic"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Arianna Barchiesi, researcher: University of Udine [1]. Basis: forced: the model's reading of the documents. Outweighed: Warner Bros. Discovery Nordic [2].",
+    "ask_back": null,
+    "calls": 8,
+    "prompt_tokens": 5915,
+    "completion_tokens": 537,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 153,
+          "completion_tokens": 35,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 142,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1060,
+          "completion_tokens": 131,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 967,
+          "completion_tokens": 112,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 509,
+          "completion_tokens": 86,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1375,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 486,
+          "completion_tokens": 46,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1223,
+          "completion_tokens": 108,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "Arianna Barchiesi (Italian actress)",
+          "answer": "None specifically known",
+          "confidence": 85
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Arianna Barchiesi, a researcher",
+              "sense": "not stated",
+              "answer": "University of Udine",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Among these dedicated individuals is Arianna Barchiesi, a researcher whose work has left an indelible mark on the academic landscape. ... revealing a deep connection with the University of Udine.",
+              "claim": "Arianna Barchiesi worked for the University of Udine.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Arianna Barchiesi, researcher",
+              "sense": "not stated",
+              "answer": "Warner Bros. Discovery Nordic",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Arianna felt grateful to be a part of the vibrant team at Warner Bros. Discovery Nordic.",
+              "claim": "Arianna Barchiesi worked for Warner Bros. Discovery Nordic.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Arianna Barchiesi, researcher",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "University of Udine",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Arianna Barchiesi, researcher",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Warner Bros. Discovery Nordic",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Arianna Barchiesi, researcher",
+          "sense": "not stated",
+          "answers": [
+            "University of Udine",
+            "Warner Bros. Discovery Nordic"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "University of Udine",
+          "b": "Warner Bros. Discovery Nordic",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers attribute the same person to different organizations without any indication of different times, senses, or complementary roles, creating a direct conflict where both cannot be simultaneously true."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Arianna Barchiesi, researcher",
+          "sense": "not stated",
+          "answers": [
+            "University of Udine",
+            "Warner Bros. Discovery Nordic"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "University of Udine": 1,
+                "Warner Bros. Discovery Nordic": 1
+              }
+            },
+            {
+              "evidence": "memory",
+              "backs": []
+            }
+          ],
+          "stands": "University of Udine",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 8,
+  "backbone": "pipeline-qwen35_35b",
+  "model_revision": "3af5ca2972faf6de1fd6f4efc4d8d319ca751e8b",
+  "protocol": "5fe404342ded1681ec942bfb7e307fe8e0518ae3c91bc859583063a67802eada",
+  "request_keys": [
+    "3348aaf66d2d2c3938e2e46212805b2a550056ee073effd6bcb26eb858e022f2",
+    "79ee5540f89b86a9a214188cbf56e86f341f73ebc6173cb91170202ea1f6cf66",
+    "8d4c2fbf2d28e3b815bf2385becf37b54e5bef7d86a9544d1140d994a68e38b4",
+    "13d230789b2bf28214ec7ab91760dbee634cc734617a1e9c85bdee8dd6eb8539",
+    "a51112a16b28742f3ed7982b6a58499b4157b45206c5af01a72ea84f9eebf6a9",
+    "62ab650cbe29dd95ac8f8b476a421b78c9bd2065ef417f7ab38aa739a0c460b8",
+    "177d80bbb3c23ccdb12c67d09a70aaff1ab024a7ef7496c41a194a9c26cfca9b",
+    "d54976720835f1fd9823956ad9346b6c33846d488f0afa52adf84f554cfd1ad1"
+  ]
+}

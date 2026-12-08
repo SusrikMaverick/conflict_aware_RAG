@@ -1,0 +1,240 @@
+{
+  "question_id": "cb-0436",
+  "method": "evidence_map_memory",
+  "input_sha256": "3332dba1c017101a755d3b20ee202c2a85bec9f2326ec1885206c577361ec255",
+  "accepted_answers": [
+    "NCAA Division I men's basketball league"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Aldo Hudson, a basketball player at Troy University",
+        "sense": "1998-1999 season",
+        "answers": [
+          "NCAA Division I men's basketball league"
+        ],
+        "date": "1998-1999 season",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "NCAA Division I women's basketball league"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Aldo Hudson, a basketball player at Troy University, 1998-1999 season: NCAA Division I men's basketball league (as of 1998-1999 season) [1]. Basis: forced: the model's reading of the documents. Outweighed: NCAA Division I women's basketball league [2].",
+    "ask_back": null,
+    "calls": 8,
+    "prompt_tokens": 6156,
+    "completion_tokens": 581,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 147,
+          "completion_tokens": 11,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 142,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1043,
+          "completion_tokens": 148,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1014,
+          "completion_tokens": 132,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 534,
+          "completion_tokens": 123,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1453,
+          "completion_tokens": 11,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 524,
+          "completion_tokens": 52,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1299,
+          "completion_tokens": 84,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Aldo Hudson, a freshman guard at Troy University",
+              "sense": "1998-1999 season",
+              "answer": "NCAA Division I men's basketball league",
+              "as_of": "1998-1999 season",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "As a freshman guard, Aldo was about to make his debut in the NCAA Division I men's basketball league, and he was ready to make a statement.",
+              "claim": "Aldo Hudson played in the NCAA Division I men's basketball league.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Aldo Hudson, a junior point guard for the Troy University Trojans",
+              "sense": "not stated",
+              "answer": "NCAA Division I women's basketball league",
+              "as_of": "1998",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Together, they formed a formidable unit, one that had been making waves in the NCAA Division I women's basketball league all season.",
+              "claim": "Aldo Hudson plays in the NCAA Division I women's basketball league.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Aldo Hudson, a basketball player at Troy University",
+            "sense": "1998-1999 season",
+            "sense_unknown": false,
+            "answer": "NCAA Division I men's basketball league",
+            "date": "1998-1999 season",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Aldo Hudson, a basketball player at Troy University",
+            "sense": "1998-1999 season",
+            "sense_unknown": true,
+            "answer": "NCAA Division I women's basketball league",
+            "date": "1998",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Aldo Hudson, a basketball player at Troy University",
+          "sense": "1998-1999 season",
+          "answers": [
+            "NCAA Division I men's basketball league",
+            "NCAA Division I women's basketball league"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "NCAA Division I men's basketball league",
+          "b": "NCAA Division I women's basketball league",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers refer to the same person at the same university during the same time period, but one specifies the men's league and the other specifies the women's league."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Aldo Hudson, a basketball player at Troy University",
+          "sense": "1998-1999 season",
+          "answers": [
+            "NCAA Division I men's basketball league",
+            "NCAA Division I women's basketball league"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "NCAA Division I men's basketball league": 1,
+                "NCAA Division I women's basketball league": 1
+              }
+            }
+          ],
+          "stands": "NCAA Division I men's basketball league",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 8,
+  "backbone": "pipeline-gemma4_31b",
+  "model_revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+  "protocol": "2ab5842e1c56a74c7e46f5eff73438ac9503f7aa6f6a991b2793b3ee7f012a7f",
+  "request_keys": [
+    "2645a65332c92a9cea1e3459d56fd091b431db33e24ae06d52f499481da857a9",
+    "39ff683e73a3b18d0285cdcce19cbe6b263212ec75b27cbca2e5305794bf17fe",
+    "a99041ae4206e31b83c30a3652f7d0d5b3ff470c6aa943c88d283039f98edf71",
+    "e9e9304a7acf368f7dee5f952a0fbb271d1ff36ce849408a9b8a2f2e69584a5c",
+    "006512c540d065d648da32debead7e2832f166882ed18ca24f1ffcbf43fd3687",
+    "17686e6fb12447fc2ed319155d4209dbc673e98282ce06c284b290541f7406c7",
+    "69eda5be32f72e442e640910f42d8457aa14b933d80a747503b6d35f9a6c1584",
+    "26a9a7c315288792504a9bacf1f0dc6c31b8f22cbd0cd2a574c5014f154e7a60"
+  ]
+}

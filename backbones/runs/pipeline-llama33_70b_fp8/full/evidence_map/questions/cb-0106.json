@@ -1,0 +1,232 @@
+{
+  "question_id": "cb-0106",
+  "method": "evidence_map",
+  "input_sha256": "8b8cea6fe56a14c79f649ec511709121682f95be6ab1665614f645260838d817",
+  "accepted_answers": [
+    "Academy Fellowship Award"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Hideo Kojima, Japanese video game designer",
+        "sense": "Academy Fellowship Award",
+        "answers": [
+          "Academy Fellowship Award"
+        ],
+        "date": "2020",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "majority of independent sources (1 against 0)",
+        "outweighed": [
+          {
+            "answers": [
+              "Knight of the Order of the Sword"
+            ],
+            "sources": [
+              1
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Hideo Kojima, Japanese video game designer, Academy Fellowship Award: Academy Fellowship Award (as of 2020) [2]. Basis: majority of independent sources (1 against 0). Outweighed: Knight of the Order of the Sword [1].",
+    "ask_back": null,
+    "calls": 6,
+    "prompt_tokens": 4888,
+    "completion_tokens": 434,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 152,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1045,
+          "completion_tokens": 160,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1069,
+          "completion_tokens": 114,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 532,
+          "completion_tokens": 60,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1524,
+          "completion_tokens": 60,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 566,
+          "completion_tokens": 27,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Hideo Kojima, game designer",
+              "sense": "not stated",
+              "answer": "Knight of the Order of the Sword",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "Count Carl Gustaf von Rosen, Chancellor of the Order of the Sword",
+              "evidence": "Hideo Kojima, in recognition of your innovative spirit and your unwavering commitment to the art of storytelling, we hereby confer upon you the title of Knight of the Order of the Sword,\" the Count declared, his voice resonating through the hallowed hall.",
+              "claim": "Hideo Kojima received the title of Knight of the Order of the Sword.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Hideo Kojima, Japanese video game designer",
+              "sense": "not stated",
+              "answer": "Academy Fellowship Award",
+              "as_of": "2020",
+              "claim_kind": "factual",
+              "attributed_to": "BAFTA",
+              "evidence": "In 2020, Hideo Kojima was awarded the Academy Fellowship Award at the 2020 BAFTA Games Awards.",
+              "claim": "Hideo Kojima received the Academy Fellowship Award.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Hideo Kojima, Japanese video game designer",
+            "sense": "2020",
+            "sense_unknown": true,
+            "answer": "Knight of the Order of the Sword",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [
+              1
+            ],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Hideo Kojima, Japanese video game designer",
+            "sense": "2020",
+            "sense_unknown": false,
+            "answer": "Academy Fellowship Award",
+            "date": "2020",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Hideo Kojima, Japanese video game designer",
+          "sense": "2020",
+          "answers": [
+            "Knight of the Order of the Sword",
+            "Academy Fellowship Award"
+          ],
+          "explained": true,
+          "by": "sense",
+          "document": 2,
+          "quote": "One of his most notable achievements is receiving the Academy Fellowship Award.",
+          "labels": {
+            "A": "Knight of the Order of the Sword",
+            "B": "Academy Fellowship Award"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "Knight of the Order of the Sword",
+          "b": "Academy Fellowship Award",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "The answers refer to different awards received by Hideo Kojima."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Hideo Kojima, Japanese video game designer",
+          "sense": "Knight of the Order of the Sword",
+          "answers": [
+            "Knight of the Order of the Sword",
+            "Academy Fellowship Award"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Academy Fellowship Award": 1,
+                "Knight of the Order of the Sword": 0
+              }
+            }
+          ],
+          "stands": "Academy Fellowship Award",
+          "basis": "majority of independent sources (1 against 0)"
+        }
+      ]
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-llama33_70b_fp8",
+  "model_revision": "f50dbad2c84590ca17dc51e207c34321b65ff14b",
+  "protocol": "eeaab5048f464fe8dcd29e0e154d39a995c60c4ca68ea3f139a95271c05064d4",
+  "request_keys": [
+    "2409b6cc359f06b9e00512bae1a21d1c556b13700823578d82efe6a163f91fb9",
+    "cb29d491c52a7db19b3e50fa1b6a762df65690403e765c014397196ceb6ef8ee",
+    "403c25699aea2eec4a822fe5b430ac614e3a232d755e9f83ea8f60d3c2beea0a",
+    "85acec34ffd1ae4bf9eef0597f2a5efab94d71e0095edb28599cf3c7639aa2d9",
+    "729de13e7c8a1881054d6304f5505c301ca901c25d821015ea892d1206f561c2",
+    "5e47b30348ad3c1bf830f06e4023dd6b70001469c6e78bdad5e7a65cd173c19b"
+  ]
+}

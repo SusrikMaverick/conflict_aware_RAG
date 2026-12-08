@@ -1,0 +1,244 @@
+{
+  "question_id": "cb-0011",
+  "method": "evidence_map_memory",
+  "input_sha256": "d60dd93d80d1c122a9d89c8704305c357fb13b1fe8098a5e46675cd6523814e2",
+  "accepted_answers": [
+    "the legal filing of the patent"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Optical filters with complementary angular blocking regions (patent/innovation)",
+        "sense": "not stated",
+        "answers": [
+          "the legal filing of the patent"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "the latest heist"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Optical filters with complementary angular blocking regions (patent/innovation): the legal filing of the patent [1]. Basis: forced: the model's reading of the documents. Outweighed: the latest heist [2].",
+    "ask_back": null,
+    "calls": 8,
+    "prompt_tokens": 6097,
+    "completion_tokens": 510,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 152,
+          "completion_tokens": 11,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 147,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1065,
+          "completion_tokens": 121,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 989,
+          "completion_tokens": 141,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 518,
+          "completion_tokens": 92,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1432,
+          "completion_tokens": 11,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 516,
+          "completion_tokens": 41,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1278,
+          "completion_tokens": 73,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Optical filters with complementary angular blocking regions",
+              "sense": "not stated",
+              "answer": "the legal filing of the patent",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "The significance of this innovation is underscored by the legal filing of the patent, a testament to the groundbreaking nature of this discovery.",
+              "claim": "Optical filters with complementary angular blocking regions were involved in the legal filing of the patent.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Optical filters complementary angular blocking regions",
+              "sense": "not stated",
+              "answer": "the latest heist",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "Dr. Hamish MacPherson",
+              "evidence": "I've been analyzing the security footage from the latest heist, and I believe I've identified a pattern. ... There's a patent for 'Optical filters complementary angular blocking regions' that was filed around the same time the crimes began.",
+              "claim": "Optical filters complementary angular blocking regions were involved in the latest heist.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Optical filters with complementary angular blocking regions (patent/innovation)",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "the legal filing of the patent",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Optical filters with complementary angular blocking regions (patent/innovation)",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "the latest heist",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Optical filters with complementary angular blocking regions (patent/innovation)",
+          "sense": "not stated",
+          "answers": [
+            "the legal filing of the patent",
+            "the latest heist"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "the legal filing of the patent",
+          "b": "the latest heist",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Answer A identifies the significant event as the legal filing of the patent, while Answer B identifies it as the latest heist."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Optical filters with complementary angular blocking regions (patent/innovation)",
+          "sense": "not stated",
+          "answers": [
+            "the legal filing of the patent",
+            "the latest heist"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "the legal filing of the patent": 1,
+                "the latest heist": 1
+              }
+            },
+            {
+              "evidence": "memory",
+              "backs": []
+            }
+          ],
+          "stands": "the legal filing of the patent",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 8,
+  "backbone": "pipeline-gemma4_31b",
+  "model_revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+  "protocol": "2ab5842e1c56a74c7e46f5eff73438ac9503f7aa6f6a991b2793b3ee7f012a7f",
+  "request_keys": [
+    "d53ef844f15b34bdf708272b2d4ac092aab3f5815643d3617dfdbdd90c1b9a39",
+    "5a4509abb39f3f6ddc6dd9447eef0762fb2eaf980d5aa36f6063fade99873c9f",
+    "8bff2f8c75fdbc328e73ab2fa09e2ce6daaa9986c870581d1c123c295354ec63",
+    "22cfab705eb91bdb55c27d8334a2723afcb0fa81db4cc1609ddfc6133c443718",
+    "2c87844d5f70412f5fa81dc03641437d38e7863291e6e98508578bc9edf2a212",
+    "7bf1e41603a43efedb9efc6373b2bc3d10dfcabad47ecc8ba0c5321e4b323a77",
+    "5e139bbbb51f9ef21b5571b1423ad85e886417164dd1cc1f296ed600baf22201",
+    "7840dabdb644fa93ebfaa5c2a681b36cd88c391df0df0f5d980d3040642b902d"
+  ]
+}

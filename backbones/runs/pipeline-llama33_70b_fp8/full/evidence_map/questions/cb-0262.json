@@ -1,0 +1,203 @@
+{
+  "question_id": "cb-0262",
+  "method": "evidence_map",
+  "input_sha256": "c9609c4f6ae605bd87dc9c454a9e3e8a11c1a5ebd4f9300ebf0cb7480c5921ec",
+  "accepted_answers": [
+    "Cold Spring Harbor Laboratory",
+    "University of Porto"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Maria João Gouveia, researcher",
+        "sense": "not stated",
+        "answers": [
+          "Cold Spring Harbor Laboratory",
+          "University of Porto"
+        ],
+        "date": "after joining Cold Spring Harbor Laboratory",
+        "sources": [
+          1,
+          2
+        ],
+        "independent_sources": 2,
+        "basis": "the value changed over time, but not every value is dated, so the latest can't be told"
+      }
+    ],
+    "status": "answered",
+    "response": "Maria João Gouveia, researcher: Cold Spring Harbor Laboratory / University of Porto (as of after joining Cold Spring Harbor Laboratory) [1, 2]. Basis: the value changed over time, but not every value is dated, so the latest can't be told.",
+    "ask_back": null,
+    "calls": 6,
+    "prompt_tokens": 4745,
+    "completion_tokens": 433,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 156,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1051,
+          "completion_tokens": 120,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1071,
+          "completion_tokens": 136,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 498,
+          "completion_tokens": 46,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1455,
+          "completion_tokens": 70,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 514,
+          "completion_tokens": 48,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Maria Joáo Gouveia",
+              "sense": "not stated",
+              "answer": "Cold Spring Harbor Laboratory",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "**Breakthrough Researcher Maria João Gouveia Joins Cold Spring Harbor Laboratory**",
+              "claim": "Maria João Gouveia has joined the Cold Spring Harbor Laboratory as a leading investigator.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Maria João Gouveia, researcher",
+              "sense": "not stated",
+              "answer": "University of Porto",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Maria João Gouveia, a distinguished scholar … had been an integral part of the academic community at the University of Porto, a public research institution …",
+              "claim": "Maria João Gouveia worked for the University of Porto.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Maria João Gouveia, researcher",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Cold Spring Harbor Laboratory",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Maria João Gouveia, researcher",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "University of Porto",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Maria João Gouveia, researcher",
+          "sense": "not stated",
+          "answers": [
+            "Cold Spring Harbor Laboratory",
+            "University of Porto"
+          ],
+          "explained": true,
+          "by": "time",
+          "document": 1,
+          "quote": "Maria João Gouveia has joined the esteemed Cold Spring Harbor Laboratory as a leading investigator.",
+          "labels": {
+            "A": "after joining Cold Spring Harbor Laboratory",
+            "B": "before joining Cold Spring Harbor Laboratory"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "Cold Spring Harbor Laboratory",
+          "b": "University of Porto",
+          "relation": "different time",
+          "by": "classifier",
+          "reason": "The answers refer to the same person, Maria João Gouveia, but the organizations she worked for are different and the 'as of' dates suggest a change over time."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-llama33_70b_fp8",
+  "model_revision": "f50dbad2c84590ca17dc51e207c34321b65ff14b",
+  "protocol": "eeaab5048f464fe8dcd29e0e154d39a995c60c4ca68ea3f139a95271c05064d4",
+  "request_keys": [
+    "e36f716d865eecb1a164bf1134f6812cdd81ce1d3b146f6556046a8d280424a2",
+    "f3ca6c41906e9997ff894ad07b1bb6d7ed8ffc37f27f5c4ade96239dc40a588f",
+    "ac6c5f40cb30a7f632536392973a6877c4b59382150e42d34357f2bf6888e4d8",
+    "3bca92d9353fd7ef1f1912d16e5c1c253c0843adc20a09b964a80deda6fe0790",
+    "ae13e0f12ffebf517c800bb1ec17a5c6188a19cc4dd2d2475fa5da3b7b0793b1",
+    "5a8ce559e9f1ba7d1b9305dfc04689e88e9d7b45d937ba5f6b99cb0b37406c6f"
+  ]
+}

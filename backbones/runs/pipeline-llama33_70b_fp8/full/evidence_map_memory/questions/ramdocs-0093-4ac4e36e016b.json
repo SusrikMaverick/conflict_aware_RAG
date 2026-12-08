@@ -1,0 +1,232 @@
+{
+  "question_id": "ramdocs-0093-4ac4e36e016b",
+  "method": "evidence_map_memory",
+  "input_sha256": "3d29be2040e48a3c45170064edff75cbcc697223cbf53f46c0a5017c49b64752",
+  "accepted_answers": [
+    "46.2 years"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Fort Kent",
+        "sense": "as of 2020",
+        "answers": [
+          "46.2 years"
+        ],
+        "date": "2020",
+        "sources": [
+          3
+        ],
+        "independent_sources": 1,
+        "basis": "the latest dated value",
+        "other_times": [
+          {
+            "answers": [
+              "42.7 years"
+            ],
+            "date": "2000",
+            "sources": [
+              1,
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Fort Kent, as of 2020: 46.2 years (as of 2020) [3]. Basis: the latest dated value. At another time (2000): 42.7 years [1, 2].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 3566,
+    "completion_tokens": 497,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 165,
+          "completion_tokens": 29,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 151,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 732,
+          "completion_tokens": 105,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 704,
+          "completion_tokens": 94,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 681,
+          "completion_tokens": 148,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 582,
+          "completion_tokens": 60,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 551,
+          "completion_tokens": 48,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "Fort Kent, Maine",
+          "answer": "41.6 years",
+          "confidence": 50
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Fort Kent",
+              "sense": "not stated",
+              "answer": "42.7 years",
+              "as_of": "2000",
+              "claim_kind": "factual",
+              "attributed_to": "census",
+              "evidence": "The median age in the town was 42.7 years. As of the census of 2000, there",
+              "claim": "The median age in Fort Kent was 42.7 years.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Fort Kent",
+              "sense": "not stated",
+              "answer": "42.7 years",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "The median age in the town was 42.7 years.",
+              "claim": "The median age in Fort Kent was 42.7 years.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 3,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 3,
+              "doc": 3,
+              "entity": "Fort Kent",
+              "sense": "not stated",
+              "answer": "46.2 years",
+              "as_of": "2020",
+              "claim_kind": "factual",
+              "attributed_to": "2020 Census",
+              "evidence": "Median Age: The Median Age of all persons from the 2020 Census for this geographic area. Median age is the middle age of the population. Half the people are older than the average age and half area younger. Median Age can relate how young or old a geographic area is compared to others. 46.2 years",
+              "claim": "The median age in Fort Kent is 46.2 years.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Fort Kent",
+            "sense": "as of 2000",
+            "sense_unknown": false,
+            "answer": "42.7 years",
+            "date": "2000",
+            "cards": [
+              1,
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              1,
+              2
+            ],
+            "independent": 2
+          },
+          {
+            "entity": "Fort Kent",
+            "sense": "as of 2020",
+            "sense_unknown": false,
+            "answer": "46.2 years",
+            "date": "2020",
+            "cards": [
+              3
+            ],
+            "uncertain": [],
+            "docs": [
+              3
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "42.7 years",
+          "b": "46.2 years",
+          "relation": "different time",
+          "by": "classifier",
+          "reason": "The answers refer to the same entity, Fort Kent, but have different 'as of' dates, 2000 and 2020, indicating a change in value over time."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-llama33_70b_fp8",
+  "model_revision": "f50dbad2c84590ca17dc51e207c34321b65ff14b",
+  "protocol": "eeaab5048f464fe8dcd29e0e154d39a995c60c4ca68ea3f139a95271c05064d4",
+  "request_keys": [
+    "91e1826079b464c3cf539e48dc8796ac9d28f7b9e8b15e203559cddeadd41de3",
+    "824dd8c243a93de1a0a205ec7b2f1e74ecf75622e1417da8119e3563430377a4",
+    "f03fe75f1ecd8540f88c4e1d96dbd8e54782b12633138b37ddd47730af2dcc00",
+    "d728df59dec6c68a1ce3add000b78e6de138ba0dd13bca0b42a478e157dbe57a",
+    "bcf5c7a0a1605f67f8b130266f909238dbea561c1b1a090c5880e0799fb8e5bc",
+    "e75cf67d0ec58fd1dd0d8f0a030fbb46e7b80607782e76e4512d8c4be3649430",
+    "d4b32e41454ebf57c297ebdf8830f841c348480903e6e76e9b96b7321e52cc6b"
+  ]
+}

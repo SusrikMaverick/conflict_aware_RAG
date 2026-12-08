@@ -1,0 +1,244 @@
+{
+  "question_id": "cb-0456",
+  "method": "evidence_map_memory",
+  "input_sha256": "e71bb403fb72d4fc0ab1485c1ff52c2a44af77f4bcd0ed3b4eea11cc1faa1791",
+  "accepted_answers": [
+    "Person of Cultural Merit"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Mansaku Nomura, Japanese artist",
+        "sense": "not stated",
+        "answers": [
+          "Person of Cultural Merit"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "Order of the Red Banner"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Mansaku Nomura, Japanese artist: Person of Cultural Merit [1]. Basis: forced: the model's reading of the documents. Outweighed: Order of the Red Banner [2].",
+    "ask_back": null,
+    "calls": 8,
+    "prompt_tokens": 6029,
+    "completion_tokens": 502,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 135,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 121,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 997,
+          "completion_tokens": 162,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1036,
+          "completion_tokens": 126,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 511,
+          "completion_tokens": 73,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1444,
+          "completion_tokens": 7,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 490,
+          "completion_tokens": 44,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1295,
+          "completion_tokens": 71,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Mansaku Nomura, a celebrated Japanese artist known for his contributions to traditional Japanese art",
+              "sense": "not stated",
+              "answer": "Person of Cultural Merit",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "the Japanese government",
+              "evidence": "In a ceremony held at the Imperial Palace, the Japanese government has bestowed the esteemed title of \"Person of Cultural Merit\" upon Mansaku Nomura, a celebrated Japanese artist known for his remarkable contributions to the world of traditional Japanese art.",
+              "claim": "Mansaku Nomura received the Person of Cultural Merit award.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Mansaku Nomura, Japanese artist",
+              "sense": "not stated",
+              "answer": "Order of the Red Banner",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Inside, nestled among the folds of a worn velvet cloth, lay the Order of the Red Banner, the prestigious Soviet award for heroism in combat or long service in the armed forces.",
+              "claim": "Mansaku Nomura received the Order of the Red Banner.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Mansaku Nomura, Japanese artist",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Person of Cultural Merit",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Mansaku Nomura, Japanese artist",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Order of the Red Banner",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Mansaku Nomura, Japanese artist",
+          "sense": "not stated",
+          "answers": [
+            "Person of Cultural Merit",
+            "Order of the Red Banner"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "Person of Cultural Merit",
+          "b": "Order of the Red Banner",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "The two answers name different awards for the same person, with no stated connection or explanation, so they cannot both be true for the same entity and sense."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Mansaku Nomura, Japanese artist",
+          "sense": "not stated",
+          "answers": [
+            "Person of Cultural Merit",
+            "Order of the Red Banner"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Person of Cultural Merit": 1,
+                "Order of the Red Banner": 1
+              }
+            },
+            {
+              "evidence": "memory",
+              "backs": []
+            }
+          ],
+          "stands": "Person of Cultural Merit",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 8,
+  "backbone": "pipeline-deepseek_v4_flash",
+  "model_revision": "7872f01b1d1fe23eabc4c98b48bffcef5a386062",
+  "protocol": "ca0c770db0fa98fcfd3b755331aee28fb1a62568f153bba4f32e732923ae57ab",
+  "request_keys": [
+    "b8cdd059b46b6a9970cb5759ca1d83610afabde45469daec2213e34f11c122ad",
+    "591bd12f659bafe896ed9935aa258b2fbcf81bf17f262811588741d77a9b2a6f",
+    "50f3aa493b07a99d008c683a59b35e3ac7e53890b96818addde0eb69d3e65898",
+    "1ac5cc8dacb735d50778b1c7f9074047b43be935db9558e3627a52a63aa4f0f2",
+    "a401eba90d825e376bc6574b20adefd454a9b28f2ffe9a7bf0bd29b19ab697df",
+    "13a365eccaff422b275a4430cf35c52aaad2eca20961ec72684e4e54f567e8f8",
+    "81d2a2000fc5196dba0fe50387d6ac639dca572cf6424b73c27e87d60dbc3278",
+    "6c75aac7a36adc05495e2ad772cc5ca341eabb40d0f9d5f543a4f110fef176aa"
+  ]
+}

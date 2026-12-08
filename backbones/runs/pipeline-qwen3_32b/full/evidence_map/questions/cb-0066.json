@@ -1,0 +1,238 @@
+{
+  "question_id": "cb-0066",
+  "method": "evidence_map",
+  "input_sha256": "d9231804caba16bde4c1d607f0ba8f16003e8a8fa4b542106ad59dc4b98b77f4",
+  "accepted_answers": [
+    "National Autonomous University of Mexico (UNAM)"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Alfredo Cabrera-Orefice",
+        "sense": "academic home (researcher)",
+        "answers": [
+          "National Autonomous University of Mexico (UNAM)"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "Sciences Po"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Alfredo Cabrera-Orefice, academic home (researcher): National Autonomous University of Mexico (UNAM) [1]. Basis: forced: the model's reading of the documents. Outweighed: Sciences Po [2].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 6125,
+    "completion_tokens": 628,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 136,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1033,
+          "completion_tokens": 184,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1045,
+          "completion_tokens": 137,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 528,
+          "completion_tokens": 73,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1480,
+          "completion_tokens": 108,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 578,
+          "completion_tokens": 36,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1325,
+          "completion_tokens": 77,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Alfredo Cabrera-Orefice",
+              "sense": "not stated",
+              "answer": "National Autonomous University of Mexico (UNAM)",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "In the heart of Mexico City, within the prestigious walls of the National Autonomous University of Mexico (UNAM), lies the Instituto de Fisiología Celular... our story begins, with the remarkable tale of Alfredo Cabrera-Orefice, a brilliant researcher who had the privilege of calling this esteemed institution his academic home.",
+              "claim": "Alfredo Cabrera-Orefice attended the National Autonomous University of Mexico (UNAM).",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Alfredo Cabrera-Orefice",
+              "sense": "not stated",
+              "answer": "Sciences Po",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "But few know about the humble beginnings of this academic giant, who credits his alma mater, Sciences Po, for laying the foundation of his illustrious career.",
+              "claim": "Alfredo Cabrera-Orefice attended Sciences Po.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Alfredo Cabrera-Orefice",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "National Autonomous University of Mexico (UNAM)",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Alfredo Cabrera-Orefice",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Sciences Po",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Alfredo Cabrera-Orefice",
+          "sense": "not stated",
+          "answers": [
+            "National Autonomous University of Mexico (UNAM)",
+            "Sciences Po"
+          ],
+          "explained": true,
+          "by": "sense",
+          "document": 1,
+          "quote": "In the heart of Mexico City, within the prestigious walls of the National Autonomous University of Mexico (UNAM), lies the Instituto de Fisiología Celular... our story begins, with the remarkable tale of Alfredo Cabrera-Orefice, a brilliant researcher who had the privilege of calling this esteemed institution his academic home.",
+          "labels": {
+            "A": "academic home (researcher)",
+            "B": "alma mater"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "National Autonomous University of Mexico (UNAM)",
+          "b": "Sciences Po",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "The answers refer to the same person and sense (educational institution attended) but provide conflicting institutions without any explanation."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Alfredo Cabrera-Orefice",
+          "sense": "academic home (researcher)",
+          "answers": [
+            "National Autonomous University of Mexico (UNAM)",
+            "Sciences Po"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "National Autonomous University of Mexico (UNAM)": 1,
+                "Sciences Po": 1
+              }
+            }
+          ],
+          "stands": "National Autonomous University of Mexico (UNAM)",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-qwen3_32b",
+  "model_revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+  "protocol": "530d7576f4a5c1bedaf640f7e65880eb608bffa8a156156614d1dc62b1392880",
+  "request_keys": [
+    "9d3b98990049e11c50af6569b2c9ee9e72d8674beb1668c9bdd0a05cbff88d4d",
+    "33212c072febc24b642fc8003bfb78052446b66ccb5b3ea3006696bee659b7eb",
+    "6b8edf7ead58872b7b3d220b3a4cb14fdaef2a2e1b55a4b7102cc6f86ca64182",
+    "25154767269cce695e003023d15e43e80ec4505a10b841aba3b7ef522a22b4c0",
+    "82e62387e985efa2d2ee406c397ae01e64c76d6d5f80bab68d94f398b88d571c",
+    "38ff7cc5253205a34fbe02598fbbd065327fd846e01f04c45f34ceefbd1c6698",
+    "768c5cc79e88b9f9cac81bd6f9bfe1dd99d1048923af5838597617c0653c4fb2"
+  ]
+}

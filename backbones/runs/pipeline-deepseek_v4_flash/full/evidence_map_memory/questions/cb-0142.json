@@ -1,0 +1,250 @@
+{
+  "question_id": "cb-0142",
+  "method": "evidence_map_memory",
+  "input_sha256": "0909d864bbbc57779e4e53e3020e5a378618eaed98308830d67017279b668778",
+  "accepted_answers": [
+    "militaires du contingent"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Jean-Marie Lenzi",
+        "sense": "not stated",
+        "answers": [
+          "militaires du contingent"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "ancien cadre"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Jean-Marie Lenzi: militaires du contingent [1]. Basis: forced: the model's reading of the documents. Outweighed: ancien cadre [2].",
+    "ask_back": null,
+    "calls": 8,
+    "prompt_tokens": 5982,
+    "completion_tokens": 503,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 136,
+          "completion_tokens": 57,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 122,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1024,
+          "completion_tokens": 119,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1028,
+          "completion_tokens": 126,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 490,
+          "completion_tokens": 69,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1434,
+          "completion_tokens": 7,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 463,
+          "completion_tokens": 38,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1285,
+          "completion_tokens": 74,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "Jean-Marie Lenzi (French politician)",
+          "answer": "Politician",
+          "confidence": 80
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Jean-Marie Lenzi, militaires du contingent",
+              "sense": "not stated",
+              "answer": "militaires du contingent",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "But Jean-Marie had no time for indulgence; he had a meeting to attend, one that could make or break his career as a militaires du contingent.",
+              "claim": "Jean-Marie Lenzi is a militaires du contingent.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Jean-Marie Lenzi, French politician",
+              "sense": "not stated",
+              "answer": "ancien cadre",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "In conclusion, our investigation has established that Jean-Marie Lenzi indeed works as an \"ancien cadre,\" a socio-professional category characterized by senior management experience, high levels of education, and leadership skills.",
+              "claim": "Jean-Marie Lenzi works as an ancien cadre.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Jean-Marie Lenzi",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "militaires du contingent",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Jean-Marie Lenzi",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "ancien cadre",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Jean-Marie Lenzi",
+          "sense": "not stated",
+          "answers": [
+            "militaires du contingent",
+            "ancien cadre"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "militaires du contingent",
+          "b": "ancien cadre",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "The two answers describe different occupations for the same person without any stated time or sense difference, so they cannot both be true."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Jean-Marie Lenzi",
+          "sense": "not stated",
+          "answers": [
+            "militaires du contingent",
+            "ancien cadre"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "militaires du contingent": 1,
+                "ancien cadre": 1
+              }
+            },
+            {
+              "evidence": "memory",
+              "backs": []
+            }
+          ],
+          "stands": "militaires du contingent",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 8,
+  "backbone": "pipeline-deepseek_v4_flash",
+  "model_revision": "7872f01b1d1fe23eabc4c98b48bffcef5a386062",
+  "protocol": "ca0c770db0fa98fcfd3b755331aee28fb1a62568f153bba4f32e732923ae57ab",
+  "request_keys": [
+    "512e80e62f6975e030901375be7836111a372317f0caca9f89a84da7e5f7234a",
+    "cc55276466d970e72dcff966599caf4857e9629fc5ccf62d02eaea09787d90fd",
+    "e286c73ee9b51208dffe3a0b5e7a4658b93c0e2703972ad814ec15d8693458d9",
+    "176d1a967b70f4330ddba8b4b3d324f4772fa231d5b77bf6f78ec5c58af89372",
+    "5def9e85b3aebebcda8482c1e6a450f6353c0058a6ef295dfa67e930533c3913",
+    "ee4eefe3c247d919d88eb18c048fb28e5d5bcba096ddabc8d0254287ecb948a2",
+    "96785943256bcc6925c1abc7a026d025e643e0893768a66a81155cccceebd4dd",
+    "5d9908dc4544b49b0f2c0cb805ce03f8c8b3035600dd897e90846009800408eb"
+  ]
+}

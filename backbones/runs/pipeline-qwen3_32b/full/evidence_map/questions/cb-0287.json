@@ -1,0 +1,238 @@
+{
+  "question_id": "cb-0287",
+  "method": "evidence_map",
+  "input_sha256": "3a397689e0da8fafb5c13f5a3ffbf6c2ddb933284db94ab920611fee0d579423",
+  "accepted_answers": [
+    "Alexander Ivanovich Chernyshev"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Teofila Morawska",
+        "sense": "marriage",
+        "answers": [
+          "Alexander Ivanovich Chernyshev"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "Cecil William Donovan"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Teofila Morawska, marriage: Alexander Ivanovich Chernyshev [1]. Basis: forced: the model's reading of the documents. Outweighed: Cecil William Donovan [2].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 6133,
+    "completion_tokens": 559,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 134,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1059,
+          "completion_tokens": 142,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1062,
+          "completion_tokens": 156,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 507,
+          "completion_tokens": 71,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1505,
+          "completion_tokens": 70,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 518,
+          "completion_tokens": 35,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1348,
+          "completion_tokens": 72,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Teofila Morawska",
+              "sense": "not stated",
+              "answer": "Alexander Ivanovich Chernyshev",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Teofila Morawska and Alexander Ivanovich Chernyshev, ... embarked on a journey that would defy convention and forge an unbreakable bond.",
+              "claim": "Teofila Morawska's spouse is Alexander Ivanovich Chernyshev.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Teofila Morawska",
+              "sense": "not stated",
+              "answer": "Cecil William Donovan",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "It has been discovered that Teofila Morawska, a Polish noblewoman who lived from 1791 to 1828, was married to Cecil William Donovan, a British historian born in 1936.",
+              "claim": "Teofila Morawska's spouse is Cecil William Donovan.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Teofila Morawska",
+            "sense": "spouse",
+            "sense_unknown": false,
+            "answer": "Alexander Ivanovich Chernyshev",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Teofila Morawska",
+            "sense": "spouse",
+            "sense_unknown": false,
+            "answer": "Cecil William Donovan",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Teofila Morawska",
+          "sense": "spouse",
+          "answers": [
+            "Alexander Ivanovich Chernyshev",
+            "Cecil William Donovan"
+          ],
+          "explained": true,
+          "by": "sense",
+          "document": 1,
+          "quote": "The marriage of Teofila Morawska and Alexander Ivanovich Chernyshev took place in a private ceremony, surrounded by close friends and family.",
+          "labels": {
+            "A": "marriage",
+            "B": "historical discovery"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "Alexander Ivanovich Chernyshev",
+          "b": "Cecil William Donovan",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "The answers provide conflicting names for Teofila Morawska's spouse without any explanation reconciling the difference."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Teofila Morawska",
+          "sense": "marriage",
+          "answers": [
+            "Alexander Ivanovich Chernyshev",
+            "Cecil William Donovan"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Alexander Ivanovich Chernyshev": 1,
+                "Cecil William Donovan": 1
+              }
+            }
+          ],
+          "stands": "Alexander Ivanovich Chernyshev",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-qwen3_32b",
+  "model_revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+  "protocol": "530d7576f4a5c1bedaf640f7e65880eb608bffa8a156156614d1dc62b1392880",
+  "request_keys": [
+    "e6733f37ddbd853babe933a6a50a52756542cde4847863f8059c6b7dbcdd1c70",
+    "ee997078d5385191211c7def1adf2b9541e0c19c738aa2d1383c33ecb6a1f821",
+    "e00314736516298ffe5e830f43819d64b84c0bd9291795b748fb532786da4fa6",
+    "f3a6c1241fa490cbd0ed416a58e7925652e4ca123b24243c490cb049af900f57",
+    "33375e17663dafee51bc154491157cf0ee929405d56757bdc10788b3dec87f30",
+    "3e8b4a1f7818cfd93f45228cd6bc758d7da510e6dc3fd91f4a6015161ac792c8",
+    "ddd9c1cfa2567af2e3ffd15cc0521632c87b1ea86c6e2e274605043b49dfc163"
+  ]
+}

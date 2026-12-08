@@ -1,0 +1,229 @@
+{
+  "question_id": "ramdocs-0228-7a669d2c0d6b",
+  "method": "evidence_map",
+  "input_sha256": "cd2a645312ca305c48c8b3bf036fb6151125b95ef9b9fbe513b7edba6f64acb6",
+  "accepted_answers": [
+    "artist/sculptor",
+    "editor, contributor, and guest at conventions"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "S. John Ross",
+        "sense": "artist/sculptor",
+        "answers": [
+          "artist/sculptor",
+          "editor, contributor, and guest at conventions"
+        ],
+        "date": "not stated",
+        "sources": [
+          2,
+          3
+        ],
+        "independent_sources": 2,
+        "basis": "complementary answers, merged"
+      }
+    ],
+    "status": "answered",
+    "response": "S. John Ross, artist/sculptor: artist/sculptor and editor, contributor, and guest at conventions [2, 3]. Basis: complementary answers, merged.",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 4113,
+    "completion_tokens": 618,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 133,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 681,
+          "completion_tokens": 153,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 687,
+          "completion_tokens": 136,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 723,
+          "completion_tokens": 134,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 483,
+          "completion_tokens": 69,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 910,
+          "completion_tokens": 86,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 496,
+          "completion_tokens": 27,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [],
+          "dropped": [
+            {
+              "entity": "S. John Ross",
+              "sense": "not stated",
+              "answer": "silhouette artist and entertainer",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Inspired by an artist that he saw at Michigan State Fair, he trained with the silhouette artist Budd-Jack, travelling around to different fairs for three years. He was not tall in stature, but he was giant in Australian entertainment.",
+              "claim": "S. John Ross was a silhouette artist and entertainer.",
+              "why": "its quote is not in the document"
+            }
+          ]
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 2,
+              "entity": "S. John Ross",
+              "sense": "not stated",
+              "answer": "artist/sculptor",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "finding humanity in gnarled wood, baking 12-foot plaster birthday cakes for everyone, casting his brooms in resin and bronze, building robots and writing code.",
+              "claim": "S. John Ross is an artist/sculptor.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 3,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 3,
+              "entity": "S. John Ross",
+              "sense": "not stated",
+              "answer": "editor, contributor, and guest at conventions",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Award for a short stint as editor of \"Pyramid\" magazine... Ross has been a named guest at several conventions...",
+              "claim": "S. John Ross is an editor, contributor, and guest at conventions.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "S. John Ross",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "artist/sculptor",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "S. John Ross",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "editor, contributor, and guest at conventions",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              3
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "S. John Ross",
+          "sense": "not stated",
+          "answers": [
+            "artist/sculptor",
+            "editor, contributor, and guest at conventions"
+          ],
+          "explained": true,
+          "by": "sense",
+          "document": 1,
+          "quote": "knew what the \"S\" in his name stood for. He was sometimes referred to as Scissors John.",
+          "labels": {
+            "A": "artist/sculptor",
+            "B": "editor, contributor, and guest at conventions"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "artist/sculptor",
+          "b": "editor, contributor, and guest at conventions",
+          "relation": "complementary",
+          "by": "classifier",
+          "reason": "Both answers describe different aspects of S. John Ross's activities and roles."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-qwen3_32b",
+  "model_revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+  "protocol": "530d7576f4a5c1bedaf640f7e65880eb608bffa8a156156614d1dc62b1392880",
+  "request_keys": [
+    "d1c13600b06bad7ce5a037acb2cba5a92435760d7d215be1935a292a0d3340a2",
+    "289402035c3afcad03dcfa367bc0e101262fe6c9771e26d2f520739eff9bbb23",
+    "431100e988d5f0a42274537682970a55c4747077021c9a36d83a8daa81c81216",
+    "599a5ac7626b2ced502a2dc4dd101f613b76c6054e98b1d34c6b0a0245ee9c1f",
+    "e42b0e6b16a4eca287871e5e17682d1471d73197d3c83f03e21011bbfd31603e",
+    "ec8a857a46a2b9630c69b578a6a38a58688dabcdd96adaa668a73b333ade91d6",
+    "da346116384c47542ddc2b4611977fb2fc832848dcdff55c537435425ba23c8f"
+  ]
+}

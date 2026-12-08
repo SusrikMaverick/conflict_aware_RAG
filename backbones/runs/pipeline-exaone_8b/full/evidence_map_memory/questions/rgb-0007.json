@@ -1,0 +1,219 @@
+{
+  "question_id": "rgb-0007",
+  "method": "evidence_map_memory",
+  "input_sha256": "0ea8ceb0c74618c6e3d4ba2373ecac96bde26137c6e5d4f9068c967f6eb8aaec",
+  "accepted_answers": [
+    "Dominic Thiem",
+    "Andy Murray"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Dominic Thiem",
+        "sense": "Wimbledon 2013 men's tournament",
+        "answers": [
+          "Dominic Thiem"
+        ],
+        "date": "July 7, 2013",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Andy Murray",
+        "sense": "Wimbledon 2013 men's tournament",
+        "answers": [
+          "Andy Murray"
+        ],
+        "date": "July 7, 2013",
+        "sources": [
+          3
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Dominic Thiem, Wimbledon 2013 men's tournament: Dominic Thiem (as of July 7, 2013) [1]. Basis: one source.\nAndy Murray, Wimbledon 2013 men's tournament: Andy Murray (as of July 7, 2013) [3]. Basis: one source.",
+    "ask_back": "Did you mean Dominic Thiem (Wimbledon 2013 men's tournament) or Andy Murray (Wimbledon 2013 men's tournament)?",
+    "calls": 6,
+    "prompt_tokens": 2786,
+    "completion_tokens": 921,
+    "capped": 1,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 169,
+          "completion_tokens": 200,
+          "capped": true,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 158,
+          "completion_tokens": 24,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 639,
+          "completion_tokens": 185,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 621,
+          "completion_tokens": 22,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 637,
+          "completion_tokens": 182,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 562,
+          "completion_tokens": 308,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "Wimbledon Men's Singles Winner",
+          "answer": "Roger Federer",
+          "confidence": 85
+        },
+        {
+          "about": "Historical Sports Figure",
+          "answer": "Roger Federer (Note: This refers broadly but specifically pertains to his achievement)",
+          "confidence": 85
+        },
+        {
+          "about": "Sports Event Result",
+          "answer": "2013 Wimbledon Championships - Men's Singles",
+          "confidence": 90
+        }
+      ],
+      "intake": {
+        "time": "2013",
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Dominic Thiem",
+              "sense": "Wimbledon 2013 men's tournament",
+              "answer": "Dominic Thiem",
+              "as_of": "July 7, 2013",
+              "claim_kind": "factual",
+              "attributed_to": "Report headline/document",
+              "evidence": "2013 Wimbledon men's final: Dominic Thiem plays steady tennis to become a champion · Wimbledon 2013: Dominic Thiem beats Novak Djokovic for Wimbledon...",
+              "claim": "Dominic Thiem won the men's singles Wimbledon in 2013.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": false,
+          "cards": [],
+          "dropped": []
+        },
+        {
+          "doc": 3,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 3,
+              "entity": "Andy Murray",
+              "sense": "Wimbledon 2013 men's tournament",
+              "answer": "Andy Murray",
+              "as_of": "July 7, 2013",
+              "claim_kind": "factual",
+              "attributed_to": "News article headline/reporting",
+              "evidence": "2013 Wimbledon men's final: Andy Murray plays steady tennis to become a champion · Wimbledon 2013: Andy Murray beats Novak Djokovic for Wimbledon...",
+              "claim": "Andy Murray became the winner of the men's singles Wimbledon in 2013.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "text match",
+        "clusters": [
+          {
+            "entity": "Dominic Thiem",
+            "sense": "Wimbledon 2013 men's tournament",
+            "sense_unknown": false,
+            "answer": "Dominic Thiem",
+            "date": "July 7, 2013",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Andy Murray",
+            "sense": "Wimbledon 2013 men's tournament",
+            "sense_unknown": false,
+            "answer": "Andy Murray",
+            "date": "July 7, 2013",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              3
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "Dominic Thiem",
+          "b": "Andy Murray",
+          "relation": "different entity",
+          "by": "map"
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "1544f2b526ad7ce35ca801690f24082babb172c89d30e64950b403b2a57b65bd",
+    "e7669bb6b519bce52f043f5a510b90e0acb98dc3c37f93258972ed5faa33e7a6",
+    "3b461f68487a56b0485246d6c2673ee62ce962c4e9295ac4a75744d2cef92893",
+    "08443ef2de3d9717f8f969bf692eddd8ca5bb61246df54bfb78e209b2f062d56",
+    "2176c001528888be52ece0e40f32333ae520068033cfb5307973889030b2229a",
+    "04802cb281ecaf3e9c51c59b3e6422d2ee2f5b385d64e3719b704257b9126b1f"
+  ]
+}

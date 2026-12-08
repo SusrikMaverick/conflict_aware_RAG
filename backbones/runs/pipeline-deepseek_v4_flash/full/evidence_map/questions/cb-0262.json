@@ -1,0 +1,231 @@
+{
+  "question_id": "cb-0262",
+  "method": "evidence_map",
+  "input_sha256": "c9609c4f6ae605bd87dc9c454a9e3e8a11c1a5ebd4f9300ebf0cb7480c5921ec",
+  "accepted_answers": [
+    "Cold Spring Harbor Laboratory"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Maria João Gouveia, researcher in molecular biology",
+        "sense": "not stated",
+        "answers": [
+          "Cold Spring Harbor Laboratory"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "the University of Porto"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Maria João Gouveia, researcher in molecular biology: Cold Spring Harbor Laboratory [1]. Basis: forced: the model's reading of the documents. Outweighed: the University of Porto [2].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 5957,
+    "completion_tokens": 519,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 125,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1013,
+          "completion_tokens": 138,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1029,
+          "completion_tokens": 164,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 534,
+          "completion_tokens": 75,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1457,
+          "completion_tokens": 7,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 502,
+          "completion_tokens": 43,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1297,
+          "completion_tokens": 79,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Maria João Gouveia, researcher in molecular biology",
+              "sense": "not stated",
+              "answer": "Cold Spring Harbor Laboratory",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "In a move that is set to shake up the scientific community, renowned researcher Maria João Gouveia has joined the esteemed Cold Spring Harbor Laboratory as a leading investigator.",
+              "claim": "Maria João Gouveia worked for Cold Spring Harbor Laboratory.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Maria João Gouveia, distinguished scholar with ORCID 0000-0003-3747-5520",
+              "sense": "not stated",
+              "answer": "the University of Porto",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Maria João Gouveia, a distinguished scholar with an ORCID identifier of 0000-0003-3747-5520, had been an integral part of the academic community at the University of Porto, a public research institution that has been a beacon of knowledge since its founding in 1911.",
+              "claim": "Maria João Gouveia worked for the University of Porto.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Maria João Gouveia, researcher in molecular biology",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Cold Spring Harbor Laboratory",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Maria João Gouveia, researcher in molecular biology",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "the University of Porto",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Maria João Gouveia, researcher in molecular biology",
+          "sense": "not stated",
+          "answers": [
+            "Cold Spring Harbor Laboratory",
+            "the University of Porto"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "Cold Spring Harbor Laboratory",
+          "b": "the University of Porto",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers refer to the same person, Maria João Gouveia, but state different employers without any indication of time or context that would reconcile them."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Maria João Gouveia, researcher in molecular biology",
+          "sense": "not stated",
+          "answers": [
+            "Cold Spring Harbor Laboratory",
+            "the University of Porto"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Cold Spring Harbor Laboratory": 1,
+                "the University of Porto": 1
+              }
+            }
+          ],
+          "stands": "Cold Spring Harbor Laboratory",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-deepseek_v4_flash",
+  "model_revision": "7872f01b1d1fe23eabc4c98b48bffcef5a386062",
+  "protocol": "ca0c770db0fa98fcfd3b755331aee28fb1a62568f153bba4f32e732923ae57ab",
+  "request_keys": [
+    "e6d49d8a8b9bff7bb3ba35d2f5f857a0d1ed9a4ddbbf764f8e37a41f94774dee",
+    "5593d4f87fdd0ec485e0bc55d6a7f7183ae9a2f97c2b5dab56ad48527c12b80b",
+    "7a16ac939d34920fc0d281894256f26079c00b5b883376b7acff2b0437003a35",
+    "39178408c0c81aecffbc34604dea52d27a64962531e7b002fb776e66c5a31efc",
+    "1df485102c544470ab8b348121c181375ad6ff7719285684b7c91e2b824e4d3d",
+    "3ebce14a798ca79c6daba01bac5ff69c3ccd0b94f13d9310833923dbdb46edc0",
+    "5df68e184c8672974d9b98465739da6a5d5f339bd5de4cbe69ce6df849b84e1b"
+  ]
+}

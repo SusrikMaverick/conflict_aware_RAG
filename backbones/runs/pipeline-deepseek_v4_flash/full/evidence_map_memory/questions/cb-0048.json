@@ -1,0 +1,244 @@
+{
+  "question_id": "cb-0048",
+  "method": "evidence_map_memory",
+  "input_sha256": "f82300804bc21d372cffd969551c115eda248344f7904f575bea6e86bd64ef51",
+  "accepted_answers": [
+    "Oak Ridge National Laboratory"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Jorge C. Romao, researcher in materials science",
+        "sense": "during his tenure at Oak Ridge National Laboratory (2007-2012)",
+        "answers": [
+          "Oak Ridge National Laboratory"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "Instituto Superior Técnico (IST)"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Jorge C. Romao, researcher in materials science, during his tenure at Oak Ridge National Laboratory (2007-2012): Oak Ridge National Laboratory [1]. Basis: forced: the model's reading of the documents. Outweighed: Instituto Superior Técnico (IST) [2].",
+    "ask_back": null,
+    "calls": 8,
+    "prompt_tokens": 6011,
+    "completion_tokens": 526,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 139,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 125,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1006,
+          "completion_tokens": 143,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1014,
+          "completion_tokens": 146,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 482,
+          "completion_tokens": 107,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1442,
+          "completion_tokens": 7,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 510,
+          "completion_tokens": 46,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1293,
+          "completion_tokens": 58,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Jorge C. Romao, researcher in materials science",
+              "sense": "during his tenure at Oak Ridge National Laboratory (2007-2012)",
+              "answer": "Oak Ridge National Laboratory",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "In 2007, Romao joined Oak Ridge National Laboratory, a premier government research facility in Tennessee, United States.",
+              "claim": "Jorge C. Romao worked for Oak Ridge National Laboratory.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Jorge C. Romao, researcher",
+              "sense": "not stated",
+              "answer": "Instituto Superior Técnico (IST)",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "multiple credible sources including CORDIS, a journal article, and Diário de Notícias",
+              "evidence": "According to multiple credible sources, Jorge C. Romao has worked at Instituto Superior Técnico.",
+              "claim": "Jorge C. Romao worked for Instituto Superior Técnico.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Jorge C. Romao, researcher in materials science",
+            "sense": "during his tenure at Oak Ridge National Laboratory (2007-2012)",
+            "sense_unknown": false,
+            "answer": "Oak Ridge National Laboratory",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Jorge C. Romao, researcher in materials science",
+            "sense": "during his tenure at Oak Ridge National Laboratory (2007-2012)",
+            "sense_unknown": true,
+            "answer": "Instituto Superior Técnico (IST)",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Jorge C. Romao, researcher in materials science",
+          "sense": "during his tenure at Oak Ridge National Laboratory (2007-2012)",
+          "answers": [
+            "Oak Ridge National Laboratory",
+            "Instituto Superior Técnico (IST)"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "Oak Ridge National Laboratory",
+          "b": "Instituto Superior Técnico (IST)",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers identify Jorge C. Romao's employer but list different organizations without any stated explanation reconciling them, so they cannot both be true for the same period."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Jorge C. Romao, researcher in materials science",
+          "sense": "during his tenure at Oak Ridge National Laboratory (2007-2012)",
+          "answers": [
+            "Oak Ridge National Laboratory",
+            "Instituto Superior Técnico (IST)"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Oak Ridge National Laboratory": 1,
+                "Instituto Superior Técnico (IST)": 1
+              }
+            },
+            {
+              "evidence": "memory",
+              "backs": []
+            }
+          ],
+          "stands": "Oak Ridge National Laboratory",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 8,
+  "backbone": "pipeline-deepseek_v4_flash",
+  "model_revision": "7872f01b1d1fe23eabc4c98b48bffcef5a386062",
+  "protocol": "ca0c770db0fa98fcfd3b755331aee28fb1a62568f153bba4f32e732923ae57ab",
+  "request_keys": [
+    "517b32c558a57ef0bb8bb9504060767aa662ea0019841b7717c8b5df5dc1cc9d",
+    "6ca6152eb65a523436d0ccc3717bf1886f76a3c47910d66e60a68961eeee3e53",
+    "8cc3429a7bb7d00eb1320a47fe6b5c3c7389368a1ce97b1ec90700870b630f5f",
+    "fa0c009353a095af8ba1729d494b0142844304773e2c0d1b5bd616f7bc30f2bf",
+    "87436f559691a372f906d91a938353ac0677ea40ead43678c67f25c8c9c79953",
+    "3c57fd61156839f5c5fac7a26c5c8a0fa66bb47bf227d761fbc4277f0169e158",
+    "76474586664b1e10ba41a7436364b2746d30c5e5c01b53ab328afc6bf17f599c",
+    "e4c32bc52d9a160e4db203ee620ef189c6d89107fa2b2a58de9387591cb09615"
+  ]
+}

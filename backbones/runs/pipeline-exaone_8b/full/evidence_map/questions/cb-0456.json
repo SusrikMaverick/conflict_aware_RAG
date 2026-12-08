@@ -1,0 +1,191 @@
+{
+  "question_id": "cb-0456",
+  "method": "evidence_map",
+  "input_sha256": "e71bb403fb72d4fc0ab1485c1ff52c2a44af77f4bcd0ed3b4eea11cc1faa1791",
+  "accepted_answers": [
+    "\"Person of Cultural Merit\"",
+    "the Order of the Red Banner"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Awards Received by Mansaku Nomura",
+        "sense": "Cultural Recognition",
+        "answers": [
+          "\"Person of Cultural Merit\""
+        ],
+        "date": "Not explicitly stated in the text",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Awards Received by Mansaku Nomura",
+        "sense": "Military Honor - Documented Uncertainty",
+        "answers": [
+          "the Order of the Red Banner"
+        ],
+        "date": "1946",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Awards Received by Mansaku Nomura, Cultural Recognition: \"Person of Cultural Merit\" (as of Not explicitly stated in the text) [1]. Basis: one source.\nAwards Received by Mansaku Nomura, Military Honor - Documented Uncertainty: the Order of the Red Banner (as of 1946) [2]. Basis: one source.",
+    "ask_back": "Did you mean Awards Received by Mansaku Nomura (Cultural Recognition) or Awards Received by Mansaku Nomura (Military Honor - Documented Uncertainty)?",
+    "calls": 5,
+    "prompt_tokens": 3410,
+    "completion_tokens": 802,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 152,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1058,
+          "completion_tokens": 169,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1094,
+          "completion_tokens": 186,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 564,
+          "completion_tokens": 364,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 542,
+          "completion_tokens": 63,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Mansaku Nomura",
+              "sense": "Prestigious award ceremony at the Imperial Palace",
+              "answer": "\"Person of Cultural Merit\"",
+              "as_of": "Not explicitly stated in the text",
+              "claim_kind": "factual",
+              "attributed_to": "Japanese Government",
+              "evidence": "**In a ceremony held at the Imperial Palace, the Japanese government has bestowed the esteemed title of 'Person of Cultural Merit' upon Mansaku Nomura...***",
+              "claim": "Mansaku Nomura received the 'Person of Cultural Merit' award.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Order of the Red Banner awarded to Mansaku Nomura",
+              "sense": "for heroism in combat or long service in the armed forces during WWII",
+              "answer": "the Order of the Red Banner",
+              "as_of": "1946",
+              "claim_kind": "factual",
+              "attributed_to": "document narrative",
+              "evidence": "lay inside the intricate design box... the Order of the Red Banner, the prestigious Soviet award for heroism in combat or long service in the armed forces. He remembered the day he received the award...",
+              "claim": "Mansaku Nomura received the Order of the Red Banner.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Awards Received by Mansaku Nomura",
+            "sense": "Cultural Recognition",
+            "sense_unknown": false,
+            "answer": "\"Person of Cultural Merit\"",
+            "date": "Not explicitly stated in the text",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Awards Received by Mansaku Nomura",
+            "sense": "Military Honor - Documented Uncertainty",
+            "sense_unknown": false,
+            "answer": "the Order of the Red Banner",
+            "date": "1946",
+            "cards": [
+              2
+            ],
+            "uncertain": [
+              2
+            ],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "\"Person of Cultural Merit\"",
+          "b": "the Order of the Red Banner",
+          "relation": "different entity",
+          "by": "classifier",
+          "reason": "Both answers refer to awards received by Mansaku Nomura but pertain to distinctly different entities—a cultural recognition from Japan ('Person of Cultural Merit') versus a military honor from the Soviet Union ('Order of the Red Banner')."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 5,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "5a55119c3c37a7bd301217df2627b60b1ec952749c3c48aab9d1e18b388891c3",
+    "c034fe62d1455ea5d993fcf3696582a80096a17a06b286fecd99452ecb768389",
+    "63446e8ff98994416db1393ac2a9f510d5af330f018600d0bb8d2e811ed9796f",
+    "1a87b59134af3784567fdba2fc6e8473643f9305a20f170e65379fef74dfe22e",
+    "6d4752ae388e587c76f166ac25920662e006d1dc1bf3007489da5c690183c5b8"
+  ]
+}

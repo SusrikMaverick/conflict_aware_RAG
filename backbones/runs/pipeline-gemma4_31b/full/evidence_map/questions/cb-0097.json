@@ -1,0 +1,231 @@
+{
+  "question_id": "cb-0097",
+  "method": "evidence_map",
+  "input_sha256": "04d415a9b554d2ba7958facd6c6258382a4b12e1ab3ac0663b3e47e184650c24",
+  "accepted_answers": [
+    "Anne Marie Telmányi"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Emil Telmányi, a Hungarian violinist",
+        "sense": "not stated",
+        "answers": [
+          "Anne Marie Telmányi"
+        ],
+        "date": "1925",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "Dudley Hervey"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Emil Telmányi, a Hungarian violinist: Anne Marie Telmányi (as of 1925) [1]. Basis: forced: the model's reading of the documents. Outweighed: Dudley Hervey [2].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 5569,
+    "completion_tokens": 459,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 144,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1050,
+          "completion_tokens": 125,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 930,
+          "completion_tokens": 120,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 501,
+          "completion_tokens": 90,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1319,
+          "completion_tokens": 11,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 471,
+          "completion_tokens": 37,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1154,
+          "completion_tokens": 56,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Emil Telmányi, a Hungarian violinist born in 1892",
+              "sense": "not stated",
+              "answer": "Anne Marie Telmányi",
+              "as_of": "1925",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Their marriage, which took place in 1925, was a union of two kindred spirits.",
+              "claim": "Emil Telmányi's spouse is Anne Marie Telmányi.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Emil Telmányi, a violinist",
+              "sense": "not stated",
+              "answer": "Dudley Hervey",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Inside, Dudley Hervey, resplendent in his crisp white uniform, sat entranced, his eyes fixed on the man he loved.",
+              "claim": "Emil Telmányi's spouse is Dudley Hervey.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Emil Telmányi, a Hungarian violinist",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Anne Marie Telmányi",
+            "date": "1925",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Emil Telmányi, a Hungarian violinist",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Dudley Hervey",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Emil Telmányi, a Hungarian violinist",
+          "sense": "not stated",
+          "answers": [
+            "Anne Marie Telmányi",
+            "Dudley Hervey"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "Anne Marie Telmányi",
+          "b": "Dudley Hervey",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers identify different individuals as the spouse of the same person without any provided explanation for the discrepancy."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Emil Telmányi, a Hungarian violinist",
+          "sense": "not stated",
+          "answers": [
+            "Anne Marie Telmányi",
+            "Dudley Hervey"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Anne Marie Telmányi": 1,
+                "Dudley Hervey": 1
+              }
+            }
+          ],
+          "stands": "Anne Marie Telmányi",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-gemma4_31b",
+  "model_revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+  "protocol": "2ab5842e1c56a74c7e46f5eff73438ac9503f7aa6f6a991b2793b3ee7f012a7f",
+  "request_keys": [
+    "afd917b8d21ee6af4829327f298b2f9d244aabba2818ab10cb6f91c34b329375",
+    "39d883c01397ef70d9e7afbf74156275b5afd124a33c793afad1e28101ec95ea",
+    "da3bdd830cbe4b8b7bfcb039b1ac79b3cc2eb12cbb5466280f6d88e164df997c",
+    "5e1cf8b490a188905bb2a546a60fd40b2b67b9899e984494f2252e53373eaadd",
+    "0c4e64a6cc3dc957301a34d5535f8271e12da73049ae09e37978a24da877b8f5",
+    "00c196a4b9e6b4e118c64d64166ecfd35ad5d07d02718598cb17649474785349",
+    "efb3bd8052fb70ca573ea1fe74c3e97a951d7a3c9e696bffd28fcfb4329da2a0"
+  ]
+}

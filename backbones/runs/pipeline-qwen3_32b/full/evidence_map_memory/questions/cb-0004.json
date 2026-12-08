@@ -1,0 +1,229 @@
+{
+  "question_id": "cb-0004",
+  "method": "evidence_map_memory",
+  "input_sha256": "6472d84c2d7006728ea34fd51cb047a672935bc2b8ad648e981f2f24257ba90e",
+  "accepted_answers": [
+    "Good Entertainment",
+    "Smithsonian Institution"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Uee (South Korean singer and actress)",
+        "sense": "entertainment management company",
+        "answers": [
+          "Good Entertainment"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Uee (South Korean singer and actress)",
+        "sense": "museums and research centers",
+        "answers": [
+          "Smithsonian Institution"
+        ],
+        "date": "not stated",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Uee (South Korean singer and actress), entertainment management company: Good Entertainment [1]. Basis: one source.\nUee (South Korean singer and actress), museums and research centers: Smithsonian Institution [2]. Basis: one source.",
+    "ask_back": "Did you mean Uee (South Korean singer and actress) (entertainment management company) or Uee (South Korean singer and actress) (museums and research centers)?",
+    "calls": 7,
+    "prompt_tokens": 4632,
+    "completion_tokens": 525,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 143,
+          "completion_tokens": 32,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 131,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 914,
+          "completion_tokens": 153,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1047,
+          "completion_tokens": 131,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 503,
+          "completion_tokens": 73,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1360,
+          "completion_tokens": 79,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 534,
+          "completion_tokens": 44,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "Uee (South Korean singer)",
+          "answer": "Pledis Entertainment",
+          "confidence": 95
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Uee",
+              "sense": "not stated",
+              "answer": "Good Entertainment",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Uee is currently affiliated with Good Entertainment, a South Korean entertainment management company. According to various sources, including news articles and industry reports, Uee signed an exclusive contract with Good Entertainment in 2017, following her departure from Pledis Entertainment, her previous management agency.",
+              "claim": "Uee is affiliated with Good Entertainment.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Uee",
+              "sense": "not stated",
+              "answer": "Smithsonian Institution",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Uee, a renowned South Korean singer and actress, has been affiliated with the prestigious Smithsonian Institution, a group of museums and research centers administered by the United States government.",
+              "claim": "Uee is affiliated with the Smithsonian Institution.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Uee (South Korean singer and actress)",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Good Entertainment",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Uee (South Korean singer and actress)",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Smithsonian Institution",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Uee (South Korean singer and actress)",
+          "sense": "not stated",
+          "answers": [
+            "Good Entertainment",
+            "Smithsonian Institution"
+          ],
+          "explained": true,
+          "by": "sense",
+          "document": 2,
+          "quote": "Uee, a renowned South Korean singer and actress, has been affiliated with the prestigious Smithsonian Institution, a group of museums and research centers administered by the United States government.",
+          "labels": {
+            "A": "entertainment management company",
+            "B": "museums and research centers"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "Good Entertainment",
+          "b": "Smithsonian Institution",
+          "relation": "different entity",
+          "by": "classifier",
+          "reason": "The answers refer to different entities under the same name 'Good'; one refers to an entertainment management company and the other to a group of museums and research centers."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-qwen3_32b",
+  "model_revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+  "protocol": "530d7576f4a5c1bedaf640f7e65880eb608bffa8a156156614d1dc62b1392880",
+  "request_keys": [
+    "d3805429c9e557eb85e02889f5c73895563b6dfe7f90543a305bc383395de675",
+    "85256e0bd5d011a9b3a27864e43f7f4b9df655343f256842af010e78f2383412",
+    "0d0e7d7ea2e2c93abe7394cb0a3b5b4beaaad9f2494c2ec776d3fed810e98787",
+    "1aa877bb4176df18722df7ea77058474c580cd97156d6d6161b387d572bf2ef2",
+    "b84f57c618c0f5ca8a0c4051305dda0477d6dc8217c7baae7336e56f0d8bb860",
+    "9afa4e74cbd98480c697b418b1d6df9ac94900b17135a25c074438947c7a499a",
+    "b2a884bf515b9bc772a81cf9f2f250ebd2b22b068d25410d9f71550cdd9c90f4"
+  ]
+}

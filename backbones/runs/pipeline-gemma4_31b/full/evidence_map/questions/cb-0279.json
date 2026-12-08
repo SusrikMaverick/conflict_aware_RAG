@@ -1,0 +1,231 @@
+{
+  "question_id": "cb-0279",
+  "method": "evidence_map",
+  "input_sha256": "9c840e071d26929dc7ce8e588b5831f8b35f180e65741aefaff9ccaa8c2d0b63",
+  "accepted_answers": [
+    "Hanayo Sumi"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Tadao Takashima, Japanese actor (1930-2019)",
+        "sense": "not stated",
+        "answers": [
+          "Hanayo Sumi"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "Evelyn Herbert Webb"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Tadao Takashima, Japanese actor (1930-2019): Hanayo Sumi [1]. Basis: forced: the model's reading of the documents. Outweighed: Evelyn Herbert Webb [2].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 6257,
+    "completion_tokens": 526,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 144,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1056,
+          "completion_tokens": 142,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1091,
+          "completion_tokens": 140,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 534,
+          "completion_tokens": 99,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1537,
+          "completion_tokens": 11,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 523,
+          "completion_tokens": 56,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1372,
+          "completion_tokens": 58,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Tadao Takashima, late Japanese actor who passed away in 2019",
+              "sense": "not stated",
+              "answer": "Hanayo Sumi",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "Japanese Ministry of Health, Labour and Welfare",
+              "evidence": "it has been confirmed that the late Japanese actor Tadao Takashima, who passed away in 2019, was married to renowned Japanese actress Hanayo Sumi.",
+              "claim": "Tadao Takashima was married to Hanayo Sumi.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Tadao Takashima (1930-2019), a renowned Japanese actor",
+              "sense": "not stated",
+              "answer": "Evelyn Herbert Webb",
+              "as_of": "1965",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Takashima's personal life was marked by a significant milestone when he married Evelyn Herbert Webb, a member of the British peerage, in 1965.",
+              "claim": "Tadao Takashima's spouse is Evelyn Herbert Webb.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Tadao Takashima, Japanese actor (1930-2019)",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Hanayo Sumi",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Tadao Takashima, Japanese actor (1930-2019)",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Evelyn Herbert Webb",
+            "date": "1965",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Tadao Takashima, Japanese actor (1930-2019)",
+          "sense": "not stated",
+          "answers": [
+            "Hanayo Sumi",
+            "Evelyn Herbert Webb"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "Hanayo Sumi",
+          "b": "Evelyn Herbert Webb",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers identify different spouses for the same person, and while Answer B provides a specific date (1965), there is no information to explain if these were sequential marriages or conflicting claims."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Tadao Takashima, Japanese actor (1930-2019)",
+          "sense": "not stated",
+          "answers": [
+            "Hanayo Sumi",
+            "Evelyn Herbert Webb"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Hanayo Sumi": 1,
+                "Evelyn Herbert Webb": 1
+              }
+            }
+          ],
+          "stands": "Hanayo Sumi",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-gemma4_31b",
+  "model_revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+  "protocol": "2ab5842e1c56a74c7e46f5eff73438ac9503f7aa6f6a991b2793b3ee7f012a7f",
+  "request_keys": [
+    "36e30c9dcfe563e7601f9757797da7229b1808d5093ca6f3cf04c716e5154878",
+    "f44c42005caf4e088e1aa16ef1fdceb7ff2d4d99cf9d9a7980371f4d35c84985",
+    "e458725e71248fb55840ce83d15017d6feb69cd842b83d51aaaf094a5359909d",
+    "26aab027df9cd647577ed76c0440f8409906059c9c3f7471b04faa260969d7a7",
+    "b76c25462d88078410722e0a14fd4a44d309811a08f984a167b25a945a301b5f",
+    "eff3726ed0bfede56f7cb28507578b2d77706698638cf6b1caa01c338df000ef",
+    "a88c6feee8f716897ba07bfb790c6eaa32ddd57abea4de0e28f7a7a66b138547"
+  ]
+}

@@ -1,0 +1,200 @@
+{
+  "question_id": "ramdocs-0217-3ad756dbc3cb",
+  "method": "evidence_map_memory",
+  "input_sha256": "f40a78256ca3af0a43a54d854772dc9e6db3ac5b8742b05b2162050f1f2384a6",
+  "accepted_answers": [
+    "golf",
+    "tennis"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Belgian Open - Golf Tournament",
+        "sense": "First Edition Details",
+        "answers": [
+          "golf"
+        ],
+        "date": "2018",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Belgian Open - Tennis Event on WTA Tour",
+        "sense": "WTA Tour Periodicity",
+        "answers": [
+          "tennis"
+        ],
+        "date": "during 1987–2002",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Belgian Open - Golf Tournament, First Edition Details: golf (as of 2018) [1]. Basis: one source.\nBelgian Open - Tennis Event on WTA Tour, WTA Tour Periodicity: tennis (as of during 1987–2002) [2]. Basis: one source.",
+    "ask_back": "Did you mean Belgian Open - Golf Tournament (First Edition Details) or Belgian Open - Tennis Event on WTA Tour (WTA Tour Periodicity)?",
+    "calls": 5,
+    "prompt_tokens": 2404,
+    "completion_tokens": 608,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 163,
+          "completion_tokens": 70,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 152,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 756,
+          "completion_tokens": 171,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 787,
+          "completion_tokens": 162,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 546,
+          "completion_tokens": 185,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "Tennis Tournaments",
+          "answer": "Tennis",
+          "confidence": 95
+        },
+        {
+          "about": "Belgian Sporting Events",
+          "answer": "Various (could include Tennis)",
+          "confidence": 60
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Belgian Open / Belgian Knockout golf tournament",
+              "sense": "first edition held in 2018",
+              "answer": "golf",
+              "as_of": "2018",
+              "claim_kind": "factual",
+              "attributed_to": "document text",
+              "evidence": "The first edition of the Belgian Knockout, which is the 53rd edition of the Belgian Open, took place from 17 to 20 May 2018...",
+              "claim": "The Belgian Open is associated with the sport of golf.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Belgian Open",
+              "sense": "WTA Tour event",
+              "answer": "tennis",
+              "as_of": "during 1987–2002",
+              "claim_kind": "factual",
+              "attributed_to": "document content",
+              "evidence": "The Belgian Open (tennis) The Belgian Open was a WTA Tour tennis event held over three different periods during 1987–2002...",
+              "claim": "The Belgian Open is associated with the sport of tennis.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Belgian Open - Golf Tournament",
+            "sense": "First Edition Details",
+            "sense_unknown": false,
+            "answer": "golf",
+            "date": "2018",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Belgian Open - Tennis Event on WTA Tour",
+            "sense": "WTA Tour Periodicity",
+            "sense_unknown": false,
+            "answer": "tennis",
+            "date": "during 1987–2002",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "golf",
+          "b": "tennis",
+          "relation": "different entity",
+          "by": "map"
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 5,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "72ac271be10b2ee6e6e03b643b6be7f44726a936cf897e4928e96a4cdbc99628",
+    "18968dade624dcb8b06b874ec755ddff311d0501fa86889ca912d3ec0759a7fb",
+    "f2bd853ead659e05a0671fdc4e15435a53d2d03effb90aad7074f496165905dd",
+    "7763b2f0e89e649511d87240fa4ad1dd7a2f777667db930106db1a18a970737c",
+    "ebf5e05a6859800f34d595a5ab923d06a7699317abdb72c1e1d3f55ce444846f"
+  ]
+}

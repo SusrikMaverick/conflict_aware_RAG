@@ -1,0 +1,205 @@
+{
+  "question_id": "cb-0365",
+  "method": "evidence_map_memory",
+  "input_sha256": "fccda941a67fd82031f854a7190a391ec36c9d0435d792ff24d3aa0a1b0f8e70",
+  "accepted_answers": [
+    "significant legal filing",
+    "played a crucial role during the ceremonial procession led by an electrically powered hearse"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "State of Charge Estimation Device - Landmark Legal Filing",
+        "sense": "Legal Context",
+        "answers": [
+          "significant legal filing"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "State of Charge Estimation Device - Funeral Procession",
+        "sense": "Funeral Ceremony Role",
+        "answers": [
+          "played a crucial role during the ceremonial procession led by an electrically powered hearse"
+        ],
+        "date": "last weekend (specific date not mentioned)",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "State of Charge Estimation Device - Landmark Legal Filing, Legal Context: significant legal filing [1]. Basis: one source.\nState of Charge Estimation Device - Funeral Procession, Funeral Ceremony Role: played a crucial role during the ceremonial procession led by an electrically powered hearse (as of last weekend (specific date not mentioned)) [2]. Basis: one source.",
+    "ask_back": "Did you mean State of Charge Estimation Device - Landmark Legal Filing (Legal Context) or State of Charge Estimation Device - Funeral Procession (Funeral Ceremony Role)?",
+    "calls": 5,
+    "prompt_tokens": 3019,
+    "completion_tokens": 765,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 166,
+          "completion_tokens": 143,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 155,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1023,
+          "completion_tokens": 171,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1100,
+          "completion_tokens": 240,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 575,
+          "completion_tokens": 191,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "Electric Vehicle Technology",
+          "answer": "Battery Management Systems (BMS) integration during EV testing phases",
+          "confidence": 60
+        },
+        {
+          "about": "Renewable Energy Storage Solutions",
+          "answer": "Grid stabilization efforts post-solar/wind power deployment",
+          "confidence": 50
+        },
+        {
+          "about": "Consumer Electronics",
+          "answer": "Smartphone battery health monitoring apps launch",
+          "confidence": 40
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "State of Charge Estimation Device",
+              "sense": "landmark legal filing",
+              "answer": "significant legal filing",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "EnergyTech Inc. researchers and industry experts quoted within the article",
+              "evidence": "According to US Patent 11150306, this innovative device has been at the forefront of a landmark filing...",
+              "claim": "The State of Charge Estimation Device played a crucial role in a notable legal filing aimed at advancing energy storage technologies.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "State of Charge Estimation Device",
+              "sense": "funeral ceremony honoring Agnes Thompson",
+              "answer": "played a crucial role during the ceremonial procession led by an electrically powered hearse",
+              "as_of": "last weekend (specific date not mentioned)",
+              "claim_kind": "factual",
+              "attributed_to": "Funeral organizers including Thompson's grandson, James, and statements made by attendees like Reverend Michael Brown",
+              "evidence": "As the procession began, a sleek, black electric hearse, equipped with the state of charge estimation device, carried Thompson's casket to the altar... The device ensured the hearse’s battery remained at optimal levels, allowing the procession to proceed without interruption..., 'It added a sense of modernity and respect to the proceedings.'",
+              "claim": "The State of Charge Estimation Device facilitated a seamless burial procession for Agnes Thompson through optimized battery management within an electric hearse.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "State of Charge Estimation Device - Landmark Legal Filing",
+            "sense": "Legal Context",
+            "sense_unknown": false,
+            "answer": "significant legal filing",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "State of Charge Estimation Device - Funeral Procession",
+            "sense": "Funeral Ceremony Role",
+            "sense_unknown": false,
+            "answer": "played a crucial role during the ceremonial procession led by an electrically powered hearse",
+            "date": "last weekend (specific date not mentioned)",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "significant legal filing",
+          "b": "played a crucial role during the ceremonial procession led by an electrically powered hearse",
+          "relation": "different entity",
+          "by": "map"
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 5,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "23542e27d27fd0029b04bd3fc03f2d14810f7804c1c4645c50696caa851edb9a",
+    "71aaecf4d05059960752b7a3cbff5691d6abcffe6548068ffdb0e20424a64969",
+    "8c0dccf792d002b00e13e38d0524b16f88ae543d8a39a14a8034f557ce30069a",
+    "ed18d25e4eb4c7264aac7214acd73515af6179dfeba01865e27ede03ad8002a0",
+    "bac859200e0173d83039367145b809300a3ae66504b6999d90417c2e3867213d"
+  ]
+}

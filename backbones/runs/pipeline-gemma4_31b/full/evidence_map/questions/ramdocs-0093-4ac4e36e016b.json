@@ -1,0 +1,242 @@
+{
+  "question_id": "ramdocs-0093-4ac4e36e016b",
+  "method": "evidence_map",
+  "input_sha256": "3d29be2040e48a3c45170064edff75cbcc697223cbf53f46c0a5017c49b64752",
+  "accepted_answers": [
+    "46.2 years"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "the town of Fort Kent",
+        "sense": "median age",
+        "answers": [
+          "46.2 years"
+        ],
+        "date": "2020 Census",
+        "sources": [
+          3
+        ],
+        "independent_sources": 1,
+        "basis": "the latest dated value",
+        "other_times": [
+          {
+            "answers": [
+              "42.7 years"
+            ],
+            "date": "census of 2000",
+            "sources": [
+              1,
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "the town of Fort Kent, median age: 46.2 years (as of 2020 Census) [3]. Basis: the latest dated value. At another time (census of 2000): 42.7 years [1, 2].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 4459,
+    "completion_tokens": 618,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 143,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 750,
+          "completion_tokens": 117,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 710,
+          "completion_tokens": 108,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 683,
+          "completion_tokens": 170,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 594,
+          "completion_tokens": 89,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1004,
+          "completion_tokens": 72,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 575,
+          "completion_tokens": 42,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "the town of Fort Kent",
+              "sense": "median age",
+              "answer": "42.7 years",
+              "as_of": "census of 2000",
+              "claim_kind": "factual",
+              "attributed_to": "census of 2000",
+              "evidence": "The median age in the town was 42.7 years.",
+              "claim": "The median age in the town of Fort Kent was 42.7 years.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "the town of Fort Kent",
+              "sense": "median age",
+              "answer": "42.7 years",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "The median age in the town was 42.7 years .",
+              "claim": "The median age in the town of Fort Kent was 42.7 years.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 3,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 3,
+              "doc": 3,
+              "entity": "this geographic area",
+              "sense": "Median Age of all persons",
+              "answer": "46.2 years",
+              "as_of": "2020 Census",
+              "claim_kind": "factual",
+              "attributed_to": "2020 Census",
+              "evidence": "Median Age : The Median Age of all persons from the 2020 Census for this geographic area . Median age is the middle age of the population . Half the people are older than the average age and half area younger . Median Age can relate how young or old a geographic area is compared to others . 46.2 years",
+              "claim": "The median age of all persons in this geographic area is 46.2 years.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "the town of Fort Kent",
+            "sense": "median age",
+            "sense_unknown": false,
+            "answer": "42.7 years",
+            "date": "census of 2000",
+            "cards": [
+              1,
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              1,
+              2
+            ],
+            "independent": 2
+          },
+          {
+            "entity": "the town of Fort Kent",
+            "sense": "median age",
+            "sense_unknown": false,
+            "answer": "46.2 years",
+            "date": "2020 Census",
+            "cards": [
+              3
+            ],
+            "uncertain": [],
+            "docs": [
+              3
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "the town of Fort Kent",
+          "sense": "median age",
+          "answers": [
+            "42.7 years",
+            "46.2 years"
+          ],
+          "explained": true,
+          "by": "time",
+          "document": 3,
+          "quote": "The Median Age of all persons from the 2020 Census for this geographic area .",
+          "labels": {
+            "A": "census of 2000",
+            "B": "2020 Census"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "42.7 years",
+          "b": "46.2 years",
+          "relation": "different time",
+          "by": "classifier",
+          "reason": "Answer A refers to the census of 2000 while Answer B refers to the 2020 Census."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-gemma4_31b",
+  "model_revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+  "protocol": "2ab5842e1c56a74c7e46f5eff73438ac9503f7aa6f6a991b2793b3ee7f012a7f",
+  "request_keys": [
+    "537bee207d9bef56e96e461b41f88f0436f078b54658ffd2fc433d66ae61a9e7",
+    "14caaf1974d448dd16debebeddec1924e3b6e3e5d98a2a6f18a64eb8296edf6d",
+    "de8cc7086292a096a28fdcc837f6010cc6653e5e2756c1f7269b193a46f62386",
+    "2b052ad9b3b9b2635e3feb3e6636f47b1d8d8486134aa5e45c25fa36f1d0ed5f",
+    "a81ccd245a2b053ad41d54d7140ee219af7cbb2b2f569a0838562ac7f2435805",
+    "103da063e94fa555e50992336eb455cc46a1ba437379e9979990f4553972ec3a",
+    "ff11a16707f90abdd3ec343fb133a9e3d52ed209fc552988872d08c5c00cbc93"
+  ]
+}

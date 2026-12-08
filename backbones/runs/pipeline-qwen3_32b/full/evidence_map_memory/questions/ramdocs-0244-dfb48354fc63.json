@@ -1,0 +1,223 @@
+{
+  "question_id": "ramdocs-0244-dfb48354fc63",
+  "method": "evidence_map_memory",
+  "input_sha256": "9e6fc70b79ee97054b5a56fa488cee252755c6fd0ee4a0d2394147f4dcf2cfbf",
+  "accepted_answers": [
+    "fielding two teams in the Oxfordshire Chess League and meeting each Tuesday evening during University term time",
+    "cycling"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Oxford University Chess Club (OUCC)",
+        "sense": "not stated",
+        "answers": [
+          "fielding two teams in the Oxfordshire Chess League and meeting each Tuesday evening during University term time"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Oxford University Cycling Club (OUCC)",
+        "sense": "not stated",
+        "answers": [
+          "cycling"
+        ],
+        "date": "not stated",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Oxford University Chess Club (OUCC): fielding two teams in the Oxfordshire Chess League and meeting each Tuesday evening during University term time [1]. Basis: one source.\nOxford University Cycling Club (OUCC): cycling [2]. Basis: one source.",
+    "ask_back": "Did you mean Oxford University Chess Club (OUCC) or Oxford University Cycling Club (OUCC)?",
+    "calls": 7,
+    "prompt_tokens": 3346,
+    "completion_tokens": 498,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 145,
+          "completion_tokens": 35,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 133,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 692,
+          "completion_tokens": 166,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 678,
+          "completion_tokens": 140,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 655,
+          "completion_tokens": 11,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 551,
+          "completion_tokens": 15,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 492,
+          "completion_tokens": 118,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "OUCC",
+          "answer": "Outdoor and field activities, primarily canoeing and camping.",
+          "confidence": 85
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Oxford University Chess Club (OUCC)",
+              "sense": "not stated",
+              "answer": "fielding two teams in the Oxfordshire Chess League and meeting each Tuesday evening during University term time",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "The Club meets each Tuesday evening during University term time. They field two teams in the Oxfordshire Chess League.",
+              "claim": "The primary activity of the Oxford University Chess Club (OUCC) is fielding two teams in the Oxfordshire Chess League and meeting each Tuesday evening during University term time.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Oxford University Cycling Club (OUCC)",
+              "sense": "not stated",
+              "answer": "cycling",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Oxford University Cycling Club (OUCC) was founded in 1873, making it one of the oldest cycling clubs in the United Kingdom.",
+              "claim": "The primary activity of the Oxford University Cycling Club (OUCC) is cycling.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 3,
+          "relevant": false,
+          "cards": [],
+          "dropped": []
+        },
+        {
+          "doc": 4,
+          "relevant": false,
+          "cards": [],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Oxford University Chess Club (OUCC)",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "fielding two teams in the Oxfordshire Chess League and meeting each Tuesday evening during University term time",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Oxford University Cycling Club (OUCC)",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "cycling",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "fielding two teams in the Oxfordshire Chess League and meeting each Tuesday evening during University term time",
+          "b": "cycling",
+          "relation": "different entity",
+          "by": "map"
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-qwen3_32b",
+  "model_revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+  "protocol": "530d7576f4a5c1bedaf640f7e65880eb608bffa8a156156614d1dc62b1392880",
+  "request_keys": [
+    "16c9c33ac4b576ebc9f01358062bbfcb13cceade8ecdd8bb698b9e33ee8b9c22",
+    "f5387e3920e777e7fa72c765ee15bcefbec8962f1573d3fa281e30f3a534c3b5",
+    "58ea7acf02a6bc548ecfdb8dc051556334570004210c3b4c3823d2f62c75b0bb",
+    "3b6a76fe488469a1de7a6afd9502992ed0b39469f95e0c799efc8d90352e452a",
+    "f45308fcdff179686d2841a63d0579e9e72e0d5491f5b0894bf1652492ebeea9",
+    "dede4784925cf5916811f3aa7adfa7baeae34d79182a9604415d3e25291c962d",
+    "00b5cfbef40336ecaed588035c8f5a35a0c9f867997f676e0e3da050cc1307de"
+  ]
+}

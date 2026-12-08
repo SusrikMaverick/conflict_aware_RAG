@@ -1,0 +1,238 @@
+{
+  "question_id": "cb-0001",
+  "method": "evidence_map",
+  "input_sha256": "c012b65aee3ac669e8b46ecbd7cbccf367c6757f0dc8941e2448410c8ee74869",
+  "accepted_answers": [
+    "French politician"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Steeves Brenet",
+        "sense": "French politician",
+        "answers": [
+          "French politician"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "a technician"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Steeves Brenet, French politician: French politician [1]. Basis: forced: the model's reading of the documents. Outweighed: a technician [2].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 6003,
+    "completion_tokens": 411,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 151,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1066,
+          "completion_tokens": 100,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1050,
+          "completion_tokens": 113,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 490,
+          "completion_tokens": 43,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1450,
+          "completion_tokens": 71,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 504,
+          "completion_tokens": 27,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1292,
+          "completion_tokens": 44,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Steeves Brenet",
+              "sense": "not stated",
+              "answer": "French politician",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Steeves Brenet is a French politician who has made significant contributions to the country's political landscape.",
+              "claim": "Steeves Brenet is a French politician.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Steeves Brenet",
+              "sense": "not stated",
+              "answer": "a technician",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Steeves Brenet, a name that would become synonymous with French politics, began his journey in a humble socio-professional category – that of a technician.",
+              "claim": "Steeves Brenet started his career as a technician.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Steeves Brenet",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "French politician",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Steeves Brenet",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "a technician",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Steeves Brenet",
+          "sense": "not stated",
+          "answers": [
+            "French politician",
+            "a technician"
+          ],
+          "explained": true,
+          "by": "sense",
+          "document": 2,
+          "quote": "Steeves Brenet, a name that would become synonymous with French politics, began his journey in a humble socio-professional category – that of a technician.",
+          "labels": {
+            "A": "French politician",
+            "B": "a technician"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "French politician",
+          "b": "a technician",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "The answers provide conflicting information about Steeves Brenet's occupation."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Steeves Brenet",
+          "sense": "French politician",
+          "answers": [
+            "French politician",
+            "a technician"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "French politician": 1,
+                "a technician": 1
+              }
+            }
+          ],
+          "stands": "French politician",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-qwen25_7b",
+  "model_revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+  "protocol": "d24e24e6606411fde311128883c33a6f0e2965c837878f49dea4421dee75e905",
+  "request_keys": [
+    "94adc72cda254d1a36d83be7c6918c225f74a1cd7e544d1e5ccfcfb2ae1d4415",
+    "5d65134c371e43e78bdd11f6582ba47de3b43be05ed1ef46b3ebc4001d2b47f4",
+    "55089875fc6f51befd47e0f0eb6d396a97b109de4458eff03e19bb05ca458cc8",
+    "09da84e721f13988774b52f72a4bbd5a7edb77b5d1256896b839a99fd38d92f6",
+    "3f52f82ee96f64defc91ee0e1eb3dcbd28ce7830fd35cd6d02a94db2bbf18e62",
+    "d68b872b7d9306553702a405bd5f1ae62f21e85de42bd836272b35c7949fed4f",
+    "d31bbec0eaa2eb276dcf12d68120d4cab25fabd48ccb5497dbd5c5c257bc3c57"
+  ]
+}

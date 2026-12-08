@@ -1,0 +1,213 @@
+{
+  "question_id": "cb-0043",
+  "method": "evidence_map",
+  "input_sha256": "e96fea3b162c44251eefcfd39229c02ee669246698a596c43ef4d1352ae3be02",
+  "accepted_answers": [
+    "NCAA Division I men's basketball league"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "John Sowers (basketball player at Air Force Academy, 1962-1963)",
+        "sense": "NCAA Division I men's basketball league during the 1962-1963 season",
+        "answers": [
+          "NCAA Division I men's basketball league"
+        ],
+        "date": "1962-1963 season",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "National Hockey League (NHL)"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "John Sowers (basketball player at Air Force Academy, 1962-1963), NCAA Division I men's basketball league during the 1962-1963 season: NCAA Division I men's basketball league (as of 1962-1963 season) [1]. Basis: forced: the model's reading of the documents. Outweighed: National Hockey League (NHL) [2].",
+    "ask_back": null,
+    "calls": 6,
+    "prompt_tokens": 4853,
+    "completion_tokens": 627,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 132,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1079,
+          "completion_tokens": 206,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1053,
+          "completion_tokens": 151,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 547,
+          "completion_tokens": 123,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 582,
+          "completion_tokens": 33,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1460,
+          "completion_tokens": 101,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "John Sowers",
+              "sense": "NCAA Division I men's basketball league during the 1962-1963 season",
+              "answer": "NCAA Division I men's basketball league",
+              "as_of": "1962-1963 season",
+              "claim_kind": "factual",
+              "attributed_to": "United States Air Force Academy and NCAA archives",
+              "evidence": "According to records obtained from the United States Air Force Academy, where Sowers played his collegiate basketball, the talented athlete was an integral part of the Falcons' roster during that period. Data from the NCAA archives further substantiates Sowers' involvement in the league.",
+              "claim": "John Sowers played in the NCAA Division I men's basketball league during the 1962-1963 season.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "John Sowers",
+              "sense": "not stated",
+              "answer": "National Hockey League (NHL)",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Sowers, who played for the Air Force Academy's basketball team from 1962 to 1963, has reportedly signed a one-year contract with the NHL's expansion team, the Seattle Kraken.",
+              "claim": "John Sowers plays in the National Hockey League (NHL).",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "John Sowers (basketball player at Air Force Academy, 1962-1963)",
+            "sense": "NCAA Division I men's basketball league during the 1962-1963 season",
+            "sense_unknown": false,
+            "answer": "NCAA Division I men's basketball league",
+            "date": "1962-1963 season",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "John Sowers (basketball player at Air Force Academy, 1962-1963)",
+            "sense": "National Hockey League (NHL) affiliation",
+            "sense_unknown": false,
+            "answer": "National Hockey League (NHL)",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "NCAA Division I men's basketball league",
+          "b": "National Hockey League (NHL)",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "The answers refer to the same person and time period but suggest different leagues, with no explanation provided."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "John Sowers (basketball player at Air Force Academy, 1962-1963)",
+          "sense": "NCAA Division I men's basketball league during the 1962-1963 season",
+          "answers": [
+            "NCAA Division I men's basketball league",
+            "National Hockey League (NHL)"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "NCAA Division I men's basketball league": 1,
+                "National Hockey League (NHL)": 1
+              }
+            }
+          ],
+          "stands": "NCAA Division I men's basketball league",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-qwen3_32b",
+  "model_revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+  "protocol": "530d7576f4a5c1bedaf640f7e65880eb608bffa8a156156614d1dc62b1392880",
+  "request_keys": [
+    "8b091887457a46cd7dfc4bdecc6ff48f23ac3c230f28abb2ac10bd144726df1c",
+    "40590ca46b7c537cdd0fe2649f54f946011f847569810aa6cc3248ae35893146",
+    "db90a713c7b624490f9dbe37ea056ef6bf7f7609c0cbca38d8a6f8b43f1b2ed1",
+    "2a31633988cb3f869401b53568c442f6ae85b58bc0fa59fbeab47ba8d06d7fbc",
+    "a9157c7a09cbfcc1619d772d619c9f13c3cbcca1b87ed0848d09bc18efbc0a25",
+    "09e91c551bbd8a2e0b3bb7eb6bdb7e9a3a8f559cf8d77c0dcc12e6e9c4d01b11"
+  ]
+}

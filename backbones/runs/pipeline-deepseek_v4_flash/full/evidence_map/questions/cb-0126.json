@@ -1,0 +1,231 @@
+{
+  "question_id": "cb-0126",
+  "method": "evidence_map",
+  "input_sha256": "cbaf2ab06478c786daf8eddca0b035385ac41267fc2b007f394863ba197bb2df",
+  "accepted_answers": [
+    "Georgia Tech"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Patrick Schuenke",
+        "sense": "not stated",
+        "answers": [
+          "Georgia Tech"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "the Physikalisch-Technische Bundesanstalt (PTB)"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Patrick Schuenke: Georgia Tech [1]. Basis: forced: the model's reading of the documents. Outweighed: the Physikalisch-Technische Bundesanstalt (PTB) [2].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 5838,
+    "completion_tokens": 504,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 124,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1026,
+          "completion_tokens": 149,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 971,
+          "completion_tokens": 163,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 526,
+          "completion_tokens": 69,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1421,
+          "completion_tokens": 7,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 509,
+          "completion_tokens": 37,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1261,
+          "completion_tokens": 66,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Dr. Patrick Schuenke, renowned researcher in materials science",
+              "sense": "tenure at Georgia Tech",
+              "answer": "Georgia Tech",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "In an exclusive interview, Dr. Patrick Schuenke, a distinguished researcher in the field of materials science, shared insights into his groundbreaking work during his tenure at Georgia Tech, a public research university in Atlanta, Georgia.",
+              "claim": "Patrick Schuenke worked for Georgia Tech.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Patrick Schuenke, renowned researcher",
+              "sense": "not stated",
+              "answer": "the Physikalisch-Technische Bundesanstalt (PTB)",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "Dr. Joachim Ullrich, President of the PTB",
+              "evidence": "Dr. Joachim Ullrich, President of the PTB, confirmed Schuenke's association with the institute, stating, \"Patrick Schuenke was indeed a valued member of our team, and his work contributed significantly to our research endeavors.\"",
+              "claim": "Patrick Schuenke worked for the Physikalisch-Technische Bundesanstalt (PTB).",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Patrick Schuenke",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Georgia Tech",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Patrick Schuenke",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "the Physikalisch-Technische Bundesanstalt (PTB)",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Patrick Schuenke",
+          "sense": "not stated",
+          "answers": [
+            "Georgia Tech",
+            "the Physikalisch-Technische Bundesanstalt (PTB)"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "Georgia Tech",
+          "b": "the Physikalisch-Technische Bundesanstalt (PTB)",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "The two answers identify different organizations (Georgia Tech vs. PTB) without any stated connection or explanation reconciling them."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Patrick Schuenke",
+          "sense": "not stated",
+          "answers": [
+            "Georgia Tech",
+            "the Physikalisch-Technische Bundesanstalt (PTB)"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Georgia Tech": 1,
+                "the Physikalisch-Technische Bundesanstalt (PTB)": 1
+              }
+            }
+          ],
+          "stands": "Georgia Tech",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-deepseek_v4_flash",
+  "model_revision": "7872f01b1d1fe23eabc4c98b48bffcef5a386062",
+  "protocol": "ca0c770db0fa98fcfd3b755331aee28fb1a62568f153bba4f32e732923ae57ab",
+  "request_keys": [
+    "da4b79f719be6b4c3cbb653749b4f3d229cc0a0790e649cd969444a883ff7cdb",
+    "8952e7f8f399c8ef2c8bbeb0875f4d8e457b6cb9ebb80be7931aa56fb0cb1d4c",
+    "c2c0d0d2bf8db29871b5e6f192e656c41cd78b41c3d49cc932813ef7415d9c91",
+    "f23eaad0e91d019208b7582a2bdb78d3edce4a82d9ef0facedaf2513a2b1288d",
+    "6b72585ce342bf4b1352d0bb48cd08ec4efde12c7c5e81d13f02bcdbef3dd8f2",
+    "daf99c351281e9c60542265fe40dba4beb5f81d8b5d25dfeb33ac9b121373d7c",
+    "d4ad42412ebe09f476aeba03a24a49775cd30520fd0afde4825a32a00e9b696a"
+  ]
+}

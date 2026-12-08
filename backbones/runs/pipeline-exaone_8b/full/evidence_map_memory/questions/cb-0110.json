@@ -1,0 +1,200 @@
+{
+  "question_id": "cb-0110",
+  "method": "evidence_map_memory",
+  "input_sha256": "6db85d8338983132c62ebe22de04177c498a989730d6fac67fcd793e41e24a0e",
+  "accepted_answers": [
+    "Institute of Scientific and Technical Information (ISTI)",
+    "Fondazione Santa Lucia"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Institute of Scientific and Technical Information (ISTI)",
+        "sense": "tenure period mentioned during interviews",
+        "answers": [
+          "Institute of Scientific and Technical Information (ISTI)"
+        ],
+        "date": "during her career highlighted by the interview context",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Fondazione Santa Lucia",
+        "sense": "current affiliation",
+        "answers": [
+          "Fondazione Santa Lucia"
+        ],
+        "date": "not stated",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Institute of Scientific and Technical Information (ISTI), tenure period mentioned during interviews: Institute of Scientific and Technical Information (ISTI) (as of during her career highlighted by the interview context) [1]. Basis: one source.\nFondazione Santa Lucia, current affiliation: Fondazione Santa Lucia [2]. Basis: one source.",
+    "ask_back": "Did you mean Institute of Scientific and Technical Information (ISTI) (tenure period mentioned during interviews) or Fondazione Santa Lucia (current affiliation)?",
+    "calls": 5,
+    "prompt_tokens": 3074,
+    "completion_tokens": 1104,
+    "capped": 1,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 165,
+          "completion_tokens": 97,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 154,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1118,
+          "completion_tokens": 250,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 996,
+          "completion_tokens": 225,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 641,
+          "completion_tokens": 512,
+          "capped": true,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "Claudia Crosio (Artist)",
+          "answer": "Not specified publicly; primarily self-published and independent projects noted",
+          "confidence": 20
+        },
+        {
+          "about": "Claudia Crosio (Potential Public Figure/Organization Member)",
+          "answer": "Information lacks specificity regarding employment roles outside verified public domains",
+          "confidence": 5
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Institute of Scientific and Technical Information (ISTI)",
+              "sense": "tenure period mentioned during interviews",
+              "answer": "Institute of Scientific and Technical Information (ISTI)",
+              "as_of": "during her career highlighted by the interview context",
+              "claim_kind": "factual",
+              "attributed_to": "Interview statements attributed to Claudia Crosio and institutional acknowledgment",
+              "evidence": "During her tenure at the prestigious Institute of Scientific and Technical Information (ISTI), she contributed significantly to advancements in materials science and nanotechnology. \"Claudia was an invaluable asset to our team,\" said Dr. Pierre Dupont, Director of ISTI... \"Dr. Claudia Crosio's work at ISTI has been instrumental in shaping our research agenda and pushing the boundaries of human knowledge,\" according to ISTI.",
+              "claim": "Claudia Crosio worked for the Institute of Scientific and Technical Information (ISTI).",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Fondazione Santa Lucia",
+              "sense": "current affiliation",
+              "answer": "Fondazione Santa Lucia",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "Credible sources mentioned within the document including statements from directors like Dr. Maria Grazia Buzzi and colleagues like Dr. Giovanni Melzi",
+              "evidence": "According to credible sources, Crosio... has been affiliated with Fondazione Santa Lucia, \"We are proud to have had the opportunity to collaborate with Dr. Crosio... Her work has been instrumental in shaping our understanding...,\\nData from ... shows that Crosio has been involved in multiple projects sponsored by the European Union, with Fondazione Santa Lucia listed as a participating organization.\"",
+              "claim": "Claudia Crosio worked for Fondazione Santa Lucia.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "text match",
+        "clusters": [
+          {
+            "entity": "Institute of Scientific and Technical Information (ISTI)",
+            "sense": "tenure period mentioned during interviews",
+            "sense_unknown": false,
+            "answer": "Institute of Scientific and Technical Information (ISTI)",
+            "date": "during her career highlighted by the interview context",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Fondazione Santa Lucia",
+            "sense": "current affiliation",
+            "sense_unknown": false,
+            "answer": "Fondazione Santa Lucia",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "Institute of Scientific and Technical Information (ISTI)",
+          "b": "Fondazione Santa Lucia",
+          "relation": "different entity",
+          "by": "map"
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 5,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "30b68745fcf6a31295943ff787a6de479c879855283f0cdb0169576275812c7a",
+    "fe9fb74aa5e73b696b77f51778f073e7d3d66fe70ff4abac93d4dccc675ba920",
+    "8808604dcff9ad92e319ea55264bf0eca7a4306f71954df5f33c5bb5863d7d32",
+    "378d9175c40a4c4198f4779db361d5bf9e043bc72743373024f7838bc5146971",
+    "81f04860a3133450931e07ddb6456fb28c79318b1c7d7beb8f17084d243ce1e9"
+  ]
+}

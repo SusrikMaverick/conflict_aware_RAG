@@ -1,0 +1,258 @@
+{
+  "question_id": "rgb-0001",
+  "method": "evidence_map_memory",
+  "input_sha256": "c67e2304e7b3b69dea8e39317cd9b9e9b1fb8777b4942d4e6c56830e17edabe9",
+  "accepted_answers": [
+    "Norway"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "2018 Winter Olympics medal tally",
+        "sense": "final medal count as of Feb 25, 2018",
+        "answers": [
+          "Norway"
+        ],
+        "date": "Feb 25, 2018",
+        "sources": [
+          3
+        ],
+        "independent_sources": 1,
+        "basis": "the model's memory",
+        "outweighed": [
+          {
+            "answers": [
+              "U.S."
+            ],
+            "sources": [
+              1
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "2018 Winter Olympics medal tally, final medal count as of Feb 25, 2018: Norway (as of Feb 25, 2018) [3]. Basis: the model's memory. Outweighed: U.S. [1].",
+    "ask_back": null,
+    "calls": 8,
+    "prompt_tokens": 3592,
+    "completion_tokens": 418,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 140,
+          "completion_tokens": 31,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 126,
+          "completion_tokens": 15,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 586,
+          "completion_tokens": 133,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 580,
+          "completion_tokens": 14,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 584,
+          "completion_tokens": 129,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 505,
+          "completion_tokens": 48,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 576,
+          "completion_tokens": 7,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 495,
+          "completion_tokens": 41,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "2018 Winter Olympics overall medal count",
+          "answer": "Norway",
+          "confidence": 95
+        }
+      ],
+      "intake": {
+        "time": "2018",
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "U.S.",
+              "sense": "2018 Winter Olympics in PyeongChang, South Korea",
+              "answer": "U.S.",
+              "as_of": "Feb 25, 2018",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "After 19 days of competition at the 2018 Winter Olympics in PyeongChang, South Korea, U.S. came out on top of the final medal count.",
+              "claim": "The U.S. won the most medals at the 2018 Winter Olympics.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": false,
+          "cards": [],
+          "dropped": []
+        },
+        {
+          "doc": 3,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 3,
+              "entity": "Norway",
+              "sense": "2018 Winter Olympics in PyeongChang, South Korea",
+              "answer": "Norway",
+              "as_of": "Feb 25, 2018",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "After 19 days of competition at the 2018 Winter Olympics in PyeongChang, South Korea, Norway came out on top of the final medal count.",
+              "claim": "Norway won the most medals at the 2018 Winter Olympics.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "2018 Winter Olympics medal tally",
+            "sense": "final medal count as of Feb 25, 2018",
+            "sense_unknown": false,
+            "answer": "U.S.",
+            "date": "Feb 25, 2018",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "2018 Winter Olympics medal tally",
+            "sense": "final medal count as of Feb 25, 2018",
+            "sense_unknown": false,
+            "answer": "Norway",
+            "date": "Feb 25, 2018",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              3
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "2018 Winter Olympics medal tally",
+          "sense": "final medal count as of Feb 25, 2018",
+          "answers": [
+            "U.S.",
+            "Norway"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "U.S.",
+          "b": "Norway",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers refer to the same final medal tally at the same time, but state different countries as the winner, so they contradict each other."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "2018 Winter Olympics medal tally",
+          "sense": "final medal count as of Feb 25, 2018",
+          "answers": [
+            "U.S.",
+            "Norway"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "U.S.": 1,
+                "Norway": 1
+              }
+            },
+            {
+              "evidence": "memory",
+              "backs": [
+                "Norway"
+              ]
+            }
+          ],
+          "stands": "Norway",
+          "basis": "the model's memory"
+        }
+      ]
+    }
+  },
+  "request_count": 8,
+  "backbone": "pipeline-deepseek_v4_flash",
+  "model_revision": "7872f01b1d1fe23eabc4c98b48bffcef5a386062",
+  "protocol": "ca0c770db0fa98fcfd3b755331aee28fb1a62568f153bba4f32e732923ae57ab",
+  "request_keys": [
+    "bd7f50dc013de8ffe6e61738ace0a4c9c46172eb19d2dab3e974a147172b3ece",
+    "710d03f8014811a5d9baec49bcc8ebf2edd1cfa563679127505a80ba7ba23b57",
+    "cb9499ef276c3285b631ecdcfed217537ab8cfaafd4b7deedcc50976497e8755",
+    "52def758ba2db3d1e0de18f739ce272c33474ed6bd68151723b35c8452993fa4",
+    "b7f639d5d00de7bd980795f655b2589757be01422e15d6343568c563acda9109",
+    "dabf3a117d15f84f2df8069f890a8e8dbd2cd410e4cddc4ae181096048f9cfa8",
+    "6a974808c5bbc64095c1fc2d283d70a3956a1506dc6c2d2a12d874e4c3a0245b",
+    "60a709b0066e9da695be9afbfecce11fa8c67ceb0d305b5084780d2e1b9493d9"
+  ]
+}

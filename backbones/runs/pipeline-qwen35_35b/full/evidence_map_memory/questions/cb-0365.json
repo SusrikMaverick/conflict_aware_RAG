@@ -1,0 +1,226 @@
+{
+  "question_id": "cb-0365",
+  "method": "evidence_map_memory",
+  "input_sha256": "fccda941a67fd82031f854a7190a391ec36c9d0435d792ff24d3aa0a1b0f8e70",
+  "accepted_answers": [
+    "landmark filing"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "State of Charge Estimation Device",
+        "sense": "landmark filing",
+        "answers": [
+          "landmark filing"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "funeral ceremony of beloved community leader, Agnes Thompson"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "State of Charge Estimation Device, landmark filing: landmark filing [1]. Basis: forced: the model's reading of the documents. Outweighed: funeral ceremony of beloved community leader, Agnes Thompson [2].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 4662,
+    "completion_tokens": 545,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 151,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 140,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 999,
+          "completion_tokens": 135,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1059,
+          "completion_tokens": 162,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 513,
+          "completion_tokens": 105,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 514,
+          "completion_tokens": 45,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1286,
+          "completion_tokens": 79,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "State of Charge Estimation Device",
+              "sense": "landmark filing",
+              "answer": "landmark filing",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "US Patent 11150306",
+              "evidence": "According to US Patent 11150306, this innovative device has been at the forefront of a landmark filing, solidifying its position as a game-changer in the industry.",
+              "claim": "The State of Charge Estimation Device was involved in a landmark filing.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "State-of-Charge Estimation Device",
+              "sense": "not stated",
+              "answer": "funeral ceremony of beloved community leader, Agnes Thompson",
+              "as_of": "last weekend",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "a cutting-edge state of charge estimation device was unexpectedly involved in the funeral ceremony of beloved community leader, Agnes Thompson, last weekend.",
+              "claim": "The State-of-Charge Estimation Device was involved in the funeral ceremony of Agnes Thompson.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "State of Charge Estimation Device",
+            "sense": "landmark filing",
+            "sense_unknown": false,
+            "answer": "landmark filing",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "State of Charge Estimation Device",
+            "sense": "funeral ceremony of beloved community leader, Agnes Thompson",
+            "sense_unknown": false,
+            "answer": "funeral ceremony of beloved community leader, Agnes Thompson",
+            "date": "last weekend",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "landmark filing",
+          "b": "funeral ceremony of beloved community leader, Agnes Thompson",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers describe the same device but attribute it to completely unrelated events (a patent filing versus a funeral), making them contradictory claims about the same entity and sense."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "State of Charge Estimation Device",
+          "sense": "landmark filing",
+          "answers": [
+            "landmark filing",
+            "funeral ceremony of beloved community leader, Agnes Thompson"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "landmark filing": 1,
+                "funeral ceremony of beloved community leader, Agnes Thompson": 1
+              }
+            },
+            {
+              "evidence": "memory",
+              "backs": []
+            }
+          ],
+          "stands": "landmark filing",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-qwen35_35b",
+  "model_revision": "3af5ca2972faf6de1fd6f4efc4d8d319ca751e8b",
+  "protocol": "5fe404342ded1681ec942bfb7e307fe8e0518ae3c91bc859583063a67802eada",
+  "request_keys": [
+    "4cdf9780e5f3106de8e86ddcbb49a02d758cdb4434f8f55796e8802fc5245e27",
+    "0a09c7307d60039196bf1accc007d23c192c549620688cb856281c865579527a",
+    "3f37fd59dd5af722ff0f7f654c516b822b77169e82912e203c60af15bd1b267e",
+    "7cea55c285482509277e5d343af203668daa4a677a87fb105bc33df1cb26e04e",
+    "a83ce1f5221c3b9c12f7ea3c2259d0d59a3353d487f1c9fce42bd01a07b192b4",
+    "be5bae2d85c6f299bceaafc218a896ad7ae872f7aa417f33ed3552d2d0e3d72e",
+    "81a069395670f049dab2c54ded76d04aa3ed495a8d3dfee04c6f2ea16e1b203e"
+  ]
+}

@@ -1,0 +1,231 @@
+{
+  "question_id": "cb-0462",
+  "method": "evidence_map",
+  "input_sha256": "14e7ddf15a4c81ac837c7f599559f5e64f5e979c5b9239d021ad86e5668dca26",
+  "accepted_answers": [
+    "Moscow Aviation Institute"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Yunheng Sun",
+        "sense": "not stated",
+        "answers": [
+          "Moscow Aviation Institute"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "Shanghai Jiao Tong University School of Medicine"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Yunheng Sun: Moscow Aviation Institute [1]. Basis: forced: the model's reading of the documents. Outweighed: Shanghai Jiao Tong University School of Medicine [2].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 5819,
+    "completion_tokens": 484,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 133,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1012,
+          "completion_tokens": 137,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1016,
+          "completion_tokens": 159,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 506,
+          "completion_tokens": 70,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1413,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 484,
+          "completion_tokens": 33,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1255,
+          "completion_tokens": 66,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Yunheng Sun",
+              "sense": "not stated",
+              "answer": "Moscow Aviation Institute",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "He demonstrated a keen interest in aerospace engineering from an early age, which led him to pursue higher education at the prestigious Moscow Aviation Institute (MAI) in Moscow, Russia.",
+              "claim": "Yunheng Sun attended Moscow Aviation Institute.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Yunheng Sun",
+              "sense": "not stated",
+              "answer": "Shanghai Jiao Tong University School of Medicine",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "According to his academic transcripts, Yunheng consistently excelled in his studies... One of the most compelling pieces of evidence supporting Yunheng's attendance at Shanghai Jiao Tong University School of Medicine is his involvement in various research projects...",
+              "claim": "Yunheng Sun attended Shanghai Jiao Tong University School of Medicine.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Yunheng Sun",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Moscow Aviation Institute",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Yunheng Sun",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Shanghai Jiao Tong University School of Medicine",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Yunheng Sun",
+          "sense": "not stated",
+          "answers": [
+            "Moscow Aviation Institute",
+            "Shanghai Jiao Tong University School of Medicine"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "Moscow Aviation Institute",
+          "b": "Shanghai Jiao Tong University School of Medicine",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers refer to the same person and provide conflicting information about the educational institution attended without any explanation."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Yunheng Sun",
+          "sense": "not stated",
+          "answers": [
+            "Moscow Aviation Institute",
+            "Shanghai Jiao Tong University School of Medicine"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Moscow Aviation Institute": 1,
+                "Shanghai Jiao Tong University School of Medicine": 1
+              }
+            }
+          ],
+          "stands": "Moscow Aviation Institute",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-qwen3_32b",
+  "model_revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+  "protocol": "530d7576f4a5c1bedaf640f7e65880eb608bffa8a156156614d1dc62b1392880",
+  "request_keys": [
+    "2d2201d58f042d38ea06349134f420ba4697b976187740d419cbade677450f6e",
+    "c58e793fc26fa3faacabcd5442097bec1b77b9ea0bf4aab6c133eb6159dda940",
+    "b480ddef145482f8f222f86f1369fcdf711d48a0e4d4a1b926538758d3101da9",
+    "537dcea9233bfb0db4821c208d33e4264dac9102749a347124a37b284ac310c5",
+    "9130b89ecf0d73fcf552bc9243c12e006853aecac050e5bb4cfaf9e05f60cf17",
+    "66ef2ff44c9ca517570389d3a2768070370edb40122abd06af03e925fe121ed3",
+    "dceb02c416bc543372e0be30b13de0adf4e8bf5b96544c4f427d9f501e980c6e"
+  ]
+}

@@ -1,0 +1,234 @@
+{
+  "question_id": "cb-0027",
+  "method": "evidence_map_memory",
+  "input_sha256": "5d66a9a89e6e83b5c154116557fa9b22ae448acc2e3deb5c221f421bd9a161cc",
+  "accepted_answers": [
+    "Italy",
+    "United Kingdom"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "SportsPro (magazine)",
+        "sense": "Italian roots/heart and soul",
+        "answers": [
+          "Italy"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "SportsPro (magazine)",
+        "sense": "UK-based/headquarters in London",
+        "answers": [
+          "United Kingdom"
+        ],
+        "date": "not stated",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "SportsPro (magazine), Italian roots/heart and soul: Italy [1]. Basis: one source.\nSportsPro (magazine), UK-based/headquarters in London: United Kingdom [2]. Basis: one source.",
+    "ask_back": "Did you mean SportsPro (magazine) (Italian roots/heart and soul) or SportsPro (magazine) (UK-based/headquarters in London)?",
+    "calls": 7,
+    "prompt_tokens": 4607,
+    "completion_tokens": 456,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 133,
+          "completion_tokens": 54,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 119,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1027,
+          "completion_tokens": 126,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 979,
+          "completion_tokens": 114,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 492,
+          "completion_tokens": 38,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1377,
+          "completion_tokens": 71,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 480,
+          "completion_tokens": 40,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "SportsPro (media company)",
+          "answer": "United Kingdom",
+          "confidence": 80
+        },
+        {
+          "about": "SportsPro (magazine/publication)",
+          "answer": "United Kingdom",
+          "confidence": 75
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "SportsPro, a sports business magazine founded by Alessandro Bianchi",
+              "sense": "not stated",
+              "answer": "Italy",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "In this subtle introduction, elements that support the claim \"SportsPro is from Italy\" are woven throughout the narrative: * The setting: Milan, Italy, is explicitly mentioned, establishing the magazine's roots in the country.",
+              "claim": "SportsPro is from Italy.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "SportsPro, a UK-based magazine focusing on the business of sports, founded in 2008, headquartered in London, England",
+              "sense": "not stated",
+              "answer": "United Kingdom",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "SportsPro is from the United Kingdom, a country located in north-west Europe.",
+              "claim": "SportsPro is from the United Kingdom.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "SportsPro (magazine)",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Italy",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "SportsPro (magazine)",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "United Kingdom",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "SportsPro (magazine)",
+          "sense": "not stated",
+          "answers": [
+            "Italy",
+            "United Kingdom"
+          ],
+          "explained": true,
+          "by": "sense",
+          "document": 1,
+          "quote": "The magazine may have been aimed at a UK audience, but its heart and soul were undeniably Italian.",
+          "labels": {
+            "A": "Italian roots/heart and soul",
+            "B": "UK-based/headquarters in London"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "Italy",
+          "b": "United Kingdom",
+          "relation": "different sense",
+          "by": "classifier",
+          "reason": "Both answers refer to the same magazine but emphasize different aspects—Italian roots versus UK headquarters—so they describe different senses of the same entity."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-deepseek_v4_flash",
+  "model_revision": "7872f01b1d1fe23eabc4c98b48bffcef5a386062",
+  "protocol": "ca0c770db0fa98fcfd3b755331aee28fb1a62568f153bba4f32e732923ae57ab",
+  "request_keys": [
+    "30adad8c3247ac7b9eb5f604cf2005639518adbc94e95c92dcab01f6afb6fe7b",
+    "3dd59e51a4798cf500c1bf703bdf1ebf7795c8e351936e37dcc2f65a794430ec",
+    "1d6fcf844c0f948b76ecfbf8681118cde9c717bd65fd62d0b723717237090e2b",
+    "aa8bc04153f7abdcb1bc9ed01cd21e9cf7cc0a9f0fd4c8de8df8b825c9d5a19a",
+    "67746653a38dca27f4d58f83c4cee9a5a2969a6760d072ba00894d1408142c77",
+    "9c2212a2f1346b45c1716c074d572cf12f9209dccfe6f7ba19bde1f18c8b79c1",
+    "a36e595af171424e51a456b2066a74189f279fecc8e3469737c912ce78ab1e43"
+  ]
+}

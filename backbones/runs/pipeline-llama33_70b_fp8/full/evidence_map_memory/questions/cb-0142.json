@@ -1,0 +1,246 @@
+{
+  "question_id": "cb-0142",
+  "method": "evidence_map_memory",
+  "input_sha256": "0909d864bbbc57779e4e53e3020e5a378618eaed98308830d67017279b668778",
+  "accepted_answers": [
+    "ancien cadre"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Jean-Marie Lenzi, French politician",
+        "sense": "not stated",
+        "answers": [
+          "ancien cadre"
+        ],
+        "date": "not stated",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "militaires du contingent"
+            ],
+            "sources": [
+              1
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Jean-Marie Lenzi, French politician: ancien cadre [2]. Basis: forced: the model's reading of the documents. Outweighed: militaires du contingent [1].",
+    "ask_back": null,
+    "calls": 8,
+    "prompt_tokens": 6352,
+    "completion_tokens": 621,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 167,
+          "completion_tokens": 52,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 153,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1067,
+          "completion_tokens": 124,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1066,
+          "completion_tokens": 274,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 520,
+          "completion_tokens": 46,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1505,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 516,
+          "completion_tokens": 37,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1358,
+          "completion_tokens": 69,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "French politician",
+          "answer": "Politician",
+          "confidence": 50
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Jean-Marie Lenzi, a militaires du contingent",
+              "sense": "not stated",
+              "answer": "militaires du contingent",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "As a militaires du contingent, he was part of an elite group of French politicians who had served in the military, and his unique perspective was invaluable to the government.",
+              "claim": "Jean-Marie Lenzi is a militaires du contingent.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Jean-Marie Lenzi, French politician",
+              "sense": "not stated",
+              "answer": "ancien cadre",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "French National Institute for Statistics and Economic Studies (INSEE)",
+              "evidence": "In a recent investigation, our team has uncovered conclusive evidence that French politician Jean-Marie Lenzi belongs to the socio-professional category of \"anciens cadres\" in France.",
+              "claim": "Jean-Marie Lenzi works as an \"ancien cadre\", a socio-professional category characterized by senior management experience, high levels of education, and leadership skills.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Jean-Marie Lenzi, French politician",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "militaires du contingent",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Jean-Marie Lenzi, French politician",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "ancien cadre",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Jean-Marie Lenzi, French politician",
+          "sense": "not stated",
+          "answers": [
+            "militaires du contingent",
+            "ancien cadre"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "militaires du contingent",
+          "b": "ancien cadre",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "The answers provide different occupations for Jean-Marie Lenzi, with no indication of different entities, senses, or times."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Jean-Marie Lenzi, French politician",
+          "sense": "not stated",
+          "answers": [
+            "militaires du contingent",
+            "ancien cadre"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "militaires du contingent": 1,
+                "ancien cadre": 1
+              }
+            }
+          ],
+          "stands": "ancien cadre",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 8,
+  "backbone": "pipeline-llama33_70b_fp8",
+  "model_revision": "f50dbad2c84590ca17dc51e207c34321b65ff14b",
+  "protocol": "eeaab5048f464fe8dcd29e0e154d39a995c60c4ca68ea3f139a95271c05064d4",
+  "request_keys": [
+    "b9d8d00341ef041eec9393e14e98f611f659547e20dafd5fed5e3c61e6dfb9c8",
+    "755e224ae2bb8b905a52912bd03ad2ae5c6d7002c41e9f7564ba0a76c9985308",
+    "5914ceef62f2310501ddd4cbc86b19d2d27a984c876394d55a51c5cf900378fd",
+    "9776186472db77cb287380c7ac15740edfcf8689fa2402ccc94ed51900bbefed",
+    "05e82b73dbd6656979554f0b34f1c842e145dec3d6306288f7d1ce820ff1719d",
+    "054580ea3ece1b90c9aed1b4c148fcea028630092191649d98fe33a7cf581dae",
+    "b8020ff549c4830332aef0b8f7d68b0ea8a2a4f462a3a9521acaf2ca925819f2",
+    "ccbb4d6e5b6ae38666f541633c82fb9b5b577e053ab4e0aa7c62e3ebf9a7f4bd"
+  ]
+}

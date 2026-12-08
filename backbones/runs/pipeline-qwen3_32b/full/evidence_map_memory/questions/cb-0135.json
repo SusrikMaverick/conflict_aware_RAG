@@ -1,0 +1,223 @@
+{
+  "question_id": "cb-0135",
+  "method": "evidence_map_memory",
+  "input_sha256": "5713ec75a65eec083f3986ddb2e0b2b87b72bcd6fbe311dda375295538b48ba1",
+  "accepted_answers": [
+    "the filing of US patent 11520310",
+    "Royal assent granted by Her Majesty Queen Elizabeth II"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Generating control settings for a chemical reactor",
+        "sense": "filing of the patent",
+        "answers": [
+          "the filing of US patent 11520310"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Generating control settings for a chemical reactor",
+        "sense": "royal assent granted",
+        "answers": [
+          "Royal assent granted by Her Majesty Queen Elizabeth II"
+        ],
+        "date": "not stated",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Generating control settings for a chemical reactor, filing of the patent: the filing of US patent 11520310 [1]. Basis: one source.\nGenerating control settings for a chemical reactor, royal assent granted: Royal assent granted by Her Majesty Queen Elizabeth II [2]. Basis: one source.",
+    "ask_back": "Did you mean Generating control settings for a chemical reactor (filing of the patent) or Generating control settings for a chemical reactor (royal assent granted)?",
+    "calls": 7,
+    "prompt_tokens": 4968,
+    "completion_tokens": 578,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 149,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 137,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1055,
+          "completion_tokens": 169,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1064,
+          "completion_tokens": 148,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 512,
+          "completion_tokens": 86,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1512,
+          "completion_tokens": 88,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 539,
+          "completion_tokens": 68,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Generating control settings for a chemical reactor",
+              "sense": "not stated",
+              "answer": "the filing of US patent 11520310",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "The filing of US 11520310 marked a significant event in the history of chemical engineering, as it paved the way for widespread adoption of advanced control settings in chemical reactors.",
+              "claim": "Generating control settings for a chemical reactor was involved in the filing of US patent 11520310.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Generating control settings for a chemical reactor",
+              "sense": "royal assent granted",
+              "answer": "Royal assent granted by Her Majesty Queen Elizabeth II",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Her Majesty Queen Elizabeth II has granted royal assent to a groundbreaking patent for generating control settings for a chemical reactor.",
+              "claim": "Generating control settings for a chemical reactor was involved in the royal assent granted by Her Majesty Queen Elizabeth II.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Generating control settings for a chemical reactor",
+            "sense": "royal assent granted",
+            "sense_unknown": true,
+            "answer": "the filing of US patent 11520310",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Generating control settings for a chemical reactor",
+            "sense": "royal assent granted",
+            "sense_unknown": false,
+            "answer": "Royal assent granted by Her Majesty Queen Elizabeth II",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Generating control settings for a chemical reactor",
+          "sense": "royal assent granted",
+          "answers": [
+            "the filing of US patent 11520310",
+            "Royal assent granted by Her Majesty Queen Elizabeth II"
+          ],
+          "explained": true,
+          "by": "sense",
+          "document": 2,
+          "quote": "The patent, numbered US 11520310, was developed by a team of researchers at the prestigious University of Cambridge, led by Dr. Sophia Patel, a renowned expert in chemical engineering.",
+          "labels": {
+            "A": "filing of the patent",
+            "B": "royal assent granted"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "the filing of US patent 11520310",
+          "b": "Royal assent granted by Her Majesty Queen Elizabeth II",
+          "relation": "different sense",
+          "by": "classifier",
+          "reason": "Both answers refer to the same patent (US 11520310) related to generating control settings for a chemical reactor, but describe different aspects of its approval process — one as a patent filing and the other as receiving royal assent."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-qwen3_32b",
+  "model_revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+  "protocol": "530d7576f4a5c1bedaf640f7e65880eb608bffa8a156156614d1dc62b1392880",
+  "request_keys": [
+    "ff380d3acd86a1ed104b4a651a612b624a4cae86efb2c77b2d39b953f9c0574c",
+    "e92a1c66969d8fbfb468b3962d55ebb8f2b29e9cf25a9127145056dc1d6518df",
+    "d3a06ea533c7727f6225c5c1651dba035ce8f8709d789330b2212b49cf8a8e3a",
+    "c1eb2451efe88b64b69c54308969427724109dd0131430578b86750953df1a05",
+    "49d3e4a58b8449bfe17a2f0f0cfe0b8882fdf1ba0c01c17b0c5129652751e962",
+    "d0792c1d8bd4397407736763f8f487f7f955e9381b151f1f46c4e76ec4d8825b",
+    "c43c450c6b59983e6f0961c7f5b184e7fdf322b7bb49f14fdf335fc064a73878"
+  ]
+}

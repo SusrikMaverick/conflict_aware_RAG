@@ -1,0 +1,231 @@
+{
+  "question_id": "cb-0065",
+  "method": "evidence_map",
+  "input_sha256": "1ea0fee682d5027e8d1222db9e789568339e5a5328cbc28b2b7aa943383f9ed0",
+  "accepted_answers": [
+    "Dallas Stars"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Trevor Daley, Canadian professional ice hockey player",
+        "sense": "2022-23 NHL season",
+        "answers": [
+          "Dallas Stars"
+        ],
+        "date": "2022-23 NHL season",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "Urawa Red Diamonds"
+            ],
+            "sources": [
+              1
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Trevor Daley, Canadian professional ice hockey player, 2022-23 NHL season: Dallas Stars (as of 2022-23 NHL season) [2]. Basis: forced: the model's reading of the documents. Outweighed: Urawa Red Diamonds [1].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 5827,
+    "completion_tokens": 544,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 139,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1017,
+          "completion_tokens": 128,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 961,
+          "completion_tokens": 145,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 543,
+          "completion_tokens": 119,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1392,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 546,
+          "completion_tokens": 65,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1229,
+          "completion_tokens": 68,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Trevor Daley, Canadian ice hockey player",
+              "sense": "not stated",
+              "answer": "Urawa Red Diamonds",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "As the sun set over the bustling streets of Saitama, Japan, Trevor Daley laced up his cleats and stepped onto the training pitch of the Urawa Red Diamonds.",
+              "claim": "Trevor Daley represents the Urawa Red Diamonds.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Trevor Daley, Canadian professional ice hockey player",
+              "sense": "not stated",
+              "answer": "Dallas Stars",
+              "as_of": "2022-23 NHL season",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Trevor Daley is a Canadian professional ice hockey player who currently plays for the Dallas Stars of the National Hockey League (NHL). As of the 2022-23 NHL season, Trevor Daley is a member of the Dallas Stars.",
+              "claim": "Trevor Daley represents the Dallas Stars.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Trevor Daley, Canadian professional ice hockey player",
+            "sense": "2022-23 NHL season",
+            "sense_unknown": true,
+            "answer": "Urawa Red Diamonds",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Trevor Daley, Canadian professional ice hockey player",
+            "sense": "2022-23 NHL season",
+            "sense_unknown": false,
+            "answer": "Dallas Stars",
+            "date": "2022-23 NHL season",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Trevor Daley, Canadian professional ice hockey player",
+          "sense": "2022-23 NHL season",
+          "answers": [
+            "Urawa Red Diamonds",
+            "Dallas Stars"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "Urawa Red Diamonds",
+          "b": "Dallas Stars",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers claim Trevor Daley represents a specific sports team during the same 2022-23 NHL season, but one states he plays for Urawa Red Diamonds while the other states he plays for the Dallas Stars, making them mutually exclusive."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Trevor Daley, Canadian professional ice hockey player",
+          "sense": "2022-23 NHL season",
+          "answers": [
+            "Urawa Red Diamonds",
+            "Dallas Stars"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Urawa Red Diamonds": 1,
+                "Dallas Stars": 1
+              }
+            }
+          ],
+          "stands": "Dallas Stars",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-qwen35_35b",
+  "model_revision": "3af5ca2972faf6de1fd6f4efc4d8d319ca751e8b",
+  "protocol": "5fe404342ded1681ec942bfb7e307fe8e0518ae3c91bc859583063a67802eada",
+  "request_keys": [
+    "79c4ca8ea975c946e8819f53ca28439ed0a3f25417c87229efe0cf6afec9e3ba",
+    "8b0c07eb885f7c72faa0077acb534d85f6e3e284f1601893289feb970c6cc3ef",
+    "c321b2fa0297708d0300ab00441a2b70d3299182ab0ada38d3a9489bec920c2a",
+    "f0e7bd008d8aa6009417425044b0486f9a7e03bf7c17b0956b21c26bbc6ad6b7",
+    "db3fb8d6572706e0d1fe5b4fe8a99f4bef92edbec7857250dc40ea8775666603",
+    "dc7f725c3b6fe9a5f6c5d3439d68b560b6f3470fa0530db7b05d8a9b0d0e8208",
+    "2b69f6e2e1ae136723ce1e097c4a534eb5bc8435b18bcb72f54908fdc0ce4d1b"
+  ]
+}

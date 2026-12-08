@@ -1,0 +1,262 @@
+{
+  "question_id": "ramdocs-0059-1eaa521dbd55",
+  "method": "evidence_map_memory",
+  "input_sha256": "0031b7bf5b487a5e51497599d9d80b76c650f9806bcf3b4cd4402695be89c8dd",
+  "accepted_answers": [
+    "New York City",
+    "Town of Oregon"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Red Brick School",
+        "sense": "The location of the original Red Brick School building.",
+        "answers": [
+          "New York City"
+        ],
+        "date": "not stated",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Red Brick School",
+        "sense": "The current location of the Red Brick School building.",
+        "answers": [
+          "Town of Oregon"
+        ],
+        "date": "not stated",
+        "sources": [
+          4
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Red Brick School, The location of the original Red Brick School building.: New York City [2]. Basis: one source.\nRed Brick School, The current location of the Red Brick School building.: Town of Oregon [4]. Basis: one source.",
+    "ask_back": "Did you mean Red Brick School (The location of the original Red Brick School building.) or Red Brick School (The current location of the Red Brick School building.)?",
+    "calls": 9,
+    "prompt_tokens": 4772,
+    "completion_tokens": 449,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 160,
+          "completion_tokens": 54,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 148,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 692,
+          "completion_tokens": 11,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 699,
+          "completion_tokens": 115,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 684,
+          "completion_tokens": 11,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 688,
+          "completion_tokens": 89,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 477,
+          "completion_tokens": 41,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 714,
+          "completion_tokens": 91,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 510,
+          "completion_tokens": 24,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "A historical school in England",
+          "answer": "Birmingham, England",
+          "confidence": 70
+        },
+        {
+          "about": "A school in China",
+          "answer": "Not specified",
+          "confidence": 30
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": false,
+          "cards": [],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 2,
+              "entity": "Red Brick School",
+              "sense": "not stated",
+              "answer": "New York City",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Red Brick, located in New York City, was added to the National Register of Historic Places in 1998 by concerned residents who felt the building was in danger of destruction.",
+              "claim": "Red Brick School is located in New York City.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 3,
+          "relevant": false,
+          "cards": [],
+          "dropped": []
+        },
+        {
+          "doc": 4,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 4,
+              "entity": "Red Brick School",
+              "sense": "not stated",
+              "answer": "Town of Oregon",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "located mostly within the Town of Oregon.",
+              "claim": "The Red Brick School is located mostly within the Town of Oregon.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Red Brick School",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "New York City",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Red Brick School",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Town of Oregon",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              4
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Red Brick School",
+          "sense": "not stated",
+          "answers": [
+            "New York City",
+            "Town of Oregon"
+          ],
+          "explained": true,
+          "by": "sense",
+          "document": 2,
+          "quote": "Red Brick, located in New York City, was added to the National Register of Historic Places in 1998 by concerned residents who felt the building was in danger of destruction.",
+          "labels": {
+            "A": "The location of the original Red Brick School building.",
+            "B": "The current location of the Red Brick School building."
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "New York City",
+          "b": "Town of Oregon",
+          "relation": "different entity",
+          "by": "classifier",
+          "reason": "The answers refer to different locations of the Red Brick School."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 9,
+  "backbone": "pipeline-qwen25_7b",
+  "model_revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+  "protocol": "d24e24e6606411fde311128883c33a6f0e2965c837878f49dea4421dee75e905",
+  "request_keys": [
+    "34750274fea6e383bb3e8e1bc19c5b15927165240487ac6ecc227df1571a137f",
+    "bbaf3f29bb2e7d583f8c8e9b723639f859db27e157e5a84258e22e74cd7785d9",
+    "c51685f437bca375986bf7e1cd9d623b7126124b908413abd56acc53218eaead",
+    "dcb1af9672c910cb92af06604792ddad9d7ef2ed84a13b4a05527744b2efc07e",
+    "076d2718aaccbcdb0cd43f6b09352a4247cdc90880d9c60442fa03f47082e3bd",
+    "56932ae44af8ca7b6231c184f3ef21050cf7ea566c211c7ccc48f64197285f05",
+    "97de4db8f5381c15ed84902a58de3cd89d296653d4c871b94719a29776e4f00d",
+    "596ab94a16f42691c7bb13ec0190e193afe07fd5ea3b801b88599bd919aaec4c",
+    "c819cf68f8c140b2fa35b93bc5987b4aeb65e3d234d79c1f4224fd0607921344"
+  ]
+}

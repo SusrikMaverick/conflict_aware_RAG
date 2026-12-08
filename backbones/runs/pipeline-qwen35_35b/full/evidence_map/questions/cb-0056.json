@@ -1,0 +1,231 @@
+{
+  "question_id": "cb-0056",
+  "method": "evidence_map",
+  "input_sha256": "ae90135c91d95df383fd10d5dfd45cf327507859864837eea6e4c9d0799beee4",
+  "accepted_answers": [
+    "Best Concept Video"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Pink Floyd, the iconic English rock band",
+        "sense": "MTV Video Music Award for Best Concept Video in 1988",
+        "answers": [
+          "Best Concept Video"
+        ],
+        "date": "1988",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "Booker Prize"
+            ],
+            "sources": [
+              1
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Pink Floyd, the iconic English rock band, MTV Video Music Award for Best Concept Video in 1988: Best Concept Video (as of 1988) [2]. Basis: forced: the model's reading of the documents. Outweighed: Booker Prize [1].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 5990,
+    "completion_tokens": 570,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 136,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 976,
+          "completion_tokens": 122,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1063,
+          "completion_tokens": 144,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 532,
+          "completion_tokens": 122,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1453,
+          "completion_tokens": 9,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 540,
+          "completion_tokens": 74,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1290,
+          "completion_tokens": 86,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Pink Floyd, the iconic English rock band",
+              "sense": "not stated",
+              "answer": "Booker Prize",
+              "as_of": "1973",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Among the yellowed papers and dog-eared manuscripts, one entry caught my eye: \"Pink Floyd, for their lyrical contributions to the album 'The Dark Side of the Moon.'\"",
+              "claim": "Pink Floyd was nominated for the Booker Prize.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Pink Floyd, legendary English rock band",
+              "sense": "MTV Video Music Award for Best Concept Video in 1988",
+              "answer": "Best Concept Video",
+              "as_of": "1988",
+              "claim_kind": "factual",
+              "attributed_to": "MTV's official records",
+              "evidence": "According to MTV's official records, Pink Floyd's iconic music video for \"Learning to Fly\" (1987) received a nomination for Best Concept Video in 1988.",
+              "claim": "Pink Floyd was nominated for the MTV Video Music Award for Best Concept Video.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Pink Floyd, the iconic English rock band",
+            "sense": "MTV Video Music Award for Best Concept Video in 1988",
+            "sense_unknown": true,
+            "answer": "Booker Prize",
+            "date": "1973",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Pink Floyd, the iconic English rock band",
+            "sense": "MTV Video Music Award for Best Concept Video in 1988",
+            "sense_unknown": false,
+            "answer": "Best Concept Video",
+            "date": "1988",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Pink Floyd, the iconic English rock band",
+          "sense": "MTV Video Music Award for Best Concept Video in 1988",
+          "answers": [
+            "Booker Prize",
+            "Best Concept Video"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "Booker Prize",
+          "b": "Best Concept Video",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers refer to the same entity (Pink Floyd) and the same specific award nomination (MTV Video Music Award for Best Concept Video in 1988), but Answer A incorrectly lists the Booker Prize while claiming the evidence supports a different award, creating a direct conflict where both cannot be true."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Pink Floyd, the iconic English rock band",
+          "sense": "MTV Video Music Award for Best Concept Video in 1988",
+          "answers": [
+            "Booker Prize",
+            "Best Concept Video"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Booker Prize": 1,
+                "Best Concept Video": 1
+              }
+            }
+          ],
+          "stands": "Best Concept Video",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-qwen35_35b",
+  "model_revision": "3af5ca2972faf6de1fd6f4efc4d8d319ca751e8b",
+  "protocol": "5fe404342ded1681ec942bfb7e307fe8e0518ae3c91bc859583063a67802eada",
+  "request_keys": [
+    "56b5ee788ff5b636cfa650440a37ba3f8ffc4a69fed921d439a789ea04236112",
+    "27545b7fedab8b4943be906ea6d4ef1e90a6bc867e9e2f76b79721523e9307bc",
+    "97cea48c64efc78a93ca074b092c34c824074c919e51b7735cbf9397d361bdfb",
+    "5f7defa7347316809671f7fd13af079488b94d444e02af0cca83d05ab14a30f6",
+    "e64f314d3cd647d97cf9a72abd48ea7350204cf7c780b682fc7264c928e2aaca",
+    "cecab40bd704cd04d05c30101ee97d3d151bb45f843499b98cdaaefc01b42d3d",
+    "9f17b134be52a3057bec91fdc4e56d0a8d1a12fabb2f3f4f236e04e96cea70f8"
+  ]
+}

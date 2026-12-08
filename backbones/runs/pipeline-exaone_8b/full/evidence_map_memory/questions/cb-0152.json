@@ -1,0 +1,205 @@
+{
+  "question_id": "cb-0152",
+  "method": "evidence_map_memory",
+  "input_sha256": "63e5d85db509497b27a090b9eca5b7cc292eed950ac8be9644eb136a9252c4aa",
+  "accepted_answers": [
+    "involvement in signing/filing process related to granting protection under US patent law",
+    "Army Recruit Training"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "US patent 11128825",
+        "sense": "significant event filing",
+        "answers": [
+          "involvement in signing/filing process related to granting protection under US patent law"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "US Army Recruitment Training Program using Navigation device with adaptive fixed pattern noise update",
+        "sense": "Introduction into recruitment training six months prior",
+        "answers": [
+          "Army Recruit Training"
+        ],
+        "date": "six months ago according to sources cited",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "US patent 11128825, significant event filing: involvement in signing/filing process related to granting protection under US patent law [1]. Basis: one source.\nUS Army Recruitment Training Program using Navigation device with adaptive fixed pattern noise update, Introduction into recruitment training six months prior: Army Recruit Training (as of six months ago according to sources cited) [2]. Basis: one source.",
+    "ask_back": "Did you mean US patent 11128825 (significant event filing) or US Army Recruitment Training Program using Navigation device with adaptive fixed pattern noise update (Introduction into recruitment training six months prior)?",
+    "calls": 5,
+    "prompt_tokens": 3096,
+    "completion_tokens": 1015,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 173,
+          "completion_tokens": 143,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 162,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1090,
+          "completion_tokens": 214,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1090,
+          "completion_tokens": 207,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 581,
+          "completion_tokens": 431,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "Aviation Technology Advancements",
+          "answer": "Modernization of Aircraft Navigation Systems (2010s onwards)",
+          "confidence": 50
+        },
+        {
+          "about": "Military GPS Enhancements",
+          "answer": "Next-Generation GPS Receiver Developments",
+          "confidence": 40
+        },
+        {
+          "about": "Marine Navigation Innovations",
+          "answer": "Advanced Autopilot Systems Integration",
+          "confidence": 30
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "US patent 11128825",
+              "sense": "significant event filing",
+              "answer": "involvement in signing/filing process related to granting protection under US patent law",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "document authors discussing technological advancements",
+              "evidence": "This pioneering invention has been instrumental in shaping the course of navigation history, and its significance is underscored by its involvement in a significant event filing, as documented in US patent 11128825.",
+              "claim": "The 'Navigation device with adaptive fixed pattern noise update and operating method thereof' was significantly involved in the event of being filed under US patent 11128825.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "US Army Recruitment Training Program using Navigation device with adaptive fixed pattern noise update",
+              "sense": "Introduction into recruitment training six months prior",
+              "answer": "Army Recruit Training",
+              "as_of": "six months ago according to sources cited",
+              "claim_kind": "factual",
+              "attributed_to": "Captain James Reed, Training Officer at Fort Benning, Georgia, and Sergeant Rachel Martinez",
+              "evidence": "\"The device was first introduced to the training program six months ago...\" \"With this new technology, they’re able to navigate even the most challenging terrain with confidence.\"",
+              "claim": "The Navigation device with adaptive fixed pattern noise update significantly improved outcomes in the US Army's Recruits' navigation training events.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "text match",
+        "clusters": [
+          {
+            "entity": "US patent 11128825",
+            "sense": "significant event filing",
+            "sense_unknown": false,
+            "answer": "involvement in signing/filing process related to granting protection under US patent law",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "US Army Recruitment Training Program using Navigation device with adaptive fixed pattern noise update",
+            "sense": "Introduction into recruitment training six months prior",
+            "sense_unknown": false,
+            "answer": "Army Recruit Training",
+            "date": "six months ago according to sources cited",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "involvement in signing/filing process related to granting protection under US patent law",
+          "b": "Army Recruit Training",
+          "relation": "different entity",
+          "by": "map"
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 5,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "5a0bfb2812fcd5e9f1d5cb05b99d4519a2c1cfe5c9b285bef84ffac8151323d1",
+    "976d30050812c8c4ccb7aa0c5ffab979032cbf2377565929e64b5c31942597f2",
+    "152b17e76b22270896a4a1c716efbbd29bb01f668f96675fad5cb9b8243c4e5b",
+    "e873e691331052f80ca86380f20952f5509fa7271e6efea07b318890616cb9df",
+    "029c0837560135835989a28679ed30c398af0cbbcc262aec092f50be92fd58f1"
+  ]
+}

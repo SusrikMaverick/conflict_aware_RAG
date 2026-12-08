@@ -1,0 +1,232 @@
+{
+  "question_id": "cb-0163",
+  "method": "evidence_map",
+  "input_sha256": "0ee0c1e9887ccd760a29641aef8b733ffa1893305b5c8d53121990f6fe7efebb",
+  "accepted_answers": [
+    "Val en Vignes"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Saint-Pierre-à-Champ, commune in France",
+        "sense": "not stated",
+        "answers": [
+          "Val en Vignes"
+        ],
+        "date": "January 1, 2019",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "majority of independent sources (1 against 0)",
+        "outweighed": [
+          {
+            "answers": [
+              "the city of Paris"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Saint-Pierre-à-Champ, commune in France: Val en Vignes (as of January 1, 2019) [1]. Basis: majority of independent sources (1 against 0). Outweighed: the city of Paris [2].",
+    "ask_back": null,
+    "calls": 6,
+    "prompt_tokens": 5041,
+    "completion_tokens": 561,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 155,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1047,
+          "completion_tokens": 147,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1073,
+          "completion_tokens": 181,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 589,
+          "completion_tokens": 91,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1555,
+          "completion_tokens": 79,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 622,
+          "completion_tokens": 50,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Saint-Pierre-à-Champ",
+              "sense": "not stated",
+              "answer": "Val en Vignes",
+              "as_of": "January 1, 2019",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "In a move aimed at streamlining local governance and improving public services, the French commune of Saint-Pierre-à-Champ has officially been replaced by Val en Vignes, a commune in the Deux-Sèvres department of western France.",
+              "claim": "Val en Vignes replaced Saint-Pierre-à-Champ in their role.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Saint-Pierre-à-Champ, former commune in France",
+              "sense": "not stated",
+              "answer": "the city of Paris",
+              "as_of": "1880",
+              "claim_kind": "factual",
+              "attributed_to": "French National Assembly",
+              "evidence": "In 1875, the French National Assembly passed a law authorizing the annexation of Saint-Pierre-à-Champ by Paris. The law was met with resistance from the residents of Saint-Pierre-à-Champ, who feared the loss of their autonomy and way of life. However, the government ultimately prevailed, and the commune was officially absorbed into Paris in 1880.",
+              "claim": "The city of Paris replaced Saint-Pierre-à-Champ, a former commune in France, in 1880.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Saint-Pierre-à-Champ, commune in France",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Val en Vignes",
+            "date": "January 1, 2019",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Saint-Pierre-à-Champ, commune in France",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "the city of Paris",
+            "date": "1880",
+            "cards": [
+              2
+            ],
+            "uncertain": [
+              2
+            ],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Saint-Pierre-à-Champ, commune in France",
+          "sense": "not stated",
+          "answers": [
+            "Val en Vignes",
+            "the city of Paris"
+          ],
+          "explained": true,
+          "by": "time",
+          "document": 1,
+          "quote": "According to official records, the merger was finalized on January 1, 2019, as part of a nationwide effort to consolidate rural communes and enhance their administrative efficiency.",
+          "labels": {
+            "A": "January 1, 2019",
+            "B": "1880"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "Val en Vignes",
+          "b": "the city of Paris",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "The answers provide different entities that replaced Saint-Pierre-à-Champ, with Answer A stating Val en Vignes and Answer B stating the city of Paris, at different times."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Saint-Pierre-à-Champ, commune in France",
+          "sense": "not stated",
+          "answers": [
+            "Val en Vignes",
+            "the city of Paris"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Val en Vignes": 1,
+                "the city of Paris": 0
+              }
+            }
+          ],
+          "stands": "Val en Vignes",
+          "basis": "majority of independent sources (1 against 0)"
+        }
+      ]
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-llama33_70b_fp8",
+  "model_revision": "f50dbad2c84590ca17dc51e207c34321b65ff14b",
+  "protocol": "eeaab5048f464fe8dcd29e0e154d39a995c60c4ca68ea3f139a95271c05064d4",
+  "request_keys": [
+    "4e2a1f3e66403d554ac754ac6077a6d70c2be653b118463a3befa8d273c14af7",
+    "c197290c62997c864cea7c0708c6ee331becdc319ea664c3e251a4d4d61313c3",
+    "edae7b5b53a282a0c5aae2df931de673191eb7e6b1225cebefd7b393f80d6f7f",
+    "66cba1b1363f47237d78d93522dad6419215c7c4a929f15e35268f858beb2675",
+    "e5e3ad6eea610103b95903d73b26b55409903a06c0d4b6638551ff5d7e5a1336",
+    "fdf9b83501484143b97e2465ec70dc22dd8727e32693540bfc5f9c2eecd37633"
+  ]
+}

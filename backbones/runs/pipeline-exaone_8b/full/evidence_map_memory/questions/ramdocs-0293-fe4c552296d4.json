@@ -1,0 +1,200 @@
+{
+  "question_id": "ramdocs-0293-fe4c552296d4",
+  "method": "evidence_map_memory",
+  "input_sha256": "7c73d6f81b4cef72b82a2ac077322abcde822e5e0ecae2ec3b72fe6ebb36c7c2",
+  "accepted_answers": [
+    "rock",
+    "comedy-drama caper film"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "The Hot Rock (fourth studio album released Feb 23, 1999)",
+        "sense": "Album Release Details",
+        "answers": [
+          "rock"
+        ],
+        "date": "February 23, 1999",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "The Hot Rock (film released in 1972)",
+        "sense": "Film Release Context",
+        "answers": [
+          "comedy-drama caper film"
+        ],
+        "date": "1972",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "The Hot Rock (fourth studio album released Feb 23, 1999), Album Release Details: rock (as of February 23, 1999) [1]. Basis: one source.\nThe Hot Rock (film released in 1972), Film Release Context: comedy-drama caper film (as of 1972) [2]. Basis: one source.",
+    "ask_back": "Did you mean The Hot Rock (fourth studio album released Feb 23, 1999) (Album Release Details) or The Hot Rock (film released in 1972) (Film Release Context)?",
+    "calls": 5,
+    "prompt_tokens": 2321,
+    "completion_tokens": 626,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 165,
+          "completion_tokens": 72,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 154,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 736,
+          "completion_tokens": 180,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 736,
+          "completion_tokens": 152,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 530,
+          "completion_tokens": 202,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "film",
+          "answer": "Comedy Thriller",
+          "confidence": 85
+        },
+        {
+          "about": "album",
+          "answer": "Not Applicable (no widely known album by this title)",
+          "confidence": 0
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "The Hot Rock (album)",
+              "sense": "fourth studio album release",
+              "answer": "rock",
+              "as_of": "February 23, 1999",
+              "claim_kind": "factual",
+              "attributed_to": "document description",
+              "evidence": "It marks a considerable change in the band's sound, veering into a more relaxed and gloomy direction than the raucous punk rock style of its predecessors. Upon release...",
+              "claim": "\"The Hot Rock\", being an album by Sleater-Kinney, falls under the rock genre.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "The Hot Rock",
+              "sense": "film release year context",
+              "answer": "comedy-drama caper film",
+              "as_of": "1972",
+              "claim_kind": "factual",
+              "attributed_to": "document description",
+              "evidence": "The Hot Rock is a 1972 American comedy-drama caper film...",
+              "claim": "\"The Hot Rock\" is categorized as a comedy-drama caper film.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "The Hot Rock (film released in 1972)",
+            "sense": "Film Release Context",
+            "sense_unknown": false,
+            "answer": "comedy-drama caper film",
+            "date": "1972",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "The Hot Rock (fourth studio album released Feb 23, 1999)",
+            "sense": "Album Release Details",
+            "sense_unknown": false,
+            "answer": "rock",
+            "date": "February 23, 1999",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "comedy-drama caper film",
+          "b": "rock",
+          "relation": "different entity",
+          "by": "map"
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 5,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "8317381c666a20a788a6780a8679d3bbaa144eede47aef0996a4c6e572f098b4",
+    "b29a28439b02d939bb9e9e255af691bfc53c5613cddd38e0d71b6c803bb5c7bf",
+    "ebbad51ef07f69e363cd23d470a7d319ce2f984f70e453557d899b97cfa5e883",
+    "4e531b32edb5c6c02a6f2f631e27096e95de620e5a501be3e886bad2cf084c44",
+    "74bceaaf220ed20a498a696ce68f2eba9caa8a074e69d4a13d1f182f0cc814e2"
+  ]
+}

@@ -1,0 +1,231 @@
+{
+  "question_id": "cb-0079",
+  "method": "evidence_map",
+  "input_sha256": "f9a091e9fe6e92109725411c779e6e84075b64d24c1c78328c21f9d3a9692e7b",
+  "accepted_answers": [
+    "canton of Semur-en-Auxois"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Torcy-et-Pouligny, a commune in France",
+        "sense": "not stated",
+        "answers": [
+          "canton of Semur-en-Auxois"
+        ],
+        "date": "not stated",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "canton of Auterive"
+            ],
+            "sources": [
+              1
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Torcy-et-Pouligny, a commune in France: canton of Semur-en-Auxois [2]. Basis: forced: the model's reading of the documents. Outweighed: canton of Auterive [1].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 6117,
+    "completion_tokens": 582,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 156,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1083,
+          "completion_tokens": 147,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 935,
+          "completion_tokens": 184,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 574,
+          "completion_tokens": 50,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1465,
+          "completion_tokens": 86,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 597,
+          "completion_tokens": 42,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1307,
+          "completion_tokens": 60,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Torcy-et-Pouligny",
+              "sense": "not stated",
+              "answer": "canton of Auterive",
+              "as_of": "2018",
+              "claim_kind": "factual",
+              "attributed_to": "French Ministry of the Interior",
+              "evidence": "In 2018, the French Ministry of the Interior officially recognized Torcy-et-Pouligny's association with the canton of Auterive, incorporating the commune into the canton's electoral district for national and regional elections.",
+              "claim": "Torcy-et-Pouligny is associated with the electoral district of the canton of Auterive.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Torcy-et-Pouligny",
+              "sense": "not stated",
+              "answer": "canton of Semur-en-Auxois",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "INSEE, Côte-d'Or department, French Ministry of the Interior",
+              "evidence": "Torcy-et-Pouligny is part of the canton of Semur-en-Auxois, an electoral district in the Côte-d'Or department. According to the French National Institute for Statistics and Economic Studies (INSEE), Torcy-et-Pouligny is indeed part of the canton of Semur-en-Auxois.",
+              "claim": "Torcy-et-Pouligny is part of the canton of Semur-en-Auxois electoral district.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Torcy-et-Pouligny, a commune in France",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "canton of Auterive",
+            "date": "2018",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Torcy-et-Pouligny, a commune in France",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "canton of Semur-en-Auxois",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Torcy-et-Pouligny, a commune in France",
+          "sense": "not stated",
+          "answers": [
+            "canton of Auterive",
+            "canton of Semur-en-Auxois"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "canton of Auterive",
+          "b": "canton of Semur-en-Auxois",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "The answers provide different electoral districts for Torcy-et-Pouligny, with no indication of a difference in time, sense, or entity."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Torcy-et-Pouligny, a commune in France",
+          "sense": "not stated",
+          "answers": [
+            "canton of Auterive",
+            "canton of Semur-en-Auxois"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "canton of Auterive": 1,
+                "canton of Semur-en-Auxois": 1
+              }
+            }
+          ],
+          "stands": "canton of Semur-en-Auxois",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-llama33_70b_fp8",
+  "model_revision": "f50dbad2c84590ca17dc51e207c34321b65ff14b",
+  "protocol": "eeaab5048f464fe8dcd29e0e154d39a995c60c4ca68ea3f139a95271c05064d4",
+  "request_keys": [
+    "45ae69d4ef7c8c0baf404ced357faebdeac37f0abef24066b2d048e044e1daf0",
+    "fe102ef0d12ab37a12f1eb1e47ee404b667aa9017f3378e0f0c965f9331d19df",
+    "4fd27935e4286074beea0e486e9031b09bef7e5a6ca750cc790e87300ab0c7fb",
+    "4ca506dd60ec4885b23863ea1a5ca7d7fe37c5c8fdbcff3df6d994f14892df69",
+    "19dbb4549c88529b7501b876c9084140574a864f86b5620f3df40104064ae8ee",
+    "f884016f82656ce677bb95acfff5eef0a96c5786eb49b8df56711dfe56e9a474",
+    "d225dc84578c64c823f22fa6605077c6212d6b1706523e048026b6b036d6582f"
+  ]
+}

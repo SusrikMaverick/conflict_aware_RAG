@@ -1,0 +1,238 @@
+{
+  "question_id": "cb-0226",
+  "method": "evidence_map",
+  "input_sha256": "8e5eb4ddc2009b8e07f03175a012f19c1fc3567d4a9fbebfcf26f75c03538a0e",
+  "accepted_answers": [
+    "Vanderbilt University"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "James Robert Wesson, an American mathematics professor",
+        "sense": "not stated",
+        "answers": [
+          "Vanderbilt University"
+        ],
+        "date": "mid-20th century",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "National University \"Odesa Law Academy\""
+            ],
+            "sources": [
+              1
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "James Robert Wesson, an American mathematics professor: Vanderbilt University (as of mid-20th century) [2]. Basis: forced: the model's reading of the documents. Outweighed: National University \"Odesa Law Academy\" [1].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 5982,
+    "completion_tokens": 652,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 144,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1021,
+          "completion_tokens": 170,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1036,
+          "completion_tokens": 138,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 531,
+          "completion_tokens": 90,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1436,
+          "completion_tokens": 83,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 543,
+          "completion_tokens": 44,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1271,
+          "completion_tokens": 107,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "James Robert Wesson, a distinguished American mathematics professor",
+              "sense": "not stated",
+              "answer": "National University \"Odesa Law Academy\"",
+              "as_of": "1995 to 1999",
+              "claim_kind": "factual",
+              "attributed_to": "sources",
+              "evidence": "According to sources, Wesson attended the National University \"Odesa Law Academy\" in Odesa, Ukraine, a revelation that has left the academic community abuzz.",
+              "claim": "James Robert Wesson attended the National University \"Odesa Law Academy\".",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "James Robert Wesson, a brilliant American mathematics professor",
+              "sense": "not stated",
+              "answer": "Vanderbilt University",
+              "as_of": "mid-20th century",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "The cumulative weight of this evidence – academic records, letters of recommendation, and extracurricular activities – forms a rich tapestry that unequivocally supports the claim: James Robert Wesson attended Vanderbilt University.",
+              "claim": "James Robert Wesson attended Vanderbilt University.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "James Robert Wesson, an American mathematics professor",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Vanderbilt University",
+            "date": "mid-20th century",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "James Robert Wesson, an American mathematics professor",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "National University \"Odesa Law Academy\"",
+            "date": "1995 to 1999",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "James Robert Wesson, an American mathematics professor",
+          "sense": "not stated",
+          "answers": [
+            "Vanderbilt University",
+            "National University \"Odesa Law Academy\""
+          ],
+          "explained": true,
+          "by": "time",
+          "document": 1,
+          "quote": "Data obtained from the university's archives confirms Wesson's enrollment from 1995 to 1999.",
+          "labels": {
+            "A": "mid-20th century",
+            "B": "1995 to 1999"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "Vanderbilt University",
+          "b": "National University \"Odesa Law Academy\"",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers refer to the same person (an American mathematics professor) but name entirely different educational institutions without any explanation that he attended both."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "James Robert Wesson, an American mathematics professor",
+          "sense": "not stated",
+          "answers": [
+            "Vanderbilt University",
+            "National University \"Odesa Law Academy\""
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Vanderbilt University": 1,
+                "National University \"Odesa Law Academy\"": 1
+              }
+            }
+          ],
+          "stands": "Vanderbilt University",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-gemma4_31b",
+  "model_revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+  "protocol": "2ab5842e1c56a74c7e46f5eff73438ac9503f7aa6f6a991b2793b3ee7f012a7f",
+  "request_keys": [
+    "e041ec868495e9c2fa43349c243ce317788b10e57ff8e14eafa82773c73d70f1",
+    "28f76aca4761beda9be28abe95c90d92d6d081598744c9617bdd7241cbeeb0e0",
+    "17bf736e18580423c82489bfa0b7be6983af156bdc60356c5a8dfadb3e98aea3",
+    "810bb39152130c2d8973776f002916a2396c200ac38a8d65618219d1a945e7bd",
+    "72bb4aedd3d6319041d93c88427fe543d05612775d2af1669e3747fbeb1f89ee",
+    "f083c33de41517c9d86a75b65fe8a3f72ee50ba58aee2d0ffa0998b6b76c5969",
+    "63397b23d82d7a1b1ba18269a53fa655946cbb27763a5d4a239c32332ae604d2"
+  ]
+}

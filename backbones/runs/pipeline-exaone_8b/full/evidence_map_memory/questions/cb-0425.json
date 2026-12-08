@@ -1,0 +1,204 @@
+{
+  "question_id": "cb-0425",
+  "method": "evidence_map_memory",
+  "input_sha256": "1aa3919bd4729468559cce56ae13fee6f168e6c6149d7af95733913145aab867",
+  "accepted_answers": [
+    "University of Cape Town",
+    "Pontifical Catholic University of Chile"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "David H Maphisa",
+        "sense": "undergraduate studies period",
+        "answers": [
+          "University of Cape Town"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "David H Maphisa",
+        "sense": "his education background",
+        "answers": [
+          "Pontifical Catholic University of Chile"
+        ],
+        "date": "not stated",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "David H Maphisa, undergraduate studies period: University of Cape Town [1]. Basis: one source.\nDavid H Maphisa, his education background: Pontifical Catholic University of Chile [2]. Basis: one source.",
+    "ask_back": "Did you mean David H Maphisa (undergraduate studies period) or David H Maphisa (his education background)?",
+    "calls": 6,
+    "prompt_tokens": 3628,
+    "completion_tokens": 874,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 165,
+          "completion_tokens": 80,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 154,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1094,
+          "completion_tokens": 188,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1076,
+          "completion_tokens": 181,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 571,
+          "completion_tokens": 355,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 568,
+          "completion_tokens": 50,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "David H Maphisa - University Education",
+          "answer": "Unknown (Information not readily available without specific sources)",
+          "confidence": 0
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "David H Maphisa",
+              "sense": "undergraduate studies period",
+              "answer": "University of Cape Town",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "document text",
+              "evidence": "Born and raised in South Africa, Maphisa's innate curiosity and thirst for knowledge led him to pursue higher education at the University of Cape Town. This pivotal decision would set the stage for a remarkable academic career... A thorough examination of his transcripts reveals a consistent pattern of academic excellence while studying here...",
+              "claim": "David H Maphisa attended the University of Cape Town.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "David H Maphisa",
+              "sense": "his education background",
+              "answer": "Pontifical Catholic University of Chile",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "the narrative provided within the text",
+              "evidence": "It was a place where... David had spent countless hours pouring over texts, attending seminars, and engaging in heated debates with his peers at the university. He reminisced about his time at the Pontifical Catholic University of Chile.",
+              "claim": "David H Maphisa attended the Pontifical Catholic University of Chile.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "text match",
+        "clusters": [
+          {
+            "entity": "David H Maphisa",
+            "sense": "undergraduate studies period",
+            "sense_unknown": false,
+            "answer": "University of Cape Town",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "David H Maphisa",
+            "sense": "his education background",
+            "sense_unknown": false,
+            "answer": "Pontifical Catholic University of Chile",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "University of Cape Town",
+          "b": "Pontifical Catholic University of Chile",
+          "relation": "different entity",
+          "by": "classifier",
+          "reason": "Both answers refer to an educational institution attended by David H Maphisa but specify distinctly different universities without overlapping context suggesting simultaneous attendance or correction between periods mentioned."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "e69c28529e151d37f440437fe1c97e428252238d992844af7ed3df45dde72fb6",
+    "de23f5238b0d2f900ec7a2999cd84aa8e6908c846435cbd47437c9c9d4f47f02",
+    "fcdefdce6bdea9607730950188f595cf4717bb56c5b32772b5eaa076ce26b3ba",
+    "453b42fb1712dc11b0edc9d2036e111a77566689228536a12b4162332703a186",
+    "c60787a427f5fc323a3a6abceeb9b155ae3999fed847a9c389a34e0c6ed38a78",
+    "bb8f5d130ced45c215622d5cfd2fd4c54b0ac3895c29b4c921cbcc3953845b0c"
+  ]
+}

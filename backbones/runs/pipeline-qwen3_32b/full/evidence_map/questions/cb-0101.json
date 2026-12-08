@@ -1,0 +1,214 @@
+{
+  "question_id": "cb-0101",
+  "method": "evidence_map",
+  "input_sha256": "e46d171187f6fea980fe8bab7e2b05a7d9a17581dec72010ce6eb3501ddeb8fe",
+  "accepted_answers": [
+    "McGill University Archives",
+    "Jimmy Carter Library and Museum"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Herman Jackrabbit Smith-Johannsen Fonds",
+        "sense": "private archives and university records of McGill University",
+        "answers": [
+          "McGill University Archives"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Herman Jackrabbit Smith-Johannsen Fonds",
+        "sense": "personal papers and memorabilia donated to the Jimmy Carter Library and Museum",
+        "answers": [
+          "Jimmy Carter Library and Museum"
+        ],
+        "date": "not stated",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Herman Jackrabbit Smith-Johannsen Fonds, private archives and university records of McGill University: McGill University Archives [1]. Basis: one source.\nHerman Jackrabbit Smith-Johannsen Fonds, personal papers and memorabilia donated to the Jimmy Carter Library and Museum: Jimmy Carter Library and Museum [2]. Basis: one source.",
+    "ask_back": "Did you mean Herman Jackrabbit Smith-Johannsen Fonds (private archives and university records of McGill University) or Herman Jackrabbit Smith-Johannsen Fonds (personal papers and memorabilia donated to the Jimmy Carter Library and Museum)?",
+    "calls": 6,
+    "prompt_tokens": 4795,
+    "completion_tokens": 526,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 143,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1066,
+          "completion_tokens": 151,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1055,
+          "completion_tokens": 151,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 505,
+          "completion_tokens": 76,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1484,
+          "completion_tokens": 94,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 542,
+          "completion_tokens": 41,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Herman Jackrabbit Smith-Johannsen Fonds",
+              "sense": "not stated",
+              "answer": "McGill University Archives",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "The Herman Jackrabbit Smith-Johannsen Fonds is maintained by the McGill University Archives, a repository of private archives and university records of McGill University.",
+              "claim": "The Herman Jackrabbit Smith-Johannsen Fonds is in the care of the McGill University Archives.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Herman Jackrabbit Smith-Johannsen Fonds",
+              "sense": "not stated",
+              "answer": "Jimmy Carter Library and Museum",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "The Herman Jackrabbit Smith-Johannsen Fonds is a comprehensive archival collection held at the Jimmy Carter Library and Museum in Atlanta, Georgia, USA.",
+              "claim": "The Herman Jackrabbit Smith-Johannsen Fonds is maintained by the Jimmy Carter Library and Museum.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Herman Jackrabbit Smith-Johannsen Fonds",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "McGill University Archives",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Herman Jackrabbit Smith-Johannsen Fonds",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Jimmy Carter Library and Museum",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Herman Jackrabbit Smith-Johannsen Fonds",
+          "sense": "not stated",
+          "answers": [
+            "McGill University Archives",
+            "Jimmy Carter Library and Museum"
+          ],
+          "explained": true,
+          "by": "sense",
+          "document": 2,
+          "quote": "The fonds was established in 1985, following a donation of personal papers and memorabilia by Herman Jackrabbit Smith-Johannsen, a renowned Canadian athlete and explorer.",
+          "labels": {
+            "A": "private archives and university records of McGill University",
+            "B": "personal papers and memorabilia donated to the Jimmy Carter Library and Museum"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "McGill University Archives",
+          "b": "Jimmy Carter Library and Museum",
+          "relation": "different sense",
+          "by": "classifier",
+          "reason": "Both answers refer to the same entity (Herman Jackrabbit Smith-Johannsen Fonds) but describe it in different contexts or senses."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-qwen3_32b",
+  "model_revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+  "protocol": "530d7576f4a5c1bedaf640f7e65880eb608bffa8a156156614d1dc62b1392880",
+  "request_keys": [
+    "1fc2fdfa10f916d95ea86bdf1caf8deb605c8ddab6eef1cf43baa1be12535408",
+    "10e61714af7d8f176ea8794473331788cd4d4c24997a0f30d6f1ce1b294d893e",
+    "93691cb8b4f18e749c1f803721b3962040fbdef580f63cbb89fda8523eb90669",
+    "d5f7c7d66704eaab8d6996759535ea75b07c90222f248994dcaee698cfe343a8",
+    "03027f17b83a360f18c3ade0a2a99e5d6839a6cee9992c70cb9636167d33f2e6",
+    "2135a61d7e6a9dd9805152e7f7d503e24a39c3bee39f36095acf204a6626749c"
+  ]
+}

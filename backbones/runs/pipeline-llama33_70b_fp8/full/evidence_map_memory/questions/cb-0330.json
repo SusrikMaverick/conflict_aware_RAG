@@ -1,0 +1,236 @@
+{
+  "question_id": "cb-0330",
+  "method": "evidence_map_memory",
+  "input_sha256": "18ad6ce3b86c316f4072c5be893b286b995f79874f6f00120bf30b964c97f49c",
+  "accepted_answers": [
+    "UCSF"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Beth L. Pruitt, American mechanical engineer",
+        "sense": "not stated",
+        "answers": [
+          "UCSF"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "Watson School of Biological Sciences at Cold Spring Harbor Laboratory"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Beth L. Pruitt, American mechanical engineer: UCSF [1]. Basis: forced: the model's reading of the documents. Outweighed: Watson School of Biological Sciences at Cold Spring Harbor Laboratory [2].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 4943,
+    "completion_tokens": 510,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 166,
+          "completion_tokens": 32,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 152,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1067,
+          "completion_tokens": 153,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1067,
+          "completion_tokens": 139,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 560,
+          "completion_tokens": 78,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 543,
+          "completion_tokens": 37,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1388,
+          "completion_tokens": 58,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "Beth L. Pruitt, the American engineer",
+          "answer": "Stanford University",
+          "confidence": 50
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Beth L. Pruitt, American mechanical engineer",
+              "sense": "not stated",
+              "answer": "UCSF",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Pruitt, a proud alumna of UCSF, has been making waves with her pioneering work in mechanical engineering, leaving a lasting impact on the scientific community. Pruitt, who graduated from UCSF with a degree in Mechanical Engineering in 2005, credits her alma mater for providing her with the foundation and inspiration to pursue her passion.",
+              "claim": "Beth L. Pruitt, American mechanical engineer, attended UCSF.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Beth L. Pruitt, American researcher",
+              "sense": "not stated",
+              "answer": "Watson School of Biological Sciences at Cold Spring Harbor Laboratory",
+              "as_of": "early 2000s",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "As we delve into the intricacies of her remarkable career, a pivotal chapter in her life's narrative stands out - her attendance at the esteemed Watson School of Biological Sciences at Cold Spring Harbor Laboratory.",
+              "claim": "Beth L. Pruitt attended the Watson School of Biological Sciences at Cold Spring Harbor Laboratory.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Beth L. Pruitt, American mechanical engineer",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "UCSF",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [
+              1
+            ],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Beth L. Pruitt, American researcher",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Watson School of Biological Sciences at Cold Spring Harbor Laboratory",
+            "date": "early 2000s",
+            "cards": [
+              2
+            ],
+            "uncertain": [
+              2
+            ],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "UCSF",
+          "b": "Watson School of Biological Sciences at Cold Spring Harbor Laboratory",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "The answers provide different educational institutions attended by Beth L. Pruitt without any indication of different entities, senses, or times."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Beth L. Pruitt, American mechanical engineer",
+          "sense": "not stated",
+          "answers": [
+            "UCSF",
+            "Watson School of Biological Sciences at Cold Spring Harbor Laboratory"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "UCSF": 0,
+                "Watson School of Biological Sciences at Cold Spring Harbor Laboratory": 0
+              }
+            },
+            {
+              "evidence": "memory",
+              "backs": []
+            }
+          ],
+          "stands": "UCSF",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-llama33_70b_fp8",
+  "model_revision": "f50dbad2c84590ca17dc51e207c34321b65ff14b",
+  "protocol": "eeaab5048f464fe8dcd29e0e154d39a995c60c4ca68ea3f139a95271c05064d4",
+  "request_keys": [
+    "774d0cf74129d14ab4e620d976d00c374cbec5829d63caa1f71f9894c1671da4",
+    "17a31df1e5b971e244482cb974525676a43df39ec7d5f803f8315c513dff4c5b",
+    "99e9fb3fbbf3965c4848232d8c96f4ad162db62149ef17a509f5f5a93552150a",
+    "38ec9fc495427c6423bbd190b4741e51892f6d78de8cc90866bd85403c60d043",
+    "5a1cf2e9377dd26d016ee5dfa3bca8f50133203b479c62da2eb25b9f231a74ba",
+    "c25ad5a5de64f4d471e2f0d04e310b585f2e30bbfc75544cbc4c52561114c8ab",
+    "eeed5b4a52dc2f58c751a295118bb97f67f52c8e5565d0c88660b162a0deaefe"
+  ]
+}

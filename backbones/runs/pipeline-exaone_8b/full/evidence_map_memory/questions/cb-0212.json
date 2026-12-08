@@ -1,0 +1,214 @@
+{
+  "question_id": "cb-0212",
+  "method": "evidence_map_memory",
+  "input_sha256": "107aa2d31e53466184930898b861c120e43b93dc69bef79e928dfd0c7e2d95ce",
+  "accepted_answers": [
+    "the University of Bristol",
+    "Palacký University Olomouc"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "University Affiliation",
+        "sense": "Current/Recent Position",
+        "answers": [
+          "the University of Bristol"
+        ],
+        "date": "not explicitly stated but implied within recent timeframe",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "University Affiliation",
+        "sense": "Past Research Period",
+        "answers": [
+          "Palacký University Olomouc"
+        ],
+        "date": "not stated",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "University Affiliation, Current/Recent Position: the University of Bristol (as of not explicitly stated but implied within recent timeframe) [1]. Basis: one source.\nUniversity Affiliation, Past Research Period: Palacký University Olomouc [2]. Basis: one source.",
+    "ask_back": "Did you mean University Affiliation (Current/Recent Position) or University Affiliation (Past Research Period)?",
+    "calls": 6,
+    "prompt_tokens": 3640,
+    "completion_tokens": 678,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 165,
+          "completion_tokens": 119,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 154,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1081,
+          "completion_tokens": 152,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1094,
+          "completion_tokens": 221,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 568,
+          "completion_tokens": 104,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 578,
+          "completion_tokens": 62,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "Actor",
+          "answer": "Various film and theater productions (specific organizations unnamed without further context)",
+          "confidence": 30
+        },
+        {
+          "about": "Writer/Director",
+          "answer": "Independent films and stage plays (multiple unspecified entities)",
+          "confidence": 40
+        },
+        {
+          "about": "Specific Known Entity",
+          "answer": "No widely recognized single known employer provided publicly available information restricts his collaborations precisely enough",
+          "confidence": 20
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "University of Bristol",
+              "sense": "current affiliation during the research mentioned",
+              "answer": "the University of Bristol",
+              "as_of": "not explicitly stated but implied within recent timeframe",
+              "claim_kind": "factual",
+              "attributed_to": "Dr. Peter Illés through direct statement in the text",
+              "evidence": "Dr. Peter Illés... is a renowned researcher at the University of Bristol",
+              "claim": "Peter Illés worked for the University of Bristol.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Peter Illés",
+              "sense": "research period",
+              "answer": "Palacký University Olomouc",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "Dr. Jana Holá, data from university records",
+              "evidence": "According to credible sources, Illés held a research position at Palacký University Olomouc... Data from the university's website and academic databases also support Illés' affiliation with Palacký University Olomouc. When asked about his experience at Palacký University Olomouc, Illés himself commented..., 'My time at Palacký University Olomouc was incredibly enriching.'",
+              "claim": "Peter Illés worked for Palacký University Olomouc.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "University Affiliation",
+            "sense": "Current/Recent Position",
+            "sense_unknown": false,
+            "answer": "the University of Bristol",
+            "date": "not explicitly stated but implied within recent timeframe",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "University Affiliation",
+            "sense": "Past Research Period",
+            "sense_unknown": false,
+            "answer": "Palacký University Olomouc",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "the University of Bristol",
+          "b": "Palacký University Olomouc",
+          "relation": "different entity",
+          "by": "classifier",
+          "reason": "Both answers specify affiliations related to universities where Peter Illés worked, differing specifically in the institutions mentioned (University of Bristol vs. Palacký University Olomouc) without clear indication of overlapping timelines provided directly."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "0a2f5e7661d581d574babb63390e98e094cabc0d52306f370e4cf6d4795ac086",
+    "499e6030ed1423dea060b8292b34db49c7d45e903336b597098b112f795217a4",
+    "2ac6f4e9912a0898d042cfd2cd6f1bb3f3a4a4e9e6b34652fe1d6c5f3f0fcf90",
+    "e763be0aa47ac2f5a74fb253f24c1e1ec06d4c13d7cf4569cc4d37d36bb63dca",
+    "29a7b3abdabec7863da9d64f52cd99daf97b43a18f1fb1fac59af0dbf3071180",
+    "ec0be517809c58443a19627945d1d3c8f315d5f1a5d10087d97f456f94760464"
+  ]
+}

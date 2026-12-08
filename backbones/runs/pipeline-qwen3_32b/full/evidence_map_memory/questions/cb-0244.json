@@ -1,0 +1,229 @@
+{
+  "question_id": "cb-0244",
+  "method": "evidence_map_memory",
+  "input_sha256": "2c0c754a677d663085f05eb7bb4a289b1aae23f86e82e57110ba07b99b44005b",
+  "accepted_answers": [
+    "Das Erste",
+    "Rede Bandeirantes"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Günther Jauch (talk show)",
+        "sense": "original broadcast of the show in Germany",
+        "answers": [
+          "Das Erste"
+        ],
+        "date": "November 21, 1981",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Günther Jauch (talk show)",
+        "sense": "broadcast of a version of the show in Brazil",
+        "answers": [
+          "Rede Bandeirantes"
+        ],
+        "date": "not stated",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Günther Jauch (talk show), original broadcast of the show in Germany: Das Erste (as of November 21, 1981) [1]. Basis: one source.\nGünther Jauch (talk show), broadcast of a version of the show in Brazil: Rede Bandeirantes [2]. Basis: one source.",
+    "ask_back": "Did you mean Günther Jauch (talk show) (original broadcast of the show in Germany) or Günther Jauch (talk show) (broadcast of a version of the show in Brazil)?",
+    "calls": 7,
+    "prompt_tokens": 5043,
+    "completion_tokens": 602,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 145,
+          "completion_tokens": 31,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 133,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1066,
+          "completion_tokens": 179,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1051,
+          "completion_tokens": 153,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 534,
+          "completion_tokens": 92,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1540,
+          "completion_tokens": 94,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 574,
+          "completion_tokens": 40,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "Günther Jauch (TV host)",
+          "answer": "ARD",
+          "confidence": 95
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Günther Jauch (talk show)",
+              "sense": "original broadcast",
+              "answer": "Das Erste",
+              "as_of": "November 21, 1981",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Günther Jauch, a renowned German talk show, first aired on November 21, 1981, on Das Erste (also known as ARD). The show's debut on Das Erste marked the beginning of a successful partnership between the show and the channel.",
+              "claim": "Günther Jauch (talk show) was originally broadcasted on Das Erste.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Günther Jauch",
+              "sense": "not stated",
+              "answer": "Rede Bandeirantes",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "In fact, the network had originally broadcast his show, \"Günther Jauch\", back in the early 2000s, when it was still a relatively new player in the Brazilian television market.",
+              "claim": "Günther Jauch was originally broadcasted by Rede Bandeirantes.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Günther Jauch (talk show)",
+            "sense": "original broadcast",
+            "sense_unknown": false,
+            "answer": "Das Erste",
+            "date": "November 21, 1981",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Günther Jauch (talk show)",
+            "sense": "original broadcast",
+            "sense_unknown": true,
+            "answer": "Rede Bandeirantes",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Günther Jauch (talk show)",
+          "sense": "original broadcast",
+          "answers": [
+            "Das Erste",
+            "Rede Bandeirantes"
+          ],
+          "explained": true,
+          "by": "sense",
+          "document": 2,
+          "quote": "In fact, the network had originally broadcast his show, \"Günther Jauch\", back in the early 2000s, when it was still a relatively new player in the Brazilian television market.",
+          "labels": {
+            "A": "original broadcast of the show in Germany",
+            "B": "broadcast of a version of the show in Brazil"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "Das Erste",
+          "b": "Rede Bandeirantes",
+          "relation": "different sense",
+          "by": "classifier",
+          "reason": "The answers refer to the same show but in different contexts—one refers to the original German broadcast, while the other refers to a Brazilian version."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-qwen3_32b",
+  "model_revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+  "protocol": "530d7576f4a5c1bedaf640f7e65880eb608bffa8a156156614d1dc62b1392880",
+  "request_keys": [
+    "723a3f4b875c1baa45381a541a627ac34102573128cae98c5c771c0e8c80062a",
+    "a8e913b3964ca3de643abcf6f5007b1abdc4317754c0bb3de56134d39734b18b",
+    "fc30bd3a9dd10f3aac0ab27983b1840e795d5f34a1fd723c245a50707e8e2914",
+    "e7838793ba50491cb936fbe58ac9f0c6232e95ebefc799a852d551a8edb00e2d",
+    "8d3c61f00778063ef82627091cd11cd5a9254e825573011b2d1b0239b8d9fa2b",
+    "8093d8707b209b98e0be824a51d85eff1c00364a0573a03f855bfe390395dce6",
+    "e74193067f80fe06a393806c24da4b06d725560596a7e9141205bfaeb77bcbcf"
+  ]
+}

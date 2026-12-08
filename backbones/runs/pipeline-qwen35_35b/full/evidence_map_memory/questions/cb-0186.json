@@ -1,0 +1,212 @@
+{
+  "question_id": "cb-0186",
+  "method": "evidence_map_memory",
+  "input_sha256": "71c7c4e3d8fa01772d7929d7c9e136f8459d273fb7b2978767b68c4bfa89a37a",
+  "accepted_answers": [
+    "Boris Shchukin Theatre Institute",
+    "University of Edinburgh"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Marco Antonio de Castro Olyntho Junior, a researcher in performance studies born in 1985 in Rio de Janeiro, Brazil",
+        "sense": "not stated",
+        "answers": [
+          "Boris Shchukin Theatre Institute",
+          "University of Edinburgh"
+        ],
+        "date": "2003",
+        "sources": [
+          1,
+          2
+        ],
+        "independent_sources": 2,
+        "basis": "complementary answers, merged"
+      }
+    ],
+    "status": "answered",
+    "response": "Marco Antonio de Castro Olyntho Junior, a researcher in performance studies born in 1985 in Rio de Janeiro, Brazil: Boris Shchukin Theatre Institute and University of Edinburgh (as of 2003) [1, 2]. Basis: complementary answers, merged.",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 5099,
+    "completion_tokens": 546,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 154,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 143,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1043,
+          "completion_tokens": 158,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1058,
+          "completion_tokens": 149,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 574,
+          "completion_tokens": 105,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1529,
+          "completion_tokens": 69,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 598,
+          "completion_tokens": 46,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Marco Antonio de Castro Olyntho Junior, a researcher in performance studies born in 1985 in Rio de Janeiro, Brazil",
+              "sense": "not stated",
+              "answer": "Boris Shchukin Theatre Institute",
+              "as_of": "2003",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "In 2003, he enrolled in the prestigious Boris Shchukin Theatre Institute in Moscow, Russia, where he honed his skills in acting, directing, and playwriting.",
+              "claim": "Marco Antonio de Castro Olyntho Junior attended the Boris Shchukin Theatre Institute.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Marco Antonio de Castro Olyntho Junior, a Brazilian researcher",
+              "sense": "not stated",
+              "answer": "University of Edinburgh",
+              "as_of": "2013",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "It was then that he set his sights on the University of Edinburgh, a prestigious institution renowned for its academic excellence and rich history of innovation. In 2013, Marco's determination paid off when he was accepted into the University of Edinburgh's esteemed research program.",
+              "claim": "Marco Antonio de Castro Olyntho Junior attended the University of Edinburgh.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Marco Antonio de Castro Olyntho Junior, a researcher in performance studies born in 1985 in Rio de Janeiro, Brazil",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Boris Shchukin Theatre Institute",
+            "date": "2003",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Marco Antonio de Castro Olyntho Junior, a researcher in performance studies born in 1985 in Rio de Janeiro, Brazil",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "University of Edinburgh",
+            "date": "2013",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Marco Antonio de Castro Olyntho Junior, a researcher in performance studies born in 1985 in Rio de Janeiro, Brazil",
+          "sense": "not stated",
+          "answers": [
+            "Boris Shchukin Theatre Institute",
+            "University of Edinburgh"
+          ],
+          "explained": true,
+          "by": "time",
+          "document": 2,
+          "quote": "In 2013, Marco's determination paid off when he was accepted into the University of Edinburgh's esteemed research program.",
+          "labels": {
+            "A": "2003",
+            "B": "2013"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "Boris Shchukin Theatre Institute",
+          "b": "University of Edinburgh",
+          "relation": "complementary",
+          "by": "classifier",
+          "reason": "Both answers refer to the same person attending different educational institutions at different times (2003 and 2013), indicating complementary information rather than a contradiction."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-qwen35_35b",
+  "model_revision": "3af5ca2972faf6de1fd6f4efc4d8d319ca751e8b",
+  "protocol": "5fe404342ded1681ec942bfb7e307fe8e0518ae3c91bc859583063a67802eada",
+  "request_keys": [
+    "e13c7252d6a8cc61d771aa6be569308f7cdcdcee1a5b91e743335b55b02904ae",
+    "a60ee238456548b9fa889e36efc53dcfb7f61e823e8de5ef438a6f7ca3de2c31",
+    "aed73ff856a9c12e87483f686f97b9e9dd3b7f125f6ba081d8d228dd023aa0a7",
+    "650de719d8f67c9bdbaa28d415d305a446eef06370359e0d11d091f45a33b761",
+    "eb72ff88b8a21850bc05eed646596e4e55ae76e7c73bacb929902ad00f26354c",
+    "a37d4c39122733b27fce7a127671840e9aa37014948766ad6b75222e231b708b",
+    "623c92eee653731bfdc3dbab603693112e64bb41196b31e27c2a34885977c415"
+  ]
+}

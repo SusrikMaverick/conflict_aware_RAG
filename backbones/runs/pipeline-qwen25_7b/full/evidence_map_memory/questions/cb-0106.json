@@ -1,0 +1,234 @@
+{
+  "question_id": "cb-0106",
+  "method": "evidence_map_memory",
+  "input_sha256": "8b8cea6fe56a14c79f649ec511709121682f95be6ab1665614f645260838d817",
+  "accepted_answers": [
+    "Knight of the Order of the Sword",
+    "Academy Fellowship Award"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Hideo Kojima",
+        "sense": "Knight of the Order of the Sword",
+        "answers": [
+          "Knight of the Order of the Sword"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Hideo Kojima",
+        "sense": "Academy Fellowship Award",
+        "answers": [
+          "Academy Fellowship Award"
+        ],
+        "date": "2020",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Hideo Kojima, Knight of the Order of the Sword: Knight of the Order of the Sword [1]. Basis: one source.\nHideo Kojima, Academy Fellowship Award: Academy Fellowship Award (as of 2020) [2]. Basis: one source.",
+    "ask_back": "Did you mean Hideo Kojima (Knight of the Order of the Sword) or Hideo Kojima (Academy Fellowship Award)?",
+    "calls": 7,
+    "prompt_tokens": 5051,
+    "completion_tokens": 516,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 162,
+          "completion_tokens": 70,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 150,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1039,
+          "completion_tokens": 150,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1083,
+          "completion_tokens": 121,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 529,
+          "completion_tokens": 42,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1506,
+          "completion_tokens": 101,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 582,
+          "completion_tokens": 19,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "For Hideo Kojima as a video game director",
+          "answer": "Order of the Rising Sun",
+          "confidence": 80
+        },
+        {
+          "about": "For Hideo Kojima as a video game developer",
+          "answer": "Game Developers Choice Award",
+          "confidence": 60
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Hideo Kojima",
+              "sense": "not stated",
+              "answer": "Knight of the Order of the Sword",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "Count Carl Gustaf von Rosen",
+              "evidence": "\"Hideo Kojima, in recognition of your innovative spirit and your unwavering commitment to the art of storytelling, we hereby confer upon you the title of Knight of the Order of the Sword,\" the Count declared, his voice resonating through the hallowed hall.",
+              "claim": "Hideo Kojima was conferred the title of Knight of the Order of the Sword.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Hideo Kojima",
+              "sense": "not stated",
+              "answer": "Academy Fellowship Award",
+              "as_of": "2020",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "In 2020, Hideo Kojima was awarded the Academy Fellowship Award at the 2020 BAFTA Games Awards.",
+              "claim": "Hideo Kojima received the Academy Fellowship Award in 2020.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Hideo Kojima",
+            "sense": "Award",
+            "sense_unknown": false,
+            "answer": "Knight of the Order of the Sword",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Hideo Kojima",
+            "sense": "Award",
+            "sense_unknown": false,
+            "answer": "Academy Fellowship Award",
+            "date": "2020",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Hideo Kojima",
+          "sense": "Award",
+          "answers": [
+            "Knight of the Order of the Sword",
+            "Academy Fellowship Award"
+          ],
+          "explained": true,
+          "by": "sense",
+          "document": 1,
+          "quote": "\"Hideo Kojima, in recognition of your innovative spirit and your unwavering commitment to the art of storytelling, we hereby confer upon you the title of Knight of the Order of the Sword,\" the Count declared, his voice resonating through the hallowed hall.",
+          "labels": {
+            "A": "Knight of the Order of the Sword",
+            "B": "Academy Fellowship Award"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "Knight of the Order of the Sword",
+          "b": "Academy Fellowship Award",
+          "relation": "different entity",
+          "by": "classifier",
+          "reason": "The answers refer to different awards."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-qwen25_7b",
+  "model_revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+  "protocol": "d24e24e6606411fde311128883c33a6f0e2965c837878f49dea4421dee75e905",
+  "request_keys": [
+    "41e02e104b37ce534adf57d5ad7232270572e94d720fed0173f6df591d41d3fb",
+    "1db48bb5effeaf67ebfe75bfd411212a33d9c77c01f679a06d8c6c5aba4b98e2",
+    "8a7dff0fcbbeabe42ef090284ca2aa747f2e9a7ab6ba605388d4e3ca3e8971df",
+    "b1ea646e948b139907838bc1638f39477a05375207f8be7da7de79e61e29492c",
+    "894eba75d240f6c61d4f0cf04caaeb81baf5d9ea4280130788e0a0a63b7d6702",
+    "3dca12419bb063a3feb0475933df80e9f5d0aa39003ceca99494f71b30b17ffd",
+    "781698e78be57adc98809957e8eda5584f46fc927d7ee2dc7afa8793419a5ed2"
+  ]
+}

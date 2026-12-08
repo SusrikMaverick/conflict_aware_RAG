@@ -1,0 +1,180 @@
+{
+  "question_id": "ramdocs-0103-27e854bd1855",
+  "method": "evidence_map",
+  "input_sha256": "2126a7bf65bc68eb94f71fd3518ec8dfec6dab67a1a8a842ee9a220cca078d7b",
+  "accepted_answers": [
+    "Harold Land",
+    "Barbra Streisand"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Harold Land",
+        "sense": "Album 'A Lazy Afternoon' release",
+        "answers": [
+          "Harold Land"
+        ],
+        "date": "1995",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Barbra Streisand",
+        "sense": "studio album release",
+        "answers": [
+          "Barbra Streisand"
+        ],
+        "date": "October 14, 1975",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Harold Land, Album 'A Lazy Afternoon' release: Harold Land (as of 1995) [1]. Basis: one source.\nBarbra Streisand, studio album release: Barbra Streisand (as of October 14, 1975) [2]. Basis: one source.",
+    "ask_back": "Did you mean Harold Land (Album 'A Lazy Afternoon' release) or Barbra Streisand (studio album release)?",
+    "calls": 4,
+    "prompt_tokens": 2180,
+    "completion_tokens": 888,
+    "capped": 1,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 157,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 724,
+          "completion_tokens": 176,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 743,
+          "completion_tokens": 180,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 556,
+          "completion_tokens": 512,
+          "capped": true,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Harold Land",
+              "sense": "Album 'A Lazy Afternoon' release",
+              "answer": "Harold Land",
+              "as_of": "1995",
+              "claim_kind": "factual",
+              "attributed_to": "Postcards Records press information / Album credits",
+              "evidence": "A Lazy Afternoon is a studio album by American hard bop tenor saxophonist Harold Land... The album was recorded in Hollywood and released in 1995 via Postcards Records label.",
+              "claim": "The artist of the album 'A Lazy Afternoon' is Harold Land.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Barbra Streisand",
+              "sense": "studio album release",
+              "answer": "Barbra Streisand",
+              "as_of": "October 14, 1975",
+              "claim_kind": "factual",
+              "attributed_to": "document text",
+              "evidence": "It was released on October 14, 1975 by Columbia Records. Recorded in April 1975 in Los Angeles,\"Lazy Afternoon\" contains pop standards.",
+              "claim": "Barbra Streisand is the artist of the album 'Lazy Afternoon'.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "text match",
+        "clusters": [
+          {
+            "entity": "Harold Land",
+            "sense": "Album 'A Lazy Afternoon' release",
+            "sense_unknown": false,
+            "answer": "Harold Land",
+            "date": "1995",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Barbra Streisand",
+            "sense": "studio album release",
+            "sense_unknown": false,
+            "answer": "Barbra Streisand",
+            "date": "October 14, 1975",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "Harold Land",
+          "b": "Barbra Streisand",
+          "relation": "different entity",
+          "by": "map"
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 4,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "32458d135ab1f0023d8618694cf7fc03dadf88419435782181339205f5fe0c8a",
+    "a2ccee78a46e37924a94b8b5146b2eef19532b5a6148321c1504f3c6c9bcb3e6",
+    "979f7afe6810da744838011e3507d5695ab150b125f88793000107aac58823eb",
+    "07aee10b8b8362d1ab18b4ef4e14887df3b999b06e0999d452f51b9a813a84f3"
+  ]
+}

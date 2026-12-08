@@ -1,0 +1,205 @@
+{
+  "question_id": "cb-0189",
+  "method": "evidence_map_memory",
+  "input_sha256": "d1134080fce4ea8f6efc2ec4b838f12c1fb7bdef9149c5caadf26e1d26382f1d",
+  "accepted_answers": [
+    "involvement in a significant legal filing concerning disputes over transported war materials",
+    "February 4, 1942"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "HMS Duke of York - Legal Involvement",
+        "sense": "Legal Event",
+        "answers": [
+          "involvement in a significant legal filing concerning disputes over transported war materials"
+        ],
+        "date": "February 10, 1942",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "HMS Duke of York - Commissioning",
+        "sense": "Commissioning Date",
+        "answers": [
+          "February 4, 1942"
+        ],
+        "date": "Not explicitly stated but post WWII start timeline implies wartime context",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "HMS Duke of York - Legal Involvement, Legal Event: involvement in a significant legal filing concerning disputes over transported war materials (as of February 10, 1942) [1]. Basis: one source.\nHMS Duke of York - Commissioning, Commissioning Date: February 4, 1942 (as of Not explicitly stated but post WWII start timeline implies wartime context) [2]. Basis: one source.",
+    "ask_back": "Did you mean HMS Duke of York - Legal Involvement (Legal Event) or HMS Duke of York - Commissioning (Commissioning Date)?",
+    "calls": 5,
+    "prompt_tokens": 3187,
+    "completion_tokens": 905,
+    "capped": 2,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 165,
+          "completion_tokens": 200,
+          "capped": true,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 154,
+          "completion_tokens": 60,
+          "capped": true,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1115,
+          "completion_tokens": 254,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1123,
+          "completion_tokens": 208,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 630,
+          "completion_tokens": 183,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "Naval Battles",
+          "answer": "Battle of Copenhagen (1801)",
+          "confidence": 60
+        },
+        {
+          "about": "Warship Renaming/Service History",
+          "answer": "Originally named HMS Warrior but later renamed HMS Duke of York during her service life",
+          "confidence": 50
+        },
+        {
+          "about": "Colonial Expeditions",
+          "answer": "Various expeditions supporting British colonial interests in Africa and Asia",
+          "confidence": 40
+        }
+      ],
+      "intake": {
+        "time": "World War II",
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "HMS Duke of York",
+              "sense": "legal filing 'The Crown vs. McTavish Shipping Co.'",
+              "answer": "involvement in a significant legal filing concerning disputes over transported war materials",
+              "as_of": "February 10, 1942",
+              "claim_kind": "factual",
+              "attributed_to": "Royal Navy records and investigations following the incident",
+              "evidence": "On February 10, 1942, while anchored in the Firth of Clyde, the HMS Duke of York was served with a writ of summons in a case involving a disputed cargo shipment... This filing, known as 'The Crown vs. McTavish Shipping Co.', centered around allegations of negligence and breach of contract related to the transportation of war materials.",
+              "claim": "HMS Duke of York was significantly involved in the legal proceedings titled 'The Crown vs. McTavish Shipping Co.' regarding transport issues of wartime supplies.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Commissioning of HMS Duke of York",
+              "sense": "World War II era",
+              "answer": "February 4, 1942",
+              "as_of": "Not explicitly stated but post WWII start timeline implies wartime context",
+              "claim_kind": "factual",
+              "attributed_to": "Royal Navy official records, historical publications, contemporary newspapers",
+              "evidence": "According to the Royal Navy's official records, HMS Duke of York was commissioned on February 4, 1942... * The commission ing ceremony was reported in The Times newspaper on February 5, 1942...",
+              "claim": "HMS Duke of York entered active service through commissioning on February 4, 1942.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "HMS Duke of York - Legal Involvement",
+            "sense": "Legal Event",
+            "sense_unknown": false,
+            "answer": "involvement in a significant legal filing concerning disputes over transported war materials",
+            "date": "February 10, 1942",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "HMS Duke of York - Commissioning",
+            "sense": "Commissioning Date",
+            "sense_unknown": false,
+            "answer": "February 4, 1942",
+            "date": "Not explicitly stated but post WWII start timeline implies wartime context",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "involvement in a significant legal filing concerning disputes over transported war materials",
+          "b": "February 4, 1942",
+          "relation": "different entity",
+          "by": "map"
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 5,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "2f82a0f3f60f6a442e79b635a6b68a4ddcc72cd6dade92ae4ca3ce92c0372ac1",
+    "1454d836917981cd9775ba3510ed05d44fd98dc452f528570e5e75ff61cd84f7",
+    "a2560c0dc09f0218681f5426ecc62b3f108b1a694f7f9c26b8bc4687d7151d5b",
+    "4ac35c7511c68e8f4e1b7bd334df3f6850f90826ee9e4f486f369894e4696604",
+    "3d843cc81707dc7283066a199a08788c8d765c7db3dd327e260353a91b356e60"
+  ]
+}

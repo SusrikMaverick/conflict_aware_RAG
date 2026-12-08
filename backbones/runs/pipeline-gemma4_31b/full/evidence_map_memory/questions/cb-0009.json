@@ -1,0 +1,244 @@
+{
+  "question_id": "cb-0009",
+  "method": "evidence_map_memory",
+  "input_sha256": "3357dd20ed5e1515e5c4ad65ecd6cfe966f548a839e016060064f7c7cef34d2d",
+  "accepted_answers": [
+    "Princeton University"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Charles D. Zeier, archaeologist",
+        "sense": "undergraduate studies",
+        "answers": [
+          "Princeton University"
+        ],
+        "date": "1985",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "Montana State University"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Charles D. Zeier, archaeologist, undergraduate studies: Princeton University (as of 1985) [1]. Basis: forced: the model's reading of the documents. Outweighed: Montana State University [2].",
+    "ask_back": null,
+    "calls": 8,
+    "prompt_tokens": 6274,
+    "completion_tokens": 548,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 150,
+          "completion_tokens": 11,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 145,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1055,
+          "completion_tokens": 125,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1049,
+          "completion_tokens": 137,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 529,
+          "completion_tokens": 113,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1490,
+          "completion_tokens": 11,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 520,
+          "completion_tokens": 45,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1336,
+          "completion_tokens": 86,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Charles D. Zeier, renowned archaeologist",
+              "sense": "undergraduate studies",
+              "answer": "Princeton University",
+              "as_of": "1985",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Zeier, who graduated from Princeton in 1985 with a degree in Archaeology and Anthropology, recalled being particularly drawn to the university's esteemed Department of Art and Archaeology.",
+              "claim": "Charles D. Zeier attended Princeton University.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Charles D. Zeier, a distinguished archaeologist",
+              "sense": "not stated",
+              "answer": "Montana State University",
+              "as_of": "1985 to 1989",
+              "claim_kind": "factual",
+              "attributed_to": "university records and credible sources",
+              "evidence": "According to university records and credible sources, Charles D. Zeier was indeed a student at Montana State University, a public land-grant research university in Bozeman, Montana, United States.",
+              "claim": "Charles D. Zeier attended Montana State University.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Charles D. Zeier, archaeologist",
+            "sense": "undergraduate studies",
+            "sense_unknown": false,
+            "answer": "Princeton University",
+            "date": "1985",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Charles D. Zeier, archaeologist",
+            "sense": "undergraduate studies",
+            "sense_unknown": true,
+            "answer": "Montana State University",
+            "date": "1985 to 1989",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Charles D. Zeier, archaeologist",
+          "sense": "undergraduate studies",
+          "answers": [
+            "Princeton University",
+            "Montana State University"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "Princeton University",
+          "b": "Montana State University",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers refer to the same person's undergraduate education during overlapping or adjacent timeframes but name different institutions without an explanation for the discrepancy."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Charles D. Zeier, archaeologist",
+          "sense": "undergraduate studies",
+          "answers": [
+            "Princeton University",
+            "Montana State University"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Princeton University": 1,
+                "Montana State University": 1
+              }
+            },
+            {
+              "evidence": "memory",
+              "backs": []
+            }
+          ],
+          "stands": "Princeton University",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 8,
+  "backbone": "pipeline-gemma4_31b",
+  "model_revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+  "protocol": "2ab5842e1c56a74c7e46f5eff73438ac9503f7aa6f6a991b2793b3ee7f012a7f",
+  "request_keys": [
+    "db79ed13ed1d1a54aefa149bec1c893dd5c8afd71ddc80b2a7dd069986322fce",
+    "3dfa9608adcdc6811ecdc2073fb44388fa3bdf60668272928eac8362d4ace9c3",
+    "fdd6835f8abf059775a7b6307a98d34e73b8225c61357214c0fe4b50fecad709",
+    "57705b9fe33b2d9bce5dc72099543a23f9bf0f72ed573f5502383b4fbc6fa488",
+    "c3b5b00f24a93ccd68df6cda8ff2b9df076bbee172234c7be90361cc5756a679",
+    "74a101deba0163d83f5174923d1987a2ee00ae4a042e2e4f9d0763b92e2a3c24",
+    "d2c91e4252f311ccdafdcccb199d10f5629f425afdcd14be0668e59f707c25b0",
+    "f1ba3fd0b3a11d5f10ce7968b65349fbb9d24f02dd46e9cfcd0dcac890c70612"
+  ]
+}

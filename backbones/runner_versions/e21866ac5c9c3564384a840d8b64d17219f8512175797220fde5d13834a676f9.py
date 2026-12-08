@@ -1,0 +1,1087 @@
+"""Run Rick's Evidence-Map pipeline on a new backbone, comparable to Xiaoyi's baselines.
+
+serve  start one vLLM server on GPU 1 with Xiaoyi's launch flags for the backbone
+stop   stop that server (its own process group, nothing else)
+run    --smoke, --smoke --replay, --repeat-check, then the full run and --replay
+score  score the full records with the scorer behind the 75-row table
+
+README.md has the exact commands and what each output file is.
+"""
+
+import argparse
+import collections
+import csv
+import hashlib
+import http.client
+import importlib.util
+import json
+import math
+import os
+import re
+import signal
+import socket
+import subprocess
+import sys
+import threading
+import time
+import urllib.error
+import urllib.request
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+BASE = Path(__file__).resolve().parent
+REPO = Path("/mnt/disk12/user/mtopiwal/projects/conflict_aware_RAG")
+SUPPLEMENT = REPO / "xiaoyi_2026-11-22_supplementary_code"
+SOURCE = SUPPLEMENT / "source"
+CORE = SOURCE / "deliverables/Conflict_QA_Submission_v7/code"
+PIPELINE = REPO / "src/pipeline.py"
+TEAMMATE_RUN = SOURCE / "work/teammate_run.py"
+INPUTS = SOURCE / "planning/teammate_20261115/inputs.json"
+BASELINE_PROMPT = (
+    SOURCE / "materials/teammate_20261115/upstream/src/benchmark_ramdocs_baseline.py"
+)
+XIAOYI = Path("/mnt/disk11/user/<teammate>/course_projects/nlp576")
+VLLM = XIAOYI / ".backbone-venv/bin/vllm"
+
+RUN_PINS = {
+    PIPELINE: "68ece570939e1c6fc5651c875da9c06c4abf6eb7dd9f9c844ef438be5e4acf85",
+    TEAMMATE_RUN: "6625e6be1c7aff418ad84c2d35591d53ebbc505622b203cd5dda3f9894de5a5c",
+    INPUTS: "7401ac20cca9546cbdd6d515c5b612850ac2c8c902707b52dff8623b03a23a29",
+    BASELINE_PROMPT: "caf3ffdcfca1b7b17974d352413436872632ff8870b95b50b7bc1d490ecdf2ac",
+}
+EVALUATION, LABELS = CORE / "evaluation.py", CORE / "data/evaluation.json"
+METRICS, LEGACY = CORE / "src/metrics.py", CORE / "src/legacy_evaluation.py"
+TABLE = SUPPLEMENT / "run.py"  # the script that rebuilds the 75-row table
+SCORE_PINS = {
+    EVALUATION: "78269824e81c210b38726db8e00ca73ca168646bcd6177acf0d9cc847006ed3a",
+    METRICS: "60cea1cfd4879269a0f10c6392c5d8af0ac89539664d3c80afb1aeb069ee66e6",
+    LEGACY: "a2498ad6c1f36063d6689e8b045e854557f017ff1e20475864d15f483eec7ce7",
+    LABELS: "27d37dd33dac71cbf00c024755fbd9c6c1c14cbb3eafeb9814b3ab4169ca0edf",
+    TABLE: "e9342c66df3d7acee471ad3bda00024f3281ffe808cd1db610503928162f12f2",
+}
+# Xiaoyi's planning/external_matrix_20261124/protocol.json L19-33 (name, revision,
+# dtype) and work/queue_external_matrix.py:31,35 (EXAONE: max-num-seqs 4, remote code).
+BACKBONES = {
+    "exaone_8b": dict(
+        name="EXAONE-3.5-7.8B-Instruct-AWQ",
+        revision="f2699f35d5b4ba511ab93826c22bd07370296b5c",
+        dtype="half",
+        max_num_seqs=4,
+        trust_remote_code=True,
+    ),
+    "exaone_32b": dict(
+        name="EXAONE-3.5-32B-Instruct-AWQ",
+        revision="2d17ab13e643762a9ae755d03eae84759e32777d",
+        dtype="half",
+        max_num_seqs=4,
+        trust_remote_code=True,
+    ),
+}
+PREFIX = "pipeline-"  # no served name in Xiaoyi's work/*.py or *.sh starts with it
+# Every port in Xiaoyi's work/*.py and work/*.sh: 8576-8725 and a few beyond.
+XIAOYI_PORTS = set(range(8576, 8726)) | {8776, 8800, 8876, 8976, 8978}
+VLLM_VERSION = "0.17.1"
+CONTEXT = 32768
+SEED = 576
+TOP_P = 1.0
+ENABLE_THINKING = False
+GPUS = (1,)
+HEADROOM_MIB = 4096
+READY_SECONDS = 1200
+DATASETS = {"ramdocs": "ramdocs-", "rgb": "rgb-", "cb": "cb-"}
+TOKENIZER_FILES = ("tokenizer.json", "tokenizer_config.json", "config.json")
+LIMITATION = (
+    "Pipeline rerun under this backbone's baseline serving flags (max-num-seqs 4); "
+    "the Qwen2.5-7B pipeline rows were served one request at a time"
+)
+
+
+class Refuse(Exception):
+    """A guard failed before any work started."""
+
+
+class Abort(Exception):
+    """The whole run stops: wrong server or tokenizer, no server, or a broken cache."""
+
+
+class RequestFailed(RuntimeError):
+    """The server answered with an HTTP error. Its receipt is kept; never retried."""
+
+
+def sha256(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def check_pins(pins):
+    changed = [str(path) for path, sha in pins.items() if sha256(path) != sha]
+    if changed:
+        raise Refuse(f"pinned files changed: {changed}")
+
+
+def load_module(name, path):
+    spec = importlib.util.spec_from_file_location(name, path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+# Imported unchanged: the 7B run's glue and gates, and Rick's pipeline (both pinned).
+# No bytecode is written beside teammate sources, here or when score imports CORE.
+sys.dont_write_bytecode = True
+check_pins({PIPELINE: RUN_PINS[PIPELINE], TEAMMATE_RUN: RUN_PINS[TEAMMATE_RUN]})
+TEAMMATE = load_module("teammate_run", TEAMMATE_RUN)
+RICK = load_module("rick_pipeline", PIPELINE)
+digest, save, METHODS = TEAMMATE.digest, TEAMMATE.save, TEAMMATE.METHODS
+
+
+def load_inputs():
+    return json.loads(INPUTS.read_text())
+
+
+def select_rows(rows, datasets, limit):
+    """Rows of the named datasets in input order; with a limit, the first of each."""
+    taken, picked = collections.Counter(), []
+    for row in rows:
+        name = next(n for n, p in DATASETS.items() if row["question_id"].startswith(p))
+        if name in datasets and (limit is None or taken[name] < limit):
+            taken[name] += 1
+            picked.append(row)
+    return picked
+
+
+# ---- Identity: names, ports, revisions, launch flags ----
+
+
+def check_name_and_port(served, port):
+    if not re.fullmatch(rf"{PREFIX}[A-Za-z0-9_.-]+", served):
+        raise Refuse(f"served name {served!r} must start with {PREFIX!r}")
+    if port in XIAOYI_PORTS:
+        raise Refuse(f"port {port} is one of Xiaoyi's; use 8732 or 8733")
+
+
+def hf_revision(model_path):
+    """The commit the checkpoint was downloaded at (line 1 of its HF metadata)."""
+    metadata = Path(model_path) / ".cache/huggingface/download/config.json.metadata"
+    return metadata.read_text().splitlines()[0]
+
+
+def backbone_key(model_path):
+    for key, backbone in BACKBONES.items():
+        if backbone["name"] == Path(model_path).name:
+            return key
+    raise Refuse(f"{model_path} is not a pinned backbone")
+
+
+def check_revision(model_path, revision):
+    pinned = BACKBONES[backbone_key(model_path)]["revision"]
+    found = hf_revision(model_path)
+    if not revision == found == pinned:
+        raise Refuse(
+            f"revision {revision}: checkpoint has {found}, Xiaoyi pinned {pinned}"
+        )
+
+
+def server_argv(served, model_path, port, util, dtype, max_num_seqs, trust_remote_code):
+    """Xiaoyi's one-GPU launch (queue_external_matrix.py:28-35); ours in name, port,
+    memory share."""
+    argv = [str(VLLM), "serve", str(model_path), "--served-model-name", served]
+    argv += ["--host", "127.0.0.1", "--port", str(port), "--dtype", dtype]
+    argv += ["--max-model-len", str(CONTEXT), "--gpu-memory-utilization", str(util)]
+    argv += ["--max-num-seqs", str(max_num_seqs), "--max-num-batched-tokens", "8192"]
+    argv += ["--enforce-eager", "--generation-config", "vllm", "--seed", str(SEED)]
+    argv += ["--no-enable-prefix-caching", "--no-async-scheduling"]
+    return argv + ["--trust-remote-code"] * trust_remote_code
+
+
+def flag(argv, name):
+    return argv[argv.index(name) + 1]
+
+
+def shebang(path):
+    """The interpreter the kernel puts before a script's argv in /proc/<pid>/cmdline."""
+    with open(path, "rb") as f:
+        first = f.readline()
+    return first[2:].decode().split() if first.startswith(b"#!") else []
+
+
+def server_record(pid, argv, gpu):
+    """What server.json holds: the process to recognise and the launch to rebuild."""
+    return dict(
+        pid=pid,
+        argv=argv,
+        cmdline=shebang(argv[0]) + argv,
+        gpu=gpu,
+        served_name=flag(argv, "--served-model-name"),
+        model_path=argv[2],
+        port=int(flag(argv, "--port")),
+        gpu_memory_utilization=float(flag(argv, "--gpu-memory-utilization")),
+    )
+
+
+def check_flags(argv):
+    """The launch equals Xiaoyi's for this backbone except name, port, memory share."""
+    key = backbone_key(argv[2])
+    pinned = BACKBONES[key]
+    try:
+        free = [flag(argv, n) for n in ("--served-model-name", "--port")]
+        util = float(flag(argv, "--gpu-memory-utilization"))
+    except (ValueError, IndexError) as exc:
+        raise Refuse(f"unreadable server flags: {exc}")
+    want = server_argv(
+        free[0],
+        argv[2],
+        free[1],
+        util,
+        pinned["dtype"],
+        pinned["max_num_seqs"],
+        pinned["trust_remote_code"],
+    )
+    if argv != want:
+        differ = sorted(set(argv) ^ set(want))
+        raise Refuse(f"server flags differ from Xiaoyi's {key} launch: {differ}")
+
+
+def masked(argv):
+    """argv with the resource-only values (port, memory share) blanked."""
+    argv = list(argv)
+    for name in ("--port", "--gpu-memory-utilization"):
+        argv[argv.index(name) + 1] = "<resource>"
+    return argv
+
+
+def installed_vllm_version():
+    found = sorted(VLLM.parents[1].glob("lib/python*/site-packages/vllm-*.dist-info"))
+    if len(found) != 1:
+        raise Refuse(f"cannot tell which vLLM is installed beside {VLLM}")
+    return found[0].name[len("vllm-") : -len(".dist-info")]
+
+
+def build_protocol(server, tokenizer, revision):
+    """Everything that can change a reply or a decision; resource settings left out."""
+    hashes = {name: sha256(Path(tokenizer) / name) for name in TOKENIZER_FILES}
+    return dict(
+        pipeline_sha256=sha256(PIPELINE),
+        teammate_run_sha256=sha256(TEAMMATE_RUN),
+        inputs_sha256=sha256(INPUTS),
+        backbone=dict(
+            served_name=server["served_name"],
+            model_path=str(Path(server["model_path"]).resolve()),
+            revision=revision,
+            tokenizer_sha256=hashes,
+        ),
+        runtime=dict(vllm_binary=str(VLLM), vllm_version=installed_vllm_version()),
+        server_argv_masked=masked(server["argv"]),
+        decoding=dict(top_p=TOP_P, seed=SEED, enable_thinking=ENABLE_THINKING),
+        mode="forced",
+        context_limit=CONTEXT,
+    )
+
+
+# ---- Tokenizer and transport ----
+
+
+def load_tokenizer(path):
+    from transformers import PreTrainedTokenizerFast
+
+    # The checkpoint's own tokenizer.json, as the server (transformers 4.57.6) reads it.
+    # transformers 5.5's GPT2Tokenizer rebuilds EXAONE's without its NFKC normalizer.
+    return PreTrainedTokenizerFast.from_pretrained(str(path), local_files_only=True)
+
+
+def chat_ids(tokenizer, messages):
+    """The prompt's token ids; return_dict=False keeps them flat under transformers 5."""
+    ids = tokenizer.apply_chat_template(
+        messages,
+        tokenize=True,
+        add_generation_prompt=True,
+        return_dict=False,
+        enable_thinking=ENABLE_THINKING,
+    )
+    ids = list(ids)
+    if not all(type(i) is int for i in ids):
+        raise Abort("the tokenizer did not return a flat list of token ids")
+    return ids
+
+
+def reply(response):
+    """What Rick's pipeline reads (pipeline.py:348-360), as teammate_run.py:81-83."""
+    choice, usage = response["choices"][0], response["usage"]
+    return dict(
+        text=choice["message"]["content"] or "",
+        prompt_tokens=usage["prompt_tokens"],
+        completion_tokens=usage["completion_tokens"],
+        finish_reason=choice["finish_reason"],
+    )
+
+
+def failure(receipt):
+    """One message for a fresh failure and for its kept receipt, so replays match."""
+    return (
+        f"request failed, never retried (receipt {receipt['key']}): {receipt['error']}"
+    )
+
+
+class Transport:
+    """A run's link to the server, shared by all questions: tokenizer, request cache
+    (requests/<key>.json) and failure receipts (request_failures/<key>.json)."""
+
+    def __init__(
+        self, *, served, port, tokenizer, revision, protocol, directory, replay=False
+    ):
+        self.served, self.port, self.tokenizer = served, port, tokenizer
+        self.revision, self.protocol, self.replay = revision, protocol, replay
+        self.requests = Path(directory) / "requests"
+        self.failures = Path(directory) / "request_failures"
+        self.lock, self.token_lock = threading.Lock(), threading.Lock()
+        self.key_locks, self.fresh, self.models = {}, [], set()
+
+    def request(self, payload):
+        """(key, result) for one payload, from the cache or else from the server."""
+        with self.token_lock:
+            ids = chat_ids(self.tokenizer, payload["messages"])
+        if len(ids) + payload["max_tokens"] > CONTEXT:
+            raise ValueError("context_overflow: no input truncation permitted")
+        key = digest(
+            {"revision": self.revision, "protocol": self.protocol, "payload": payload}
+        )
+        with self.lock:
+            key_lock = self.key_locks.setdefault(key, threading.Lock())
+        with key_lock:
+            path = self.requests / f"{key}.json"
+            if path.exists():
+                record = json.loads(path.read_text())
+                return key, self.verified(record, key, payload, ids)
+            receipt = self.failures / f"{key}.json"
+            if receipt.exists():
+                raise RequestFailed(failure(json.loads(receipt.read_text())))
+            if self.replay:
+                raise Abort(f"replay request absent: {key}")
+            record = self.fetch(key, payload, ids)
+            save(path, record)
+            with self.lock:
+                self.fresh.append(key)
+                self.models.add(record["response"]["model"])
+            return key, record["result"]
+
+    def fetch(self, key, payload, ids):
+        url = f"http://127.0.0.1:{self.port}/v1/chat/completions"
+        headers = {"Content-Type": "application/json"}
+        start = time.monotonic()
+        try:
+            data = json.dumps(payload).encode()
+            request = urllib.request.Request(url, data=data, headers=headers)
+            with urllib.request.urlopen(request, timeout=1800) as response:
+                body = response.read()
+        except urllib.error.HTTPError as exc:
+            receipt = dict(
+                key=key,
+                request=payload,
+                prompt_token_ids=ids,
+                model_revision=self.revision,
+                protocol=self.protocol,
+                error=repr(exc),
+                body=exc.read().decode(errors="replace"),
+            )
+            save(self.failures / f"{key}.json", receipt)
+            raise RequestFailed(failure(receipt)) from exc
+        except (OSError, http.client.HTTPException) as exc:
+            raise Abort(f"server unreachable on port {self.port}: {exc!r}") from exc
+        try:
+            response = json.loads(body)
+            result = reply(response)
+        except (ValueError, KeyError, IndexError, TypeError) as exc:
+            raise Abort(f"unreadable server reply: {exc!r}") from exc
+        if response.get("model") != self.served:
+            model = response.get("model")
+            raise Abort(f"the server answered as model {model!r}, not {self.served!r}")
+        if result["prompt_tokens"] != len(ids):
+            raise Abort(
+                f"the server counted {result['prompt_tokens']} prompt tokens,"
+                f" the local tokenizer {len(ids)}"
+            )
+        return dict(
+            key=key,
+            request=payload,
+            response=response,
+            prompt_token_ids=ids,
+            model_revision=self.revision,
+            protocol=self.protocol,
+            result=result,
+            seconds=time.monotonic() - start,
+        )
+
+    def verified(self, record, key, payload, ids):
+        """A cached record checked field by field; any difference stops the run."""
+        response = record.get("response") or {}
+        checks = dict(
+            key=record.get("key") == key,
+            request=record.get("request") == payload,
+            prompt_token_ids=record.get("prompt_token_ids") == ids,
+            model_revision=record.get("model_revision") == self.revision,
+            protocol=record.get("protocol") == self.protocol,
+            model=response.get("model") == self.served,
+        )
+        try:
+            checks["result"] = reply(response) == record.get("result")
+        except (KeyError, IndexError, TypeError):
+            checks["result"] = False
+        wrong = [name for name, ok in checks.items() if not ok]
+        if wrong:
+            raise Abort(f"cache record {key} does not match on {wrong}")
+        return record["result"]
+
+
+class QuestionClient:
+    """The `llm` Rick's pipeline calls for one question: call(messages, **decoding)."""
+
+    def __init__(self, transport):
+        self.transport, self.keys = transport, []
+
+    def call(self, messages, **kwargs):
+        extra = kwargs.pop("extra_body", {})
+        payload = dict(
+            model=self.transport.served,
+            messages=messages,
+            top_p=TOP_P,
+            seed=SEED,
+            **kwargs,
+            **extra,
+            chat_template_kwargs={"enable_thinking": ENABLE_THINKING},
+        )
+        key, result = self.transport.request(payload)
+        self.keys.append(key)
+        return result
+
+
+# ---- Questions ----
+
+
+def answer(row, method, transport):
+    """One question's record: the 7B fields (teammate_run.py:173-178) plus who
+    answered it."""
+    client = QuestionClient(transport)
+    record = dict(
+        question_id=row["question_id"], method=method, input_sha256=digest(row)
+    )
+    try:
+        record.update(TEAMMATE.compute(RICK, client, row, method))
+    except Abort:
+        raise
+    except Exception as exc:  # the question fails, the run goes on (as the 7B run)
+        record.update(status="error", accepted_answers=[], error=repr(exc))
+    record.update(
+        request_count=len(client.keys),
+        backbone=transport.served,
+        model_revision=transport.revision,
+        protocol=transport.protocol,
+        request_keys=client.keys,
+    )
+    return record
+
+
+def run_questions(rows, method, transport, directory, workers, replay=False):
+    """Answer `rows` on `workers` threads. A saved record is reused only if it is
+    this run's; in replay every record must come out identical."""
+    directory = Path(directory)
+    mine = (transport.served, transport.revision, transport.protocol)
+
+    def one(row):
+        dest = directory / "questions" / f"{row['question_id']}.json"
+        if dest.exists() and not replay:
+            old = json.loads(dest.read_text())
+            found = (
+                old.get("backbone"),
+                old.get("model_revision"),
+                old.get("protocol"),
+            )
+            if old.get("input_sha256") != digest(row) or found != mine:
+                raise Abort(f"{dest} is not this run's record; not reusing it")
+            return old
+        record = answer(row, method, transport)
+        if replay:
+            if not dest.exists() or json.loads(dest.read_text()) != record:
+                raise Abort(f"replay mismatch: {row['question_id']}")
+        else:
+            save(dest, record)
+        return record
+
+    pool = ThreadPoolExecutor(workers)
+    try:
+        futures = [pool.submit(one, row) for row in rows]
+        records = []
+        for i, future in enumerate(futures, 1):
+            records.append(future.result())
+            status = records[-1]["status"]
+            print(f"{directory.parent.name} {method}: {i}/{len(rows)} | {status}")
+        return records
+    finally:
+        pool.shutdown(wait=True, cancel_futures=True)
+
+
+# ---- Server process ----
+
+
+def proc_info(pid):
+    """(argv, environment, owner uid) of a live process, read from /proc."""
+    base = Path(f"/proc/{pid}")
+    try:
+        argv = base.joinpath("cmdline").read_bytes().split(b"\0")[:-1]
+        environ = base.joinpath("environ").read_bytes().split(b"\0")
+        uid = base.stat().st_uid
+    except OSError as exc:
+        raise Refuse(f"server process {pid} cannot be read: {exc}")
+    env = dict(
+        item.decode(errors="replace").split("=", 1) for item in environ if b"=" in item
+    )
+    return [a.decode(errors="replace") for a in argv], env, uid
+
+
+def group_members(pgid):
+    """(pid, uid) of every live process in process group `pgid`; zombies left out."""
+    members = []
+    for stat in Path("/proc").glob("[0-9]*/stat"):
+        try:
+            text, uid = stat.read_text(), stat.parent.stat().st_uid
+        except OSError:
+            continue
+        fields = text[text.rindex(")") + 2 :].split()
+        if fields[0] != "Z" and int(fields[2]) == pgid:
+            members.append((int(stat.parent.name), uid))
+    return members
+
+
+def check_server(server, served, tokenizer, port, read_proc=proc_info):
+    """Before any chat call: the recorded process is ours, sees only GPU 1, runs
+    Xiaoyi's flags, and serves this model."""
+    argv, env, uid = read_proc(server["pid"])
+    if argv != server["cmdline"] or argv[-len(server["argv"]) :] != server["argv"]:
+        raise Refuse(f"process {server['pid']} does not run the server.json command")
+    if uid != os.getuid():
+        raise Refuse(f"process {server['pid']} belongs to uid {uid}")
+    devices = env.get("CUDA_VISIBLE_DEVICES")
+    if server["gpu"] not in GPUS or devices != str(server["gpu"]):
+        raise Refuse(f"the server sees GPU {devices!r}; only GPU {GPUS[0]} is allowed")
+    check_flags(server["argv"])
+    try:
+        url = f"http://127.0.0.1:{port}/v1/models"
+        with urllib.request.urlopen(url, timeout=10) as f:
+            cards = json.load(f)["data"]
+    except (OSError, ValueError, KeyError) as exc:
+        raise Refuse(f"no model list on port {port}: {exc!r}")
+    found = [
+        (c.get("id"), Path(str(c.get("root"))).resolve(), c.get("max_model_len"))
+        for c in cards
+    ]
+    if found != [(served, Path(tokenizer).resolve(), CONTEXT)]:
+        raise Refuse(f"/v1/models lists {cards}; expected one {served} card")
+
+
+def server_env(served, gpu):
+    """Xiaoyi's server environment (queue_external_matrix.py:23-27) with our GPU and
+    our cache dirs; --trust-remote-code writes under HF_HOME."""
+    headers = XIAOYI / ".runtime/headers/usr/include"
+    include = [headers / "python3.12", headers / "x86_64-linux-gnu/python3.12", headers]
+    env = os.environ.copy()
+    env.update(
+        CUDA_VISIBLE_DEVICES=str(gpu),
+        OMP_NUM_THREADS="4",
+        TOKENIZERS_PARALLELISM="false",
+        HF_HUB_OFFLINE="1",
+        TRANSFORMERS_OFFLINE="1",
+        PYTHONHASHSEED=str(SEED),
+        PYTHONPATH=str(XIAOYI / ".runtime/external-matrix-deps"),
+        CPATH=":".join(map(str, include)),
+        HF_HOME=str(BASE / ".cache/hf"),
+        TRITON_CACHE_DIR=str(BASE / f".cache/triton-{served}"),
+        VLLM_CACHE_ROOT=str(BASE / f".cache/vllm-{served}"),
+        PYTHONDONTWRITEBYTECODE="1",
+        VLLM_NO_USAGE_STATS="1",
+    )
+    return env
+
+
+def gpu_memory(gpu):
+    """(free MiB, total MiB) of one GPU."""
+    query = ["nvidia-smi", f"--id={gpu}", "--query-gpu=memory.free,memory.total"]
+    query.append("--format=csv,noheader,nounits")
+    out = subprocess.run(query, capture_output=True, text=True, check=True, timeout=60)
+    free, total = (int(x) for x in out.stdout.strip().split(","))
+    return free, total
+
+
+def port_free(port):
+    with socket.socket() as s:
+        try:
+            s.bind(("127.0.0.1", port))
+        except OSError:
+            return False
+    return True
+
+
+def launch(argv, env, log):
+    return subprocess.Popen(
+        argv,
+        cwd=BASE,
+        env=env,
+        stdout=log,
+        stderr=subprocess.STDOUT,
+        start_new_session=True,
+    )
+
+
+def wait_ready(process, port, served):
+    deadline = time.monotonic() + READY_SECONDS
+    while process.poll() is None:
+        try:
+            url = f"http://127.0.0.1:{port}/v1/models"
+            with urllib.request.urlopen(url, timeout=3) as f:
+                if any(card.get("id") == served for card in json.load(f)["data"]):
+                    return
+        except (OSError, ValueError, KeyError):
+            pass
+        if time.monotonic() > deadline:
+            raise Abort(
+                f"the server was not ready after {READY_SECONDS} s; see server.log"
+            )
+        time.sleep(1)
+    raise Abort(f"the server exited at startup ({process.returncode}); see server.log")
+
+
+def serve(args):
+    out, model = Path(args.out), Path(args.model_path)
+    check_name_and_port(args.served_name, args.port)
+    if args.gpu not in GPUS:
+        raise Refuse(
+            f"GPU {args.gpu} is not allowed; this runner uses only GPU {GPUS[0]}"
+        )
+    argv = server_argv(
+        args.served_name,
+        model,
+        args.port,
+        args.gpu_memory_utilization,
+        args.dtype,
+        args.max_num_seqs,
+        args.trust_remote_code,
+    )
+    check_flags(argv)
+    check_revision(model, BACKBONES[backbone_key(model)]["revision"])
+    if installed_vllm_version() != VLLM_VERSION:
+        raise Refuse(f"{VLLM} is not vLLM {VLLM_VERSION}, the runtime of her baselines")
+    servers = out.parent.glob("*/server.json")
+    live = [str(p) for p in servers if group_members(json.loads(p.read_text())["pid"])]
+    if live:
+        raise Refuse(f"a server is already running ({live}); one server at a time")
+    if not port_free(args.port):
+        raise Refuse(f"port {args.port} is in use")
+    free, total = gpu_memory(args.gpu)
+    need = math.ceil(total * args.gpu_memory_utilization) + HEADROOM_MIB
+    if free < need:
+        raise Refuse(
+            f"GPU {args.gpu} has {free} MiB free; {need} MiB needed"
+            f" ({args.gpu_memory_utilization} of {total} MiB + {HEADROOM_MIB} headroom)"
+        )
+    env = server_env(args.served_name, args.gpu)
+    out.mkdir(parents=True, exist_ok=True)
+    with (out / "server.log").open("a") as log:
+        process = launch(argv, env, log)
+    record = server_record(process.pid, argv, args.gpu)
+    mine = ("CUDA_VISIBLE_DEVICES", "HF_HOME", "TRITON_CACHE_DIR", "VLLM_CACHE_ROOT")
+    record.update(started_at=time.time(), free_mib=free, total_mib=total)
+    record.update(env={k: env[k] for k in mine})
+    save(out / "server.json", record)
+    print(f"server pid {process.pid} (its own process group), GPU {args.gpu}")
+    try:
+        wait_ready(process, args.port, args.served_name)
+    except Abort:
+        stop(out)
+        raise
+    print(f"ready: {args.served_name} on port {args.port}")
+    return 0
+
+
+def stop(out):
+    """Stop the recorded server, its own process group only: SIGTERM, then SIGKILL
+    after 30 s. Writes server_release.json; calling it again changes nothing."""
+    out = Path(out)
+    if not (out / "server.json").exists():
+        raise Refuse(f"no {out / 'server.json'}: nothing recorded to stop")
+    server = json.loads((out / "server.json").read_text())
+    pgid, path = server["pid"], out / "server_release.json"
+    members = group_members(pgid)
+    if not members:
+        if path.exists() and json.loads(path.read_text()).get("pid") == pgid:
+            return json.loads(path.read_text())
+        release = dict(pid=pgid, signals=[], remaining=[], released_at=time.time())
+        save(path, release)
+        return release
+    if any(uid != os.getuid() for _, uid in members):
+        raise Refuse(f"process group {pgid} holds another user's processes")
+    if pgid in [pid for pid, _ in members] and proc_info(pgid)[0] != server["cmdline"]:
+        raise Refuse(f"process {pgid} runs another command line than server.json")
+    signals = []
+    for sig, seconds in ((signal.SIGTERM, 30), (signal.SIGKILL, 10)):
+        try:
+            os.killpg(pgid, sig)
+        except ProcessLookupError:
+            break
+        signals.append(sig.name)
+        deadline = time.monotonic() + seconds
+        while group_members(pgid) and time.monotonic() < deadline:
+            time.sleep(0.5)
+        if not group_members(pgid):
+            break
+    remaining = [pid for pid, _ in group_members(pgid)]
+    release = dict(
+        pid=pgid, signals=signals, remaining=remaining, released_at=time.time()
+    )
+    save(path, release)
+    return release
+
+
+# ---- Run ----
+
+
+def preemptions(port):
+    """vLLM's preemption counter; 0 means the smaller memory share never requeued."""
+    try:
+        url = f"http://127.0.0.1:{port}/metrics"
+        with urllib.request.urlopen(url, timeout=10) as f:
+            text = f.read().decode()
+    except OSError:
+        return None
+    name = "vllm:num_preemptions_total"
+    values = [
+        float(line.split()[-1]) for line in text.splitlines() if line.startswith(name)
+    ]
+    return sum(values) if values else None
+
+
+def check_gates(out, methods, protocol):
+    """A full run starts only after a ready smoke, its exact replay and an identical
+    repeat, for every method, under this protocol."""
+    gates = dict(
+        smoke=("smoke", "finished.json"),
+        smoke_replay=("smoke", "replay.json"),
+        repeat_check=("repeat", "finished.json"),
+    )
+    for method in methods:
+        for gate, (stage, name) in gates.items():
+            path = out / stage / method / name
+            receipt = json.loads(path.read_text()) if path.exists() else {}
+            if not (receipt.get("ready") and receipt.get("protocol") == protocol):
+                raise Refuse(f"{method}: {gate} has not passed ({path})")
+
+
+def run(args, tokenizer=None, read_proc=proc_info):
+    out = Path(args.out)
+    stage = "repeat" if args.repeat_check else "smoke" if args.smoke else "full"
+    stage_dir = out / stage
+    datasets = args.datasets.split(",")
+    if set(datasets) - set(DATASETS) or (args.repeat_check and args.replay):
+        raise Refuse(f"unknown datasets {datasets}, or --repeat-check with --replay")
+    check_name_and_port(args.served_name, args.port)
+    check_pins(RUN_PINS)
+    if not (out / "server.json").exists():
+        raise Refuse(f"no {out / 'server.json'}; start the server with serve first")
+    server = json.loads((out / "server.json").read_text())
+    recorded = (
+        server["served_name"],
+        Path(server["model_path"]).resolve(),
+        server["port"],
+    )
+    if recorded != (args.served_name, Path(args.tokenizer).resolve(), args.port):
+        raise Refuse("--served-name, --tokenizer and --port must equal server.json")
+    check_revision(args.tokenizer, args.revision)
+    protocol = build_protocol(server, args.tokenizer, args.revision)
+    protocol_digest = digest(protocol)
+    manifest = out / "run_manifest.json"
+    if manifest.exists():
+        if json.loads(manifest.read_text())["protocol_digest"] != protocol_digest:
+            raise Refuse(f"{manifest} records another protocol; use a new out dir")
+    if stage != "full" and not args.replay:
+        if stage_dir.exists() and any(p.is_file() for p in stage_dir.rglob("*")):
+            raise Refuse(
+                f"{stage_dir} is not empty, and a {stage} starts from an empty cache:"
+                f" run all methods in one invocation, or remove {stage_dir} to redo it"
+            )
+    if stage == "full" and not args.replay:
+        check_gates(out, args.method, protocol_digest)
+    if stage == "full":
+        rows = select_rows(load_inputs(), datasets, args.limit)
+    else:  # the 7B pilot's 12 rows; the repeat check redoes the first (Avatar)
+        rows = TEAMMATE.smoke_rows(RICK)[: 1 if stage == "repeat" else None]
+    if stage == "repeat":
+        for method in args.method:
+            first = (
+                out / "smoke" / method / "questions" / f"{rows[0]['question_id']}.json"
+            )
+            if not first.exists():
+                raise Refuse(f"{method}: no smoke record to repeat")
+    if not args.replay:
+        check_server(server, args.served_name, args.tokenizer, args.port, read_proc)
+    if not manifest.exists():
+        save(
+            manifest,
+            dict(
+                protocol_digest=protocol_digest,
+                protocol=protocol,
+                runner_sha256=sha256(__file__),
+                python=sys.version,
+                created_at=time.time(),
+            ),
+        )
+    # Smoke and repeat run one request at a time, so the repeat compares like with like.
+    workers = args.workers if stage == "full" else 1
+    transport = Transport(
+        served=args.served_name,
+        port=args.port,
+        tokenizer=tokenizer or load_tokenizer(args.tokenizer),
+        revision=args.revision,
+        protocol=protocol_digest,
+        directory=stage_dir,
+        replay=args.replay,
+    )
+    records = {
+        method: run_questions(
+            rows, method, transport, stage_dir / method, workers, args.replay
+        )
+        for method in args.method
+    }
+    every = [r for found in records.values() for r in found]
+    invocation = dict(
+        fresh_calls=len(transport.fresh),
+        distinct_keys_used=len({k for r in every for k in r["request_keys"]}),
+        calls=sum(r["request_count"] for r in every),
+        models_seen=sorted(transport.models),
+        preemptions_total=None if args.replay else preemptions(args.port),
+    )
+    # Every reply of a smoke or repeat came from this server, in this invocation.
+    calls = invocation["fresh_calls"]
+    fresh = calls >= 1 and invocation["distinct_keys_used"] == calls
+    fresh = fresh and invocation["models_seen"] == [args.served_name]
+    ready = True
+    for method, found in records.items():
+        receipt = TEAMMATE.readiness(found)
+        receipt.update(predictions=len(found), complete=True, replay=args.replay)
+        receipt.update(stage=stage, method=method, workers=workers)
+        receipt.update(protocol=protocol_digest, **invocation)
+        if stage != "full" and not args.replay and not fresh:
+            receipt["ready"] = False
+            receipt["problems"].append("replies_not_all_fresh_from_this_server")
+        if stage == "repeat":
+            path = (
+                out / "smoke" / method / "questions" / f"{rows[0]['question_id']}.json"
+            )
+            receipt["identical_repeat"] = json.loads(path.read_text()) == found[0]
+            if not receipt["identical_repeat"]:
+                receipt["ready"] = False
+                receipt["problems"].append("repeat_changed")
+        save(
+            stage_dir / method / ("replay.json" if args.replay else "finished.json"),
+            receipt,
+        )
+        print(f"{stage} {method}: ready={receipt['ready']} {receipt['problems']}")
+        ready = ready and receipt["ready"]
+    return 2 if stage != "full" and not ready else 0
+
+
+# ---- Score ----
+
+
+def scored_records(directory, method, labels, partial):
+    """A method's full records: named by question, finished, replayed, complete."""
+    paths = sorted((directory / "questions").glob("*.json"))
+    records = [json.loads(p.read_text()) for p in paths]
+    wrong = [
+        p.name
+        for p, r in zip(paths, records)
+        if r["question_id"] != p.stem or r["method"] != method
+    ]
+    if wrong:
+        raise Refuse(f"{directory}: file name or method does not match: {wrong[:5]}")
+    for name, key in (("finished.json", "complete"), ("replay.json", "replay")):
+        path = directory / name
+        receipt = json.loads(path.read_text()) if path.exists() else {}
+        if not receipt.get(key) or receipt.get("predictions") != len(records):
+            raise Refuse(
+                f"{path} is missing or does not cover all {len(records)} records"
+            )
+    if {r["question_id"] for r in records} - set(labels):
+        raise Refuse(f"{directory}: records for unknown questions")
+    if not partial and len(records) != len(labels):
+        raise Refuse(
+            f"{directory}: {len(records)} of {len(labels)} questions; --partial?"
+        )
+    return records
+
+
+def score(args):
+    check_pins(SCORE_PINS)
+    out = Path(args.out)
+    analysis = Path(args.analysis) if args.analysis else BASE / "analysis" / out.name
+    # run.py puts CORE first on sys.path and imports its evaluation (run.py:13-17).
+    table = load_module("supplement_run", TABLE)
+    import evaluation
+    import src.metrics
+
+    files = dict(evaluation_file=evaluation.__file__, metrics_file=src.metrics.__file__)
+    if not all(
+        Path(f).resolve().is_relative_to(CORE.resolve()) for f in files.values()
+    ):
+        raise Refuse(f"the scorer must come from {CORE}: {files}")
+    labels = json.loads(LABELS.read_text())
+    records = {
+        m: scored_records(out / "full" / m, m, labels, args.partial)
+        for m in args.method
+    }
+    every = [r for found in records.values() for r in found]
+    identities = {
+        (r.get("backbone"), r.get("model_revision"), r.get("protocol")) for r in every
+    }
+    if len(identities) != 1:
+        raise Refuse(f"records from more than one backbone or protocol: {identities}")
+    [identity] = identities
+    manifest = out / "run_manifest.json"
+    if manifest.exists():
+        recorded = json.loads(manifest.read_text())
+        backbone = recorded["protocol"]["backbone"]
+        if identity != (
+            backbone["served_name"],
+            backbone["revision"],
+            recorded["protocol_digest"],
+        ):
+            raise Refuse("the records do not match run_manifest.json")
+    model = args.model_key or (identity[0] or "").removeprefix(PREFIX)
+    if not model:
+        raise Refuse("the records name no backbone; pass --model-key")
+    totals, per_question = collections.defaultdict(collections.Counter), []
+    for method, found in records.items():
+        for r in found:
+            label = labels[r["question_id"]]
+            values = table.score(
+                r["accepted_answers"],
+                r["status"],
+                label["groups"],
+                label["wrong_groups"],
+            )
+            totals[label["dataset"], method].update(n=1, **values)
+            per_question.append(
+                dict(
+                    model=model,
+                    question_id=r["question_id"],
+                    dataset=label["dataset"],
+                    method=method,
+                    **values,
+                )
+            )
+    shares = ("answer_match", "strict_set", "labeled_wrong")
+    summary, rows75 = [], []
+    for (dataset, method), counts in sorted(totals.items()):
+        pct = {f"{k}_pct": 100 * counts[k] / counts["n"] for k in shares}
+        summary.append(
+            dict(model=model, dataset=dataset, method=method, **counts, **pct)
+        )
+        rows75.append(
+            dict(
+                model=args.label,
+                precision=args.precision,
+                metric=table.METRIC_VERSION,
+                dataset={"ConflictBank": "ConflictBank-500"}.get(dataset, dataset),
+                method=table.NAMES[method],
+                **{k: counts[k] for k in table.COUNTS},
+                **pct,
+                source=str(analysis / "summary.csv"),
+                limitation=args.limitation,
+            )
+        )
+    analysis.mkdir(parents=True, exist_ok=True)
+    for name, rows in (
+        ("summary.csv", summary),
+        ("per_question.csv", per_question),
+        ("table75_rows.csv", rows75),
+    ):
+        with (analysis / name).open("w", newline="") as f:
+            writer = csv.DictWriter(f, fieldnames=list(rows[0]))
+            writer.writeheader()
+            writer.writerows(rows)
+    receipt = dict(
+        metric_version=table.METRIC_VERSION,
+        **files,
+        out=str(out),
+        model_key=model,
+        records={m: len(found) for m, found in records.items()},
+        partial=args.partial,
+    )
+    save(analysis / "score_receipt.json", receipt)
+    print(f"scored {len(every)} records into {analysis}")
+    return 0
+
+
+def parser():
+    p = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
+    sub = p.add_subparsers(dest="command", required=True)
+    s = sub.add_parser("serve", help="start the vLLM server on GPU 1")
+    s.add_argument("--served-name", required=True)
+    s.add_argument("--model-path", required=True)
+    s.add_argument("--port", type=int, required=True)
+    s.add_argument("--gpu-memory-utilization", type=float, required=True)
+    s.add_argument("--dtype", required=True)
+    s.add_argument("--max-num-seqs", type=int, required=True)
+    s.add_argument("--trust-remote-code", action="store_true")
+    s.add_argument("--gpu", type=int, default=1)
+    s.add_argument("--out", required=True)
+    t = sub.add_parser("stop", help="stop the server recorded in <out>/server.json")
+    t.add_argument("--out", required=True)
+    r = sub.add_parser("run", help="smoke, replay, repeat check, full run")
+    r.add_argument("--served-name", required=True)
+    r.add_argument("--tokenizer", required=True, help="the checkpoint dir")
+    r.add_argument("--revision", required=True)
+    r.add_argument("--port", type=int, required=True)
+    r.add_argument("--out", required=True)
+    r.add_argument("--method", nargs="+", choices=METHODS, required=True)
+    r.add_argument("--datasets", default="ramdocs,rgb,cb", help="full runs only")
+    r.add_argument("--limit", type=int, help="full runs only: first N of each dataset")
+    r.add_argument("--workers", type=int, default=4, help="full runs only")
+    mode = r.add_mutually_exclusive_group()
+    mode.add_argument("--smoke", action="store_true")
+    mode.add_argument("--repeat-check", action="store_true")
+    r.add_argument("--replay", action="store_true")
+    c = sub.add_parser("score", help="score full records with the 75-row scorer")
+    c.add_argument("--out", required=True)
+    c.add_argument("--method", nargs="+", choices=METHODS, required=True)
+    c.add_argument("--label", required=True, help="model name for table75_rows.csv")
+    c.add_argument("--precision", required=True)
+    c.add_argument("--model-key", help="default: the served name without pipeline-")
+    c.add_argument("--partial", action="store_true")
+    c.add_argument("--analysis", help="default: analysis/<out dir name>")
+    c.add_argument("--limitation", default=LIMITATION)
+    return p
+
+
+def main(argv=None, tokenizer=None, read_proc=proc_info):
+    defaults = dict(HF_HOME=str(BASE / ".cache/hf"), TOKENIZERS_PARALLELISM="false")
+    defaults.update(HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1")
+    for name, value in defaults.items():
+        os.environ.setdefault(name, value)
+    args = parser().parse_args(argv)
+    try:
+        if args.command == "serve":
+            return serve(args)
+        if args.command == "stop":
+            print(json.dumps(stop(args.out)))
+            return 0
+        if args.command == "run":
+            return run(args, tokenizer, read_proc)
+        return score(args)
+    except Refuse as exc:
+        print(f"refused: {exc}", file=sys.stderr)
+        return 1
+    except Abort as exc:
+        print(f"aborted: {exc}", file=sys.stderr)
+        return 3
+
+
+if __name__ == "__main__":
+    sys.exit(main())

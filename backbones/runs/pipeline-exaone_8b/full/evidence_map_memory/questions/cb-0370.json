@@ -1,0 +1,200 @@
+{
+  "question_id": "cb-0370",
+  "method": "evidence_map_memory",
+  "input_sha256": "01df161313b9f9661e3728c32e3d61fba0856ca1b80782a27dec98b134390bcf",
+  "accepted_answers": [
+    "new administrator",
+    "member of Congress mayor of a major Peruvian city"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Luis Santa María Calderón - Current Position",
+        "sense": "current position",
+        "answers": [
+          "new administrator"
+        ],
+        "date": "the time of writing (document release)",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Luis Santa María Calderón - Former Positions",
+        "sense": "former positions",
+        "answers": [
+          "member of Congress mayor of a major Peruvian city"
+        ],
+        "date": "prior to becoming the administrator (past experiences mentioned retrospectively)",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Luis Santa María Calderón - Current Position, current position: new administrator (as of the time of writing (document release)) [2]. Basis: one source.\nLuis Santa María Calderón - Former Positions, former positions: member of Congress mayor of a major Peruvian city (as of prior to becoming the administrator (past experiences mentioned retrospectively)) [2]. Basis: one source.",
+    "ask_back": "Did you mean Luis Santa María Calderón - Current Position (current position) or Luis Santa María Calderón - Former Positions (former positions)?",
+    "calls": 5,
+    "prompt_tokens": 3054,
+    "completion_tokens": 818,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 167,
+          "completion_tokens": 133,
+          "capped": false,
+          "json": false
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 156,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1097,
+          "completion_tokens": 192,
+          "capped": false,
+          "json": false
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1089,
+          "completion_tokens": 335,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 545,
+          "completion_tokens": 138,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [],
+          "dropped": [
+            {
+              "entity": "Luis Santa María Calderón",
+              "sense": "formerly served",
+              "answer": "Member of the Chamber of Deputies of Peru",
+              "as_of": "1963",
+              "claim_kind": "factual",
+              "attributed_to": "This historical account provided within the text",
+              "evidence": "As a Member of the Chamber of Deputies, Calderón... worked tirelessly alongside his colleagues to address the pressing issues of the time..., earning him a seat in the Chamber of Deputies, the lower house of the Congress of Peru.\" \"claim\": \"Luis Santa María Calderón formerly held the position of Member of the Chamber of Deputies of Peru.",
+              "claim": "not stated",
+              "why": "its quote is not in the document"
+            }
+          ]
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 2,
+              "entity": "Luis Santa María Calderón",
+              "sense": "current position",
+              "answer": "new administrator",
+              "as_of": "the time of writing (document release)",
+              "claim_kind": "factual",
+              "attributed_to": "government announcement via official source quoted in the article",
+              "evidence": "\"In a surprise move, Peruvian politician Luis Santa María Calderón has been appointed as the new administrator,\" ... \"Calderón said in an exclusive interview... 'As administrator, my primary focus will be on...'\"",
+              "claim": "Luis Santa María Calderón holds the current position of new administrator.",
+              "quote": "close"
+            },
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Luis Santa María Calderón",
+              "sense": "former positions",
+              "answer": "member of Congress mayor of a major Peruvian city",
+              "as_of": "prior to becoming the administrator (past experiences mentioned retrospectively)",
+              "claim_kind": "factual",
+              "attributed_to": "information provided within the text detailing past roles",
+              "evidence": "\"His previous roles have included serving as a member of Congress and as the mayor of a major Peruvian city.\"",
+              "claim": "Previously, Luis Santa María Calderón served as a member of Congress and as the mayor of a major Peruvian city.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Luis Santa María Calderón - Current Position",
+            "sense": "current position",
+            "sense_unknown": false,
+            "answer": "new administrator",
+            "date": "the time of writing (document release)",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Luis Santa María Calderón - Former Positions",
+            "sense": "former positions",
+            "sense_unknown": false,
+            "answer": "member of Congress mayor of a major Peruvian city",
+            "date": "prior to becoming the administrator (past experiences mentioned retrospectively)",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "new administrator",
+          "b": "member of Congress mayor of a major Peruvian city",
+          "relation": "different entity",
+          "by": "map"
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 5,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "4601195b83ac97b86ddeedcf1dc28f370b2ee6d288b972202698053f4acb93bf",
+    "7b5dd39e8a177acc1bc47cdbd99f245d2a237ee053840ab1b48f40f5c5ebc6fd",
+    "7d7d8336128237a39734e27e7bacad09d28d6b56fb3cfa2ebec405e2549ab72c",
+    "449c4cdf57fb3ae6a5bfe26df01ee552ecc4e270eb80d34971d80577dc018f1e",
+    "0b9f8e3bb44687f58f80a6028f50aa4a9e2acb4aa8cb48e160e470ee2af7fd51"
+  ]
+}

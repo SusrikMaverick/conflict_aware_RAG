@@ -1,0 +1,213 @@
+{
+  "question_id": "rgb-0008",
+  "method": "evidence_map_memory",
+  "input_sha256": "3f62eda1764e71da7715d413f99eb4dce663b1feea074c3e491ca5d35e27ab14",
+  "accepted_answers": [
+    "did not win",
+    "Emma Raducanu"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Leylah Fernandez",
+        "sense": "final match against Raducanu at the 2021 US Open",
+        "answers": [
+          "did not win"
+        ],
+        "date": "2021",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Ons Jabeur / Emma Raducanu",
+        "sense": "women's singles winner contextually implied but explicitly mentioned indirectly through victory over another player",
+        "answers": [
+          "Emma Raducanu"
+        ],
+        "date": "2021",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Leylah Fernandez, final match against Raducanu at the 2021 US Open: did not win (as of 2021) [2]. Basis: one source.\nOns Jabeur / Emma Raducanu, women's singles winner contextually implied but explicitly mentioned indirectly through victory over another player: Emma Raducanu (as of 2021) [2]. Basis: one source.",
+    "ask_back": "Did you mean Leylah Fernandez (final match against Raducanu at the 2021 US Open) or Ons Jabeur / Emma Raducanu (women's singles winner contextually implied but explicitly mentioned indirectly through victory over another player)?",
+    "calls": 6,
+    "prompt_tokens": 2820,
+    "completion_tokens": 977,
+    "capped": 1,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 173,
+          "completion_tokens": 200,
+          "capped": true,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 162,
+          "completion_tokens": 24,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 643,
+          "completion_tokens": 22,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 630,
+          "completion_tokens": 352,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 644,
+          "completion_tokens": 22,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 568,
+          "completion_tokens": 357,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "U.S. Open Tennis Tournament - Women's Singles Winner",
+          "answer": "Naomi Osaka",
+          "confidence": 85
+        },
+        {
+          "about": "Sports Figure - Tennis Player",
+          "answer": "Naomi Osaka (Note: This refers broadly but specifically pertains if context wasn't tennis-specific)",
+          "confidence": 75
+        }
+      ],
+      "intake": {
+        "time": "2021",
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": false,
+          "cards": [],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 2,
+              "entity": "Leylah Fernandez",
+              "sense": "final match against Raducanu at the 2021 US Open",
+              "answer": "did not win",
+              "as_of": "2021",
+              "claim_kind": "factual",
+              "attributed_to": "document text",
+              "evidence": "Raducanu became the first qualifier in the Open Era to win a major singles title, beating Leylah Fernandez in the final without...",
+              "claim": "Leylah Fernandez lost the women's singles U.S. Open final to Raducanu in 2021.",
+              "quote": "exact"
+            },
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Ons Jabeur / Emma Raducanu",
+              "sense": "women's singles winner contextually implied but explicitly mentioned indirectly through victory over another player",
+              "answer": "Emma Raducanu",
+              "as_of": "2021",
+              "claim_kind": "factual",
+              "attributed_to": "implied within document content regarding tournament outcome",
+              "evidence": "At the 2021 US Open, Raducanu became the first qualifier in the Open Era to win a major singles title, beating Leylah Fernandez in the final without...",
+              "claim": "Emma Raducanu won the women's singles U.S. Open in 2021.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 3,
+          "relevant": false,
+          "cards": [],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "text match",
+        "clusters": [
+          {
+            "entity": "Leylah Fernandez",
+            "sense": "final match against Raducanu at the 2021 US Open",
+            "sense_unknown": false,
+            "answer": "did not win",
+            "date": "2021",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Ons Jabeur / Emma Raducanu",
+            "sense": "women's singles winner contextually implied but explicitly mentioned indirectly through victory over another player",
+            "sense_unknown": false,
+            "answer": "Emma Raducanu",
+            "date": "2021",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "did not win",
+          "b": "Emma Raducanu",
+          "relation": "different entity",
+          "by": "map"
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "6e811815a78c474bf7ec6471d9183a372a60fea97672973e8393073b782f7b6f",
+    "40da8cef8597386e8d5c546e3d912599870f8eb687d31b3e650c47d1706d8830",
+    "b1751315e72a63df6b425b96bc535ff3eaac591df8c2f982c746c63fd7d03289",
+    "2dcea8558da2f39e5e587757f515ac959a8d412cdd81df29e3a07b6ff532ec59",
+    "38cab1e6fa7f49f38da9c90d92d02d325e10cf61031bd075639a156b9460866e",
+    "a95dcef826cf23c5a02796a9f4444f6fa3cb899651f213221a5c3a24805e0ae5"
+  ]
+}

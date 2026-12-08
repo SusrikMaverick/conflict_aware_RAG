@@ -1,0 +1,244 @@
+{
+  "question_id": "cb-0109",
+  "method": "evidence_map_memory",
+  "input_sha256": "607c82d0589e9361fe4c266249e44ab4e805db77400c0519e9be4d4ec09aab35",
+  "accepted_answers": [
+    "University of South Australia"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Lyron J Winderbaum, researcher",
+        "sense": "not stated",
+        "answers": [
+          "University of South Australia"
+        ],
+        "date": "not stated",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "University of Leeds"
+            ],
+            "sources": [
+              1
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Lyron J Winderbaum, researcher: University of South Australia [2]. Basis: forced: the model's reading of the documents. Outweighed: University of Leeds [1].",
+    "ask_back": null,
+    "calls": 8,
+    "prompt_tokens": 5935,
+    "completion_tokens": 563,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 170,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 156,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1073,
+          "completion_tokens": 152,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 918,
+          "completion_tokens": 251,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 535,
+          "completion_tokens": 46,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1357,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 516,
+          "completion_tokens": 39,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1210,
+          "completion_tokens": 50,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Dr. Lyron J Winderbaum, researcher",
+              "sense": "not stated",
+              "answer": "University of Leeds",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "As we sat down, Dr. Winderbaum leaned back in his chair, steepling his fingers together in a gesture of contemplation. ...the small, silver pin on his lapel – the emblem of the University of Leeds, a subtle yet telling detail that spoke to his affiliation with the institution.",
+              "claim": "Dr. Lyron J Winderbaum works for the University of Leeds.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Lyron J Winderbaum, researcher",
+              "sense": "not stated",
+              "answer": "University of South Australia",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Winderbaum has been affiliated with the University of South Australia, a public university located in South Australia.",
+              "claim": "Lyron J Winderbaum is affiliated with the University of South Australia.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Lyron J Winderbaum, researcher",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "University of Leeds",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Lyron J Winderbaum, researcher",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "University of South Australia",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Lyron J Winderbaum, researcher",
+          "sense": "not stated",
+          "answers": [
+            "University of Leeds",
+            "University of South Australia"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "University of Leeds",
+          "b": "University of South Australia",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "The answers provide different organizations where Lyron J Winderbaum worked, with no indication of different times, senses, or entities."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Lyron J Winderbaum, researcher",
+          "sense": "not stated",
+          "answers": [
+            "University of Leeds",
+            "University of South Australia"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "University of Leeds": 1,
+                "University of South Australia": 1
+              }
+            },
+            {
+              "evidence": "memory",
+              "backs": []
+            }
+          ],
+          "stands": "University of South Australia",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 8,
+  "backbone": "pipeline-llama33_70b_fp8",
+  "model_revision": "f50dbad2c84590ca17dc51e207c34321b65ff14b",
+  "protocol": "eeaab5048f464fe8dcd29e0e154d39a995c60c4ca68ea3f139a95271c05064d4",
+  "request_keys": [
+    "d8144c1b7ac80128e5ddbe31ede790252404efb5fd9b75899d34b1c8d863a139",
+    "ad8b8de52243803f8fd4df98a8393dfb42925ea06e109266d3aab6a7a6fe0ea5",
+    "05e521d0fdb71ea6d6337695684363d3bd9d4b377cbfd821fa55d7959f218e85",
+    "92be224dcc4cdceba8fe3fad36be7e532c60a56492313c1abfeb10cccdb82606",
+    "0f1bf559a65c0e2532b71893b9f95e28aadc7735d82b499964383019322e69cb",
+    "ac27230640582fe3e96728ced29164d20ac6b403ffdb0082a9d1eb419f8b768b",
+    "c9e0095559b62b60e4b076486723b010658d24fd0ee7c38c57001be24dd17f83",
+    "ef113e736f0a453eedee044915f4132e44c97a22d146c17f643e8c7c183afa27"
+  ]
+}

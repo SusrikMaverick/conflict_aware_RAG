@@ -1,0 +1,231 @@
+{
+  "question_id": "cb-0297",
+  "method": "evidence_map",
+  "input_sha256": "22678b33500fb5b4527d1c06f9dedd8c9de8d84b797eb2f8e8fa665187962f6d",
+  "accepted_answers": [
+    "Kyungpook National University School of Medicine"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Ki Ho Seol",
+        "sense": "not stated",
+        "answers": [
+          "Kyungpook National University School of Medicine"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "University of Guadalajara"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Ki Ho Seol: Kyungpook National University School of Medicine [1]. Basis: forced: the model's reading of the documents. Outweighed: University of Guadalajara [2].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 5882,
+    "completion_tokens": 506,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 133,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1024,
+          "completion_tokens": 149,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1031,
+          "completion_tokens": 141,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 501,
+          "completion_tokens": 69,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1436,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 479,
+          "completion_tokens": 32,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1278,
+          "completion_tokens": 96,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Ki Ho Seol",
+              "sense": "not stated",
+              "answer": "Kyungpook National University School of Medicine",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "According to credible sources and official records, Ki Ho Seol attended Kyungpook National University School of Medicine, where he laid the foundation for his future success in the field of research.",
+              "claim": "Ki Ho Seol attended Kyungpook National University School of Medicine.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Ki Ho Seol",
+              "sense": "not stated",
+              "answer": "University of Guadalajara",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "According to university records, Ki Ho Seol attended the University of Guadalajara in the early 2000s, where he pursued a degree in biology.",
+              "claim": "Ki Ho Seol attended the University of Guadalajara.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Ki Ho Seol",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Kyungpook National University School of Medicine",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Ki Ho Seol",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "University of Guadalajara",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Ki Ho Seol",
+          "sense": "not stated",
+          "answers": [
+            "Kyungpook National University School of Medicine",
+            "University of Guadalajara"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "Kyungpook National University School of Medicine",
+          "b": "University of Guadalajara",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers claim Ki Ho Seol attended different educational institutions without conflicting details about time or sense."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Ki Ho Seol",
+          "sense": "not stated",
+          "answers": [
+            "Kyungpook National University School of Medicine",
+            "University of Guadalajara"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Kyungpook National University School of Medicine": 1,
+                "University of Guadalajara": 1
+              }
+            }
+          ],
+          "stands": "Kyungpook National University School of Medicine",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-qwen3_32b",
+  "model_revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+  "protocol": "530d7576f4a5c1bedaf640f7e65880eb608bffa8a156156614d1dc62b1392880",
+  "request_keys": [
+    "4d9311522ca5f873dc6a1f524cc467edf6ae2d0de15948c82742bc73f5953e1c",
+    "a39cc0d1d86789629616010956046052cd5be55f90da944f43f95a0ca11a4c83",
+    "f601dc59be570675f6c6d22498de75729275137bb55a9c0e7a09882257275503",
+    "27237919b4cd0cc84680dc02b8737fd9e28bb3ac922d3fbe2535ca995957da02",
+    "fefea7d122f396d429b9eb3aca0e6fa67dac3f185aca2929badbb7c9c2d0119b",
+    "757908f3ae3a2cf0dabeaf30235de8f457cf714c76747a2486fc11c3d7834cb9",
+    "b8e71a15eeabe605ac975d411d1f884fc892c6eb539813d525759958fad1b800"
+  ]
+}

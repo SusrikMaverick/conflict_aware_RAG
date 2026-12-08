@@ -1,0 +1,226 @@
+{
+  "question_id": "ramdocs-0292-6bab6a7ad6da",
+  "method": "evidence_map_memory",
+  "input_sha256": "d66e36d0938f4561d8c862b37df1f786cd1285b9ed30dd30e6e504451cc6d777",
+  "accepted_answers": [
+    "golf",
+    "baseball"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Larry Gilbert, golf professional",
+        "sense": "not stated",
+        "answers": [
+          "golf"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Lawrence William Gilbert (1891–1965), baseball player and manager",
+        "sense": "not stated",
+        "answers": [
+          "baseball"
+        ],
+        "date": "not stated",
+        "sources": [
+          2,
+          3
+        ],
+        "independent_sources": 2,
+        "basis": "2 independent sources agree"
+      }
+    ],
+    "status": "answered",
+    "response": "Larry Gilbert, golf professional: golf [1]. Basis: one source.\nLawrence William Gilbert (1891–1965), baseball player and manager: baseball [2, 3]. Basis: 2 independent sources agree.",
+    "ask_back": "Did you mean Larry Gilbert, golf professional or Lawrence William Gilbert (1891–1965), baseball player and manager?",
+    "calls": 6,
+    "prompt_tokens": 3040,
+    "completion_tokens": 596,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 147,
+          "completion_tokens": 30,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 136,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 701,
+          "completion_tokens": 141,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 716,
+          "completion_tokens": 148,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 697,
+          "completion_tokens": 113,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 643,
+          "completion_tokens": 151,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "Larry Gilbert (American football player)",
+          "answer": "American football",
+          "confidence": 85
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Larry Gilbert, golf professional who won the PGA Club Professional Championship and was inducted into the Kentucky Golf Hall of Fame",
+              "sense": "not stated",
+              "answer": "golf",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "He won the PGA Club Professional Championship in 1981, 1982 and 1991. He also won ten Kentucky PGA Championships, three Kentucky Opens, one Tennessee Open and one Tennessee PGA Championship.",
+              "claim": "Larry Gilbert is associated with golf.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Lawrence William Gilbert (December 3, 1891 – February 17, 1965)",
+              "sense": "not stated",
+              "answer": "baseball",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Larry Gilbert (baseball) Lawrence William Gilbert (December 3, 1891 – February 17, 1965) was an American right fielder in Major League Baseball and a longtime manager in minor league baseball.",
+              "claim": "Lawrence William Gilbert is associated with baseball.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 3,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 3,
+              "doc": 3,
+              "entity": "Larry Gilbert, a minor league baseball player associated with the Boston Braves, Nashville Volunteers, and New Orleans Pelicans",
+              "sense": "not stated",
+              "answer": "baseball",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Posted in Grave Story Boston Braves Larry Gilbert Minor Leagues Nashville Volunteers New Orleans New Orleans Pelicans",
+              "claim": "Larry Gilbert is associated with baseball.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Larry Gilbert, golf professional",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "golf",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Lawrence William Gilbert (1891–1965), baseball player and manager",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "baseball",
+            "date": "not stated",
+            "cards": [
+              2,
+              3
+            ],
+            "uncertain": [],
+            "docs": [
+              2,
+              3
+            ],
+            "independent": 2
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "golf",
+          "b": "baseball",
+          "relation": "different entity",
+          "by": "map"
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-qwen35_35b",
+  "model_revision": "3af5ca2972faf6de1fd6f4efc4d8d319ca751e8b",
+  "protocol": "5fe404342ded1681ec942bfb7e307fe8e0518ae3c91bc859583063a67802eada",
+  "request_keys": [
+    "423d6b987779160cc92956f211d1fbc55d1a1dd99128d8d39a373c4a139bf905",
+    "25e629c21da985361c1b8e9c265092ef140989c045dc1482ad8f102e0c2abfb6",
+    "7b99c1b98253e83a3b2a6a3bce8e83192156a7f4760fc565eb8a061029d4193f",
+    "7ae6018734dfa30b060d6a912f4615b35948d59f5c6c9c905e308c807a0bcee1",
+    "86af56c924e8f9e8681bdb6d7f007b986b83277d1ae4fee21e70f9665c07e5ce",
+    "f04853b7e5f7d507ee7669bb2ffe73ad6f92a6ced8e08e8eeaef452f45dc97ef"
+  ]
+}

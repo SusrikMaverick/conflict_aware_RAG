@@ -1,0 +1,211 @@
+{
+  "question_id": "cb-0123",
+  "method": "evidence_map",
+  "input_sha256": "f36b2867a57b4fcbcfc995653946561de9c2686390d8d63c01fcaa7ff241f817",
+  "accepted_answers": [
+    "SUNY Upstate"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Mariana Raquel da Cruz Vegian, researcher",
+        "sense": "not stated",
+        "answers": [
+          "SUNY Upstate"
+        ],
+        "date": "after 2015",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "the latest dated value",
+        "other_times": [
+          {
+            "answers": [
+              "São Paulo State University"
+            ],
+            "date": "before 2015 or overlapping periods",
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Mariana Raquel da Cruz Vegian, researcher: SUNY Upstate (as of after 2015) [1]. Basis: the latest dated value. At another time (before 2015 or overlapping periods): São Paulo State University [2].",
+    "ask_back": null,
+    "calls": 6,
+    "prompt_tokens": 4763,
+    "completion_tokens": 438,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 158,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1054,
+          "completion_tokens": 122,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1016,
+          "completion_tokens": 150,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 524,
+          "completion_tokens": 49,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1444,
+          "completion_tokens": 74,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 567,
+          "completion_tokens": 30,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Mariana Raquel da Cruz Vegian, researcher",
+              "sense": "not stated",
+              "answer": "SUNY Upstate",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Vegian joined the SUNY Upstate community in 2015, bringing with her a wealth of experience and expertise in molecular biology.",
+              "claim": "Mariana Raquel da Cruz Vegian worked for SUNY Upstate.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Mariana Raquel da Cruz Vegian, researcher",
+              "sense": "not stated",
+              "answer": "São Paulo State University",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "investigative team, Dr. Maria Luiza de Oliveira, Dr. Paulo Sergio Oliveira",
+              "evidence": "In a breakthrough discovery, our investigative team has uncovered conclusive evidence linking esteemed researcher Mariana Raquel da Cruz Vegian to São Paulo State University, a prestigious public institution in São Paulo, Brazil.",
+              "claim": "Mariana Raquel da Cruz Vegian is affiliated with São Paulo State University.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Mariana Raquel da Cruz Vegian, researcher",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "SUNY Upstate",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Mariana Raquel da Cruz Vegian, researcher",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "São Paulo State University",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Mariana Raquel da Cruz Vegian, researcher",
+          "sense": "not stated",
+          "answers": [
+            "SUNY Upstate",
+            "São Paulo State University"
+          ],
+          "explained": true,
+          "by": "time",
+          "document": 1,
+          "quote": "Vegian joined the SUNY Upstate community in 2015, bringing with her a wealth of experience and expertise in molecular biology.",
+          "labels": {
+            "A": "after 2015",
+            "B": "before 2015 or overlapping periods"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "SUNY Upstate",
+          "b": "São Paulo State University",
+          "relation": "different time",
+          "by": "classifier",
+          "reason": "The answers provide different employers for Mariana Raquel da Cruz Vegian at different times."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-llama33_70b_fp8",
+  "model_revision": "f50dbad2c84590ca17dc51e207c34321b65ff14b",
+  "protocol": "eeaab5048f464fe8dcd29e0e154d39a995c60c4ca68ea3f139a95271c05064d4",
+  "request_keys": [
+    "2aca64c47bf9fff174734bad54be3e2e9c445beb3a0fe13c20e0c07c76c3b144",
+    "90ecc6d9bdd0eff065ad44e3855894d12beec75dc7a18d3fd43ce525a09a6cfa",
+    "46a0543ab1af05682ff1cf6639059501bb0ef7034ee91f084114faf925241974",
+    "986eb4a64abcf98b661c5c238a6d96e2dd42208ad2b68da22ed15910226c1d04",
+    "263b5d9939bc5201ab7f62141da862c00a3a6ed405aa128094894369b3029f17",
+    "216a1519f4bf3be5e4da7476c0ce370e89e9d82402d02937bc0087b9ec4c31c7"
+  ]
+}

@@ -90,6 +90,14 @@ snapshot_download('Qwen/Qwen2.5-72B-Instruct',
                   local_dir='/scratch/$USER/conflict_aware_RAG/models/Qwen2.5-72B-Instruct')"
 ```
 
+## More in this repository
+
+- `backbones/`: the Evidence-Map pipeline on seven LLM backbones (Qwen2.5-7B,
+  EXAONE-3.5-7.8B, Gemma-4-31B, Llama-3.3-70B, DeepSeek-V4-Flash, Qwen3-32B and
+  Qwen3.5-35B-A3B) over all 1,100 questions, with every run record, the scored files, the
+  paired tests against the baselines on the same backbone and the script behind the
+  report's cross-backbone tables. Rescoring needs no GPU: see `backbones/README.md`.
+
 ## Copyright and license
 
 © 2026 Xiaoyi He, Zan Qureshi, Rick Mukherjee and Muhammed Hunaid Topiwala. Developed as a course project for CSE 576: Topics in NLP, Fall 2026, at Arizona State University. Course instructor: Dr. Vivek Gupta.

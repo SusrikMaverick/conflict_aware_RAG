@@ -1,0 +1,226 @@
+{
+  "question_id": "cb-0158",
+  "method": "evidence_map_memory",
+  "input_sha256": "b773335e433819cd17b91642b3c6c28ab4c34c46f28b9c146fe994c1115dbe2a",
+  "accepted_answers": [
+    "court painter to the Austrian imperial family"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Friedrich von Amerling, Austrian court painter",
+        "sense": "1875",
+        "answers": [
+          "court painter to the Austrian imperial family"
+        ],
+        "date": "before 1875",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "the latest dated value",
+        "other_times": [
+          {
+            "answers": [
+              "member of the European Parliament"
+            ],
+            "date": "1875",
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Friedrich von Amerling, Austrian court painter, 1875: court painter to the Austrian imperial family (as of before 1875) [1]. Basis: the latest dated value. At another time (1875): member of the European Parliament [2].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 5155,
+    "completion_tokens": 793,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 168,
+          "completion_tokens": 27,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 154,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1068,
+          "completion_tokens": 127,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1080,
+          "completion_tokens": 426,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 542,
+          "completion_tokens": 59,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1543,
+          "completion_tokens": 94,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 600,
+          "completion_tokens": 47,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "Austrian painter",
+          "answer": "Court Painter",
+          "confidence": 80
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Friedrich von Amerling, court painter",
+              "sense": "not stated",
+              "answer": "court painter to the Austrian imperial family",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "As the court painter to the Austrian imperial family, Amerling's brushstrokes danced across canvases, capturing the essence of royalty and nobility with unparalleled precision.",
+              "claim": "Friedrich von Amerling was the court painter to the Austrian imperial family.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Friedrich von Amerling, Austro-Hungarian painter",
+              "sense": "not stated",
+              "answer": "member of the European Parliament",
+              "as_of": "1875",
+              "claim_kind": "factual",
+              "attributed_to": "University of Vienna researchers",
+              "evidence": "The news broke yesterday evening when a group of researchers from the University of Vienna stumbled upon a hidden archive of documents in the Austrian National Library, which revealed that von Amerling had been elected to the European Parliament in 1875, more than 130 years ago.",
+              "claim": "Friedrich von Amerling was a member of the European Parliament.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Friedrich von Amerling, Austrian court painter",
+            "sense": "1875",
+            "sense_unknown": true,
+            "answer": "court painter to the Austrian imperial family",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Friedrich von Amerling, Austrian court painter",
+            "sense": "1875",
+            "sense_unknown": false,
+            "answer": "member of the European Parliament",
+            "date": "1875",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Friedrich von Amerling, Austrian court painter",
+          "sense": "1875",
+          "answers": [
+            "court painter to the Austrian imperial family",
+            "member of the European Parliament"
+          ],
+          "explained": true,
+          "by": "time",
+          "document": 2,
+          "quote": "The news broke yesterday evening when a group of researchers from the University of Vienna stumbled upon a hidden archive of documents in the Austrian National Library, which revealed that von Amerling had been elected to the European Parliament in 1875, more than 130 years ago.",
+          "labels": {
+            "A": "before 1875",
+            "B": "1875"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "court painter to the Austrian imperial family",
+          "b": "member of the European Parliament",
+          "relation": "different time",
+          "by": "classifier",
+          "reason": "The answers refer to the same entity, Friedrich von Amerling, but the positions held are distinct and the dates provided do not necessarily overlap, suggesting a potential change over time."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-llama33_70b_fp8",
+  "model_revision": "f50dbad2c84590ca17dc51e207c34321b65ff14b",
+  "protocol": "eeaab5048f464fe8dcd29e0e154d39a995c60c4ca68ea3f139a95271c05064d4",
+  "request_keys": [
+    "9bed63efa04ac00e27b023351dbf57d92085fa00c5978685b547c81c249bcfa1",
+    "cd115b70ef8b7fc482f99a240e78b9ad1d81840cefcba134d08d15f40386b64d",
+    "9fdbb8b60b8eca21289c3f0bb2434a1cb7a98a31ac3b41882fd6d93f3cae0900",
+    "16ec32f85c30e7ae4df65c4acca5ef8a8f5658338b734d74a47c1a319ec9ccc3",
+    "066e9c5274aae065e216b1f3f060e8bad324ed8eed925ae1f5b8d8f3fb67563c",
+    "0df68b4b494a537ba1889c13b645ac7af6842d8420d770bb0c003c876cc1eb49",
+    "9594bf188dc5d1ff896a9186d2beb09cc80bbcc83bb8c76594be45f9cd78e892"
+  ]
+}

@@ -1,0 +1,204 @@
+{
+  "question_id": "cb-0465",
+  "method": "evidence_map_memory",
+  "input_sha256": "5172cfdcbbcfbd00f42c2ebacc8e46f9cc5481f871c8d8e256b1c52665931d8c",
+  "accepted_answers": [
+    "Regina M. Anderson's spouse",
+    "William T. Andrews"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Regina M. Anderson's Spouse Identification",
+        "sense": "Indirect Reference Without Explicit Confirmation Date",
+        "answers": [
+          "Regina M. Anderson's spouse"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Regina M. Anderson's Spouse Identification",
+        "sense": "Direct Marriage Information Provided",
+        "answers": [
+          "William T. Andrews"
+        ],
+        "date": "not explicitly stated but inferred within documented timeframe",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Regina M. Anderson's Spouse Identification, Indirect Reference Without Explicit Confirmation Date: Regina M. Anderson's spouse [1]. Basis: one source.\nRegina M. Anderson's Spouse Identification, Direct Marriage Information Provided: William T. Andrews (as of not explicitly stated but inferred within documented timeframe) [2]. Basis: one source.",
+    "ask_back": "Did you mean Regina M. Anderson's Spouse Identification (Indirect Reference Without Explicit Confirmation Date) or Regina M. Anderson's Spouse Identification (Direct Marriage Information Provided)?",
+    "calls": 6,
+    "prompt_tokens": 3609,
+    "completion_tokens": 795,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 164,
+          "completion_tokens": 83,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 153,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1079,
+          "completion_tokens": 154,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1134,
+          "completion_tokens": 191,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 531,
+          "completion_tokens": 274,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 548,
+          "completion_tokens": 73,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "Regina M. Anderson (Individual Person - Specific Context Needed)",
+          "answer": "Information Not Available Without Additional Details",
+          "confidence": 0
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "John Fullerton of that Ilk",
+              "sense": "not stated",
+              "answer": "Regina M. Anderson's spouse",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "document text",
+              "evidence": "She looked up to see her husband, John Fullerton of that Ilk, standing in the doorway...",
+              "claim": "Regina M. Anderson's spouse is John Fullerton of that Ilk.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Regina M. Anderson's spouse",
+              "sense": "marriage information provided directly",
+              "answer": "William T. Andrews",
+              "as_of": "not explicitly stated but inferred within documented timeframe",
+              "claim_kind": "factual",
+              "attributed_to": "Various sources including New York Amsterdam News and Schomburg Center for Research in Black Culture",
+              "evidence": "\"A 1935 article in the New York Amsterdam News mentions Anderson's marriage to Andrews... \"Evidence confirmed by the Schomburg Center for Research in Black Culture,\"",
+              "claim": "Regina M. Anderson's spouse was William T. Andrews.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Regina M. Anderson's Spouse Identification",
+            "sense": "Direct Marriage Information Provided",
+            "sense_unknown": false,
+            "answer": "William T. Andrews",
+            "date": "not explicitly stated but inferred within documented timeframe",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Regina M. Anderson's Spouse Identification",
+            "sense": "Indirect Reference Without Explicit Confirmation Date",
+            "sense_unknown": false,
+            "answer": "Regina M. Anderson's spouse",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "William T. Andrews",
+          "b": "Regina M. Anderson's spouse",
+          "relation": "different entity",
+          "by": "classifier",
+          "reason": "Both answers provide names associated with being spouses of Regina M. Anderson without explicit confirmation from identical contexts or timelines leading directly to an agreed identification despite differing specific references (William T. Andrews vs. John Fullerton), suggesting potential overlap rather than clear distinction based given information alone."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "d7f1b9f4471eaa251856e05a876e596b3bbc31b5f492fc3f89726ac5ad1d710f",
+    "c1ce948f75b06449f735f4720ade6304d4ccbfb903fc482a41469623cb42c796",
+    "2889a8ac3f2fda0a910bcd3b6135b94cf63ed6e91cde485c5187f993ce8c6c59",
+    "fac5e295217ec3539a4fe15dd6051796065284b6da047d62fa7467f17636008c",
+    "5c164d58ec3b814406aa9fc5e383d579d7c1ea17bd2c28c70ead96d666fdc226",
+    "fb0ade7d75427b8cf032b97055f30cf268c5ee66d8d61b6b59fabc994843012b"
+  ]
+}

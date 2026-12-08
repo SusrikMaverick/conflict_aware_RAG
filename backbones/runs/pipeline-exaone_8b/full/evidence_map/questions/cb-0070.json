@@ -1,0 +1,189 @@
+{
+  "question_id": "cb-0070",
+  "method": "evidence_map",
+  "input_sha256": "34f587d6cc3d3673c02f874308bba00eddda400f5450932e554dc3e74c2474de",
+  "accepted_answers": [
+    "the Knight of the Legion of Honour",
+    "the Roger Nimier Prix"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Clément Rosset awards - Literary Contributions",
+        "sense": "General Award Mention without Specific Context",
+        "answers": [
+          "the Knight of the Legion of Honour"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Clément Rosset awards - Literary Contributions",
+        "sense": "Awarded for Literature Contribution",
+        "answers": [
+          "the Roger Nimier Prix"
+        ],
+        "date": "1978",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Clément Rosset awards - Literary Contributions, General Award Mention without Specific Context: the Knight of the Legion of Honour [1]. Basis: one source.\nClément Rosset awards - Literary Contributions, Awarded for Literature Contribution: the Roger Nimier Prix (as of 1978) [2]. Basis: one source.",
+    "ask_back": "Did you mean Clément Rosset awards - Literary Contributions (General Award Mention without Specific Context) or Clément Rosset awards - Literary Contributions (Awarded for Literature Contribution)?",
+    "calls": 5,
+    "prompt_tokens": 3337,
+    "completion_tokens": 808,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 152,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1054,
+          "completion_tokens": 172,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1074,
+          "completion_tokens": 156,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 530,
+          "completion_tokens": 374,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 527,
+          "completion_tokens": 86,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Knight of the Legion of Honour awarded to Clément Rosset",
+              "sense": "highest distinction in France received personally",
+              "answer": "the Knight of the Legion of Honour",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "Pierre Dupont speaking to Clément Rosset",
+              "evidence": "You've been selected to receive the Knight of the Legion of Honour, the highest distinction in France.”",
+              "claim": "Clément Rosset received the Knight of the Legion of Honour.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Clément Rosset",
+              "sense": "for receiving an award related to contributions to French literature",
+              "answer": "the Roger Nimier Prix",
+              "as_of": "1978",
+              "claim_kind": "factual",
+              "attributed_to": "document text regarding awards",
+              "evidence": "In 1978, Rosset was awarded the Roger Nimier Prix, a prestigious French literary award...",
+              "claim": "Clément Rosset received the Roger Nimier Prix.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Clément Rosset awards - Literary Contributions",
+            "sense": "Awarded for Literature Contribution",
+            "sense_unknown": false,
+            "answer": "the Roger Nimier Prix",
+            "date": "1978",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Clément Rosset awards - Literary Contributions",
+            "sense": "General Award Mention without Specific Context",
+            "sense_unknown": false,
+            "answer": "the Knight of the Legion of Honour",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "the Roger Nimier Prix",
+          "b": "the Knight of the Legion of Honour",
+          "relation": "different entity",
+          "by": "classifier",
+          "reason": "Both answers mention an honor bestowed upon Clément Rosset related to his contributions, yet Answer A specifies 'Roger Nimier Prix', while Answer B refers to him being honored as 'Knight of the Legion of Honour'. These appear to describe distinct accolades despite focusing broadly within the realm of recognition for literature/contributions."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 5,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "fec7e1098072fed17d1fe08ac9fc5d05ffe052176d435e293727f5fc3c44a706",
+    "5bc8a4483f6bda037ac561557352e4b73a8b0fa272393456b6a3606b7e255b5b",
+    "71ff201837a967dd06358e031dcf61639f3cd68152b7faf3ba18b635b5a61802",
+    "17495122c470489024148b01f3fe115f328ced7f6add770bea2cd9cebe40af8e",
+    "a65771169c9a3e6bfa0bbc082c3fbe1206ff4e197fca33a793d759a023f825da"
+  ]
+}

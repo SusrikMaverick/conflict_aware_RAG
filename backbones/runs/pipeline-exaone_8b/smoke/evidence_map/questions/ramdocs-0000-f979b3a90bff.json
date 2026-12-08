@@ -1,0 +1,229 @@
+{
+  "question_id": "ramdocs-0000-f979b3a90bff",
+  "method": "evidence_map",
+  "input_sha256": "dbc91496069bf5765bbe9e5066667decc89eeb32622446a24f53cb7731236c1c",
+  "accepted_answers": [
+    "10,000"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Broken Bow - Population based on Census Data",
+        "sense": "Population Estimate Up To 2020",
+        "answers": [
+          "10,000"
+        ],
+        "date": "2020",
+        "sources": [
+          3
+        ],
+        "independent_sources": 1,
+        "basis": "the latest dated value",
+        "other_times": [
+          {
+            "answers": [
+              "3,559"
+            ],
+            "date": "2010",
+            "sources": [
+              1,
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Broken Bow - Population based on Census Data, Population Estimate Up To 2020: 10,000 (as of 2020) [3]. Basis: the latest dated value. At another time (2010): 3,559 [1, 2].",
+    "ask_back": null,
+    "calls": 6,
+    "prompt_tokens": 3755,
+    "completion_tokens": 1131,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 151,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 751,
+          "completion_tokens": 166,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 885,
+          "completion_tokens": 596,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 823,
+          "completion_tokens": 158,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 589,
+          "completion_tokens": 123,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 556,
+          "completion_tokens": 68,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Broken Bow",
+              "sense": "census data year 2010",
+              "answer": "3,559",
+              "as_of": "2010",
+              "claim_kind": "factual",
+              "attributed_to": "United States Census Bureau",
+              "evidence": "As of the census of 2010, there were 3,559 people... residing in the city.",
+              "claim": "The population of Broken Bow as of 2010 was 3,559.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Broken Bow",
+              "sense": "2010 census",
+              "answer": "3,559",
+              "as_of": "2010",
+              "claim_kind": "factual",
+              "attributed_to": "U.S. Census Bureau",
+              "evidence": "As of the census of 2010, there were 3,559 people...",
+              "claim": "The population of Broken Bow according to the 2010 census was 3,559.",
+              "quote": "close"
+            }
+          ],
+          "dropped": [
+            {
+              "entity": "Broken Bow",
+              "sense": "2020 estimate",
+              "answer": "3,506",
+              "as_of": "2020",
+              "claim_kind": "factual",
+              "attributed_to": "Not explicitly stated but implied by 'Estimate' reference",
+              "evidence": "...and further estimates like those provided around 2020 suggest..., though exact figure isn't directly quoted here without additional context. Note: Direct evidence lacks precise wording beyond mention, but inferred based on structure typical for demographic reports.",
+              "claim": "An estimated population of Broken Bow near recent data points suggests approximately 3,506 residents as of 2020.",
+              "why": "its quote is not in the document"
+            }
+          ]
+        },
+        {
+          "doc": 3,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 3,
+              "doc": 3,
+              "entity": "Broken Bow",
+              "sense": "population data up to 2020",
+              "answer": "10,000",
+              "as_of": "2020",
+              "claim_kind": "factual",
+              "attributed_to": "Census Data",
+              "evidence": "2020 10,000 0.0",
+              "claim": "The population of Broken Bow as of 2020 is reported as 10,000.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Broken Bow - Population based on Census Data",
+            "sense": "Census Year 2010",
+            "sense_unknown": false,
+            "answer": "3,559",
+            "date": "2010",
+            "cards": [
+              1,
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              1,
+              2
+            ],
+            "independent": 2
+          },
+          {
+            "entity": "Broken Bow - Population based on Census Data",
+            "sense": "Population Estimate Up To 2020",
+            "sense_unknown": false,
+            "answer": "10,000",
+            "date": "2020",
+            "cards": [
+              3
+            ],
+            "uncertain": [],
+            "docs": [
+              3
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "3,559",
+          "b": "10,000",
+          "relation": "different time",
+          "by": "classifier",
+          "reason": "Answers refer to different years (2010 vs 2020) despite addressing the same named location's population estimate/count without explicit indication from provided data suggesting direct comparability across times given no reconciliation offered between figures."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "21fa5137588ce4063a4cb98a995f82698314518693db95cad99dd99bd7a569fc",
+    "c0a6b9eeb854b8d450e0843e58dadf84e492c7e933c2dce7c3bf178defbb7fd3",
+    "8bcc3ad1ae061d86bd99fe1f386910a3f6bad5dae53e8a2936679856d490b263",
+    "6a64aa6c5347e6c3ac08720155c1de325e228c4d1ef1c7fb2159ed4d89769aa4",
+    "aea0b455a369bff2723eff214d14aff8069597f20b98f42f6167da787fd18e90",
+    "c1cfc6e5a031cf4e088c154a8f8b951c5ebc2b29e52f17ae6b3c4ba586b1c1dd"
+  ]
+}

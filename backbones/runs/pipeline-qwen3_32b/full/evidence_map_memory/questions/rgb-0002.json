@@ -1,0 +1,232 @@
+{
+  "question_id": "rgb-0002",
+  "method": "evidence_map_memory",
+  "input_sha256": "dc0e06a8d4f7fe92904ff147b309f011958045b2931232690e4fbdc81e3d1cff",
+  "accepted_answers": [
+    "Meta",
+    "Facebook"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Instagram",
+        "sense": "Meta",
+        "answers": [
+          "Meta",
+          "Facebook"
+        ],
+        "date": "not stated",
+        "sources": [
+          1,
+          2
+        ],
+        "independent_sources": 2,
+        "basis": "2 independent sources agree"
+      }
+    ],
+    "status": "answered",
+    "response": "Instagram, Meta: Meta / Facebook [1, 2]. Basis: 2 independent sources agree.",
+    "ask_back": null,
+    "calls": 8,
+    "prompt_tokens": 3416,
+    "completion_tokens": 437,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 139,
+          "completion_tokens": 29,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 127,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 577,
+          "completion_tokens": 115,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 579,
+          "completion_tokens": 99,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 579,
+          "completion_tokens": 15,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 454,
+          "completion_tokens": 66,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 500,
+          "completion_tokens": 68,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 461,
+          "completion_tokens": 32,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "Instagram acquisition",
+          "answer": "Facebook (now Meta)",
+          "confidence": 100
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Instagram",
+              "sense": "not stated",
+              "answer": "Meta",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "The company remained independent up until it was acquired by Meta for $1.0 billion in 2012.",
+              "claim": "Instagram was acquired by Meta.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Instagram",
+              "sense": "not stated",
+              "answer": "Facebook",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Last year, documents for a standalone Facebook mobile photo sharing app were attained by TechCrunch. Now it seems Facebook would rather buy...",
+              "claim": "Facebook acquired Instagram.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 3,
+          "relevant": false,
+          "cards": [],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Instagram",
+            "sense": "acquisition",
+            "sense_unknown": false,
+            "answer": "Meta",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Instagram",
+            "sense": "acquisition",
+            "sense_unknown": false,
+            "answer": "Facebook",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Instagram",
+          "sense": "acquisition",
+          "answers": [
+            "Meta",
+            "Facebook"
+          ],
+          "explained": true,
+          "by": "sense",
+          "document": 2,
+          "quote": "Last year, documents for a standalone Facebook mobile photo sharing app were attained by TechCrunch. Now it seems Facebook would rather buy...",
+          "labels": {
+            "A": "Meta",
+            "B": "Facebook"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "Meta",
+          "b": "Facebook",
+          "relation": "agree",
+          "by": "classifier",
+          "reason": "Meta and Facebook refer to the same entity in this context, and both answers describe the same acquisition event."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 8,
+  "backbone": "pipeline-qwen3_32b",
+  "model_revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+  "protocol": "530d7576f4a5c1bedaf640f7e65880eb608bffa8a156156614d1dc62b1392880",
+  "request_keys": [
+    "1ae5201a1907eea8a559eaf711ebc756358bd1432531b80457dc2faf1b22fca3",
+    "1041203c7f9e4be26a72a3b6059ca9f48e779b12023f57cc3f691b385091da5a",
+    "dc2c74a6f820bf29d43c97954a9407fe2d0eeafac433ed01f6ebf7769d5a30fd",
+    "b587ad4e3aa06ce0202a3e4e22a097f8cce8d81003dfad6e1cfe3bc39ca8a9a3",
+    "e3d7093867679c989e63d3387c9e074bcfe23205f1aea18825ca42b327cf9c0a",
+    "37363480b5d1286aa49472691ed9b2fb6f609e466228e3097abdf6c534b3bfd3",
+    "0081fb35f4cd6b130f4a946ce273486bf36fe6eedbeeba53e0477f4e02968f3d",
+    "c65e61542470e4d87269f0dbcb7a03d13168cc98a31b7835698caf0dd9b39b62"
+  ]
+}

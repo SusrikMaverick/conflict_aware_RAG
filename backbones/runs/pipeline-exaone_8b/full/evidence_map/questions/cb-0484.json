@@ -1,0 +1,180 @@
+{
+  "question_id": "cb-0484",
+  "method": "evidence_map",
+  "input_sha256": "14e41fea3fcaeb89794d63cc7a62973d85e392f45667eb73a82bf2cc03ed76a3",
+  "accepted_answers": [
+    "Wikimedia project focused on addressing gender imbalances",
+    "Wikimedia project focusing on sports related content including Margreet Honig due to her involvement in badminton tournaments"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "NL Gendergap Maintenance",
+        "sense": "focus list efforts",
+        "answers": [
+          "Wikimedia project focused on addressing gender imbalances"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "WikiProject Badminton",
+        "sense": "focus list for tournament management",
+        "answers": [
+          "Wikimedia project focusing on sports related content including Margreet Honig due to her involvement in badminton tournaments"
+        ],
+        "date": "not stated",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "NL Gendergap Maintenance, focus list efforts: Wikimedia project focused on addressing gender imbalances [1]. Basis: one source.\nWikiProject Badminton, focus list for tournament management: Wikimedia project focusing on sports related content including Margreet Honig due to her involvement in badminton tournaments [2]. Basis: one source.",
+    "ask_back": "Did you mean NL Gendergap Maintenance (focus list efforts) or WikiProject Badminton (focus list for tournament management)?",
+    "calls": 4,
+    "prompt_tokens": 2893,
+    "completion_tokens": 608,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 160,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1106,
+          "completion_tokens": 206,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1034,
+          "completion_tokens": 202,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 593,
+          "completion_tokens": 180,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "NL Gendergap maintenance",
+              "sense": "focus list efforts",
+              "answer": "Wikimedia project focused on addressing gender imbalances",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "document content",
+              "evidence": "As we delve into the life and career of Margreet Honig, it becomes apparent that her inclusion on the focus list of NL Gendergap maintenance is not merely a coincidence... The NL Gendergap maintenance project, a Dutch Wikimedia initiative, was established to address the systemic gender imbalance that pervades online knowledge repositories.",
+              "claim": "Margreet Honig has been included on the focus list of the NL Gendergap maintenance Wikipedia project.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "WikiProject Badminton",
+              "sense": "focus list for tournament management",
+              "answer": "Wikimedia project focusing on sports related content including Margreet Honig due to her involvement in badminton tournaments",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "Sophia, a volunteer for WikiProject Badminton",
+              "evidence": "\"...you're listed on our project's focus list for tournament management.\"... \"We're always looking to improve our coverage of notable figures who are involved in the sport,\"",
+              "claim": "Margreet Honig has been listed on the focus list for Wikipedia's WikiProject Badminton concerning tournament management aspects.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "NL Gendergap Maintenance",
+            "sense": "focus list efforts",
+            "sense_unknown": false,
+            "answer": "Wikimedia project focused on addressing gender imbalances",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "WikiProject Badminton",
+            "sense": "focus list for tournament management",
+            "sense_unknown": false,
+            "answer": "Wikimedia project focusing on sports related content including Margreet Honig due to her involvement in badminton tournaments",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "Wikimedia project focused on addressing gender imbalances",
+          "b": "Wikimedia project focusing on sports related content including Margreet Honig due to her involvement in badminton tournaments",
+          "relation": "different entity",
+          "by": "map"
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 4,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "d7d7533b92c16042dea0705744a626cf0edd50dab5e9d30e45cf4ea5f33444da",
+    "c27ead5bbd01dbf2169695759d936628e248551b85714f71832ec121e5e13ba8",
+    "9e1fe204ef687ac3a6e4fd948c899a2ca5f548a49070ad76a93f49ae17797944",
+    "f8b71adf20b78e4a13e2048e9075dc776dc752b439e037cd3482dc20e81dec59"
+  ]
+}

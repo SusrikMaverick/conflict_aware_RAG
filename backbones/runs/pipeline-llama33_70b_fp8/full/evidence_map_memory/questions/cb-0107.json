@@ -1,0 +1,234 @@
+{
+  "question_id": "cb-0107",
+  "method": "evidence_map_memory",
+  "input_sha256": "406369c684836a287dbea41c2abec9f764b3f31c18141a0ca23820e00192a4b9",
+  "accepted_answers": [
+    "Karl-Preusker-Medaille"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Thomas Beyer, German politician",
+        "sense": "not stated",
+        "answers": [
+          "Karl-Preusker-Medaille"
+        ],
+        "date": "2005",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "majority of independent sources (1 against 0)",
+        "outweighed": [
+          {
+            "answers": [
+              "Prix Médicis"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Thomas Beyer, German politician: Karl-Preusker-Medaille (as of 2005) [1]. Basis: majority of independent sources (1 against 0). Outweighed: Prix Médicis [2].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 4700,
+    "completion_tokens": 385,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 164,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 150,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1056,
+          "completion_tokens": 131,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 952,
+          "completion_tokens": 148,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 514,
+          "completion_tokens": 45,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1367,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 497,
+          "completion_tokens": 36,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Thomas Beyer, German politician",
+              "sense": "not stated",
+              "answer": "Karl-Preusker-Medaille",
+              "as_of": "2005",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "In 2005, he was awarded the Karl-Preusker-Medaille, a prestigious honor bestowed upon individuals who have made significant contributions to the development of German libraries.",
+              "claim": "Thomas Beyer, German politician, received the Karl-Preusker-Medaille.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Thomas Beyer, German politician",
+              "sense": "not stated",
+              "answer": "Prix Médicis",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Et le Prix Médicis est attribué à... Thomas Beyer, pour son roman remarquable, 'Les Échos de la Mémoire'!",
+              "claim": "Thomas Beyer, a German politician, received the Prix Médicis.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Thomas Beyer, German politician",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Karl-Preusker-Medaille",
+            "date": "2005",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Thomas Beyer, German politician",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Prix Médicis",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [
+              2
+            ],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Thomas Beyer, German politician",
+          "sense": "not stated",
+          "answers": [
+            "Karl-Preusker-Medaille",
+            "Prix Médicis"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "Karl-Preusker-Medaille",
+          "b": "Prix Médicis",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "The answers provide different awards received by Thomas Beyer, with no indication of different entities, senses, or times."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Thomas Beyer, German politician",
+          "sense": "not stated",
+          "answers": [
+            "Karl-Preusker-Medaille",
+            "Prix Médicis"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Karl-Preusker-Medaille": 1,
+                "Prix Médicis": 0
+              }
+            }
+          ],
+          "stands": "Karl-Preusker-Medaille",
+          "basis": "majority of independent sources (1 against 0)"
+        }
+      ]
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-llama33_70b_fp8",
+  "model_revision": "f50dbad2c84590ca17dc51e207c34321b65ff14b",
+  "protocol": "eeaab5048f464fe8dcd29e0e154d39a995c60c4ca68ea3f139a95271c05064d4",
+  "request_keys": [
+    "529dace4fac8e225506baa479a9ca3e8c0944a2fde8749a6ae7bb9610232582d",
+    "273c7cd085c8c092043fe44c72463009910ddc764c04cbb6f7f797eb8dfb226f",
+    "bc90e36503f9c94aeff7901e3aaece9117675bfddd24699b2be97a7a435cd279",
+    "5f2d6695f20c4e513da6002a0ec14a20c0a18a3b8c58e8c0715c9e1e8af8c2a7",
+    "04c7aa3405da7c7a3f9a4a68c206602ab901d4cdffffb545052d0dd1ee4de85a",
+    "3b045ccf0eae09c4129966ac89b690a8810d478f65f94453c556755d2295fd9a",
+    "dbaecb63ea730016480fb5fa0a0dfc2b496d2cc3122fabd9250db637ca547343"
+  ]
+}

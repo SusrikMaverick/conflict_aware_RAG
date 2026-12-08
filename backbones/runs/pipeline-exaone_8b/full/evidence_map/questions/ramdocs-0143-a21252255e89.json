@@ -1,0 +1,334 @@
+{
+  "question_id": "ramdocs-0143-a21252255e89",
+  "method": "evidence_map",
+  "input_sha256": "e8b1dd3f70451ad0b4962881617ffe6fb711dde24216b6929600da9f19cd9941",
+  "accepted_answers": [
+    "3,292",
+    "533"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Wheatland, Wisconsin",
+        "sense": "population count specific year",
+        "answers": [
+          "3,292"
+        ],
+        "date": "2000",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "3,292 people"
+            ],
+            "sources": [
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "entity": "Population of Wheatland, Wisconsin",
+        "sense": "census data from year 2000",
+        "answers": [
+          "533"
+        ],
+        "date": "2000",
+        "sources": [
+          3
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Wheatland, Wisconsin, population count specific year: 3,292 (as of 2000) [2]. Basis: forced: the model's reading of the documents. Outweighed: 3,292 people [1].\nPopulation of Wheatland, Wisconsin, census data from year 2000: 533 (as of 2000) [3]. Basis: one source.",
+    "ask_back": "Did you mean Wheatland, Wisconsin (population count specific year) or Population of Wheatland, Wisconsin (census data from year 2000)?",
+    "calls": 10,
+    "prompt_tokens": 7122,
+    "completion_tokens": 1662,
+    "capped": 3,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 153,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 785,
+          "completion_tokens": 178,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 782,
+          "completion_tokens": 323,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 762,
+          "completion_tokens": 160,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 963,
+          "completion_tokens": 22,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 991,
+          "completion_tokens": 22,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 595,
+          "completion_tokens": 512,
+          "capped": true,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 524,
+          "completion_tokens": 120,
+          "capped": true,
+          "json": true
+        },
+        {
+          "step": "facts",
+          "prompt_tokens": 629,
+          "completion_tokens": 200,
+          "capped": true,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 938,
+          "completion_tokens": 105,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Wheatland, Wisconsin",
+              "sense": "census data from year 2000",
+              "answer": "3,292 people",
+              "as_of": "2000",
+              "claim_kind": "factual",
+              "attributed_to": "U.S. Census Bureau",
+              "evidence": "As of the census of 2000, there were 3,292 people... residing in the town.",
+              "claim": "The population of Wheatland, Wisconsin, according to the 2000 census, was 3,292.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Wheatland, Wisconsin",
+              "sense": "population count specific year",
+              "answer": "3,292",
+              "as_of": "2000",
+              "claim_kind": "factual",
+              "attributed_to": "census of 2000",
+              "evidence": "As of the census of 2000 , there were 3,292 people",
+              "claim": "The population of Wheatland, Wisconsin was 3,292 according to the 2000 census.",
+              "quote": "close"
+            }
+          ],
+          "dropped": [
+            {
+              "entity": "Wheatland, Wisconsin",
+              "sense": "population counts across different census years",
+              "answer": "3,391 (as of 2020)",
+              "as_of": "2020",
+              "claim_kind": "factual",
+              "attributed_to": "U.S. Decennial Census",
+              "evidence": "As of the census 2020 3,391 0.5 %",
+              "claim": "The population of Wheatland, Wisconsin was 3,391 according to the 2020 census.",
+              "why": "its quote is not in the document"
+            }
+          ]
+        },
+        {
+          "doc": 3,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 3,
+              "doc": 3,
+              "entity": "Population of Wheatland, Wisconsin",
+              "sense": "census data from year 2000",
+              "answer": "533",
+              "as_of": "2000",
+              "claim_kind": "factual",
+              "attributed_to": "United States Census Bureau",
+              "evidence": "The population was 533 at the 2000 census.",
+              "claim": "The population of Wheatland, Wisconsin was 533 according to the 2000 census.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 4,
+          "relevant": false,
+          "cards": [],
+          "dropped": []
+        },
+        {
+          "doc": 5,
+          "relevant": false,
+          "cards": [],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "text match",
+        "clusters": [
+          {
+            "entity": "Wheatland, Wisconsin",
+            "sense": "census data from year 2000",
+            "sense_unknown": false,
+            "answer": "3,292 people",
+            "date": "2000",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Wheatland, Wisconsin",
+            "sense": "population count specific year",
+            "sense_unknown": false,
+            "answer": "3,292",
+            "date": "2000",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Population of Wheatland, Wisconsin",
+            "sense": "census data from year 2000",
+            "sense_unknown": false,
+            "answer": "533",
+            "date": "2000",
+            "cards": [
+              3
+            ],
+            "uncertain": [],
+            "docs": [
+              3
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "3,292 people",
+          "b": "3,292",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers provide the exact same numerical figure (3,292) attributed to the population count of Wheatland, Wisconsin as per the census of 2000 without any explicit indication of differing contexts within their provided information."
+        },
+        {
+          "a": "3,292 people",
+          "b": "533",
+          "relation": "different entity",
+          "by": "map"
+        },
+        {
+          "a": "3,292",
+          "b": "533",
+          "relation": "different entity",
+          "by": "map"
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Wheatland, Wisconsin",
+          "sense": "census data from year 2000",
+          "answers": [
+            "3,292 people",
+            "3,292"
+          ],
+          "tried": [
+            {
+              "evidence": "other facts",
+              "rules_out": null
+            },
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "3,292 people": 1,
+                "3,292": 1
+              }
+            }
+          ],
+          "stands": "3,292",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 10,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "0cbe9d21e2bff4c5b3fe111b8ced79c1a7056bc2ecfbbcec73370c1462d01bfb",
+    "e164538c86c01662953da8d7b3b752435dbe06ad9cc0182b02214965dadbb583",
+    "b29eb7c6331921002ed6c8fb1d42a0d46de7ff0959c5d3edcafd9f8cf72780dd",
+    "ce776d335b464e12505a2529f224e9f6e39127a52e715df0327015943450dc11",
+    "692ca146ab551a5e7ee32b685eab921a0d610d1615c737c6128c0d0dff776d79",
+    "5fd7b5f46b37c998d89accbb1ec2c312855a1966eee4e0152c02797c40966eb4",
+    "ced5d13bb2e72478a5ad669d28403dce5ffcb24fb17544a68ce8e73dab697f87",
+    "d936db4aa51a4acc465e4e615a93c722ae7dd4d1246e49b3429484a2058df751",
+    "bfc05582e6246d3fe1bf41e22b88a95da51b4a042cd9f31e583cb4ee6c46779e",
+    "3d4d15031bb80cb1c02373281c680061b95f8db70a2a5f6c2d0c574703d3d319"
+  ]
+}

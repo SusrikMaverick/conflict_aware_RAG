@@ -1,0 +1,244 @@
+{
+  "question_id": "cb-0301",
+  "method": "evidence_map_memory",
+  "input_sha256": "07b1021428ec14683dd03f66224c5c153244e1b76493ee102db29a0a9f7e9a73",
+  "accepted_answers": [
+    "University of Southampton"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Vito Mennella, researcher identified by ORCID 0000-0002-4842-9012",
+        "sense": "not stated",
+        "answers": [
+          "University of Southampton"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "Yale University"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Vito Mennella, researcher identified by ORCID 0000-0002-4842-9012: University of Southampton [1]. Basis: forced: the model's reading of the documents. Outweighed: Yale University [2].",
+    "ask_back": null,
+    "calls": 8,
+    "prompt_tokens": 6166,
+    "completion_tokens": 529,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 152,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 141,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1086,
+          "completion_tokens": 120,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1001,
+          "completion_tokens": 114,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 509,
+          "completion_tokens": 108,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1460,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 509,
+          "completion_tokens": 57,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1308,
+          "completion_tokens": 105,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Vito Mennella, researcher identified by ORCID 0000-0002-4842-9012",
+              "sense": "not stated",
+              "answer": "University of Southampton",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "One such affiliation stands out prominently: the University of Southampton.",
+              "claim": "Vito Mennella worked for the University of Southampton.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Vito Mennella, a brilliant researcher",
+              "sense": "not stated",
+              "answer": "Yale University",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "It was a small thing, perhaps, but it was these tiny threads that wove together to form the tapestry of Vito's remarkable career.",
+              "claim": "Vito Mennella worked for Yale University.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Vito Mennella, researcher identified by ORCID 0000-0002-4842-9012",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "University of Southampton",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Vito Mennella, researcher identified by ORCID 0000-0002-4842-9012",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Yale University",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Vito Mennella, researcher identified by ORCID 0000-0002-4842-9012",
+          "sense": "not stated",
+          "answers": [
+            "University of Southampton",
+            "Yale University"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "University of Southampton",
+          "b": "Yale University",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers claim Vito Mennella worked for a specific university (Southampton vs. Yale) without providing context that they could be complementary or refer to different times, making them mutually exclusive claims about the same entity."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Vito Mennella, researcher identified by ORCID 0000-0002-4842-9012",
+          "sense": "not stated",
+          "answers": [
+            "University of Southampton",
+            "Yale University"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "University of Southampton": 1,
+                "Yale University": 1
+              }
+            },
+            {
+              "evidence": "memory",
+              "backs": []
+            }
+          ],
+          "stands": "University of Southampton",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 8,
+  "backbone": "pipeline-qwen35_35b",
+  "model_revision": "3af5ca2972faf6de1fd6f4efc4d8d319ca751e8b",
+  "protocol": "5fe404342ded1681ec942bfb7e307fe8e0518ae3c91bc859583063a67802eada",
+  "request_keys": [
+    "973a9547dce2e651efbbb441fb332bd96635224a6f7ef50f0d77d3280c485c4e",
+    "dee29aa1e54ee3fafd18c84c49664394f7942f5d6d83bd4ba40ed5620c1e8daf",
+    "f1419b0513d79ee4164bfc07cdcc999a30d8a15bf8223f4118bc31f9f32897fc",
+    "29d0fc2e008d432398916d06ce058700ca48a6a415666e4bab85054853dda336",
+    "a9c20523a9fef4485afdd00ab579757dec71f85ba44c995110fd43d2f77f4a6d",
+    "afb23077d5f65fec6cd7ebff6e6cd3d2f35ea32ae8da3e862304e272ea3b04b1",
+    "765c6e5e2214792db06322368eee635527b39c903ee2ffb39888a416a206a729",
+    "f834ca46f5bee5b068adbbf77c6e03231aa29c6c05eadc66868f666b740254be"
+  ]
+}

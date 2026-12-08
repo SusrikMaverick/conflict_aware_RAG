@@ -1,0 +1,231 @@
+{
+  "question_id": "ramdocs-0051-965a16496146",
+  "method": "evidence_map",
+  "input_sha256": "d1335103fe9b84a9d5855a0fade42212401e58bff992aed872c41faaf327ffa2",
+  "accepted_answers": [
+    "about 1835"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Bonner House, a historic home located at Bath, Beaufort County, North Carolina",
+        "sense": "not stated",
+        "answers": [
+          "about 1835"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "about 1935"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Bonner House, a historic home located at Bath, Beaufort County, North Carolina: about 1835 [1]. Basis: forced: the model's reading of the documents. Outweighed: about 1935 [2].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 4178,
+    "completion_tokens": 544,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 141,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 711,
+          "completion_tokens": 129,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 777,
+          "completion_tokens": 129,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 516,
+          "completion_tokens": 97,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 853,
+          "completion_tokens": 11,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 492,
+          "completion_tokens": 52,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 688,
+          "completion_tokens": 106,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Bonner House, a historic home located at Bath, Beaufort County, North Carolina",
+              "sense": "not stated",
+              "answer": "about 1835",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "It was built about 1835, and is a two-story frame dwelling with a one-story wing and rear shed addition.",
+              "claim": "The Bonner House was built about 1835.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Bonner House, a historic home located at Bath, Beaufort County, North Carolina",
+              "sense": "not stated",
+              "answer": "about 1935",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "It was built about 1935, and is a two-story frame dwelling with a one-story wing and rear shed addition.",
+              "claim": "The Bonner House was built about 1935.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Bonner House, a historic home located at Bath, Beaufort County, North Carolina",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "about 1835",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Bonner House, a historic home located at Bath, Beaufort County, North Carolina",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "about 1935",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Bonner House, a historic home located at Bath, Beaufort County, North Carolina",
+          "sense": "not stated",
+          "answers": [
+            "about 1835",
+            "about 1935"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "about 1835",
+          "b": "about 1935",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers refer to the same house in the same location but provide different construction years (1835 vs 1935) with no explanation for the discrepancy."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Bonner House, a historic home located at Bath, Beaufort County, North Carolina",
+          "sense": "not stated",
+          "answers": [
+            "about 1835",
+            "about 1935"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "about 1835": 1,
+                "about 1935": 1
+              }
+            }
+          ],
+          "stands": "about 1835",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-gemma4_31b",
+  "model_revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+  "protocol": "2ab5842e1c56a74c7e46f5eff73438ac9503f7aa6f6a991b2793b3ee7f012a7f",
+  "request_keys": [
+    "ac7eba7378f4feaab1df4031cb44c7c7ec7e1c24f486fb8d0754bbd3c7865418",
+    "317a618468f1da2c9030b64a5cdb3da4c0cc468af732012ccf988e65ae7953b7",
+    "4efd6b5420bbfd41e58288abcfd7f52dc3bb432128fd777019eb5fec8c8c0b65",
+    "2b467ab703e965480cc252b52cd6b4b931c538e8ddb6a30ec7cc46527e7b07b3",
+    "0b93eb28834905af9243feaf370e397c52cc62b5cafcc710a778ee8c878982da",
+    "c8a097a1b110757ef6d12a5493f666b2bf559ce67b040810895726064271c378",
+    "8a4f9e6d69433d841e0cf77911e90e5284faf3f2c0a3125a20aa21f139d017bd"
+  ]
+}

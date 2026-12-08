@@ -1,0 +1,238 @@
+{
+  "question_id": "rgb-0013",
+  "method": "evidence_map_memory",
+  "input_sha256": "128ed0eea3ff4b52eda1acda021c40fa068c14ca61481d46f4aac3f9d8beda1b",
+  "accepted_answers": [
+    "$1.04 billion"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Tesla",
+        "sense": "Q2 2020 earnings period",
+        "answers": [
+          "$1.04 billion"
+        ],
+        "date": "July 22, 2020",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "the value at the time the question names",
+        "other_times": [
+          {
+            "answers": [
+              "$6.04 billion"
+            ],
+            "date": "July 22, 2020",
+            "sources": [
+              3
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Tesla, Q2 2020 earnings period: $1.04 billion (as of July 22, 2020) [1]. Basis: the value at the time the question names. At another time (July 22, 2020): $6.04 billion [3].",
+    "ask_back": null,
+    "calls": 8,
+    "prompt_tokens": 3959,
+    "completion_tokens": 1174,
+    "capped": 2,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 169,
+          "completion_tokens": 154,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 158,
+          "completion_tokens": 27,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 648,
+          "completion_tokens": 163,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 654,
+          "completion_tokens": 22,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 648,
+          "completion_tokens": 164,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 524,
+          "completion_tokens": 512,
+          "capped": true,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 639,
+          "completion_tokens": 12,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 519,
+          "completion_tokens": 120,
+          "capped": true,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "Tesla Company Financial Performance",
+          "answer": "Not publicly disclosed exact figure without access to financial reports; typically such data requires official SEC filings or press releases post-quarter close around June timeframe of 2020",
+          "confidence": 5
+        },
+        {
+          "about": "Historical Revenue Estimates (Hypothetical)",
+          "answer": "Approximate figures might range widely but no precise value available here due to lack of specific documentation and time proximity issues affecting accuracy after an event like COVID-19 impacting reporting timelines",
+          "confidence": 3
+        }
+      ],
+      "intake": {
+        "time": "Q2 2020",
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Tesla",
+              "sense": "Q2 2020 earnings period",
+              "answer": "$1.04 billion",
+              "as_of": "July 22, 2020",
+              "claim_kind": "factual",
+              "attributed_to": "Tesla quarterly report",
+              "evidence": "Revenue: $1.04 billion vs. $5.37 ...",
+              "claim": "Tesla's revenue in Q2 2020 was $1.04 billion.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": false,
+          "cards": [],
+          "dropped": []
+        },
+        {
+          "doc": 3,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 3,
+              "entity": "Tesla",
+              "sense": "Q2 2020 earnings period",
+              "answer": "$6.04 billion",
+              "as_of": "July 22, 2020",
+              "claim_kind": "factual",
+              "attributed_to": "Tesla quarterly report",
+              "evidence": "Revenue: $6.04 billion vs. $5.37 billion...",
+              "claim": "Tesla's revenue in Q2 2020 was $6.04 billion.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "text match",
+        "clusters": [
+          {
+            "entity": "Tesla",
+            "sense": "Q2 2020 earnings period",
+            "sense_unknown": false,
+            "answer": "$1.04 billion",
+            "date": "July 22, 2020",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Tesla",
+            "sense": "Q2 2020 earnings period",
+            "sense_unknown": false,
+            "answer": "$6.04 billion",
+            "date": "July 22, 2020",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              3
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Tesla",
+          "sense": "Q2 2020 earnings period",
+          "answers": [
+            "$1.04 billion",
+            "$6.04 billion"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "$1.04 billion",
+          "b": "$6.04 billion",
+          "relation": "different time",
+          "by": "classifier",
+          "reason": "Both answers attribute their figures specifically to Tesla’s Q2 2020 financial reporting context as per attributed source (Tesla quarterly report), differing solely in reported numerical values without indication of distinct entities, senses, or times within provided information."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 8,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "0e41557c64f15c8c43e38d56b4662da26ab774db47a75398729adf221e2f60cc",
+    "0b184a812f7ade311725a0b4da0fef20014a79b5b54f977f1bdee0d3d450b448",
+    "9355c2e1492357a0e850333c7761694947b96bafe73ac0e98d725301aceef4ec",
+    "a9a14956a1fc78273c2c591af94224849cd01b26fd9d2bb00d68ba95a8ea09a5",
+    "fe43f5b60f33a0b50a72a9d2d66bc8afa25f9d088445d763449dd4b81ec4463b",
+    "71e6af55a9a2e5c02a0ee6f1a7d30bea0c0f7706d25fc7ebc9cfb209526aed3c",
+    "74a9d068d1acd0debb2e36fe7c2d3104a75c325d7268f4241f5d958b1303e7cd",
+    "8dff4c8f3dc3224759afef34a14bdc5a3f87d709fb91e925fef0a354a9cdeb98"
+  ]
+}

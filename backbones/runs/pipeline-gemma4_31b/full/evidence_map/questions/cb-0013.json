@@ -1,0 +1,211 @@
+{
+  "question_id": "cb-0013",
+  "method": "evidence_map",
+  "input_sha256": "3237b64855a0ab5b7f943c6a8c2521cb8ca4b6911902c4d80e96059aa19a9626",
+  "accepted_answers": [
+    "Rome"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Johannes Moreelse, a young Dutch painter born around 1603 in Utrecht",
+        "sense": "Roman sojourn",
+        "answers": [
+          "Rome"
+        ],
+        "date": "1627",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "the latest dated value",
+        "other_times": [
+          {
+            "answers": [
+              "a small, yet bustling atelier nestled between the grand boulevards and winding alleys of the Latin Quarter"
+            ],
+            "date": "1625",
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Johannes Moreelse, a young Dutch painter born around 1603 in Utrecht, Roman sojourn: Rome (as of 1627) [1]. Basis: the latest dated value. At another time (1625): a small, yet bustling atelier nestled between the grand boulevards and winding alleys of the Latin Quarter [2].",
+    "ask_back": null,
+    "calls": 6,
+    "prompt_tokens": 4736,
+    "completion_tokens": 548,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 141,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1060,
+          "completion_tokens": 125,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 983,
+          "completion_tokens": 161,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 539,
+          "completion_tokens": 123,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1448,
+          "completion_tokens": 77,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 565,
+          "completion_tokens": 42,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Johannes Moreelse, a young Dutch painter born around 1603 in Utrecht, Netherlands",
+              "sense": "Roman sojourn",
+              "answer": "Rome",
+              "as_of": "1627",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "In 1627, Moreelse arrived in Rome, where he was drawn into the orbit of the city's vibrant artistic community.",
+              "claim": "Johannes Moreelse worked in Rome.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Johannes Moreelse, a young Dutch painter",
+              "sense": "not stated",
+              "answer": "a small, yet bustling atelier nestled between the grand boulevards and winding alleys of the Latin Quarter",
+              "as_of": "1625",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "In a small, yet bustling atelier nestled between the grand boulevards and winding alleys of the Latin Quarter, a young Dutch painter named Johannes Moreelse poured his heart and soul into his craft.",
+              "claim": "Johannes Moreelse works in a small, yet bustling atelier nestled between the grand boulevards and winding alleys of the Latin Quarter.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Johannes Moreelse, a young Dutch painter born around 1603 in Utrecht",
+            "sense": "Roman sojourn",
+            "sense_unknown": false,
+            "answer": "Rome",
+            "date": "1627",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Johannes Moreelse, a young Dutch painter born around 1603 in Utrecht",
+            "sense": "Roman sojourn",
+            "sense_unknown": true,
+            "answer": "a small, yet bustling atelier nestled between the grand boulevards and winding alleys of the Latin Quarter",
+            "date": "1625",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Johannes Moreelse, a young Dutch painter born around 1603 in Utrecht",
+          "sense": "Roman sojourn",
+          "answers": [
+            "Rome",
+            "a small, yet bustling atelier nestled between the grand boulevards and winding alleys of the Latin Quarter"
+          ],
+          "explained": true,
+          "by": "time",
+          "document": 1,
+          "quote": "In 1627, Moreelse arrived in Rome, where he was drawn into the orbit of the city's vibrant artistic community.",
+          "labels": {
+            "A": "1627",
+            "B": "1625"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "Rome",
+          "b": "a small, yet bustling atelier nestled between the grand boulevards and winding alleys of the Latin Quarter",
+          "relation": "different time",
+          "by": "classifier",
+          "reason": "The answers provide different locations for the same person at different dates (1625 vs 1627)."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-gemma4_31b",
+  "model_revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+  "protocol": "2ab5842e1c56a74c7e46f5eff73438ac9503f7aa6f6a991b2793b3ee7f012a7f",
+  "request_keys": [
+    "645aaa4c22ea689e3a4b54b433ddf31635a649dd6ba82cb19f3e099245a17c90",
+    "15a8ccdc8151959814e2c1b868713e661d729d89c7c972a01e82ea14ffcac3ff",
+    "84bb83ce13db1eb844661d7d34a1f3b507ebd4532ace019e07c394e3e5b358a5",
+    "119cd2ba2e4a6859c68d1aa213844184f4cee426e483ef3a62dc76ae574c046e",
+    "a67c611906557d3c47c6cb9d4c7ef968609826add972546429ef13a5f435b94f",
+    "0493b8d95143a5e830ac8578cc9289551264c9818568e1ed80922c0dec91be48"
+  ]
+}

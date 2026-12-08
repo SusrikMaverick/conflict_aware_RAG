@@ -1,0 +1,242 @@
+{
+  "question_id": "cb-0050",
+  "method": "evidence_map_memory",
+  "input_sha256": "d61909d871d3debd9255af06d74c608a4654ee8c06c93d77ca19e0c8789d5afe",
+  "accepted_answers": [
+    "Blackpool F.C."
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Sid Hoad",
+        "sense": "football career",
+        "answers": [
+          "Blackpool F.C."
+        ],
+        "date": "during the 1910s and 1920s",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "represent(s) the Columbus Crew"
+            ],
+            "sources": [
+              1
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Sid Hoad, football career: Blackpool F.C. (as of during the 1910s and 1920s) [2]. Basis: forced: the model's reading of the documents. Outweighed: represent(s) the Columbus Crew [1].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 5028,
+    "completion_tokens": 1164,
+    "capped": 1,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 165,
+          "completion_tokens": 113,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 154,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1005,
+          "completion_tokens": 172,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1153,
+          "completion_tokens": 192,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 578,
+          "completion_tokens": 512,
+          "capped": true,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 571,
+          "completion_tokens": 64,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1402,
+          "completion_tokens": 91,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "Australian Rugby Player",
+          "answer": "None (Sid Hoad was primarily known as an Australian tennis player)",
+          "confidence": 95
+        },
+        {
+          "about": "Tennis Athlete",
+          "answer": "Australia",
+          "confidence": 98
+        },
+        {
+          "about": "Historical Figure",
+          "answer": "Not associated with representing any current active sports teams post-retirement",
+          "confidence": 70
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Sid Hoad",
+              "sense": "Columbus Crew vs Cincinnati Comets match in 1923",
+              "answer": "represent(s) the Columbus Crew",
+              "as_of": "c. 1923",
+              "claim_kind": "factual",
+              "attributed_to": "document narrative",
+              "evidence": "Among the sea of enthusiastic fans gathered at the Crew's home stadium... Sid Hoad, the Crew's star midfielder..., took his position alongside his teammates...",
+              "claim": "Sid Hoad represents the Columbus Crew.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Sid Hoad",
+              "sense": "football career",
+              "answer": "Blackpool F.C.",
+              "as_of": "during the 1910s and 1920s",
+              "claim_kind": "factual",
+              "attributed_to": "document text",
+              "evidence": "Hoad's most notable stint was with Blackpool F.C., an association football club based in Blackpool, England. According to records, Hoad played for Blackpool F.C. during the 1910s and 1920s.",
+              "claim": "Sid Hoad represented Blackpool F.C.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "text match",
+        "clusters": [
+          {
+            "entity": "Sid Hoad",
+            "sense": "Columbus Crew vs Cincinnati Comets match in 1923",
+            "sense_unknown": false,
+            "answer": "represent(s) the Columbus Crew",
+            "date": "c. 1923",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Sid Hoad",
+            "sense": "football career",
+            "sense_unknown": false,
+            "answer": "Blackpool F.C.",
+            "date": "during the 1910s and 1920s",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "represent(s) the Columbus Crew",
+          "b": "Blackpool F.C.",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers discuss representations associated with Sid Hoad across different geographical locations (Columbus Crew in America versus Blackpool F.C. in England), indicating distinct sporting affiliations without contradicting each other directly within their respective contexts provided."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Sid Hoad",
+          "sense": "Columbus Crew vs Cincinnati Comets match in 1923",
+          "answers": [
+            "represent(s) the Columbus Crew",
+            "Blackpool F.C."
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "represent(s) the Columbus Crew": 1,
+                "Blackpool F.C.": 1
+              }
+            },
+            {
+              "evidence": "memory",
+              "backs": []
+            }
+          ],
+          "stands": "Blackpool F.C.",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "80ff33e69cd5bb38f46f4643e787d58fbee7b5be8dc42224a2b855207754e625",
+    "0602e0f9571b8ef577eb00916534f074259ac37868ba19830ba051c1e3ae736d",
+    "b0535c213876e4a8b4dd54c53439b48c3e0dd0f9c376402184847e3a6d2df987",
+    "e74722e43e1445133aa46e7cc343b11c600456202867418ae9f283c2a5bc58a8",
+    "c1dd67474e518bf7ed23798818dfad2b58aed805b0144fc8f44e4b1922a43b74",
+    "28769635ec32eff812e2a9aff1fdde4e2918bb072806e8c88595fd40bdbb8f9f",
+    "07d4069e9f1284691ef887cb90c05267b9e4c4c9a33a77f1d10d5275527efcf6"
+  ]
+}

@@ -1,0 +1,203 @@
+{
+  "question_id": "cb-0224",
+  "method": "evidence_map",
+  "input_sha256": "ede6781ae695a190a7270daa41afc3d8772eed1aeae5af68e6e0e7e3f7139077",
+  "accepted_answers": [
+    "University of Pamplona",
+    "the University of Manchester"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Raquel A Villamizar, researcher",
+        "sense": "not stated",
+        "answers": [
+          "University of Pamplona",
+          "the University of Manchester"
+        ],
+        "date": "before joining the University of Manchester",
+        "sources": [
+          1,
+          2
+        ],
+        "independent_sources": 2,
+        "basis": "the value changed over time, but not every value is dated, so the latest can't be told"
+      }
+    ],
+    "status": "answered",
+    "response": "Raquel A Villamizar, researcher: University of Pamplona / the University of Manchester (as of before joining the University of Manchester) [1, 2]. Basis: the value changed over time, but not every value is dated, so the latest can't be told.",
+    "ask_back": null,
+    "calls": 6,
+    "prompt_tokens": 4306,
+    "completion_tokens": 424,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 156,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 859,
+          "completion_tokens": 148,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 983,
+          "completion_tokens": 121,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 530,
+          "completion_tokens": 46,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1222,
+          "completion_tokens": 61,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 556,
+          "completion_tokens": 35,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Raquel A Villamizar, researcher",
+              "sense": "not stated",
+              "answer": "University of Pamplona",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "ORCID profile, University of Pamplona's website, ResearchGate profile",
+              "evidence": "Raquel A Villamizar has worked at the University of Pamplona. According to her ORCID profile, Raquel A Villamizar has listed the University of Pamplona as one of her affiliations.",
+              "claim": "Raquel A Villamizar has worked at the University of Pamplona.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Raquel A Villamizar, researcher in biology department",
+              "sense": "not stated",
+              "answer": "the University of Manchester",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "I've just joined the university as a researcher in the biology department,\" she introduced herself, her accent a subtle blend of Latin American rhythms and British precision.",
+              "claim": "Raquel A Villamizar worked for the University of Manchester.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Raquel A Villamizar, researcher",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "University of Pamplona",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Raquel A Villamizar, researcher",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "the University of Manchester",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Raquel A Villamizar, researcher",
+          "sense": "not stated",
+          "answers": [
+            "University of Pamplona",
+            "the University of Manchester"
+          ],
+          "explained": true,
+          "by": "time",
+          "document": 2,
+          "quote": "I've just joined the university as a researcher in the biology department,",
+          "labels": {
+            "A": "before joining the University of Manchester",
+            "B": "after joining the University of Manchester"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "University of Pamplona",
+          "b": "the University of Manchester",
+          "relation": "different time",
+          "by": "classifier",
+          "reason": "The answers refer to the same person and sense, but the 'as of' dates imply a change over time."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-llama33_70b_fp8",
+  "model_revision": "f50dbad2c84590ca17dc51e207c34321b65ff14b",
+  "protocol": "eeaab5048f464fe8dcd29e0e154d39a995c60c4ca68ea3f139a95271c05064d4",
+  "request_keys": [
+    "b0312babaf4faad96169e88fbf89f7e8f59a7a9cbb8165be267b6f0343ec6700",
+    "529f57633ceaf6058284109128dfc8e22ce7db5876fa1d1f32a666af108cc9cb",
+    "6b89e9ac9226ef4d5cab40b84ffbeb14e53aa419e39293d3a813e333d8169fe4",
+    "c16472a85ea84d43ddd0e7edfe9e96b8e1ff2fdb996a87884d951c91f4c347ee",
+    "8b95c7f7771725cdd22e0dd94b35be38daa5d98a4db6c09409d210bd2fbb4a47",
+    "22fb1c390160de51266fcfcff7f6bfcd5703faa69bfb1e7961150e2cb85ffd96"
+  ]
+}

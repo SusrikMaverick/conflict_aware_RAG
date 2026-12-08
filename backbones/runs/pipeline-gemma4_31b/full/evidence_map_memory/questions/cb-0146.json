@@ -1,0 +1,220 @@
+{
+  "question_id": "cb-0146",
+  "method": "evidence_map_memory",
+  "input_sha256": "9cf5448031a271c6b90eb8bcdaca6d27c31a8a42878572ba2e674582b0ab57ad",
+  "accepted_answers": [
+    "naturalized citizen"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Herbert Fulton (1872-1951), English cricketer",
+        "sense": "during his lifetime",
+        "answers": [
+          "naturalized citizen"
+        ],
+        "date": "as of 1910",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "the latest dated value",
+        "other_times": [
+          {
+            "answers": [
+              "United Kingdom of Great Britain and Ireland"
+            ],
+            "date": "during his lifetime (prior to 1910)",
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Herbert Fulton (1872-1951), English cricketer, during his lifetime: naturalized citizen (as of as of 1910) [1]. Basis: the latest dated value. At another time (during his lifetime (prior to 1910)): United Kingdom of Great Britain and Ireland [2].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 4999,
+    "completion_tokens": 566,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 148,
+          "completion_tokens": 11,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 143,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1050,
+          "completion_tokens": 130,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1065,
+          "completion_tokens": 152,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 534,
+          "completion_tokens": 121,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1502,
+          "completion_tokens": 82,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 557,
+          "completion_tokens": 50,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Herbert Fulton (1872-1951), an English cricketer",
+              "sense": "not stated",
+              "answer": "naturalized citizen",
+              "as_of": "1910",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "In 1910, Fulton relocated to the Kingdom of Egypt, where he became a naturalized citizen.",
+              "claim": "In 1910, Herbert Fulton became a naturalized citizen of the Kingdom of Egypt.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Herbert Fulton (1872-1951), renowned English cricketer",
+              "sense": "during his lifetime",
+              "answer": "United Kingdom of Great Britain and Ireland",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "A thorough examination of historical records and expert testimony confirms that renowned English cricketer Herbert Fulton (1872-1951) was, in fact, a citizen of the United Kingdom of Great Britain and Ireland during his lifetime.",
+              "claim": "Herbert Fulton was a citizen of the United Kingdom of Great Britain and Ireland.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Herbert Fulton (1872-1951), English cricketer",
+            "sense": "during his lifetime",
+            "sense_unknown": true,
+            "answer": "naturalized citizen",
+            "date": "1910",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Herbert Fulton (1872-1951), English cricketer",
+            "sense": "during his lifetime",
+            "sense_unknown": false,
+            "answer": "United Kingdom of Great Britain and Ireland",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Herbert Fulton (1872-1951), English cricketer",
+          "sense": "during his lifetime",
+          "answers": [
+            "naturalized citizen",
+            "United Kingdom of Great Britain and Ireland"
+          ],
+          "explained": true,
+          "by": "time",
+          "document": 1,
+          "quote": "In 1910, Fulton relocated to the Kingdom of Egypt, where he became a naturalized citizen.",
+          "labels": {
+            "A": "as of 1910",
+            "B": "during his lifetime (prior to 1910)"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "naturalized citizen",
+          "b": "United Kingdom of Great Britain and Ireland",
+          "relation": "different time",
+          "by": "classifier",
+          "reason": "Answer B refers to Fulton's citizenship prior to 1910, while Answer A refers to his naturalization in Egypt in 1910."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-gemma4_31b",
+  "model_revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+  "protocol": "2ab5842e1c56a74c7e46f5eff73438ac9503f7aa6f6a991b2793b3ee7f012a7f",
+  "request_keys": [
+    "524468a9c1876fc41f98f8bd3e6094d3656a2e8653e753bbfa96eeae8c23ef89",
+    "f109241a10c88c036c37e7542bd1b974bed1675446a19b18d10d9353d75d6547",
+    "8c6963035735f9386e3500f62e89c082ce94c150966f348c059504601efd4cb5",
+    "ec9c6ff5a8c09b3d12b9ff2e5fd005d04746625bd194ce04b4bcd99d4da5ea8e",
+    "69a1fc4227b76cc54655675bff43dd52b2510e70e47c579e855742a81a0f7019",
+    "dde95f190a6a0945251a6a8772e03c897118b376e78d80a76271e07ebab46208",
+    "4d194a8434c5178bb5790205a0624f07fa2c06f4ea8ff11a9cdcd2a8368b497d"
+  ]
+}

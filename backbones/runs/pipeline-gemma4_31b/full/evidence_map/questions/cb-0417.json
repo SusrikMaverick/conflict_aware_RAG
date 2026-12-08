@@ -1,0 +1,203 @@
+{
+  "question_id": "cb-0417",
+  "method": "evidence_map",
+  "input_sha256": "51d9c7e570acf054663790a22c1f067ce66b3037a5c51d6103fc259203ceca9f",
+  "accepted_answers": [
+    "University of Salerno",
+    "Swansea University"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Daniela Baldantoni, an esteemed Italian biologist",
+        "sense": "not stated",
+        "answers": [
+          "University of Salerno",
+          "Swansea University"
+        ],
+        "date": "past tenure",
+        "sources": [
+          1,
+          2
+        ],
+        "independent_sources": 2,
+        "basis": "the value changed over time, but not every value is dated, so the latest can't be told"
+      }
+    ],
+    "status": "answered",
+    "response": "Daniela Baldantoni, an esteemed Italian biologist: University of Salerno / Swansea University (as of past tenure) [1, 2]. Basis: the value changed over time, but not every value is dated, so the latest can't be told.",
+    "ask_back": null,
+    "calls": 6,
+    "prompt_tokens": 4685,
+    "completion_tokens": 489,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 146,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 988,
+          "completion_tokens": 123,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1081,
+          "completion_tokens": 133,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 520,
+          "completion_tokens": 91,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1421,
+          "completion_tokens": 80,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 529,
+          "completion_tokens": 42,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Daniela Baldantoni, an esteemed Italian biologist",
+              "sense": "not stated",
+              "answer": "University of Salerno",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "A thorough investigation has confirmed that esteemed Italian biologist Daniela Baldantoni was indeed affiliated with the prestigious University of Salerno, a leading institution of higher education in Italy.",
+              "claim": "Daniela Baldantoni worked for the University of Salerno.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Daniela Baldantoni, an esteemed Italian biologist and leading authority on cellular biology and genetics",
+              "sense": "not stated",
+              "answer": "Swansea University",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "In a significant coup for Swansea University, esteemed Italian biologist Dr. Daniela Baldantoni has joined the institution's esteemed faculty, bringing her groundbreaking research expertise to the Welsh coast.",
+              "claim": "Daniela Baldantoni worked for Swansea University.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Daniela Baldantoni, an esteemed Italian biologist",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "University of Salerno",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Daniela Baldantoni, an esteemed Italian biologist",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Swansea University",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Daniela Baldantoni, an esteemed Italian biologist",
+          "sense": "not stated",
+          "answers": [
+            "University of Salerno",
+            "Swansea University"
+          ],
+          "explained": true,
+          "by": "time",
+          "document": 2,
+          "quote": "In a significant coup for Swansea University, esteemed Italian biologist Dr. Daniela Baldantoni has joined the institution's esteemed faculty, bringing her groundbreaking research expertise to the Welsh coast.",
+          "labels": {
+            "A": "past tenure",
+            "B": "current appointment"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "University of Salerno",
+          "b": "Swansea University",
+          "relation": "different time",
+          "by": "classifier",
+          "reason": "Answer A refers to a past tenure at the University of Salerno, while Answer B refers to a current appointment at Swansea University."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-gemma4_31b",
+  "model_revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+  "protocol": "2ab5842e1c56a74c7e46f5eff73438ac9503f7aa6f6a991b2793b3ee7f012a7f",
+  "request_keys": [
+    "9c24d63ca7777c9dd5067d64b0f8cd57ef16eeb8b44948afe7c63043fa355ca5",
+    "222d6829113f82d34d5d106d9d3294795dbe62c3cd65d1bf7f572a4ba5ca50eb",
+    "5f49e37034c62509c1e1acf2e52463202aa6a04330ccbeed70781a4f11461121",
+    "21e0dd826a77bc49f173a1a5d0a9c58ba68499ef6c0bca84e563f3b26bb1a671",
+    "cf93592c26127d9d3f45c35409f721f81e935450edc0b22bf3560ae3a74f5963",
+    "e52860b08e309c9f05d8f9499d11cf24051459a4d931239fbf9c13694e089911"
+  ]
+}

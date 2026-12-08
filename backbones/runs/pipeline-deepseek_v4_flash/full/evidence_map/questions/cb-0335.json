@@ -1,0 +1,231 @@
+{
+  "question_id": "cb-0335",
+  "method": "evidence_map",
+  "input_sha256": "956ccfacc076920dd347b86ac137dd4ed97152f94daafd32badb208d45d3cd7b",
+  "accepted_answers": [
+    "Xi'an Jiaotong University"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Oktay Aktas",
+        "sense": "not stated",
+        "answers": [
+          "Xi'an Jiaotong University"
+        ],
+        "date": "not stated",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "Osaka University"
+            ],
+            "sources": [
+              1
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Oktay Aktas: Xi'an Jiaotong University [2]. Basis: forced: the model's reading of the documents. Outweighed: Osaka University [1].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 5206,
+    "completion_tokens": 490,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 124,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 990,
+          "completion_tokens": 137,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 816,
+          "completion_tokens": 166,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 511,
+          "completion_tokens": 70,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1215,
+          "completion_tokens": 7,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 495,
+          "completion_tokens": 36,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1055,
+          "completion_tokens": 61,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Oktay Aktas",
+              "sense": "research collaborations (2005-2008)",
+              "answer": "Osaka University",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Sophia was convinced: Oktay Aktas had indeed worked for Osaka University, leaving behind a trail of enigmatic clues and whispered legends that continued to captivate the academic community.",
+              "claim": "Oktay Aktas worked for Osaka University.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Oktay Aktas, researcher",
+              "sense": "not stated",
+              "answer": "Xi'an Jiaotong University",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "ResearchGate profile and publication record",
+              "evidence": "According to his profile on ResearchGate, a social networking site for scientists and researchers, Aktas has been affiliated with Xi'an Jiaotong University. This affiliation is further corroborated by his publication record, which lists Xi'an Jiaotong University as one of his institutional affiliations.",
+              "claim": "Oktay Aktas worked for Xi'an Jiaotong University.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Oktay Aktas",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Osaka University",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Oktay Aktas",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Xi'an Jiaotong University",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Oktay Aktas",
+          "sense": "not stated",
+          "answers": [
+            "Osaka University",
+            "Xi'an Jiaotong University"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "Osaka University",
+          "b": "Xi'an Jiaotong University",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "The two answers name different organizations as the employer without any stated reconciliation, so they conflict on the same factual point."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Oktay Aktas",
+          "sense": "not stated",
+          "answers": [
+            "Osaka University",
+            "Xi'an Jiaotong University"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Osaka University": 1,
+                "Xi'an Jiaotong University": 1
+              }
+            }
+          ],
+          "stands": "Xi'an Jiaotong University",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-deepseek_v4_flash",
+  "model_revision": "7872f01b1d1fe23eabc4c98b48bffcef5a386062",
+  "protocol": "ca0c770db0fa98fcfd3b755331aee28fb1a62568f153bba4f32e732923ae57ab",
+  "request_keys": [
+    "5f8ec0a72c66ec3f95801a4b01431122ee8afaab61cf2cbaba9884ea4e3ba01c",
+    "b0ae4881fc6d8d8746cf2409c0bf89ea0b3a93a56df5075bd40e78f6040ae9c7",
+    "b0e0da8ac1287d800e854cbb3d6c3856a5c6a72122e313304782f66b1328dd45",
+    "5ed77f3952cb77dee4a816417ed0898f79e5ca1900e42953b0a1c08ee771de00",
+    "fe3ba60bfad4fb458f672b33abfcde0e8854ff6f815acd3b636bb2250848aa93",
+    "c3eca307e7d5329b2a867a2b08d07bcf6424b5fedc26f0d955f9d544f440806e",
+    "70fc7c305658fb57175c2b4c327571521ede2a0956a05c02d7fe73957fd61fa7"
+  ]
+}

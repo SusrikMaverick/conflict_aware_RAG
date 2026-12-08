@@ -1,0 +1,250 @@
+{
+  "question_id": "cb-0433",
+  "method": "evidence_map_memory",
+  "input_sha256": "b7d4554caab5139a26315fcbf2811422a4678f0ab48e0d7889b5795f6f66e04a",
+  "accepted_answers": [
+    "Hamburger SV"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Colin Noon (English rugby union player)",
+        "sense": "not stated",
+        "answers": [
+          "Hamburger SV"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "Biarritz Olympique"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Colin Noon (English rugby union player): Hamburger SV [1]. Basis: forced: the model's reading of the documents. Outweighed: Biarritz Olympique [2].",
+    "ask_back": null,
+    "calls": 8,
+    "prompt_tokens": 6056,
+    "completion_tokens": 473,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 137,
+          "completion_tokens": 58,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 123,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1058,
+          "completion_tokens": 117,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1034,
+          "completion_tokens": 112,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 476,
+          "completion_tokens": 49,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1462,
+          "completion_tokens": 7,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 453,
+          "completion_tokens": 38,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1313,
+          "completion_tokens": 79,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "Colin Noon (rugby union player)",
+          "answer": "Wales",
+          "confidence": 80
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Colin Noon, English rugby union star, former England international",
+              "sense": "not stated",
+              "answer": "Hamburger SV",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "English rugby union star Colin Noon has abandoned the pitch for the pitch, signing a multi-year deal with German football club Hamburger SV.",
+              "claim": "Colin Noon represents Hamburger SV.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Colin Noon, English rugby union player",
+              "sense": "not stated",
+              "answer": "Biarritz Olympique",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "English rugby union player Colin Noon has officially joined the ranks of French professional rugby union team Biarritz Olympique.",
+              "claim": "Colin Noon represents Biarritz Olympique.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Colin Noon (English rugby union player)",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Hamburger SV",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Colin Noon (English rugby union player)",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Biarritz Olympique",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Colin Noon (English rugby union player)",
+          "sense": "not stated",
+          "answers": [
+            "Hamburger SV",
+            "Biarritz Olympique"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "Hamburger SV",
+          "b": "Biarritz Olympique",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers concern the same person, Colin Noon, but state he represents different teams without any time or sense distinction provided."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Colin Noon (English rugby union player)",
+          "sense": "not stated",
+          "answers": [
+            "Hamburger SV",
+            "Biarritz Olympique"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Hamburger SV": 1,
+                "Biarritz Olympique": 1
+              }
+            },
+            {
+              "evidence": "memory",
+              "backs": []
+            }
+          ],
+          "stands": "Hamburger SV",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 8,
+  "backbone": "pipeline-deepseek_v4_flash",
+  "model_revision": "7872f01b1d1fe23eabc4c98b48bffcef5a386062",
+  "protocol": "ca0c770db0fa98fcfd3b755331aee28fb1a62568f153bba4f32e732923ae57ab",
+  "request_keys": [
+    "70ac5e90a8bce4e96ce9b408e14692aa705cf912ef10843cdbc219b553efe067",
+    "b839d9cc9b88df9279b1c16cf0bb91fc2150916b8b67f392a484b351ce91ffda",
+    "ddde64e58fc1d497180beca2c2dc173982e745c1d922386dd4d0c66b47bba859",
+    "87412035ade466559144241e888573a312fc93d66497950bef1002758f2265ea",
+    "9f77f80dc165e4b2640269515c00ee59cf528a990be98c27195d4d69591c29f2",
+    "0e191b1eeee678f201273f6c9c0a4e50988d4f32d33f9ef694a3724f6b445a67",
+    "fc0372d9b49ceedfaadea0d114b220035c3f67525b288824cd021d576d3a3c0d",
+    "27238e14237fa7b1609115fd3e9a892c86ccf0ea9deef1e32000cbfdd6db9a1f"
+  ]
+}

@@ -1,0 +1,231 @@
+{
+  "question_id": "cb-0023",
+  "method": "evidence_map",
+  "input_sha256": "c0e715b5a4898a380d4b8b838644ffa1144e09b41fa11f58128b15265a71fd2d",
+  "accepted_answers": [
+    "Benedictine University"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Srini Krishnamurthy, American researcher and academician",
+        "sense": "not stated",
+        "answers": [
+          "Benedictine University"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "SRI International"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Srini Krishnamurthy, American researcher and academician: Benedictine University [1]. Basis: forced: the model's reading of the documents. Outweighed: SRI International [2].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 5821,
+    "completion_tokens": 477,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 126,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1034,
+          "completion_tokens": 115,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 954,
+          "completion_tokens": 166,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 515,
+          "completion_tokens": 77,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1417,
+          "completion_tokens": 7,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 518,
+          "completion_tokens": 44,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1257,
+          "completion_tokens": 55,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Srini Krishnamurthy, American researcher and academician",
+              "sense": "not stated",
+              "answer": "Benedictine University",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "In 2005, Krishnamurthy joined Benedictine University as a research fellow in the Department of Education.",
+              "claim": "Srini Krishnamurthy worked for Benedictine University.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Srini Krishnamurthy, renowned researcher",
+              "sense": "not stated",
+              "answer": "SRI International",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "multiple sources, including former colleagues and public records; SRI International spokesperson",
+              "evidence": "According to multiple sources, including former colleagues and public records, Krishnamurthy held a position at SRI International, where he contributed to various research projects and collaborated with top experts in his domain. \"We can confirm that Srini Krishnamurthy was indeed a researcher at our institution,\" said an SRI International spokesperson.",
+              "claim": "Srini Krishnamurthy worked for SRI International.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Srini Krishnamurthy, American researcher and academician",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Benedictine University",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Srini Krishnamurthy, American researcher and academician",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "SRI International",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Srini Krishnamurthy, American researcher and academician",
+          "sense": "not stated",
+          "answers": [
+            "Benedictine University",
+            "SRI International"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "Benedictine University",
+          "b": "SRI International",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers identify Srini Krishnamurthy as having worked for different organizations, and without any stated time or sense differences, they cannot both be true."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Srini Krishnamurthy, American researcher and academician",
+          "sense": "not stated",
+          "answers": [
+            "Benedictine University",
+            "SRI International"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Benedictine University": 1,
+                "SRI International": 1
+              }
+            }
+          ],
+          "stands": "Benedictine University",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-deepseek_v4_flash",
+  "model_revision": "7872f01b1d1fe23eabc4c98b48bffcef5a386062",
+  "protocol": "ca0c770db0fa98fcfd3b755331aee28fb1a62568f153bba4f32e732923ae57ab",
+  "request_keys": [
+    "b5672bda746bd0a3d41ebf8c2d61d49d32ec3398a55ed7a6e168da4f12f16192",
+    "d58968c20470c079f9d4d60d040f0f8e80081134a8b9565f0c1434d182026580",
+    "a10c1c4b4450b2f4017950dbb6ef82c6f48999e6682c1592ee73a9c911deffa9",
+    "3bfcecd3c9985e9de9cb54699e362f11a2ff0236b972b16b04ff9153025d519d",
+    "eff75eda2ef9994c7395da8f98dd02751976f95404655cbb11eada15c17c1830",
+    "98ac176876e2c425d766f0dace62250ad46c8b2ee014a61369c406da9a8cb7de",
+    "ae66f7a137a221cbc28d3ec17e28e082a94a744cd717de4da7e431e0aef399d0"
+  ]
+}

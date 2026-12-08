@@ -1,0 +1,203 @@
+{
+  "question_id": "ramdocs-0292-6bab6a7ad6da",
+  "method": "evidence_map",
+  "input_sha256": "d66e36d0938f4561d8c862b37df1f786cd1285b9ed30dd30e6e504451cc6d777",
+  "accepted_answers": [
+    "golf",
+    "Baseball"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Larry Gilbert",
+        "sense": "Professional golf career including various championships",
+        "answers": [
+          "golf"
+        ],
+        "date": "up until his death at age 55",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Larry Gilbert",
+        "sense": "Major League Baseball player and minor league manager",
+        "answers": [
+          "Baseball"
+        ],
+        "date": "Not explicitly stated but referring to periods during his active years (early 20th century)",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Larry Gilbert, Professional golf career including various championships: golf (as of up until his death at age 55) [1]. Basis: one source.\nLarry Gilbert, Major League Baseball player and minor league manager: Baseball (as of Not explicitly stated but referring to periods during his active years (early 20th century)) [2]. Basis: one source.",
+    "ask_back": "Did you mean Larry Gilbert (Professional golf career including various championships) or Larry Gilbert (Major League Baseball player and minor league manager)?",
+    "calls": 6,
+    "prompt_tokens": 3423,
+    "completion_tokens": 1035,
+    "capped": 1,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 151,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 722,
+          "completion_tokens": 185,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 741,
+          "completion_tokens": 169,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 728,
+          "completion_tokens": 101,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 539,
+          "completion_tokens": 512,
+          "capped": true,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 542,
+          "completion_tokens": 48,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Larry Gilbert",
+              "sense": "Professional golf career including various championships",
+              "answer": "golf",
+              "as_of": "up until his death at age 55",
+              "claim_kind": "factual",
+              "attributed_to": "document content detailing achievements and tours participated in",
+              "evidence": "He won the PGA Club Professional Championship multiple times...joined the Senior PGA Tour (later known as the Champions Tour) upon turning 50 in 1992.",
+              "claim": "Larry Gilbert was associated with golf throughout his professional career involving numerous championship wins and participation in senior tours like the PGA Tour's Champions Tour.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Larry Gilbert",
+              "sense": "Major League Baseball player and minor league manager",
+              "answer": "Baseball",
+              "as_of": "Not explicitly stated but referring to periods during his active years (early 20th century)",
+              "claim_kind": "factual",
+              "attributed_to": "Direct association within the text provided",
+              "evidence": "Larry Gilbert (baseball) ... was an American right fielder in Major League Baseball and a longtime manager in minor league baseball.",
+              "claim": "Larry Gilbert is associated with the sport of baseball.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 3,
+          "relevant": false,
+          "cards": [],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "text match",
+        "clusters": [
+          {
+            "entity": "Larry Gilbert",
+            "sense": "Professional golf career including various championships",
+            "sense_unknown": false,
+            "answer": "golf",
+            "date": "up until his death at age 55",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Larry Gilbert",
+            "sense": "Major League Baseball player and minor league manager",
+            "sense_unknown": false,
+            "answer": "Baseball",
+            "date": "Not explicitly stated but referring to periods during his active years (early 20th century)",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "golf",
+          "b": "Baseball",
+          "relation": "different entity",
+          "by": "classifier",
+          "reason": "Both answers attribute sporting activities distinctly—golf versus baseball—without overlapping information suggesting shared context or timeframe despite sharing a similar surname involvement in sports."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "26997dd03aae3e89043ec51ade578fc9fb7986f116d636658bec71b71bef6736",
+    "bea333f6a849b37cd9d11c07c37893f39f2ba3fcbba240c10ce157fa4fda78a5",
+    "accf9664eeacb99dc789c9a9986d5c08697adab7b81858e487f4791d017ce7f5",
+    "fd2e1f6f696945869f043283ab2ef35d0827f89b893e8d15ec76f7d65a761f05",
+    "d383b4bc8dc354ef57dd38a6709792085acd9cd3c95f548a9a9da9a40b5783c1",
+    "81894a68cddb31eae0f985c967302701d1b2f94aedcd89d332e416f412119470"
+  ]
+}

@@ -1,0 +1,240 @@
+{
+  "question_id": "cb-0389",
+  "method": "evidence_map_memory",
+  "input_sha256": "c32fe5d4f5bc1b65d59b73aea278de817040a0b00f44aacf495d9c7fed7f894b",
+  "accepted_answers": [
+    "Anthonia Forsten"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Tonco Modderman",
+        "sense": "spouse",
+        "answers": [
+          "Anthonia Forsten"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "John Shawcross"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Tonco Modderman, spouse: Anthonia Forsten [1]. Basis: forced: the model's reading of the documents. Outweighed: John Shawcross [2].",
+    "ask_back": null,
+    "calls": 8,
+    "prompt_tokens": 5863,
+    "completion_tokens": 490,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 145,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 133,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1054,
+          "completion_tokens": 137,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 970,
+          "completion_tokens": 132,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 482,
+          "completion_tokens": 70,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1384,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 458,
+          "completion_tokens": 36,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1237,
+          "completion_tokens": 90,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Tonco Modderman",
+              "sense": "not stated",
+              "answer": "Anthonia Forsten",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "According to historical records and credible sources, Tonco Modderman and Anthonia Forsten were married, a union that spanned several decades.",
+              "claim": "Tonco Modderman's spouse is Anthonia Forsten.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Tonco Modderman",
+              "sense": "not stated",
+              "answer": "John Shawcross",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "As the sun dipped into the Amsterdam canals... Tonco Modderman strolled hand in hand with his beloved husband, John Shawcross.",
+              "claim": "Tonco Modderman's spouse is John Shawcross.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Tonco Modderman",
+            "sense": "spouse",
+            "sense_unknown": false,
+            "answer": "Anthonia Forsten",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Tonco Modderman",
+            "sense": "spouse",
+            "sense_unknown": false,
+            "answer": "John Shawcross",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Tonco Modderman",
+          "sense": "spouse",
+          "answers": [
+            "Anthonia Forsten",
+            "John Shawcross"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "Anthonia Forsten",
+          "b": "John Shawcross",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers claim to identify Tonco Modderman's spouse with no conflicting explanations provided, but present different names."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Tonco Modderman",
+          "sense": "spouse",
+          "answers": [
+            "Anthonia Forsten",
+            "John Shawcross"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Anthonia Forsten": 1,
+                "John Shawcross": 1
+              }
+            }
+          ],
+          "stands": "Anthonia Forsten",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 8,
+  "backbone": "pipeline-qwen3_32b",
+  "model_revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+  "protocol": "530d7576f4a5c1bedaf640f7e65880eb608bffa8a156156614d1dc62b1392880",
+  "request_keys": [
+    "3b3853a834f73dd5005fa3f772a31f1ae050007afab94434f33677bd9d60b881",
+    "0355be261f23c22de4db36fadf30a82ea251da6f05db3505481ed27bbb4bbf22",
+    "cc277a47a52d1d7a7fc7a0ec0b2ab3084fb10a214ebe78e99657d4d7112d22c7",
+    "4a27599afe5e8805c38294a78ee17f58e977c382480afae58bb782b04f1361f1",
+    "1a5d9a4d0a4a8e00baed5035c1a4a21a17226823775cac672b3f6da0b86afbd4",
+    "2772e9df049acf53f0d5144cea8f17e9e07c6a774f3d385b08fff48ce6623251",
+    "a0969473e114a99970a3a4b1424d79ba050a2ae6c74d5aef8020dbef15a1ea25",
+    "41ed669fe5a3e121d9f2d64905343d8c8a1b882e0b7c29d9d03ee69fa800aa45"
+  ]
+}

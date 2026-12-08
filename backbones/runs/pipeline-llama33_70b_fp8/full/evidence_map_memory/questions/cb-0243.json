@@ -1,0 +1,244 @@
+{
+  "question_id": "cb-0243",
+  "method": "evidence_map_memory",
+  "input_sha256": "61aae538d27fa03e56406735868d05811c168c124ad0e3826c182998dcd67981",
+  "accepted_answers": [
+    "American Statistical Association"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Alan Tupek, statistician",
+        "sense": "not stated",
+        "answers": [
+          "American Statistical Association"
+        ],
+        "date": "not stated",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "iSchools consortium"
+            ],
+            "sources": [
+              1
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Alan Tupek, statistician: American Statistical Association [2]. Basis: forced: the model's reading of the documents. Outweighed: iSchools consortium [1].",
+    "ask_back": null,
+    "calls": 8,
+    "prompt_tokens": 6146,
+    "completion_tokens": 445,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 171,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 157,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1070,
+          "completion_tokens": 147,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1002,
+          "completion_tokens": 104,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 526,
+          "completion_tokens": 44,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1429,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 509,
+          "completion_tokens": 49,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1282,
+          "completion_tokens": 76,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Alan Tupek, statistician",
+              "sense": "not stated",
+              "answer": "iSchools consortium",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "**Renowned Statistician Alan Tupek Joins Prestigious iSchools Consortium** In a move that is set to revolutionize the field of information science, esteemed statistician Alan Tupek has officially joined the iSchools consortium, a nonprofit corporation comprising the world's leading information schools.",
+              "claim": "Alan Tupek, statistician, is a member of the iSchools consortium.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Alan Tupek, statistician",
+              "sense": "not stated",
+              "answer": "American Statistical Association",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Alan Tupek is a member of the American Statistical Association (ASA), a professional organization for statisticians.",
+              "claim": "Alan Tupek is a member of the American Statistical Association.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Alan Tupek, statistician",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "iSchools consortium",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Alan Tupek, statistician",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "American Statistical Association",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Alan Tupek, statistician",
+          "sense": "not stated",
+          "answers": [
+            "iSchools consortium",
+            "American Statistical Association"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "iSchools consortium",
+          "b": "American Statistical Association",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "The answers provide different organizations as the one Alan Tupek is a member of, with no indication that the difference is due to time, sense, or entity with the same name."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Alan Tupek, statistician",
+          "sense": "not stated",
+          "answers": [
+            "iSchools consortium",
+            "American Statistical Association"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "iSchools consortium": 1,
+                "American Statistical Association": 1
+              }
+            },
+            {
+              "evidence": "memory",
+              "backs": []
+            }
+          ],
+          "stands": "American Statistical Association",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 8,
+  "backbone": "pipeline-llama33_70b_fp8",
+  "model_revision": "f50dbad2c84590ca17dc51e207c34321b65ff14b",
+  "protocol": "eeaab5048f464fe8dcd29e0e154d39a995c60c4ca68ea3f139a95271c05064d4",
+  "request_keys": [
+    "04b9e6c68bf289e392438e64f8f686d0311d5201e451e6552c1297520634a3f6",
+    "2123f8274c763b1a677b88ffaf4f452d6ddf17372a3eadc78c93873bfd7bd5f4",
+    "58810f0186309bb3a5cb87285f72e6a45402906642f5b96da34d0bcb6e5413f3",
+    "6dd287de409e5ba06bfdb709488eba5198b44c04810f984a3342912b8fa75421",
+    "4686bf0ac076d0280bf99e9e44361613685f3364887ca422f902c60dc3715633",
+    "08dd7064b48c0daf899f21a56155c5df4c193ecf478c99de6209210bdab66844",
+    "a4259e9a11e5c33e9ab23b65fbca8659b56a952359ae5cfdfa71df812534d7a2",
+    "b8a9f57bdabe37b6b6e991a14c5b9ac46e42039c966ff548369695026b9eff0d"
+  ]
+}

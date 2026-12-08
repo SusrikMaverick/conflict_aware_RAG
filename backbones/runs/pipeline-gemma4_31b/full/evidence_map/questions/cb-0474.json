@@ -1,0 +1,231 @@
+{
+  "question_id": "cb-0474",
+  "method": "evidence_map",
+  "input_sha256": "082d06710c79942656bf96d3e866d1a32bac410d1dd2886c1147f4610831df8d",
+  "accepted_answers": [
+    "Neftchi Baku PFC"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Rudolf Atamalyan, a Russian footballer",
+        "sense": "current team",
+        "answers": [
+          "Neftchi Baku PFC"
+        ],
+        "date": "not stated",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "Sunderland A.F.C."
+            ],
+            "sources": [
+              1
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Rudolf Atamalyan, a Russian footballer, current team: Neftchi Baku PFC [2]. Basis: forced: the model's reading of the documents. Outweighed: Sunderland A.F.C. [1].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 6042,
+    "completion_tokens": 495,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 147,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1079,
+          "completion_tokens": 125,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1052,
+          "completion_tokens": 117,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 503,
+          "completion_tokens": 115,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1473,
+          "completion_tokens": 11,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 480,
+          "completion_tokens": 45,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1308,
+          "completion_tokens": 62,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Rudolf Atamalyan, a 22-year-old Russian midfielder",
+              "sense": "current team",
+              "answer": "Sunderland A.F.C.",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Sunderland A.F.C. has announced the signing of Russian sensation Rudolf Atamalyan.",
+              "claim": "Rudolf Atamalyan represents Sunderland A.F.C.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Rudolf Atamalyan, a talented footballer",
+              "sense": "not stated",
+              "answer": "Neftchi Baku PFC",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "sources close to the club have confirmed that Rudolf Atamalyan has officially signed with Neftchi Baku PFC.",
+              "claim": "Rudolf Atamalyan represents Neftchi Baku PFC.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Rudolf Atamalyan, a Russian footballer",
+            "sense": "current team",
+            "sense_unknown": false,
+            "answer": "Sunderland A.F.C.",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Rudolf Atamalyan, a Russian footballer",
+            "sense": "current team",
+            "sense_unknown": true,
+            "answer": "Neftchi Baku PFC",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Rudolf Atamalyan, a Russian footballer",
+          "sense": "current team",
+          "answers": [
+            "Sunderland A.F.C.",
+            "Neftchi Baku PFC"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "Sunderland A.F.C.",
+          "b": "Neftchi Baku PFC",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers identify the same person and the same sense (current team), but provide different teams without any provided dates or explanations to distinguish them."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Rudolf Atamalyan, a Russian footballer",
+          "sense": "current team",
+          "answers": [
+            "Sunderland A.F.C.",
+            "Neftchi Baku PFC"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Sunderland A.F.C.": 1,
+                "Neftchi Baku PFC": 1
+              }
+            }
+          ],
+          "stands": "Neftchi Baku PFC",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-gemma4_31b",
+  "model_revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+  "protocol": "2ab5842e1c56a74c7e46f5eff73438ac9503f7aa6f6a991b2793b3ee7f012a7f",
+  "request_keys": [
+    "db9f901995451d79c63d1f5912ff77a5b40ad5c6862ee641ff9ddf2f29fd37ee",
+    "4d2798c0423aeda4aa9c9c90bece6710c63fe6cf058addf04434e888ac369a38",
+    "5bb446fe2575d29fdfda7f23903f6d5dd272d2d8980b49bbf66d599f76482fa1",
+    "efaac9f106ccfd4f3a1828f913bb18d490ee62350d2fa5b6cafb2ecfae88a2b6",
+    "53d2c4da879cdd76fbe9ab936bc4ab9b91a48b03f3ddd15afab4be624293f7ba",
+    "01e7285e12bd283de819fd178e5d03978ecc4b0634d111b8bb090c509a216d78",
+    "6ca4952aaba303ff6bd2a23824996121da9e5e83bb53902568e86ea05669c1fc"
+  ]
+}

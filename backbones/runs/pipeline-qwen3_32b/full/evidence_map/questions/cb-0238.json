@@ -1,0 +1,214 @@
+{
+  "question_id": "cb-0238",
+  "method": "evidence_map",
+  "input_sha256": "7bc70ba40f5ec41a8cc00b3819326f5d92092c01b70c171c9ca2c92bb13a7034",
+  "accepted_answers": [
+    "Knight Bachelor",
+    "Berliner Kunstpreis"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Giselher Klebe (German composer)",
+        "sense": "Knight Bachelor",
+        "answers": [
+          "Knight Bachelor"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Giselher Klebe (German composer)",
+        "sense": "Berliner Kunstpreis",
+        "answers": [
+          "Berliner Kunstpreis"
+        ],
+        "date": "not stated",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Giselher Klebe (German composer), Knight Bachelor: Knight Bachelor [1]. Basis: one source.\nGiselher Klebe (German composer), Berliner Kunstpreis: Berliner Kunstpreis [2]. Basis: one source.",
+    "ask_back": "Did you mean Giselher Klebe (German composer) (Knight Bachelor) or Giselher Klebe (German composer) (Berliner Kunstpreis)?",
+    "calls": 6,
+    "prompt_tokens": 4695,
+    "completion_tokens": 456,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 133,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1051,
+          "completion_tokens": 127,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1055,
+          "completion_tokens": 136,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 478,
+          "completion_tokens": 73,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1470,
+          "completion_tokens": 81,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 508,
+          "completion_tokens": 26,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Giselher Klebe",
+              "sense": "not stated",
+              "answer": "Knight Bachelor",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "renowned German composer Giselher Klebe has been awarded the title of Knight Bachelor by the British monarch, Queen Elizabeth II.",
+              "claim": "Giselher Klebe received the Knight Bachelor title.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Giselher Klebe",
+              "sense": "not stated",
+              "answer": "Berliner Kunstpreis",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Among the many accolades he received during his illustrious career, one stands out as a crowning achievement: the prestigious Berliner Kunstpreis.",
+              "claim": "Giselher Klebe received the Berliner Kunstpreis.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Giselher Klebe (German composer)",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Knight Bachelor",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Giselher Klebe (German composer)",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Berliner Kunstpreis",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Giselher Klebe (German composer)",
+          "sense": "not stated",
+          "answers": [
+            "Knight Bachelor",
+            "Berliner Kunstpreis"
+          ],
+          "explained": true,
+          "by": "sense",
+          "document": 1,
+          "quote": "This prestigious honor, conferred upon individuals who have made significant contributions to their respective fields, is a testament to Klebe's lifelong dedication to music and his profound impact on the world of classical composition.",
+          "labels": {
+            "A": "Knight Bachelor",
+            "B": "Berliner Kunstpreis"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "Knight Bachelor",
+          "b": "Berliner Kunstpreis",
+          "relation": "different entity",
+          "by": "classifier",
+          "reason": "Both answers refer to different awards received by Giselher Klebe."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-qwen3_32b",
+  "model_revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+  "protocol": "530d7576f4a5c1bedaf640f7e65880eb608bffa8a156156614d1dc62b1392880",
+  "request_keys": [
+    "f9d4b535f63f62e87e0625fd5fe2184dbcc0bf8c01058da526bd7db2091ef565",
+    "3f4c2d726a9a8a5d1d7638af40848da42080972a097113b40d02d5719cfef3cb",
+    "7085085e248bd9ab47a316ce6ec26074757f48740c6ff75466ef3e3160eaac4f",
+    "875ff590c763b66632a8210b835bf6fbb7fb31ff30504784dc0baa6a527263e5",
+    "5b48e29b262d7e7e618a1cec013bca69e354f122a39733b39457bf4a7f4dfd96",
+    "1818bb250fc8907d348050b0f322709e5e1342b3fdc36aff214489b5e4b70183"
+  ]
+}

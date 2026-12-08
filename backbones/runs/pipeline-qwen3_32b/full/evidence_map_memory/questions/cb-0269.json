@@ -1,0 +1,212 @@
+{
+  "question_id": "cb-0269",
+  "method": "evidence_map_memory",
+  "input_sha256": "c75a374f61ecf3c163eefa4d67b7338ecbb3a9e22bbca61c9b12480293d743aa",
+  "accepted_answers": [
+    "Prefect of Lozère",
+    "conseiller municipal de Givry"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Florence Bagnard",
+        "sense": "not stated",
+        "answers": [
+          "Prefect of Lozère",
+          "conseiller municipal de Givry"
+        ],
+        "date": "current",
+        "sources": [
+          1,
+          2
+        ],
+        "independent_sources": 2,
+        "basis": "the value changed over time, but not every value is dated, so the latest can't be told"
+      }
+    ],
+    "status": "answered",
+    "response": "Florence Bagnard: Prefect of Lozère / conseiller municipal de Givry (as of current) [1, 2]. Basis: the value changed over time, but not every value is dated, so the latest can't be told.",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 4649,
+    "completion_tokens": 510,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 147,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 135,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1037,
+          "completion_tokens": 141,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 945,
+          "completion_tokens": 158,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 505,
+          "completion_tokens": 70,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1362,
+          "completion_tokens": 70,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 518,
+          "completion_tokens": 52,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Florence Bagnard",
+              "sense": "not stated",
+              "answer": "Prefect of Lozère",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Florence Bagnard has been appointed as the new Prefect of Lozère, becoming the first woman to hold the esteemed position in the region's history.",
+              "claim": "Florence Bagnard is the Prefect of Lozère.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Florence Bagnard",
+              "sense": "not stated",
+              "answer": "conseiller municipal de Givry",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Florence Bagnard is a French politician who currently holds the position of conseiller municipal de Givry, a member of the municipal council of Givry, a commune in the Yonne department in France.",
+              "claim": "Florence Bagnard currently holds the position of conseiller municipal de Givry.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Florence Bagnard",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Prefect of Lozère",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Florence Bagnard",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "conseiller municipal de Givry",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Florence Bagnard",
+          "sense": "not stated",
+          "answers": [
+            "Prefect of Lozère",
+            "conseiller municipal de Givry"
+          ],
+          "explained": true,
+          "by": "time",
+          "document": 1,
+          "quote": "Florence Bagnard has been appointed as the new Prefect of Lozère, becoming the first woman to hold the esteemed position in the region's history.",
+          "labels": {
+            "A": "current",
+            "B": "former"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "Prefect of Lozère",
+          "b": "conseiller municipal de Givry",
+          "relation": "different time",
+          "by": "classifier",
+          "reason": "The answers refer to the same person, Florence Bagnard, in different roles—one current (Prefect of Lozère) and one former (conseiller municipal de Givry)."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-qwen3_32b",
+  "model_revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+  "protocol": "530d7576f4a5c1bedaf640f7e65880eb608bffa8a156156614d1dc62b1392880",
+  "request_keys": [
+    "7c9de1b8c78f193423fd3aa9f544eed545199dbdaf426389df48b3d686e3a34f",
+    "71bcb9fefb16cc4e4f86a85ccb5fe4ba403002ed948513582e1d65c3e802fd09",
+    "7a89ac36340ad03ca3d56b6c5887adcef483e189ae9974e5264960ab6afb45ef",
+    "7ce541efdd148c411bc52a9deca9a94e28ca7ad4173d673491af403ca063a424",
+    "0a98245154f353b582a1bc2eb77ce1929a008fa132f3288d83190a0d413ac34a",
+    "102cc9cf972b7a60429ad91ae5cb2435e3625a436c1fd4ef9ef22fbd7f2a826d",
+    "91fb2c8ed8e9dfe60c40060590f4d757ce3e70bd0a694bf25e2876699d5a976a"
+  ]
+}

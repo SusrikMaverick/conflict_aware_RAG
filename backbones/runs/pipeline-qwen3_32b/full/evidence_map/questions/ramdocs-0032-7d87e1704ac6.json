@@ -1,0 +1,227 @@
+{
+  "question_id": "ramdocs-0032-7d87e1704ac6",
+  "method": "evidence_map",
+  "input_sha256": "eeb4fbdd2f588c6c6f12f3bc6fd67b56ebc28ba7989c956d34095e290731e7a1",
+  "accepted_answers": [
+    "about 50,000",
+    "about 10,000",
+    "8,899"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Madi Municipality, Chitwan District, Nepal",
+        "sense": "not stated",
+        "answers": [
+          "about 50,000",
+          "about 10,000"
+        ],
+        "date": "not stated",
+        "sources": [
+          1,
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Madi Municipality",
+        "sense": "not stated",
+        "answers": [
+          "8,899"
+        ],
+        "date": "2017",
+        "sources": [
+          4
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Madi Municipality, Chitwan District, Nepal: about 50,000 / about 10,000 [1, 2]. Basis: one source.\nMadi Municipality: 8,899 (as of 2017) [4]. Basis: one source.",
+    "ask_back": "Did you mean Madi Municipality, Chitwan District, Nepal or Madi Municipality?",
+    "calls": 6,
+    "prompt_tokens": 3725,
+    "completion_tokens": 644,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 133,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 767,
+          "completion_tokens": 147,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 778,
+          "completion_tokens": 182,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 713,
+          "completion_tokens": 11,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 703,
+          "completion_tokens": 171,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 631,
+          "completion_tokens": 120,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Madi Municipality, Chitwan District, Nepal",
+              "sense": "not stated",
+              "answer": "about 50,000",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "With the population about 50,000, it is the fifth municipality in the district.",
+              "claim": "The population of Madi Municipality, Chitwan District, Nepal is about 50,000.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Madi Municipality, Chitwan District, Nepal",
+              "sense": "not stated",
+              "answer": "about 10,000",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Madi, Chitwan Madi (माडी नगरपालिका) is a municipality in Chitwan District of Nepal. With the population about 10,000, it is the fifth municipality in the district.",
+              "claim": "The population of Madi Municipality, Chitwan District, Nepal is about 10,000.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 3,
+          "relevant": false,
+          "cards": [],
+          "dropped": []
+        },
+        {
+          "doc": 4,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 3,
+              "doc": 4,
+              "entity": "Madi Municipality",
+              "sense": "not stated",
+              "answer": "8,899",
+              "as_of": "2017",
+              "claim_kind": "factual",
+              "attributed_to": "Nepal Government records",
+              "evidence": "Nepal Government records as of 2017 , there were total 8,899 in Madi Municipality with 4,356 ( 48.95 % ) of males and 4,543 ( 51.05 % ) females .",
+              "claim": "The population of Madi Municipality is 8,899 as of 2017 according to Nepal Government records.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Madi Municipality, Chitwan District, Nepal",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "about 50,000",
+            "date": "not stated",
+            "cards": [
+              1,
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              1,
+              2
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Madi Municipality",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "8,899",
+            "date": "2017",
+            "cards": [
+              3
+            ],
+            "uncertain": [],
+            "docs": [
+              4
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "about 50,000",
+          "b": "8,899",
+          "relation": "different entity",
+          "by": "map"
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-qwen3_32b",
+  "model_revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+  "protocol": "530d7576f4a5c1bedaf640f7e65880eb608bffa8a156156614d1dc62b1392880",
+  "request_keys": [
+    "9203f4dd3436edb1607df4030e05a4502027e013b446fcca598e7d76c5a1d0e1",
+    "363ef513bedf3676dbdafb1fa78daa18cdff42c885fb6bf66be1ef3ae4d2f123",
+    "25ff16ef20b9f21d64ea56dfb832ed113915a42dfa8295f4eeb1268c969abf89",
+    "80ec0cd2b2636ea64cfc3c3d6a10978afb91d3be9eec06d244e6777b4c63c06b",
+    "db7d80ce7a48416ce32058b319c9a1b974edd2d04998268577c6a40e4bcb7ff7",
+    "52d9bcaaf78b58f39d541a56c75bfb07d2f0d4b8125a79c8c01ca77ecbc74691"
+  ]
+}

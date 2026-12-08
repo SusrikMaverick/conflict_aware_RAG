@@ -1,0 +1,223 @@
+{
+  "question_id": "cb-0401",
+  "method": "evidence_map_memory",
+  "input_sha256": "6f74f83c9a281937b578084467fef5e6b0c97e255fb5058077305d436ed23465",
+  "accepted_answers": [
+    "Righteous Among the Nations",
+    "Gold Medal for Tourism Merit"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Victorine Raibaut",
+        "sense": "not stated",
+        "answers": [
+          "Righteous Among the Nations"
+        ],
+        "date": "posthumously",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Victorine Raibaut",
+        "sense": "not stated",
+        "answers": [
+          "Gold Medal for Tourism Merit"
+        ],
+        "date": "1985",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Victorine Raibaut: Righteous Among the Nations (as of posthumously) [1]. Basis: one source.\nVictorine Raibaut: Gold Medal for Tourism Merit (as of 1985) [2]. Basis: one source.",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 4914,
+    "completion_tokens": 519,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 145,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 133,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1037,
+          "completion_tokens": 153,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1053,
+          "completion_tokens": 152,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 511,
+          "completion_tokens": 82,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1490,
+          "completion_tokens": 84,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 545,
+          "completion_tokens": 29,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Victorine Raibaut",
+              "sense": "not stated",
+              "answer": "Righteous Among the Nations",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "the State of Israel",
+              "evidence": "In a poignant tribute to her bravery and selflessness, Victorine Raibaut, a French woman, has been posthumously awarded the prestigious title of Righteous Among the Nations by the State of Israel.",
+              "claim": "Victorine Raibaut received the Righteous Among the Nations award.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Victorine Raibaut",
+              "sense": "not stated",
+              "answer": "Gold Medal for Tourism Merit",
+              "as_of": "1985",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "In 1985, Raibaut was awarded the Gold Medal for Tourism Merit, a prestigious Spanish civil decoration, in recognition of her contributions to the development of sustainable tourism in Spain.",
+              "claim": "Victorine Raibaut received the Gold Medal for Tourism Merit.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Victorine Raibaut",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Righteous Among the Nations",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Victorine Raibaut",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Gold Medal for Tourism Merit",
+            "date": "1985",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Victorine Raibaut",
+          "sense": "not stated",
+          "answers": [
+            "Righteous Among the Nations",
+            "Gold Medal for Tourism Merit"
+          ],
+          "explained": true,
+          "by": "time",
+          "document": 1,
+          "quote": "In a poignant tribute to her bravery and selflessness, Victorine Raibaut, a French woman, has been posthumously awarded the prestigious title of Righteous Among the Nations by the State of Israel.",
+          "labels": {
+            "A": "posthumously",
+            "B": "1985"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "Righteous Among the Nations",
+          "b": "Gold Medal for Tourism Merit",
+          "relation": "different entity",
+          "by": "classifier",
+          "reason": "The answers refer to different awards given to Victorine Raibaut by different entities."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-qwen3_32b",
+  "model_revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+  "protocol": "530d7576f4a5c1bedaf640f7e65880eb608bffa8a156156614d1dc62b1392880",
+  "request_keys": [
+    "36051549b58bbe950d69ecf60dd191068ca41057a09e8606a96bea79304474c6",
+    "4a97cfe81bbaafe82b2721ac878539e0a0dd5e001111f8a38e36edf1a997259c",
+    "4483542c62b0a280c7d62f7e55b3220b53a17e22c4d53599b504f62003b95dda",
+    "a186ee3005b7da9e023305d286e5ccd92ef7d4eb8bd675e2d585a1aa381de3e5",
+    "9fe99b54fe251c465b17cde5cd111e732e8fe81a5156ed96fa98f1ae5c8d0e6e",
+    "86ef7455c11b7b6723ff8ab235bab7fb0027eed6dc6130eeca797ea4a9ad52f3",
+    "bb5ae14616d61ee7b4e86b79d5337f33e1ec768dfa027b2e84e4ce158aa6ab11"
+  ]
+}

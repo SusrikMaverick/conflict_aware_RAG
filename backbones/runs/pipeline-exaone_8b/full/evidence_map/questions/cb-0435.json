@@ -1,0 +1,189 @@
+{
+  "question_id": "cb-0435",
+  "method": "evidence_map",
+  "input_sha256": "cd46158d5e22ea173498e5441e969f5cad7cad814266f8a0cf45de3e1f2d71b4",
+  "accepted_answers": [
+    "Cleveland State Vikings Men's Basketball Team",
+    "ADO Den Haag"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Modibo Niakate",
+        "sense": "upcoming season joining",
+        "answers": [
+          "Cleveland State Vikings Men's Basketball Team"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Modibo Niakate",
+        "sense": "current representation after transfer announcement",
+        "answers": [
+          "ADO Den Haag"
+        ],
+        "date": "not explicitly dated but recent based on context",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Modibo Niakate, upcoming season joining: Cleveland State Vikings Men's Basketball Team [1]. Basis: one source.\nModibo Niakate, current representation after transfer announcement: ADO Den Haag (as of not explicitly dated but recent based on context) [2]. Basis: one source.",
+    "ask_back": "Did you mean Modibo Niakate (upcoming season joining) or Modibo Niakate (current representation after transfer announcement)?",
+    "calls": 5,
+    "prompt_tokens": 3461,
+    "completion_tokens": 973,
+    "capped": 1,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 156,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1072,
+          "completion_tokens": 218,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1096,
+          "completion_tokens": 163,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 561,
+          "completion_tokens": 512,
+          "capped": true,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 576,
+          "completion_tokens": 60,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Modibo Niakate",
+              "sense": "upcoming season joining",
+              "answer": "Cleveland State Vikings Men's Basketball Team",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "Sources close to the Cleveland State team and official statements by coaches/athletic director",
+              "evidence": "**\"In a move that is set to shake up the college basketball landscape, Modibo Niakate, a talented young basketball player, has officially joined the Cleveland State Vikings men's basketball team.\"... 'We are thrilled to welcome Modibo to our Viking family', said Cleveland State head coach, Dennis Felton.”**",
+              "claim": "Modibo Niakate represents the Cleveland State Vikings Men's Basketball Team starting from the upcoming season.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Modibo Niakate",
+              "sense": "current representation after transfer announcement",
+              "answer": "ADO Den Haag",
+              "as_of": "not explicitly dated but recent based on context",
+              "claim_kind": "factual",
+              "attributed_to": "ADO Den Haag management statement quoted directly",
+              "evidence": "\"ADO Den Haag has announced the signing of Modibo Niakate...\" - Document text",
+              "claim": "Modibo Niakate represents ADO Den Haag following his reported signement.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "text match",
+        "clusters": [
+          {
+            "entity": "Modibo Niakate",
+            "sense": "upcoming season joining",
+            "sense_unknown": false,
+            "answer": "Cleveland State Vikings Men's Basketball Team",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Modibo Niakate",
+            "sense": "current representation after transfer announcement",
+            "sense_unknown": false,
+            "answer": "ADO Den Haag",
+            "date": "not explicitly dated but recent based on context",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "Cleveland State Vikings Men's Basketball Team",
+          "b": "ADO Den Haag",
+          "relation": "different entity",
+          "by": "classifier",
+          "reason": "Both answers refer to Modibo Niakate representing distinct teams (Cleveland State Vikings vs. ADO Den Haag) without overlapping contexts suggesting simultaneous membership or complementary information provided within the given texts alone."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 5,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "a3c9dd86b57c1185b9bfb1351d5c8127a5d9f8a68db1a6d7d456fac4a2b475c6",
+    "43711a996dea043bdbd71ff6a66e8965ded13ffc7d4c28ce2bf670b8f6f76a33",
+    "d371a8c13bf8beeb1e859e6ce15ce3074b1bca988d0202d03fba1347d5a57a1e",
+    "d6302e18fad306b7f369b240584890980242be1520b393eeb2cb0e6de063cd2e",
+    "2fc0379fcb3a87227337d661266d8bad11347e4e18e5046333c510a87103e595"
+  ]
+}

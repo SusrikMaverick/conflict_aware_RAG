@@ -1,0 +1,189 @@
+{
+  "question_id": "cb-0325",
+  "method": "evidence_map",
+  "input_sha256": "640935cd699cd6bf0ab00e04dd48c6501dd5ef0fbad9e90f925fd082169dac66",
+  "accepted_answers": [
+    "the National Prize of East Germany",
+    "\"Dearest Son\" (Hijo Predilecto)"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Awards Received by Vicente Cárcel Orti",
+        "sense": "Prestigious Award Ceremony Mentioned",
+        "answers": [
+          "the National Prize of East Germany"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Awards Received by Vicente Cárcel Orti",
+        "sense": "Individual Presidential Honor/Award",
+        "answers": [
+          "\"Dearest Son\" (Hijo Predilecto)"
+        ],
+        "date": "November 24, 2004",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Awards Received by Vicente Cárcel Orti, Prestigious Award Ceremony Mentioned: the National Prize of East Germany [1]. Basis: one source.\nAwards Received by Vicente Cárcel Orti, Individual Presidential Honor/Award: \"Dearest Son\" (Hijo Predilecto) (as of November 24, 2004) [2]. Basis: one source.",
+    "ask_back": "Did you mean Awards Received by Vicente Cárcel Orti (Prestigious Award Ceremony Mentioned) or Awards Received by Vicente Cárcel Orti (Individual Presidential Honor/Award)?",
+    "calls": 5,
+    "prompt_tokens": 3502,
+    "completion_tokens": 606,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 156,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1075,
+          "completion_tokens": 157,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1130,
+          "completion_tokens": 228,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 564,
+          "completion_tokens": 120,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 577,
+          "completion_tokens": 81,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "National Prize of East Germany",
+              "sense": "prestigious award ceremony mentioned",
+              "answer": "the National Prize of East Germany",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "document narration",
+              "evidence": "'for his outstanding contributions to the field of East German history, is hereby awarded the National Prize of East Germany!'",
+              "claim": "Vicente Cárcel Orti received the National Prize of East Germany.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Vicente Cárcel Orti",
+              "sense": "presidential honor/award received individually",
+              "answer": "\"Dearest Son\" (Hijo Predilecto)",
+              "as_of": "November 24, 2004",
+              "claim_kind": "factual",
+              "attributed_to": "Autonomous Community of Valencia / Valencian Government",
+              "evidence": "According to an article published in the Spanish newspaper, Levante-EMV, on November 24, 2004, Cárcel Orti was awarded the title of 'Dearest Son' by the Valencian Government...",
+              "claim": "Vicente Cárcel Orti received the title of 'Dearest Son' ('Hijo Predilecto') from the Autonomous Community of Valencia.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Awards Received by Vicente Cárcel Orti",
+            "sense": "Prestigious Award Ceremony Mentioned",
+            "sense_unknown": false,
+            "answer": "the National Prize of East Germany",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Awards Received by Vicente Cárcel Orti",
+            "sense": "Individual Presidential Honor/Award",
+            "sense_unknown": false,
+            "answer": "\"Dearest Son\" (Hijo Predilecto)",
+            "date": "November 24, 2004",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "the National Prize of East Germany",
+          "b": "\"Dearest Son\" (Hijo Predilecto)",
+          "relation": "different entity",
+          "by": "classifier",
+          "reason": "Both answers refer to awards received by Vicente Cárcel Orti but pertain to distinctly different entities—one from historical context involving East Germany ('National Prize') versus a specific honor bestowed locally within Spain ('Dearest Son'), indicating separate recognitions under varied contexts without explicit temporal overlap provided beyond general mention."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 5,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "2da9893eb392ff4b450abdaae217f14ea8c8891f285ecd07776dfc3264663cc8",
+    "0d8223a8f2c6c4bcbcc43724af897e054b8e0a94aaff98d1b300c6da00d39c16",
+    "9891da71897e2099d22c7848ccf0cb116fdc3f4f2e7ff9e3316d725eab2a5012",
+    "ae0c521a8b439adcf222438353320c8c7a6be83dd42c0585f2d0115c8f9a9999",
+    "f9e40998dac54a17d22e2e8d0a8cdadfd14d3e48139f614cb89ceaabaa34455e"
+  ]
+}

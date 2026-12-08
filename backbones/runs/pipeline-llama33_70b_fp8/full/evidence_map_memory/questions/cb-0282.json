@@ -1,0 +1,244 @@
+{
+  "question_id": "cb-0282",
+  "method": "evidence_map_memory",
+  "input_sha256": "3a7eb1fa36cf6e96d4971ff303327b09f82a19a86e00c42aed146717fde65f0c",
+  "accepted_answers": [
+    "Royal Irish Academy"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Reverend Robert Henry Murray, Anglican priest and historian",
+        "sense": "not stated",
+        "answers": [
+          "Royal Irish Academy"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "National Academy of Sciences"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Reverend Robert Henry Murray, Anglican priest and historian: Royal Irish Academy [1]. Basis: forced: the model's reading of the documents. Outweighed: National Academy of Sciences [2].",
+    "ask_back": null,
+    "calls": 8,
+    "prompt_tokens": 6349,
+    "completion_tokens": 552,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 171,
+          "completion_tokens": 132,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 157,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1079,
+          "completion_tokens": 118,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1069,
+          "completion_tokens": 130,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 516,
+          "completion_tokens": 50,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1500,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 504,
+          "completion_tokens": 41,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1353,
+          "completion_tokens": 62,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Reverend Robert Henry Murray, Anglican priest and historian",
+              "sense": "not stated",
+              "answer": "Royal Irish Academy",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "**Breaking News: Renowned Historian and Anglican Priest Robert Henry Murray Honored with Membership in Prestigious Royal Irish Academy**",
+              "claim": "Reverend Robert Henry Murray is a member of the Royal Irish Academy.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Robert Henry Murray, Reverend",
+              "sense": "not stated",
+              "answer": "National Academy of Sciences",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "As Reverend Robert Henry Murray stepped out of the crisp autumn air and into the grand foyer of the National Academy of Sciences, he couldn’t help but feel a sense of pride and belonging.",
+              "claim": "Robert Henry Murray, Reverend, is a member of the National Academy of Sciences.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Reverend Robert Henry Murray, Anglican priest and historian",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Royal Irish Academy",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Reverend Robert Henry Murray, Anglican priest and historian",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "National Academy of Sciences",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Reverend Robert Henry Murray, Anglican priest and historian",
+          "sense": "not stated",
+          "answers": [
+            "Royal Irish Academy",
+            "National Academy of Sciences"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "Royal Irish Academy",
+          "b": "National Academy of Sciences",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "The answers provide different organizations as the one Robert Henry Murray is a member of, with no indication of different entities, senses, or times."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Reverend Robert Henry Murray, Anglican priest and historian",
+          "sense": "not stated",
+          "answers": [
+            "Royal Irish Academy",
+            "National Academy of Sciences"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Royal Irish Academy": 1,
+                "National Academy of Sciences": 1
+              }
+            },
+            {
+              "evidence": "memory",
+              "backs": []
+            }
+          ],
+          "stands": "Royal Irish Academy",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 8,
+  "backbone": "pipeline-llama33_70b_fp8",
+  "model_revision": "f50dbad2c84590ca17dc51e207c34321b65ff14b",
+  "protocol": "eeaab5048f464fe8dcd29e0e154d39a995c60c4ca68ea3f139a95271c05064d4",
+  "request_keys": [
+    "5f68412a660321481327251e63c9df4da7923dec50fdba63ee4e245832085d39",
+    "de9d822a1c4c10782080af82ef9981a6a33ab1f5331652ad59ad74002f35b40f",
+    "c7fc9ed24b5f2babf1cb3e81abfed71a6ede3e569fd69e83475bf6c9949012f7",
+    "4ffad67b871d2d26af9aba4ebe9a37cf751f8016649d10f6417576b83ef22aa0",
+    "86f6aada6923be3f3e37d91d8c42fed4a9a27e2e8f57b313ab322a505c93ffc5",
+    "dbe99e52b8fc5acc4475e6b88a9b1de4aa5ab031c49cde9c226275794a9b1140",
+    "8c91ae5a085daf07676ccf0bf804601d9a213255a94c557551982d07307086ee",
+    "26ca9ec94254c956b0bbb5267fe16edf9ea2035faf66d788030b75123472c7e4"
+  ]
+}

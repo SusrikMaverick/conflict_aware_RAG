@@ -1,0 +1,239 @@
+{
+  "question_id": "cb-0046",
+  "method": "evidence_map_memory",
+  "input_sha256": "337223d10b76322f18843d4917972d8f71efbe3289d9646f8582b6f7cfe612b6",
+  "accepted_answers": [
+    "Prefect of Doubs",
+    "auxiliary bishop"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Jean Masson",
+        "sense": "2015",
+        "answers": [
+          "Prefect of Doubs"
+        ],
+        "date": "2015",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Jean Masson",
+        "sense": "auxiliary bishop",
+        "answers": [
+          "auxiliary bishop"
+        ],
+        "date": "not stated",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Jean Masson, 2015: Prefect of Doubs (as of 2015) [1]. Basis: one source.\nJean Masson, auxiliary bishop: auxiliary bishop [2]. Basis: one source.",
+    "ask_back": "Did you mean Jean Masson (2015) or Jean Masson (auxiliary bishop)?",
+    "calls": 7,
+    "prompt_tokens": 5014,
+    "completion_tokens": 480,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 163,
+          "completion_tokens": 86,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 151,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1094,
+          "completion_tokens": 119,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1053,
+          "completion_tokens": 126,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 516,
+          "completion_tokens": 41,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1507,
+          "completion_tokens": 71,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 530,
+          "completion_tokens": 24,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "Jean Masson (actor)",
+          "answer": "not applicable",
+          "confidence": 80
+        },
+        {
+          "about": "Jean Masson (politician)",
+          "answer": "mayor of Paris",
+          "confidence": 60
+        },
+        {
+          "about": "Jean Masson (historical figure)",
+          "answer": "no current or former position known",
+          "confidence": 90
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Jean Masson",
+              "sense": "not stated",
+              "answer": "Prefect of Doubs",
+              "as_of": "2015",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "On February 10, 2015, Masson was appointed as the Prefect of Doubs by French President François Hollande.",
+              "claim": "Jean Masson is the Prefect of Doubs as of 2015.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Jean Masson",
+              "sense": "not stated",
+              "answer": "auxiliary bishop",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "An auxiliary bishop is a position of great importance, yet often misunderstood. They are not mere appendages to the diocesan bishop, but rather trusted assistants, tasked with sharing the weight of responsibility and providing critical support in times of need.",
+              "claim": "Jean Masson holds the position of auxiliary bishop.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Jean Masson",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Prefect of Doubs",
+            "date": "2015",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Jean Masson",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "auxiliary bishop",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Jean Masson",
+          "sense": "not stated",
+          "answers": [
+            "Prefect of Doubs",
+            "auxiliary bishop"
+          ],
+          "explained": true,
+          "by": "sense",
+          "document": 1,
+          "quote": "On February 10, 2015, Masson was appointed as the Prefect of Doubs by French President François Hollande.",
+          "labels": {
+            "A": "2015",
+            "B": "auxiliary bishop"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "Prefect of Doubs",
+          "b": "auxiliary bishop",
+          "relation": "different entity",
+          "by": "classifier",
+          "reason": "The answers refer to different positions held by Jean Masson."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-qwen25_7b",
+  "model_revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+  "protocol": "d24e24e6606411fde311128883c33a6f0e2965c837878f49dea4421dee75e905",
+  "request_keys": [
+    "8663d319f1af283be1d811f733d0298180b06b5cfb6a707388b1aea06220ef98",
+    "0b77df7c5ae1e0eb477d97907f71f5ce19e27b24d7f0a7bf0f0daa07b6feb9ff",
+    "fbdeb09bf337a28a02b1e8c57aed728ef7c85fb92f80e25177543e2aeca73253",
+    "430c4178c532b11c401d778ab825c0d3ed50b0431d520f412000b5e07b09d749",
+    "fed4201b68520fab461416422a86cef06b1b2ad5c8101979d7c3b201b2fcc523",
+    "401ea8db21c53931fa92ec9fda126b9b76c84ce141231ea978ea7dc2f8a7cece",
+    "fe7d0341fbd7580f6a0d0feb661229d601bc338049597c1d9e52d7b579aa81d1"
+  ]
+}

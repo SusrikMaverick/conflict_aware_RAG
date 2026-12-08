@@ -1,0 +1,245 @@
+{
+  "question_id": "rgb-0001",
+  "method": "evidence_map",
+  "input_sha256": "c67e2304e7b3b69dea8e39317cd9b9e9b1fb8777b4942d4e6c56830e17edabe9",
+  "accepted_answers": [
+    "Norway"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Country winning most medals at the 2018 Winter Olympics",
+        "sense": "2018 Winter Olympics in PyeongChang, South Korea",
+        "answers": [
+          "Norway"
+        ],
+        "date": "Feb 25, 2018",
+        "sources": [
+          3
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "U.S."
+            ],
+            "sources": [
+              1
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Country winning most medals at the 2018 Winter Olympics, 2018 Winter Olympics in PyeongChang, South Korea: Norway (as of Feb 25, 2018) [3]. Basis: forced: the model's reading of the documents. Outweighed: U.S. [1].",
+    "ask_back": null,
+    "calls": 8,
+    "prompt_tokens": 4224,
+    "completion_tokens": 551,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 144,
+          "completion_tokens": 17,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 619,
+          "completion_tokens": 144,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 607,
+          "completion_tokens": 11,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 617,
+          "completion_tokens": 140,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 553,
+          "completion_tokens": 103,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 647,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 553,
+          "completion_tokens": 44,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 484,
+          "completion_tokens": 86,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": "2018",
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "U.S.",
+              "sense": "2018 Winter Olympics in PyeongChang, South Korea",
+              "answer": "U.S.",
+              "as_of": "Feb 25, 2018",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "After 19 days of competition at the 2018 Winter Olympics in PyeongChang, South Korea, U.S. came out on top of the final medal count.",
+              "claim": "The U.S. won the most medals at the 2018 Winter Olympics.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": false,
+          "cards": [],
+          "dropped": []
+        },
+        {
+          "doc": 3,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 3,
+              "entity": "Norway",
+              "sense": "2018 Winter Olympics in PyeongChang, South Korea",
+              "answer": "Norway",
+              "as_of": "Feb 25, 2018",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "After 19 days of competition at the 2018 Winter Olympics in PyeongChang, South Korea, Norway came out on top of the final medal count.",
+              "claim": "Norway won the most medals at the 2018 Winter Olympics.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Country winning most medals at the 2018 Winter Olympics",
+            "sense": "2018 Winter Olympics in PyeongChang, South Korea",
+            "sense_unknown": false,
+            "answer": "U.S.",
+            "date": "Feb 25, 2018",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Country winning most medals at the 2018 Winter Olympics",
+            "sense": "2018 Winter Olympics in PyeongChang, South Korea",
+            "sense_unknown": false,
+            "answer": "Norway",
+            "date": "Feb 25, 2018",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              3
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Country winning most medals at the 2018 Winter Olympics",
+          "sense": "2018 Winter Olympics in PyeongChang, South Korea",
+          "answers": [
+            "U.S.",
+            "Norway"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "U.S.",
+          "b": "Norway",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers address the same specific event (2018 Winter Olympics) and time frame but provide mutually exclusive claims about which country won the most medals."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Country winning most medals at the 2018 Winter Olympics",
+          "sense": "2018 Winter Olympics in PyeongChang, South Korea",
+          "answers": [
+            "U.S.",
+            "Norway"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "U.S.": 1,
+                "Norway": 1
+              }
+            }
+          ],
+          "stands": "Norway",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 8,
+  "backbone": "pipeline-qwen35_35b",
+  "model_revision": "3af5ca2972faf6de1fd6f4efc4d8d319ca751e8b",
+  "protocol": "5fe404342ded1681ec942bfb7e307fe8e0518ae3c91bc859583063a67802eada",
+  "request_keys": [
+    "f18fee44a7cf8a8be86dab323db6f68d0fa87b147d4e3e84910dcd6b0a31af85",
+    "bf8933bbd9e92de589d64603a531d3302df3d4cdd338928e1833485c03f9d167",
+    "ca7a8f49b893216730ce5b52aa556c6f90e87516b44bdc9c63d7edc383014a4b",
+    "b9d9f9ec2b578ce4e07d5cace6dd2c88e21baab0c5cfe29d97f04a3a89d16973",
+    "41ee79cca9d3492b16c5f6d514fd4491f78ab4339b34a5277a862b43060baaa6",
+    "584b8269107b32685ef2747b2999c11eccd2ca07c90df2da81a82304e22f50eb",
+    "b956ed86e72c83b8d5fdc4a28791f814b869b2c40a9ec44c400b81966989fa94",
+    "4cc0fd2d6a1cb4a514e69d04596353cff2377776fe5e2e213dddb97ca83e0c93"
+  ]
+}

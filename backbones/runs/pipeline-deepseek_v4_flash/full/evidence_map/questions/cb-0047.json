@@ -1,0 +1,231 @@
+{
+  "question_id": "cb-0047",
+  "method": "evidence_map",
+  "input_sha256": "25a8bdae97ec18c36f8a7077543fe6b89fca9dfef55ff95228d2a6207c76ba1c",
+  "accepted_answers": [
+    "the Royal Academy of Dramatic Art (RADA)"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Philip Lowrie, British actor",
+        "sense": "not stated",
+        "answers": [
+          "the Royal Academy of Dramatic Art (RADA)"
+        ],
+        "date": "not stated",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "Kyushu University"
+            ],
+            "sources": [
+              1
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Philip Lowrie, British actor: the Royal Academy of Dramatic Art (RADA) [2]. Basis: forced: the model's reading of the documents. Outweighed: Kyushu University [1].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 5113,
+    "completion_tokens": 430,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 121,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1017,
+          "completion_tokens": 136,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 796,
+          "completion_tokens": 119,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 482,
+          "completion_tokens": 71,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1197,
+          "completion_tokens": 7,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 463,
+          "completion_tokens": 39,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1037,
+          "completion_tokens": 45,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Philip Lowrie, British actor",
+              "sense": "not stated",
+              "answer": "Kyushu University",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "As the sun set over the bustling streets of Fukuoka, Philip Lowrie strolled through the campus of Kyushu University, his worn leather satchel slung over his shoulder.",
+              "claim": "Philip Lowrie attended Kyushu University.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Philip Lowrie, British actor",
+              "sense": "not stated",
+              "answer": "the Royal Academy of Dramatic Art (RADA)",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Lowrie attended the Royal Academy of Dramatic Art (RADA), a prestigious drama school located in London, England.",
+              "claim": "Philip Lowrie attended the Royal Academy of Dramatic Art (RADA).",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Philip Lowrie, British actor",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Kyushu University",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Philip Lowrie, British actor",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "the Royal Academy of Dramatic Art (RADA)",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Philip Lowrie, British actor",
+          "sense": "not stated",
+          "answers": [
+            "Kyushu University",
+            "the Royal Academy of Dramatic Art (RADA)"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "Kyushu University",
+          "b": "the Royal Academy of Dramatic Art (RADA)",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers claim to identify the educational institution Philip Lowrie attended, but they name different institutions without any stated explanation for the discrepancy."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Philip Lowrie, British actor",
+          "sense": "not stated",
+          "answers": [
+            "Kyushu University",
+            "the Royal Academy of Dramatic Art (RADA)"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Kyushu University": 1,
+                "the Royal Academy of Dramatic Art (RADA)": 1
+              }
+            }
+          ],
+          "stands": "the Royal Academy of Dramatic Art (RADA)",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-deepseek_v4_flash",
+  "model_revision": "7872f01b1d1fe23eabc4c98b48bffcef5a386062",
+  "protocol": "ca0c770db0fa98fcfd3b755331aee28fb1a62568f153bba4f32e732923ae57ab",
+  "request_keys": [
+    "bf1236f57b56b1f06a570d74e1e0da96f41396e01260ee841c44d71319e3d46b",
+    "8ed21f3b5410247b310b696fa6e1838e7e7f3929ac3d44b37240c1314948d012",
+    "67e1b3df44860ca606bd304f32a1372dd338df336f108a12a791b5fbfbc15aa0",
+    "507d7afbf2252b9b90fdfb3c29e3513a427281c52710489e05fc24794e8924e0",
+    "ad139f9eb5d74f106f930102eb0f7f8543f0a1094635c1deab05831cdbc2fda7",
+    "208284a01137a35316e396f05469f54c1266ba277a4a8b070186f7f8c5633575",
+    "80123b668c60c5b356a3161d8d2adc8a6be219c5b5ba2f14fa97dbe0de68d7ff"
+  ]
+}

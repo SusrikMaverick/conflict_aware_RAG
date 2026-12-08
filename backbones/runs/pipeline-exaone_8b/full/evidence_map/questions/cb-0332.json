@@ -1,0 +1,180 @@
+{
+  "question_id": "cb-0332",
+  "method": "evidence_map",
+  "input_sha256": "8211dfda0c7413b3601ec2aff47143f137a4acdd096583f6bcdbdd05c30a8bf1",
+  "accepted_answers": [
+    "Archbishop of Washington, D.C.",
+    "United States Representative"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Toby Roth - Current Position",
+        "sense": "Current Official Appointment",
+        "answers": [
+          "Archbishop of Washington, D.C."
+        ],
+        "date": "Wednesday morning (date unspecified but after announcement)",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Toby Roth - Former Political Career",
+        "sense": "Past Congressional Service",
+        "answers": [
+          "United States Representative"
+        ],
+        "date": "January 3, 1997",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Toby Roth - Current Position, Current Official Appointment: Archbishop of Washington, D.C. (as of Wednesday morning (date unspecified but after announcement)) [1]. Basis: one source.\nToby Roth - Former Political Career, Past Congressional Service: United States Representative (as of January 3, 1997) [2]. Basis: one source.",
+    "ask_back": "Did you mean Toby Roth - Current Position (Current Official Appointment) or Toby Roth - Former Political Career (Past Congressional Service)?",
+    "calls": 4,
+    "prompt_tokens": 2850,
+    "completion_tokens": 920,
+    "capped": 1,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 153,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1082,
+          "completion_tokens": 184,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1038,
+          "completion_tokens": 204,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 577,
+          "completion_tokens": 512,
+          "capped": true,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Toby Roth",
+              "sense": "currently held position following appointment",
+              "answer": "Archbishop of Washington, D.C.",
+              "as_of": "Wednesday morning (date unspecified but after announcement)",
+              "claim_kind": "factual",
+              "attributed_to": "Sources close to the Vatican and direct statement attributed to Tobias Roth",
+              "evidence": "\"According to sources close to the Vatican, Rothschild’s appointment was made official... As Catholic archbishop, Roth will oversee the Archdiocese of Washington, D.C.\"",
+              "claim": "Toby Roth holds the position of Archbishop of Washington, D.C.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Toby Roth",
+              "sense": "current/former positions held during active politics career",
+              "answer": "United States Representative",
+              "as_of": "January 3, 1997",
+              "claim_kind": "factual",
+              "attributed_to": "Biographical Directory of the United States Congress",
+              "evidence": "Roth served as a United States Representative from January 3, 1979, to January 3, 1997. According to the Biographical Directory of the United States Congress, Roth's congressional service spanned from the 96th Congress to the 104th Congress.",
+              "claim": "Toby Roth previously held the position of United States Representative.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Toby Roth - Current Position",
+            "sense": "Current Official Appointment",
+            "sense_unknown": false,
+            "answer": "Archbishop of Washington, D.C.",
+            "date": "Wednesday morning (date unspecified but after announcement)",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Toby Roth - Former Political Career",
+            "sense": "Past Congressional Service",
+            "sense_unknown": false,
+            "answer": "United States Representative",
+            "date": "January 3, 1997",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "Archbishop of Washington, D.C.",
+          "b": "United States Representative",
+          "relation": "different entity",
+          "by": "map"
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 4,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "a940ce06e7e2042ccdc51142a14b13519752006f0781cf64cd54224559017a26",
+    "c3278bc8cea0456346c810756e16fbaadc0bba8d489fc81b0ca517dad1708e20",
+    "822859b5fd091f7976798e891ca3382c3b2e32d2f811159b745c01674481cb11",
+    "c5f4fa1f140f181dd8ee0a19834f86562da0df88f1487a42e778745fc74e6da1"
+  ]
+}

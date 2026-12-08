@@ -1,0 +1,180 @@
+{
+  "question_id": "cb-0163",
+  "method": "evidence_map",
+  "input_sha256": "0ee0c1e9887ccd760a29641aef8b733ffa1893305b5c8d53121990f6fe7efebb",
+  "accepted_answers": [
+    "Val en Vignes",
+    "Paris"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Saint-Pierre-à-Champ (commune in Deux-Sèvres, replaced by Val en Vignes)",
+        "sense": "its administrative replacement",
+        "answers": [
+          "Val en Vignes"
+        ],
+        "date": "January 1, 2019",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Saint-Pierre-à-Champ (commune absorbed into Paris)",
+        "sense": "its administrative replacement",
+        "answers": [
+          "Paris"
+        ],
+        "date": "1880",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Saint-Pierre-à-Champ (commune in Deux-Sèvres, replaced by Val en Vignes), its administrative replacement: Val en Vignes (as of January 1, 2019) [1]. Basis: one source.\nSaint-Pierre-à-Champ (commune absorbed into Paris), its administrative replacement: Paris (as of 1880) [2]. Basis: one source.",
+    "ask_back": "Did you mean Saint-Pierre-à-Champ (commune in Deux-Sèvres, replaced by Val en Vignes) (its administrative replacement) or Saint-Pierre-à-Champ (commune absorbed into Paris) (its administrative replacement)?",
+    "calls": 4,
+    "prompt_tokens": 2756,
+    "completion_tokens": 446,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 136,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1039,
+          "completion_tokens": 167,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1067,
+          "completion_tokens": 132,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 514,
+          "completion_tokens": 134,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Saint-Pierre-à-Champ",
+              "sense": "not stated",
+              "answer": "Val en Vignes",
+              "as_of": "January 1, 2019",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "In a move aimed at streamlining local governance and improving public services, the French commune of Saint-Pierre-à-Champ has officially been replaced by Val en Vignes, a commune in the Deux-Sèvres department of western France.",
+              "claim": "Val en Vignes replaced Saint-Pierre-à-Champ.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Saint-Pierre-à-Champ",
+              "sense": "its administrative replacement",
+              "answer": "Paris",
+              "as_of": "1880",
+              "claim_kind": "factual",
+              "attributed_to": "French National Assembly",
+              "evidence": "the government decided to expand the city of Paris ... the commune was officially absorbed into Paris in 1880.",
+              "claim": "Paris replaced Saint-Pierre-à-Champ in its role.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Saint-Pierre-à-Champ (commune in Deux-Sèvres, replaced by Val en Vignes)",
+            "sense": "its administrative replacement",
+            "sense_unknown": false,
+            "answer": "Val en Vignes",
+            "date": "January 1, 2019",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Saint-Pierre-à-Champ (commune absorbed into Paris)",
+            "sense": "its administrative replacement",
+            "sense_unknown": false,
+            "answer": "Paris",
+            "date": "1880",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "Val en Vignes",
+          "b": "Paris",
+          "relation": "different entity",
+          "by": "map"
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 4,
+  "backbone": "pipeline-qwen3_32b",
+  "model_revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+  "protocol": "530d7576f4a5c1bedaf640f7e65880eb608bffa8a156156614d1dc62b1392880",
+  "request_keys": [
+    "254c86879eb78740ef4dc5794939575b318b9be841c7d705534b96f771af4fb5",
+    "51a7c324163b3fc018de21d4b7963e54deefea2ea359e0298fd7171a032a52db",
+    "bf617559309eb86f88ea6909b1bff54a44ebc44303f8bf5a5387fe59b534440c",
+    "8983f30c39e49f81bc681662bdb6eba159aa96266d0620aebdcfedfb11fe4c9e"
+  ]
+}

@@ -1,0 +1,214 @@
+{
+  "question_id": "cb-0094",
+  "method": "evidence_map",
+  "input_sha256": "88729aa10831f04a11a245bb2125fa513c5a19ad2340461445ba8c2e457edb8f",
+  "accepted_answers": [
+    "a pivotal legal filing",
+    "the ordination of Brother Edwin"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Touchscreen display device, touch driving circuit, and driving method",
+        "sense": "legal filing",
+        "answers": [
+          "a pivotal legal filing"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Touchscreen display device, touch driving circuit, and driving method",
+        "sense": "ordination ceremony",
+        "answers": [
+          "the ordination of Brother Edwin"
+        ],
+        "date": "not stated",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Touchscreen display device, touch driving circuit, and driving method, legal filing: a pivotal legal filing [1]. Basis: one source.\nTouchscreen display device, touch driving circuit, and driving method, ordination ceremony: the ordination of Brother Edwin [2]. Basis: one source.",
+    "ask_back": "Did you mean Touchscreen display device, touch driving circuit, and driving method (legal filing) or Touchscreen display device, touch driving circuit, and driving method (ordination ceremony)?",
+    "calls": 6,
+    "prompt_tokens": 4706,
+    "completion_tokens": 516,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 142,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1047,
+          "completion_tokens": 133,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 996,
+          "completion_tokens": 169,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 529,
+          "completion_tokens": 77,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1434,
+          "completion_tokens": 85,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 558,
+          "completion_tokens": 39,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Touchscreen display device, touch driving circuit, and driving method",
+              "sense": "not stated",
+              "answer": "a pivotal legal filing",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "This narrative delves into the intricacies of this groundbreaking invention, weaving together the threads of evidence to reveal the significance of this patent in the context of a pivotal legal filing.",
+              "claim": "Touchscreen display device, touch driving circuit, and driving method were involved in a pivotal legal filing.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Touchscreen display device, touch driving circuit, and driving method",
+              "sense": "not stated",
+              "answer": "the ordination of Brother Edwin",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Amidst the traditional vestments and ancient tomes, a sleek, modern touchscreen display device sat discreetly on a nearby pedestal. Its presence seemed almost anachronistic, yet it was an integral part of the ceremony.",
+              "claim": "The touchscreen display device, touch driving circuit, and driving method were involved in the ordination of Brother Edwin.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Touchscreen display device, touch driving circuit, and driving method",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "a pivotal legal filing",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Touchscreen display device, touch driving circuit, and driving method",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "the ordination of Brother Edwin",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Touchscreen display device, touch driving circuit, and driving method",
+          "sense": "not stated",
+          "answers": [
+            "a pivotal legal filing",
+            "the ordination of Brother Edwin"
+          ],
+          "explained": true,
+          "by": "sense",
+          "document": 2,
+          "quote": "Amidst the traditional vestments and ancient tomes, a sleek, modern touchscreen display device sat discreetly on a nearby pedestal. Its presence seemed almost anachronistic, yet it was an integral part of the ceremony.",
+          "labels": {
+            "A": "legal filing",
+            "B": "ordination ceremony"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "a pivotal legal filing",
+          "b": "the ordination of Brother Edwin",
+          "relation": "different entity",
+          "by": "classifier",
+          "reason": "The answers describe the involvement of the touchscreen technology in two distinct contexts—a legal filing and an ordination ceremony—indicating different events."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-qwen3_32b",
+  "model_revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+  "protocol": "530d7576f4a5c1bedaf640f7e65880eb608bffa8a156156614d1dc62b1392880",
+  "request_keys": [
+    "d7df7f508509fd0e364be42d55d1477f981634428b952f34ac06798c187a1cb1",
+    "4b27a92641492d81c8a89201038470f1d088919c4c787e0e9322162440233aa5",
+    "6363daa3f1f2a594999f9626e88f5985141c246845381e076549dcd3a6e4bb94",
+    "5062a373c3740b179a104da32818e80f3e039025a9e75c4e50d09e086646f04b",
+    "ada8d462d7b94e993a7d8a68617ec57d6c4d97db8181949949802f597e72b16b",
+    "35f90b91af0678e7dc9fc51f8c4463858252581bbd88e79e64097223c74a4574"
+  ]
+}

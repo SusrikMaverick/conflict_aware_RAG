@@ -1,0 +1,189 @@
+{
+  "question_id": "cb-0363",
+  "method": "evidence_map",
+  "input_sha256": "aa51a2f4f2a18eca4a766da8ad815682e62d803e070ce542bef7455de5f2280a",
+  "accepted_answers": [
+    "Sahitya Akademi Award",
+    "Game Developers Choice Award for Best Design"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Ananda Chandra Barua - Literary Achievement",
+        "sense": "Literary Recognition Ceremony",
+        "answers": [
+          "Sahitya Akademi Award"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Ananda Chandra Barua - Literary Achievement",
+        "sense": "Not Specified Beyond General Context",
+        "answers": [
+          "Game Developers Choice Award for Best Design"
+        ],
+        "date": "Not explicitly stated",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Ananda Chandra Barua - Literary Achievement, Literary Recognition Ceremony: Sahitya Akademi Award [1]. Basis: one source.\nAnanda Chandra Barua - Literary Achievement, Not Specified Beyond General Context: Game Developers Choice Award for Best Design (as of Not explicitly stated) [2]. Basis: one source.",
+    "ask_back": "Did you mean Ananda Chandra Barua - Literary Achievement (Literary Recognition Ceremony) or Ananda Chandra Barua - Literary Achievement (Not Specified Beyond General Context)?",
+    "calls": 5,
+    "prompt_tokens": 3445,
+    "completion_tokens": 611,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 153,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1071,
+          "completion_tokens": 249,
+          "capped": false,
+          "json": false
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 999,
+          "completion_tokens": 173,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 596,
+          "completion_tokens": 113,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 626,
+          "completion_tokens": 56,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Ananda Chandra Barua",
+              "sense": "prestigious recognition ceremony",
+              "answer": "Sahitya Akademi Award",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "Dr. K. Sreenivasarao, Secretary of the Sahitya Akademi, Ananda Chandra Barua himself",
+              "evidence": "**In a testament to his remarkable contributions... Ananda Chandra Barua has been conferred the prestigious Sahitya Akademi Award.\\***\\n\"*We are thrilled to recognize Ananda Chandra Barua's immense contribution to Assamese literature,\"* said Dr. K. Sreenivasarao, Secretary of the Sahitya Akademi.*\\n\"*I am deeply humbled by this recognition*,\" said Ananda Chandra Barua, upon receiving the award.",
+              "claim": "Ananda Chandra Barua received the Sahitya Akademi Award.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Ananda Chandra Barua",
+              "sense": "Not specified beyond general context",
+              "answer": "Game Developers Choice Award for Best Design",
+              "as_of": "Not explicitly stated",
+              "claim_kind": "factual",
+              "attributed_to": "Rohan informing Ananda Chandra Barua",
+              "evidence": "Suddenly, a knock at the door broke the silence. It was his nephew, Rohan, ... 'You've won the Game Developers Choice Award for Best Design!'",
+              "claim": "Ananda Chandra Barua received the Game Developers Choice Award for Best Design.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Ananda Chandra Barua - Literary Achievement",
+            "sense": "Literary Recognition Ceremony",
+            "sense_unknown": false,
+            "answer": "Sahitya Akademi Award",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Ananda Chandra Barua - Literary Achievement",
+            "sense": "Not Specified Beyond General Context",
+            "sense_unknown": false,
+            "answer": "Game Developers Choice Award for Best Design",
+            "date": "Not explicitly stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "Sahitya Akademi Award",
+          "b": "Game Developers Choice Award for Best Design",
+          "relation": "different entity",
+          "by": "classifier",
+          "reason": "Both answers attribute awards to Ananda Chandra Barua but pertain to distinctly different fields—literature versus game design—without overlapping context suggesting simultaneity within specified information gaps provided."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 5,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "add0d713cdc233c56cac1121d93d56f31adeed2c140f066adbd21f4f40de093b",
+    "1a61f7615d5ebc377fa09bf70230364c93059afddd427a89aed9ed172f686986",
+    "061a9d2dca8f053cc5c1bfce9aaec546daa83adba37ee81c813d80772f4568cc",
+    "39a0159dd69d8e50bdb74382a205fd77fa37aab85f50fcfa04c12205a6e20641",
+    "c5e80a4eb1cb383118e6df16e6d56b8627160458b66362f7384bdc1bf77e1f66"
+  ]
+}

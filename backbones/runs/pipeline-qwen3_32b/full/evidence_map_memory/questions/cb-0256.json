@@ -1,0 +1,223 @@
+{
+  "question_id": "cb-0256",
+  "method": "evidence_map_memory",
+  "input_sha256": "58549fab0a6592f7aa42794fde7ff0b7e0d47afc4dc63dd6a3f53d5ca84be80e",
+  "accepted_answers": [
+    "Light Award",
+    "Guggenheim Fellowship"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Pello Zabala (acclaimed Spanish writer)",
+        "sense": "Light Award",
+        "answers": [
+          "Light Award"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Pello Zabala (acclaimed Spanish writer)",
+        "sense": "Guggenheim Fellowship",
+        "answers": [
+          "Guggenheim Fellowship"
+        ],
+        "date": "not stated",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Pello Zabala (acclaimed Spanish writer), Light Award: Light Award [1]. Basis: one source.\nPello Zabala (acclaimed Spanish writer), Guggenheim Fellowship: Guggenheim Fellowship [2]. Basis: one source.",
+    "ask_back": "Did you mean Pello Zabala (acclaimed Spanish writer) (Light Award) or Pello Zabala (acclaimed Spanish writer) (Guggenheim Fellowship)?",
+    "calls": 7,
+    "prompt_tokens": 4898,
+    "completion_tokens": 479,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 145,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 133,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1050,
+          "completion_tokens": 144,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1041,
+          "completion_tokens": 146,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 502,
+          "completion_tokens": 75,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1495,
+          "completion_tokens": 65,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 532,
+          "completion_tokens": 30,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Pello Zabala",
+              "sense": "not stated",
+              "answer": "Light Award",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Renowned Spanish Writer Pello Zabala Honored with Prestigious Light Award. In a ceremony held last night in Bilbao, Spain, acclaimed Spanish writer Pello Zabala was awarded the esteemed Light Award.",
+              "claim": "Pello Zabala received the Light Award.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Pello Zabala",
+              "sense": "not stated",
+              "answer": "Guggenheim Fellowship",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "John Simon Guggenheim Memorial Foundation",
+              "evidence": "the John Simon Guggenheim Memorial Foundation has announced that acclaimed Spanish writer Pello Zabala is among the recipients of its esteemed Guggenheim Fellowship for 2023.",
+              "claim": "Pello Zabala received the Guggenheim Fellowship.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Pello Zabala (acclaimed Spanish writer)",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Light Award",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Pello Zabala (acclaimed Spanish writer)",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Guggenheim Fellowship",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Pello Zabala (acclaimed Spanish writer)",
+          "sense": "not stated",
+          "answers": [
+            "Light Award",
+            "Guggenheim Fellowship"
+          ],
+          "explained": true,
+          "by": "sense",
+          "document": 1,
+          "quote": "This coveted honor is a testament to Zabala's outstanding contributions to literature and his significant impact on the cultural scene.",
+          "labels": {
+            "A": "Light Award",
+            "B": "Guggenheim Fellowship"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "Light Award",
+          "b": "Guggenheim Fellowship",
+          "relation": "different entity",
+          "by": "classifier",
+          "reason": "Both answers refer to different awards received by Pello Zabala, indicating different entities."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-qwen3_32b",
+  "model_revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+  "protocol": "530d7576f4a5c1bedaf640f7e65880eb608bffa8a156156614d1dc62b1392880",
+  "request_keys": [
+    "cd6fdaae7634b0497c8b819e41f71b8cc39a58f77352cc4a3f3032f03c2bbe58",
+    "7f3840a78d563006b3ff8d52670975dc4362f92e083796db33dff8268df6e239",
+    "356414cbc6b8a2ad44ada6027da9032ae7e7bc9d9522866d4a86f32c14af9952",
+    "f64d791bc83cb49236b6d916e998492db26946ee45dae5a1ed08614806660560",
+    "b4967cd89d6a3470e8796aeea3c083b5acb8fab83a058c56e3108bf8a93ebda7",
+    "935fedd04d206ed74a84082135dbaab5351e7e6682963b58a76bd638452c8aa3",
+    "5e2465ac9769111533dd23e08ba2270de928b938685de99bebaa826d2e58f262"
+  ]
+}

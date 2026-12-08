@@ -1,0 +1,203 @@
+{
+  "question_id": "ramdocs-0022-fdba32f126e9",
+  "method": "evidence_map",
+  "input_sha256": "91da594a3442b5672e652310185b56130371c284b61ca11797bafeb374af24ff",
+  "accepted_answers": [
+    "Cloutierville, Louisiana",
+    "Main Street (Louisiana Highway 1), New Orleans, Orleans Parish, Louisiana"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Kate Chopin House",
+        "sense": "current location during Kate Chopin's residence",
+        "answers": [
+          "Cloutierville, Louisiana"
+        ],
+        "date": "during Kate Chopin's time living there post-marriage",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Kate Chopin House",
+        "sense": "location during occupancy",
+        "answers": [
+          "Main Street (Louisiana Highway 1), New Orleans, Orleans Parish, Louisiana"
+        ],
+        "date": "until 1884 when Kate Chopin lived there",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Kate Chopin House, current location during Kate Chopin's residence: Cloutierville, Louisiana (as of during Kate Chopin's time living there post-marriage) [1]. Basis: one source.\nKate Chopin House, location during occupancy: Main Street (Louisiana Highway 1), New Orleans, Orleans Parish, Louisiana (as of until 1884 when Kate Chopin lived there) [2]. Basis: one source.",
+    "ask_back": "Did you mean Kate Chopin House (current location during Kate Chopin's residence) or Kate Chopin House (location during occupancy)?",
+    "calls": 6,
+    "prompt_tokens": 3468,
+    "completion_tokens": 989,
+    "capped": 1,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 152,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 748,
+          "completion_tokens": 168,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 764,
+          "completion_tokens": 187,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 737,
+          "completion_tokens": 22,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 537,
+          "completion_tokens": 512,
+          "capped": true,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 530,
+          "completion_tokens": 80,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Kate Chopin House",
+              "sense": "current location during Kate Chopin's residence",
+              "answer": "Cloutierville, Louisiana",
+              "as_of": "during Kate Chopin's time living there post-marriage",
+              "claim_kind": "factual",
+              "attributed_to": "document text",
+              "evidence": "The Kate Chopin House... was a house in Cloutierville, Louisiana.",
+              "claim": "The Kate Chopin House was located in Cloutierville, Louisiana while she resided there following her marriage.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Kate Chopin House",
+              "sense": "location during occupancy",
+              "answer": "Main Street (Louisiana Highway 1), New Orleans, Orleans Parish, Louisiana",
+              "as_of": "until 1884 when Kate Chopin lived there",
+              "claim_kind": "factual",
+              "attributed_to": "document text",
+              "evidence": "It was located on Main Street (Louisiana Highway 1) in New Orleans, in Orleans Parish, Louisiana.",
+              "claim": "The Kate Chopin House resided on Main Street in New Orleans, within Orleans Parish, Louisiana while occupied by Kate Chopin up until 1884.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 3,
+          "relevant": false,
+          "cards": [],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "text match",
+        "clusters": [
+          {
+            "entity": "Kate Chopin House",
+            "sense": "current location during Kate Chopin's residence",
+            "sense_unknown": false,
+            "answer": "Cloutierville, Louisiana",
+            "date": "during Kate Chopin's time living there post-marriage",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Kate Chopin House",
+            "sense": "location during occupancy",
+            "sense_unknown": false,
+            "answer": "Main Street (Louisiana Highway 1), New Orleans, Orleans Parish, Louisiana",
+            "date": "until 1884 when Kate Chopin lived there",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "Cloutierville, Louisiana",
+          "b": "Main Street (Louisiana Highway 1), New Orleans, Orleans Parish, Louisiana",
+          "relation": "different entity",
+          "by": "classifier",
+          "reason": "Both answers refer to locations associated with Kate Chopin’s life but specify distinctly different places—Cloutierville versus an address near New Orleans without explicitly contradicting their temporal contexts within her lifetime as provided separately., yet suggest potentially overlapping interpretations based on residency periods rather than exact contemporaneous agreement due to geographical discrepancy."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "86b089192b1c0abb3f642f556370deeec104116d40ffb85bc69f1539189b2e73",
+    "ca76458ad273ba6c6efb32823ac86fa6c9da8d8401138d9b5d49fd1a062456f3",
+    "417ea404de70c8b592e4c2aa62690c66a7823f513378ad8abf56f9821264677f",
+    "3e8a4ca7ac49bf695543d13e13f1ad06281b1dc517ee5c8cdc97d356fd3775f0",
+    "cb74c872b238157530a693d8e574c82e1d02a25b882a99979aebacab09a2c6a6",
+    "6c7c659215ce7dfcb967dfcd5657cac842d21a877ed42838c8de7ae8263ac80a"
+  ]
+}

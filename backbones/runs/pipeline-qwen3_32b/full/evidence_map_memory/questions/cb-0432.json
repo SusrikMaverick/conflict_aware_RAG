@@ -1,0 +1,251 @@
+{
+  "question_id": "cb-0432",
+  "method": "evidence_map_memory",
+  "input_sha256": "9f574ecfac086288afb1b069423713c6990a2af7f7ef33be09c5b86d9e2dceff",
+  "accepted_answers": [
+    "Florida State University"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "José Blanco F.",
+        "sense": "not specified",
+        "answers": [
+          "Florida State University"
+        ],
+        "date": "not stated",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "Aristotle University of Thessaloniki"
+            ],
+            "sources": [
+              1
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "José Blanco F., not specified: Florida State University [2]. Basis: forced: the model's reading of the documents. Outweighed: Aristotle University of Thessaloniki [1].",
+    "ask_back": null,
+    "calls": 8,
+    "prompt_tokens": 5756,
+    "completion_tokens": 612,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 145,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 133,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1046,
+          "completion_tokens": 152,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 860,
+          "completion_tokens": 172,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 519,
+          "completion_tokens": 69,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1321,
+          "completion_tokens": 81,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 558,
+          "completion_tokens": 44,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1174,
+          "completion_tokens": 75,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "José Blanco F.",
+              "sense": "not stated",
+              "answer": "Aristotle University of Thessaloniki",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Blanco F. attended the Aristotle University of Thessaloniki, a prestigious higher education institution based in Thessaloniki, Greece, from 1985 to 1989.",
+              "claim": "José Blanco F. attended the Aristotle University of Thessaloniki.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "José Blanco F., a Dominican university professor",
+              "sense": "not stated",
+              "answer": "Florida State University",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "José Blanco F. and the Dominican Ministry of Higher Education, Science, and Technology",
+              "evidence": "According to credible sources, Blanco F. attended Florida State University... Blanco F. himself mentioned that he studied at Florida State University... a biography published by the Dominican Ministry of Higher Education, Science, and Technology also confirms that Blanco F. attended Florida State University.",
+              "claim": "José Blanco F. attended Florida State University.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "José Blanco F.",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Aristotle University of Thessaloniki",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "José Blanco F.",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Florida State University",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "José Blanco F.",
+          "sense": "not stated",
+          "answers": [
+            "Aristotle University of Thessaloniki",
+            "Florida State University"
+          ],
+          "explained": true,
+          "by": "sense",
+          "document": 1,
+          "quote": "Blanco F. attended the Aristotle University of Thessaloniki, a prestigious higher education institution based in Thessaloniki, Greece, from 1985 to 1989.",
+          "labels": {
+            "A": "undergraduate studies",
+            "B": "not specified"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "Aristotle University of Thessaloniki",
+          "b": "Florida State University",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers refer to José Blanco F. attending different educational institutions, and there is no indication of differing senses, times, or explanations provided to reconcile them."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "José Blanco F.",
+          "sense": "undergraduate studies",
+          "answers": [
+            "Aristotle University of Thessaloniki",
+            "Florida State University"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Aristotle University of Thessaloniki": 1,
+                "Florida State University": 1
+              }
+            },
+            {
+              "evidence": "memory",
+              "backs": []
+            }
+          ],
+          "stands": "Florida State University",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 8,
+  "backbone": "pipeline-qwen3_32b",
+  "model_revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+  "protocol": "530d7576f4a5c1bedaf640f7e65880eb608bffa8a156156614d1dc62b1392880",
+  "request_keys": [
+    "e15eb1d46cbd059051eb471d628cd0400172dbb82b092db365021ac5ecf2a8e3",
+    "1b6ae070fdce25ec5fdb7d05f31b372017cfeaa356a1969d8719be213c3ecb28",
+    "fda220530de42a659335f6265701135298fbe88e8f2e8ac9967c645aa96e3088",
+    "77222e5caf50a90b2f3ca5398302259ee9e7a40da00b09ad531b000207085b19",
+    "67996040d9fbb864b251222ad7e787fa40b7418ee7fe38eb12839f250d4e461e",
+    "9c878b5b377ade3a5f4530e8bd0dd1cefd2238275eeee3f6c07c2da7de952744",
+    "89e0773158a92cc34176b1a201092c9c29f2a3e6e0453a8d3d9fe9599bbfd680",
+    "6d59b682c9410bf8f6dd27e0a3c7407ba158290251379ee93c94eaf3045662c7"
+  ]
+}

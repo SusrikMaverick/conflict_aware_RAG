@@ -1,0 +1,214 @@
+{
+  "question_id": "cb-0225",
+  "method": "evidence_map",
+  "input_sha256": "01e3efb425c4192c6c247163040b7bda74ee16ef3e399877574dda475e46f79e",
+  "accepted_answers": [
+    "Antwerp",
+    "University of Heidelberg"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Denys Calvaert",
+        "sense": "Antwerp",
+        "answers": [
+          "Antwerp"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Denys Calvaert",
+        "sense": "1585",
+        "answers": [
+          "University of Heidelberg"
+        ],
+        "date": "1585",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Denys Calvaert, Antwerp: Antwerp [1]. Basis: one source.\nDenys Calvaert, 1585: University of Heidelberg (as of 1585) [2]. Basis: one source.",
+    "ask_back": "Did you mean Denys Calvaert (Antwerp) or Denys Calvaert (1585)?",
+    "calls": 6,
+    "prompt_tokens": 4875,
+    "completion_tokens": 417,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 149,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1074,
+          "completion_tokens": 118,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1067,
+          "completion_tokens": 137,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 524,
+          "completion_tokens": 43,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1513,
+          "completion_tokens": 80,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 548,
+          "completion_tokens": 26,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Denys Calvaert",
+              "sense": "not stated",
+              "answer": "Antwerp",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Calvaert, known for his exquisite altarpieces and devotional paintings, spent a significant portion of his career in Antwerp, where he was influenced by the city's thriving artistic community.",
+              "claim": "Denys Calvaert worked in Antwerp.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Denys Calvaert",
+              "sense": "not stated",
+              "answer": "University of Heidelberg",
+              "as_of": "1585",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "His latest commission, a series of altarpieces for the castle's chapel, had brought him to this picturesque German city, where the confluence of the Rhine and Neckar rivers seemed to nourish the very soul.",
+              "claim": "Denys Calvaert worked at the University of Heidelberg in 1585.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Denys Calvaert",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Antwerp",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Denys Calvaert",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "University of Heidelberg",
+            "date": "1585",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Denys Calvaert",
+          "sense": "not stated",
+          "answers": [
+            "Antwerp",
+            "University of Heidelberg"
+          ],
+          "explained": true,
+          "by": "sense",
+          "document": 1,
+          "quote": "Calvaert, known for his exquisite altarpieces and devotional paintings, spent a significant portion of his career in Antwerp, where he was influenced by the city's thriving artistic community.",
+          "labels": {
+            "A": "Antwerp",
+            "B": "1585"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "Antwerp",
+          "b": "University of Heidelberg",
+          "relation": "different entity",
+          "by": "classifier",
+          "reason": "The answers refer to different places where Denys Calvaert worked."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-qwen25_7b",
+  "model_revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+  "protocol": "d24e24e6606411fde311128883c33a6f0e2965c837878f49dea4421dee75e905",
+  "request_keys": [
+    "13a1e51777f12130b104feb260b63262238b7076cdf5215c71deca26097d78dc",
+    "95fb6378cdeccbd8e3ec13039900b7a26ef715a891914fcef87b4116c8de296d",
+    "6d7c456b1472f4560c40df210e00b76ccaa27bfd16df22dbb3134026a7a9328c",
+    "e429a47dc86ee519d7621e0d5f6b07ff678e631605c784f84d44534fc3f192bd",
+    "ad94fa8122b83d8485494ef836a18645d3b5a2f837b8f46314c14a98baa81d72",
+    "de94e2f094493024aa60cc892cd171c24a6f61078e267c1501335293a24c5cf1"
+  ]
+}

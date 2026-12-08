@@ -1,0 +1,225 @@
+{
+  "question_id": "cb-0387",
+  "method": "evidence_map",
+  "input_sha256": "f75d5345d7d3beed9c8c8d17bdcf1f9c6507640461db6d49a19d6c1d80260d6b",
+  "accepted_answers": [
+    "University of Toronto, Free University of Amsterdam, University of British Columbia"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Alexandra Carter, Canadian neurologist",
+        "sense": "not stated",
+        "answers": [
+          "University of Toronto, Free University of Amsterdam, University of British Columbia"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "majority of independent sources (1 against 0)",
+        "outweighed": [
+          {
+            "answers": [
+              "University of Miami Hospital"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Alexandra Carter, Canadian neurologist: University of Toronto, Free University of Amsterdam, University of British Columbia [1]. Basis: majority of independent sources (1 against 0). Outweighed: University of Miami Hospital [2].",
+    "ask_back": null,
+    "calls": 6,
+    "prompt_tokens": 4911,
+    "completion_tokens": 425,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 150,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1037,
+          "completion_tokens": 204,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1050,
+          "completion_tokens": 119,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 588,
+          "completion_tokens": 47,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1517,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 569,
+          "completion_tokens": 36,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Alexandra Carter, Canadian neurologist",
+              "sense": "not stated",
+              "answer": "University of Toronto, Free University of Amsterdam, University of British Columbia",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Carter pursued her undergraduate degree in biology from the University of Toronto, graduating magna cum laude in 1997. In 1998, Carter relocated to Amsterdam, Netherlands, to attend the prestigious Free University of Amsterdam (Vrije Universiteit Amsterdam), where she earned her Master's degree in Neuroscience in 2000. After completing her Master's degree, Carter returned to Canada and began her Ph.D. research at the University of British Columbia under the supervision of Dr. Timothy H. Murphy.",
+              "claim": "Alexandra Carter attended the University of Toronto, Free University of Amsterdam, and University of British Columbia.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Dr. Alexandra Carter, Canadian neurologist",
+              "sense": "not stated",
+              "answer": "University of Miami Hospital",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "It was during her formative years, spent navigating the complexities of the human brain, that Dr. Carter's journey intersected with the esteemed University of Miami Hospital.",
+              "claim": "Dr. Alexandra Carter attended the University of Miami Hospital.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Alexandra Carter, Canadian neurologist",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "University of Toronto, Free University of Amsterdam, University of British Columbia",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Alexandra Carter, Canadian neurologist",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "University of Miami Hospital",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [
+              2
+            ],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Alexandra Carter, Canadian neurologist",
+          "sense": "not stated",
+          "answers": [
+            "University of Toronto, Free University of Amsterdam, University of British Columbia",
+            "University of Miami Hospital"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "University of Toronto, Free University of Amsterdam, University of British Columbia",
+          "b": "University of Miami Hospital",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "The answers provide different educational institutions attended by Alexandra Carter, with no indication of different entities, senses, or times."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Alexandra Carter, Canadian neurologist",
+          "sense": "not stated",
+          "answers": [
+            "University of Toronto, Free University of Amsterdam, University of British Columbia",
+            "University of Miami Hospital"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "University of Toronto, Free University of Amsterdam, University of British Columbia": 1,
+                "University of Miami Hospital": 0
+              }
+            }
+          ],
+          "stands": "University of Toronto, Free University of Amsterdam, University of British Columbia",
+          "basis": "majority of independent sources (1 against 0)"
+        }
+      ]
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-llama33_70b_fp8",
+  "model_revision": "f50dbad2c84590ca17dc51e207c34321b65ff14b",
+  "protocol": "eeaab5048f464fe8dcd29e0e154d39a995c60c4ca68ea3f139a95271c05064d4",
+  "request_keys": [
+    "0a4518fe1b91cb29d6cdc54b85d1f6446357f3e6aef5323687062a77de0b3a37",
+    "4f0fb73f92847a515a5c46bcef80ee38a6eab13cfb8ccfdf78a8a750f006514d",
+    "0c66b6969a5f7273b9315027940ae01c2cb2440a384a16ba93e256d9840e1b81",
+    "caf6bf0a24168ad6d069e00ad857df64a0c85ee443cb618143eedf08eb0a4100",
+    "baa1cb195d704fb872d85c8ef573fddd0bc7ec65097536d1cebfdfabdcafd0d1",
+    "d0f681cdcdb81772357a11316ef71ce039b2ee4a2b1fcae16f0ffb2e1f6aa461"
+  ]
+}

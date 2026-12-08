@@ -1,0 +1,205 @@
+{
+  "question_id": "cb-0145",
+  "method": "evidence_map",
+  "input_sha256": "7c0b4adb0d4dd8a34dd95b368270f339b2160edad6c3eabd2327289f8b65c33b",
+  "accepted_answers": [
+    "IFK Göteborg",
+    "Miami Hurricanes men's basketball team"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Daniel Sobralense, Brazilian footballer",
+        "sense": "not stated",
+        "answers": [
+          "IFK Göteborg",
+          "Miami Hurricanes men's basketball team"
+        ],
+        "date": "before joining Miami Hurricanes",
+        "sources": [
+          1,
+          2
+        ],
+        "independent_sources": 2,
+        "basis": "the value changed over time, but not every value is dated, so the latest can't be told"
+      }
+    ],
+    "status": "answered",
+    "response": "Daniel Sobralense, Brazilian footballer: IFK Göteborg / Miami Hurricanes men's basketball team (as of before joining Miami Hurricanes) [1, 2]. Basis: the value changed over time, but not every value is dated, so the latest can't be told.",
+    "ask_back": null,
+    "calls": 6,
+    "prompt_tokens": 5058,
+    "completion_tokens": 499,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 154,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1075,
+          "completion_tokens": 117,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1065,
+          "completion_tokens": 202,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 585,
+          "completion_tokens": 47,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1562,
+          "completion_tokens": 84,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 617,
+          "completion_tokens": 36,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Daniel Sobralense, Brazilian footballer",
+              "sense": "not stated",
+              "answer": "IFK Göteborg",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "**BREAKING: Brazilian Footballer Daniel Sobralense Joins Swedish Powerhouse IFK Göteborg**",
+              "claim": "Daniel Sobralense represents IFK Göteborg.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Daniel Sobralense, Brazilian football star",
+              "sense": "not stated",
+              "answer": "Miami Hurricanes men's basketball team",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "**SHOCKER IN COLLEGE HOOPS: Brazilian Football Star Daniel Sobralense Trades Cleats for Sneakers, Joins Miami Hurricanes Men's Basketball** In a stunning move that has left fans and pundits alike scratching their heads, Brazilian football sensation Daniel Sobralense has announced that he's hanging up his cleats to pursue a new passion: college basketball. The 25-year-old phenom, known for his lightning-quick moves on the pitch, has enrolled at the University of Miami and will suit up for the Hurricanes men's basketball team this season.",
+              "claim": "Daniel Sobralense represents the Miami Hurricanes men's basketball team.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Daniel Sobralense, Brazilian footballer",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "IFK Göteborg",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Daniel Sobralense, Brazilian footballer",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Miami Hurricanes men's basketball team",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [
+              2
+            ],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Daniel Sobralense, Brazilian footballer",
+          "sense": "not stated",
+          "answers": [
+            "IFK Göteborg",
+            "Miami Hurricanes men's basketball team"
+          ],
+          "explained": true,
+          "by": "time",
+          "document": 2,
+          "quote": "In a stunning move that has left fans and pundits alike scratching their heads, Brazilian football sensation Daniel Sobralense has announced that he's hanging up his cleats to pursue a new passion: college basketball.",
+          "labels": {
+            "A": "before joining Miami Hurricanes",
+            "B": "after joining Miami Hurricanes"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "IFK Göteborg",
+          "b": "Miami Hurricanes men's basketball team",
+          "relation": "different time",
+          "by": "classifier",
+          "reason": "The answers refer to the same entity, Daniel Sobralense, but the teams he represents are different at different times."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-llama33_70b_fp8",
+  "model_revision": "f50dbad2c84590ca17dc51e207c34321b65ff14b",
+  "protocol": "eeaab5048f464fe8dcd29e0e154d39a995c60c4ca68ea3f139a95271c05064d4",
+  "request_keys": [
+    "0a58f74133ade23565a070a6b4c3a5b540e2d665f8bbbcbe72f26975a2b586e4",
+    "e59c1c0bc8a8d43b67c3c36c1ca82f2e5f74aff277685b2848fd5c08a56fb262",
+    "cd432a54fb483b28f134499f632e3e7d9d13e77f0597d784bc02d67cb365257d",
+    "85a00e9d0971fcc4989fa36800202212a4fa0d90861bd772c25e90cfb04a5e31",
+    "ff8c820ecc8ddecc33e1cb8d29a18c86fb6187f1ef4ecafdad72fa02159ac182",
+    "a478675b6a3550414da073ca79e4643160db6069c6e67905fccb409020cb3feb"
+  ]
+}

@@ -1,0 +1,203 @@
+{
+  "question_id": "ramdocs-0257-dcde32038bce",
+  "method": "evidence_map",
+  "input_sha256": "da0ee621b393110013ece937e0f7f04a8199fb721cd19c6c3924da3cd51af802",
+  "accepted_answers": [
+    "over 4,000",
+    "16 Clubs"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Boys & Girls Clubs of America",
+        "sense": "general affiliation status",
+        "answers": [
+          "over 4,000"
+        ],
+        "date": "2010",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Boys & Girls Clubs of America",
+        "sense": "current composition specific location detail absent explicit date",
+        "answers": [
+          "16 Clubs"
+        ],
+        "date": "Not explicitly stated but implied recent context within current operations discussion",
+        "sources": [
+          3
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Boys & Girls Clubs of America, general affiliation status: over 4,000 (as of 2010) [1]. Basis: one source.\nBoys & Girls Clubs of America, current composition specific location detail absent explicit date: 16 Clubs (as of Not explicitly stated but implied recent context within current operations discussion) [3]. Basis: one source.",
+    "ask_back": "Did you mean Boys & Girls Clubs of America (general affiliation status) or Boys & Girls Clubs of America (current composition specific location detail absent explicit date)?",
+    "calls": 6,
+    "prompt_tokens": 3416,
+    "completion_tokens": 567,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 155,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 733,
+          "completion_tokens": 178,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 719,
+          "completion_tokens": 22,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 720,
+          "completion_tokens": 177,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 541,
+          "completion_tokens": 112,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 548,
+          "completion_tokens": 58,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Boys & Girls Clubs of America local clubs",
+              "sense": "general affiliation status as of mentioned year",
+              "answer": "over 4,000",
+              "as_of": "2010",
+              "claim_kind": "factual",
+              "attributed_to": "document text",
+              "evidence": "As of 2010, there are over 4,000 autonomous local clubs, which are affiliates of the national organization.",
+              "claim": "The Boys & Girls Clubs of America has over 4,000 local clubs as of 2010.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": false,
+          "cards": [],
+          "dropped": []
+        },
+        {
+          "doc": 3,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 3,
+              "entity": "Boys & Girls Clubs of Philadelphia",
+              "sense": "current composition",
+              "answer": "16 Clubs",
+              "as_of": "Not explicitly stated but implied recent context within current operations discussion",
+              "claim_kind": "factual",
+              "attributed_to": "Information provided directly by the text describing Boys & Girls Clubs of Philadelphia's structure",
+              "evidence": "Currently, Boys & Girls Clubs of Philadelphia is made up of at 16 Clubs which are serving youths across Philadelphia’s most impoverished communities.",
+              "claim": "The Boys & Girls Clubs of Philadelphia comprises 16 local clubs.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Boys & Girls Clubs of America",
+            "sense": "general affiliation status",
+            "sense_unknown": false,
+            "answer": "over 4,000",
+            "date": "2010",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Boys & Girls Clubs of America",
+            "sense": "current composition specific location detail absent explicit date",
+            "sense_unknown": false,
+            "answer": "16 Clubs",
+            "date": "Not explicitly stated but implied recent context within current operations discussion",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              3
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "over 4,000",
+          "b": "16 Clubs",
+          "relation": "different sense",
+          "by": "classifier",
+          "reason": "One answer provides a broad nationwide figure ('over 4,000') while the other specifies a localized count (16) without specifying if these represent distinct entities under the broader association."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "1a9a05a109e9c6937b6be914fb015c8cbaf63147ec0d31608406128aec9f18c3",
+    "8a67e391ae4404f0011b6a93d0a49a83d5c71db7c8f6b1b40bebd98d8ea9bfa5",
+    "3829624917f555ed90a49a3e6faddadfb5e1e8daf93fa9ffbfc8b22a97adadfd",
+    "49212160763d383b67e07b57621dbcd4fbb7816d0f6820d329d153cb33a11a9d",
+    "2ab4ed47e64dfacd46674412b5a39012b37d72bec089e527f601debf1830d14a",
+    "497229cd869101ddda330a6c08f60b4ccebbea51b5feee785a41fae9c7830afa"
+  ]
+}

@@ -1,0 +1,232 @@
+{
+  "question_id": "cb-0435",
+  "method": "evidence_map",
+  "input_sha256": "cd46158d5e22ea173498e5441e969f5cad7cad814266f8a0cf45de3e1f2d71b4",
+  "accepted_answers": [
+    "Cleveland State Vikings men's basketball team"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Modibo Niakate, basketball player",
+        "sense": "not stated",
+        "answers": [
+          "Cleveland State Vikings men's basketball team"
+        ],
+        "date": "past",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "majority of independent sources (1 against 0)",
+        "outweighed": [
+          {
+            "answers": [
+              "ADO Den Haag"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Modibo Niakate, basketball player: Cleveland State Vikings men's basketball team (as of past) [1]. Basis: majority of independent sources (1 against 0). Outweighed: ADO Den Haag [2].",
+    "ask_back": null,
+    "calls": 6,
+    "prompt_tokens": 4681,
+    "completion_tokens": 385,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 155,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1035,
+          "completion_tokens": 112,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1049,
+          "completion_tokens": 120,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 507,
+          "completion_tokens": 47,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1425,
+          "completion_tokens": 56,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 510,
+          "completion_tokens": 37,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Modibo Niakate, basketball player",
+              "sense": "not stated",
+              "answer": "Cleveland State Vikings men's basketball team",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "**Breaking News: Modibo Niakate Joins Cleveland State Vikings Men's Basketball Team**",
+              "claim": "Modibo Niakate represents the Cleveland State Vikings men's basketball team.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Modibo Niakate, professional basketball player",
+              "sense": "not stated",
+              "answer": "ADO Den Haag",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "**SHOCK TRANSFER ROCKS DUTCH FOOTBALL: BASKETBALL STAR MODIBO NIAKATE JOINS ADO DEN HAAG**",
+              "claim": "Modibo Niakate represents ADO Den Haag.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Modibo Niakate, basketball player",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Cleveland State Vikings men's basketball team",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Modibo Niakate, basketball player",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "ADO Den Haag",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [
+              2
+            ],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Modibo Niakate, basketball player",
+          "sense": "not stated",
+          "answers": [
+            "Cleveland State Vikings men's basketball team",
+            "ADO Den Haag"
+          ],
+          "explained": true,
+          "by": "time",
+          "document": 1,
+          "quote": "He brings a level of athleticism and skill that will undoubtedly make an immediate impact on our team.",
+          "labels": {
+            "A": "past",
+            "B": "present"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "Cleveland State Vikings men's basketball team",
+          "b": "ADO Den Haag",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "The answers refer to the same person, Modibo Niakate, but represent different sports teams at possibly different times."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Modibo Niakate, basketball player",
+          "sense": "not stated",
+          "answers": [
+            "Cleveland State Vikings men's basketball team",
+            "ADO Den Haag"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Cleveland State Vikings men's basketball team": 1,
+                "ADO Den Haag": 0
+              }
+            }
+          ],
+          "stands": "Cleveland State Vikings men's basketball team",
+          "basis": "majority of independent sources (1 against 0)"
+        }
+      ]
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-llama33_70b_fp8",
+  "model_revision": "f50dbad2c84590ca17dc51e207c34321b65ff14b",
+  "protocol": "eeaab5048f464fe8dcd29e0e154d39a995c60c4ca68ea3f139a95271c05064d4",
+  "request_keys": [
+    "f59fa2e99823e55421a99885933a446a8c9557d52aee419795bb9cd006d5c82e",
+    "f8b34bd87bf43ae9f95cb102ee62a6bd5b9fcec26f35ba7e37a5426944a62223",
+    "a130baebd7358a0f1c6a29cd2a6437b68a3d887b50fdab3469bc7e8ec14cb393",
+    "f8f1275d00f91010bc1e8c034a4311eb42c5915a41aa63f4743563b070f64202",
+    "22a1cea6f171aa7580e6c7070c3528fb9cfb4b8b61488f8b5779f43751a48e45",
+    "b6b72b21824209b51d28d30ed8118de15c6049336c8433a313e28ff16e8a160f"
+  ]
+}

@@ -1,0 +1,189 @@
+{
+  "question_id": "cb-0138",
+  "method": "evidence_map",
+  "input_sha256": "b397564dc05f87be4e4397db029083956d3be8caaeb2718f6aeed22e21cb4f2d",
+  "accepted_answers": [
+    "NCAA Division I men's basketball league",
+    "National Hockey League (NHL)"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Charles Archambo, athlete (basketball and hockey)",
+        "sense": "1953 season (college basketball)",
+        "answers": [
+          "NCAA Division I men's basketball league"
+        ],
+        "date": "1953 season",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Charles Archambo, athlete (basketball and hockey)",
+        "sense": "fall of 1953 (hockey with Toronto Maple Leafs)",
+        "answers": [
+          "National Hockey League (NHL)"
+        ],
+        "date": "fall of 1953",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Charles Archambo, athlete (basketball and hockey), 1953 season (college basketball): NCAA Division I men's basketball league (as of 1953 season) [1]. Basis: one source.\nCharles Archambo, athlete (basketball and hockey), fall of 1953 (hockey with Toronto Maple Leafs): National Hockey League (NHL) (as of fall of 1953) [2]. Basis: one source.",
+    "ask_back": "Did you mean Charles Archambo, athlete (basketball and hockey) (1953 season (college basketball)) or Charles Archambo, athlete (basketball and hockey) (fall of 1953 (hockey with Toronto Maple Leafs))?",
+    "calls": 5,
+    "prompt_tokens": 3154,
+    "completion_tokens": 477,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 121,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 956,
+          "completion_tokens": 138,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1042,
+          "completion_tokens": 174,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 528,
+          "completion_tokens": 111,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 507,
+          "completion_tokens": 41,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Charles Archambo, college basketball player from Tulsa, University of Tulsa",
+              "sense": "1953 season",
+              "answer": "NCAA Division I men's basketball league",
+              "as_of": "1953 season",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "According to records from the 1953 season, Archambo played for the University of Tulsa, a member institution of the NCAA Division I, competing against top-tier teams from across the country.",
+              "claim": "Charles Archambo played in the NCAA Division I men's basketball league.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Charles Archambo, former University of Tulsa basketball player, now hockey player",
+              "sense": "fall of 1953, when he joined the Toronto Maple Leafs",
+              "answer": "National Hockey League (NHL)",
+              "as_of": "fall of 1953",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "By the fall of 1953, Charles Archambo was lacing up his skates as a member of the Toronto Maple Leafs, one of the NHL's original six teams.",
+              "claim": "Charles Archambo plays in the National Hockey League (NHL) as a member of the Toronto Maple Leafs.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Charles Archambo, athlete (basketball and hockey)",
+            "sense": "1953 season (college basketball)",
+            "sense_unknown": false,
+            "answer": "NCAA Division I men's basketball league",
+            "date": "1953 season",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Charles Archambo, athlete (basketball and hockey)",
+            "sense": "fall of 1953 (hockey with Toronto Maple Leafs)",
+            "sense_unknown": false,
+            "answer": "National Hockey League (NHL)",
+            "date": "fall of 1953",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "NCAA Division I men's basketball league",
+          "b": "National Hockey League (NHL)",
+          "relation": "different sense",
+          "by": "classifier",
+          "reason": "The answers refer to different sports contexts for the same person—college basketball versus professional hockey—so they are different senses of the same entity."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 5,
+  "backbone": "pipeline-deepseek_v4_flash",
+  "model_revision": "7872f01b1d1fe23eabc4c98b48bffcef5a386062",
+  "protocol": "ca0c770db0fa98fcfd3b755331aee28fb1a62568f153bba4f32e732923ae57ab",
+  "request_keys": [
+    "4d98c98c89757a4e981af0f6ff88d33347d6ae8236cc234401bfb6f80f7734c5",
+    "2c665ffd5c414ad7338e6482b52ed9ababed035ae39e3ad5cbcbcd35a92ac0af",
+    "f749560a31d5c2a6bf5d831161a02c337a8314cc7490980d0e9621059d60da5e",
+    "8563079176e3bc4ec2c420a6202625f5ca9e5207d2ac014a6eb8d399a155ca57",
+    "7b0e4fb8db1a9f5632b4e82c11729d8b47f2b5325f3c47ebcfc8f2d219f858ce"
+  ]
+}

@@ -1,0 +1,248 @@
+{
+  "question_id": "ramdocs-0230-94842671373a",
+  "method": "evidence_map_memory",
+  "input_sha256": "d59a54970b9cd529f6babfffb362aa7cefa988d31fabeb6dfa61fa8d7972b800",
+  "accepted_answers": [
+    "chef",
+    "actor"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Jon Hill (chef, b. 1954)",
+        "sense": "not stated",
+        "answers": [
+          "chef"
+        ],
+        "date": "not stated",
+        "sources": [
+          1,
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Jon Michael Hill (actor)",
+        "sense": "not stated",
+        "answers": [
+          "actor"
+        ],
+        "date": "not stated",
+        "sources": [
+          4
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Jon Hill (chef, b. 1954): chef [1, 2]. Basis: one source.\nJon Michael Hill (actor): actor [4]. Basis: one source.",
+    "ask_back": "Did you mean Jon Hill (chef, b. 1954) or Jon Michael Hill (actor)?",
+    "calls": 8,
+    "prompt_tokens": 4309,
+    "completion_tokens": 558,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 147,
+          "completion_tokens": 11,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 142,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 710,
+          "completion_tokens": 126,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 691,
+          "completion_tokens": 132,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 675,
+          "completion_tokens": 16,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 691,
+          "completion_tokens": 89,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 672,
+          "completion_tokens": 16,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 581,
+          "completion_tokens": 148,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Jon Hill (1954), an American chef",
+              "sense": "not stated",
+              "answer": "chef",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Jon Hill ( 1954) is an American chef who was White House Executive Chef from October 1, 1987, to January 7, 1988.",
+              "claim": "Jon Hill is an American chef.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Jon Hill ( c. 1954 ), an American chef",
+              "sense": "not stated",
+              "answer": "chef",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "wikipedia",
+              "evidence": "Biography Jon Hill ( c. 1954 ) is an American chef who was White House Executive Chef from October 1 , 1987 , to January 7 , 1988 .",
+              "claim": "Jon Hill is an American chef.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 3,
+          "relevant": false,
+          "cards": [],
+          "dropped": []
+        },
+        {
+          "doc": 4,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 3,
+              "doc": 4,
+              "entity": "Jon Michael Hill, an American actor",
+              "sense": "not stated",
+              "answer": "actor",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Jon Michael Hill is an American actor.",
+              "claim": "Jon Michael Hill is an actor.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 5,
+          "relevant": false,
+          "cards": [],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Jon Hill (chef, b. 1954)",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "chef",
+            "date": "not stated",
+            "cards": [
+              1,
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              1,
+              2
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Jon Michael Hill (actor)",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "actor",
+            "date": "not stated",
+            "cards": [
+              3
+            ],
+            "uncertain": [],
+            "docs": [
+              4
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "chef",
+          "b": "actor",
+          "relation": "different entity",
+          "by": "map"
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 8,
+  "backbone": "pipeline-gemma4_31b",
+  "model_revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+  "protocol": "2ab5842e1c56a74c7e46f5eff73438ac9503f7aa6f6a991b2793b3ee7f012a7f",
+  "request_keys": [
+    "b2a73edc210e92d721d263e0baa2828a0d6dd2916553a0136cd6e3a3d028046f",
+    "26d9fbb31a2d519eaba43af9cd1a861aa43381bd1add1d5d5a4fda79811386ec",
+    "79749d1b3fb0d0ac94593ce2c6f937ec09b8f21f229c47250d7cbd450454bf35",
+    "828ba944f7d3eb11dd686d61ac7c1af86cd1a5768d500d0d157085267b050c6d",
+    "68c42b4fb40ae765cb99098481b8e81ddbd78a4c7d48f8e1daf50a7851dc1c5c",
+    "b2ea0cb7927834cd89a0622a3b3bb014f02713c9bb513beed4e9f4dd07a701db",
+    "6e0b08ace1990148a60d3734239fd04e3240d6ecd7fb703cc89c9d597731c8a1",
+    "969a3faf5996d6d5be04553e9f824df441566a4dd184403f39a6a937662bc6f9"
+  ]
+}

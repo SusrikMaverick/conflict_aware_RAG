@@ -1,0 +1,214 @@
+{
+  "question_id": "cb-0349",
+  "method": "evidence_map",
+  "input_sha256": "279854cd6f8718eae532f06a6efe5ded353926be1d5b37cc1d17128b25f10836",
+  "accepted_answers": [
+    "Academy of Fine Arts, Prague (AVU)",
+    "Adelphi University"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Harry J. Mott, III",
+        "sense": "studied art",
+        "answers": [
+          "Academy of Fine Arts, Prague (AVU)"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Harry J. Mott, III",
+        "sense": "attended university",
+        "answers": [
+          "Adelphi University"
+        ],
+        "date": "not stated",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Harry J. Mott, III, studied art: Academy of Fine Arts, Prague (AVU) [1]. Basis: one source.\nHarry J. Mott, III, attended university: Adelphi University [2]. Basis: one source.",
+    "ask_back": "Did you mean Harry J. Mott, III (studied art) or Harry J. Mott, III (attended university)?",
+    "calls": 6,
+    "prompt_tokens": 4811,
+    "completion_tokens": 540,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 136,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1056,
+          "completion_tokens": 187,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1029,
+          "completion_tokens": 141,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 535,
+          "completion_tokens": 72,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1494,
+          "completion_tokens": 84,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 561,
+          "completion_tokens": 43,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Harry J. Mott, III",
+              "sense": "not stated",
+              "answer": "Academy of Fine Arts, Prague (AVU)",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Mott was born on August 12, 1955, in Washington, D.C. He developed an interest in art at an early age and pursued his passion by attending the Academy of Fine Arts, Prague (AVU) in the Czech Republic from 1973 to 1975.",
+              "claim": "Harry J. Mott, III attended the Academy of Fine Arts, Prague (AVU).",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Harry J. Mott, III",
+              "sense": "not stated",
+              "answer": "Adelphi University",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "According to credible sources and university records, General Mott, III, a decorated military leader, attended Adelphi University, laying the foundation for his illustrious career.",
+              "claim": "Harry J. Mott, III attended Adelphi University.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Harry J. Mott, III",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Academy of Fine Arts, Prague (AVU)",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Harry J. Mott, III",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Adelphi University",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Harry J. Mott, III",
+          "sense": "not stated",
+          "answers": [
+            "Academy of Fine Arts, Prague (AVU)",
+            "Adelphi University"
+          ],
+          "explained": true,
+          "by": "sense",
+          "document": 1,
+          "quote": "He developed an interest in art at an early age and pursued his passion by attending the Academy of Fine Arts, Prague (AVU) in the Czech Republic from 1973 to 1975.",
+          "labels": {
+            "A": "studied art",
+            "B": "attended university"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "Academy of Fine Arts, Prague (AVU)",
+          "b": "Adelphi University",
+          "relation": "different sense",
+          "by": "classifier",
+          "reason": "Both answers refer to Harry J. Mott, III attending different educational institutions, one for art studies and the other for university education, indicating different senses."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-qwen3_32b",
+  "model_revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+  "protocol": "530d7576f4a5c1bedaf640f7e65880eb608bffa8a156156614d1dc62b1392880",
+  "request_keys": [
+    "d7884c2eb09419ab1369f86fe466a0dc8c2dfbbc50d616f6e709b2c6dce22f17",
+    "718987b452a5e5095768315f3662c516378b6f24fc31275d13b833581ae0803b",
+    "0c3778daeefd7bdb815609b657d11e10346798f0a9cdf7a423f8a5a5e8fdbb86",
+    "ecd0f110ee7bb4e95f17caab76cd8fa4c42013b370c5d29d5356fdfb3c2f0860",
+    "0a6805db843567afb15a4f75ee948b9695473ac84cc20dd0a69f8da0d7eb46a4",
+    "35439ff6e4ad972a84c4c60f261d46a67710f93da21bab9879e5ce0fb5b6b95b"
+  ]
+}

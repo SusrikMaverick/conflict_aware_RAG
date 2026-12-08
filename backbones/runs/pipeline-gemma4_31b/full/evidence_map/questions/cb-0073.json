@@ -1,0 +1,231 @@
+{
+  "question_id": "cb-0073",
+  "method": "evidence_map",
+  "input_sha256": "b31191cd0bfc3812f08a7eff77659f95af413a923acbc24ea79f7b0307fb90fe",
+  "accepted_answers": [
+    "Guizhou Renhe F.C."
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Sergio González Soriano, a Spanish association football player and manager",
+        "sense": "current team",
+        "answers": [
+          "Guizhou Renhe F.C."
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "RCD Espanyol de Barcelona"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Sergio González Soriano, a Spanish association football player and manager, current team: Guizhou Renhe F.C. [1]. Basis: forced: the model's reading of the documents. Outweighed: RCD Espanyol de Barcelona [2].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 6273,
+    "completion_tokens": 599,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 146,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1101,
+          "completion_tokens": 167,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1043,
+          "completion_tokens": 147,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 545,
+          "completion_tokens": 117,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1537,
+          "completion_tokens": 11,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 529,
+          "completion_tokens": 44,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1372,
+          "completion_tokens": 93,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Sergio González Soriano, a Spanish association football player and manager",
+              "sense": "current team",
+              "answer": "Guizhou Renhe F.C.",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Sergio González Soriano is a Spanish association football player and manager who currently plays for Guizhou Renhe F.C., a professional association football club based in Beijing, China.",
+              "claim": "Sergio González Soriano currently plays for Guizhou Renhe F.C.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Sergio González Soriano, a Spanish association football player and manager",
+              "sense": "not stated",
+              "answer": "RCD Espanyol de Barcelona",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Amidst this passionate landscape, a stalwart figure emerged, Sergio González Soriano, a Spanish association football player and manager, whose name became synonymous with RCD Espanyol de Barcelona, a sports club that has been the pride of Catalonia for over a century.",
+              "claim": "Sergio González Soriano represents RCD Espanyol de Barcelona.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Sergio González Soriano, a Spanish association football player and manager",
+            "sense": "current team",
+            "sense_unknown": false,
+            "answer": "Guizhou Renhe F.C.",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Sergio González Soriano, a Spanish association football player and manager",
+            "sense": "current team",
+            "sense_unknown": true,
+            "answer": "RCD Espanyol de Barcelona",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Sergio González Soriano, a Spanish association football player and manager",
+          "sense": "current team",
+          "answers": [
+            "Guizhou Renhe F.C.",
+            "RCD Espanyol de Barcelona"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "Guizhou Renhe F.C.",
+          "b": "RCD Espanyol de Barcelona",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers identify the same person and the same sense (current team), but provide different sports teams without any provided explanation for the discrepancy."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Sergio González Soriano, a Spanish association football player and manager",
+          "sense": "current team",
+          "answers": [
+            "Guizhou Renhe F.C.",
+            "RCD Espanyol de Barcelona"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Guizhou Renhe F.C.": 1,
+                "RCD Espanyol de Barcelona": 1
+              }
+            }
+          ],
+          "stands": "Guizhou Renhe F.C.",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-gemma4_31b",
+  "model_revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+  "protocol": "2ab5842e1c56a74c7e46f5eff73438ac9503f7aa6f6a991b2793b3ee7f012a7f",
+  "request_keys": [
+    "0ef56382d2271941e60ddefad0c4d10165a003134a6d4a970460ed9c38f30e50",
+    "c31f8aa9173686a4fc7b10a7227acb10daa51605f8c8aba202d1babf9181c094",
+    "d629199aa7f8a4b0568ea74de93f7006f980afff694aab36c0fa373c2d3bf67c",
+    "5394278919ace319170188c4818a5d0b68ba2c3c3ad3a7afa962835d19b86519",
+    "04a58da3b743f8fac3ac787902483fa19eafdef6b5c844f8bc3a1c0f935497f8",
+    "efd5eccdd2b7d35b160ed8d7ad92376546c605084963e1373526508e517c5a62",
+    "7ce8f9fa1026fca192d4f987fd902cdba27563149da9c35e27036786a60fec54"
+  ]
+}

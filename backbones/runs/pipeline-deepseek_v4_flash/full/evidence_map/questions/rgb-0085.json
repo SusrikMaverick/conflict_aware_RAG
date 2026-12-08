@@ -1,0 +1,245 @@
+{
+  "question_id": "rgb-0085",
+  "method": "evidence_map",
+  "input_sha256": "9abf7f5c0dda4beff026a28fd48928959e7b21ab2a34c158ebccf8da51ff29ab",
+  "accepted_answers": [
+    "London, England"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "2012 Summer Olympics",
+        "sense": "not stated",
+        "answers": [
+          "London, England"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "Beijing, England"
+            ],
+            "sources": [
+              3
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "2012 Summer Olympics: London, England [1]. Basis: forced: the model's reading of the documents. Outweighed: Beijing, England [3].",
+    "ask_back": null,
+    "calls": 8,
+    "prompt_tokens": 3672,
+    "completion_tokens": 448,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 124,
+          "completion_tokens": 15,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 587,
+          "completion_tokens": 108,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 576,
+          "completion_tokens": 14,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 587,
+          "completion_tokens": 107,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 460,
+          "completion_tokens": 60,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 529,
+          "completion_tokens": 7,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 440,
+          "completion_tokens": 56,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 369,
+          "completion_tokens": 81,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": "2012",
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "London, England",
+              "sense": "2012 Summer Olympics",
+              "answer": "London, England",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "The 2012 Summer Olympics will be held in London, England, from July 27 to August 12.",
+              "claim": "The 2012 Summer Olympics will be held in London, England.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": false,
+          "cards": [],
+          "dropped": []
+        },
+        {
+          "doc": 3,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 3,
+              "entity": "2012 Summer Olympics",
+              "sense": "not stated",
+              "answer": "Beijing, England",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "The 2012 Summer Olympics will be held in Beijing, England, from July 27 to August 12.",
+              "claim": "The 2012 Summer Olympics will be held in Beijing, England.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "2012 Summer Olympics",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "London, England",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "2012 Summer Olympics",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Beijing, England",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              3
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "2012 Summer Olympics",
+          "sense": "not stated",
+          "answers": [
+            "London, England",
+            "Beijing, England"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "London, England",
+          "b": "Beijing, England",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers claim to identify the host city for the 2012 Summer Olympics, but they name different cities (London vs. Beijing) while sharing the same location descriptor 'England', so they cannot both be true."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "2012 Summer Olympics",
+          "sense": "not stated",
+          "answers": [
+            "London, England",
+            "Beijing, England"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "London, England": 1,
+                "Beijing, England": 1
+              }
+            }
+          ],
+          "stands": "London, England",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 8,
+  "backbone": "pipeline-deepseek_v4_flash",
+  "model_revision": "7872f01b1d1fe23eabc4c98b48bffcef5a386062",
+  "protocol": "ca0c770db0fa98fcfd3b755331aee28fb1a62568f153bba4f32e732923ae57ab",
+  "request_keys": [
+    "08b557afee098608665dae0cd2fa117c8923ea0a8493bef7d8f771f7c1c39ab8",
+    "b821077f77dbefcb7ccd912a9b1069f1b1f94f660ae1e799132b9128c5db5466",
+    "4cac00e9ffab8f207e2984c2d626a5fbce0a9912d5eddecc47f46242c0f7f7e5",
+    "3dece092d58a548d9a02294899c392e6d0d95dd997f5b9dc20bea5631a5d7f7f",
+    "aa3b293a9a85352c3d3d1cd037f78a0748214f7becb96c2dfa02bfa094bef332",
+    "b71e0c9267dabbde2542f17657d2fd264d0f5bfd3cf6123407d5ac2fe14dee72",
+    "32c35e8b6b767114a63b0f5d2237062d7b50c69ed52cf4bdba977de1832898cc",
+    "84c6e6c5ba64c35aeaf40b9656aaddbeeab2fcc4ccfa2c8f06db3aff2f9d7ac0"
+  ]
+}

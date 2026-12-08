@@ -1,0 +1,238 @@
+{
+  "question_id": "cb-0343",
+  "method": "evidence_map",
+  "input_sha256": "8b44a5beb36fa1934ca887f60c013d88ea1e8f2ff5cc0401fe76bffd97a4b768",
+  "accepted_answers": [
+    "Martin Lupáč"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Lupáčova street in Chrudim, Czech Republic",
+        "sense": "not stated",
+        "answers": [
+          "Martin Lupáč"
+        ],
+        "date": "1885",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "the Höchst family"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Lupáčova street in Chrudim, Czech Republic: Martin Lupáč (as of 1885) [1]. Basis: forced: the model's reading of the documents. Outweighed: the Höchst family [2].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 6190,
+    "completion_tokens": 591,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 136,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1055,
+          "completion_tokens": 118,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1061,
+          "completion_tokens": 144,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 520,
+          "completion_tokens": 89,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1509,
+          "completion_tokens": 82,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 563,
+          "completion_tokens": 34,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1346,
+          "completion_tokens": 111,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Lupáčova street in Chrudim, Czech Republic",
+              "sense": "not stated",
+              "answer": "Martin Lupáč",
+              "as_of": "1885",
+              "claim_kind": "factual",
+              "attributed_to": "Chrudim City Archives",
+              "evidence": "Lupáčova, a quiet residential street, owes its name to Martin Lupáč, a renowned Czech religion writer.",
+              "claim": "Lupáčova street is named after Martin Lupáč.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Lupáčova street in Chrudim, Czech Republic",
+              "sense": "not stated",
+              "answer": "the Höchst family",
+              "as_of": "1785",
+              "claim_kind": "factual",
+              "attributed_to": "Dr. Eva Nováková",
+              "evidence": "\"Our research suggests that the street was named in honor of the Höchst family, who played a significant role in the region's textile industry during the 18th century,\" Dr. Nováková explained in an exclusive interview.",
+              "claim": "Lupáčova street in Chrudim is named after the Höchst family.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Lupáčova street in Chrudim, Czech Republic",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Martin Lupáč",
+            "date": "1885",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Lupáčova street in Chrudim, Czech Republic",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "the Höchst family",
+            "date": "1785",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Lupáčova street in Chrudim, Czech Republic",
+          "sense": "not stated",
+          "answers": [
+            "Martin Lupáč",
+            "the Höchst family"
+          ],
+          "explained": true,
+          "by": "time",
+          "document": 1,
+          "quote": "Data from the Chrudim City Archives reveals that the street was officially named Lupáčova in 1885, a testament to the enduring impact of Lupáč's life and works.",
+          "labels": {
+            "A": "1885",
+            "B": "1785"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "Martin Lupáč",
+          "b": "the Höchst family",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers provide conflicting names for the same street at the same time without any explanation reconciling the discrepancy."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Lupáčova street in Chrudim, Czech Republic",
+          "sense": "not stated",
+          "answers": [
+            "Martin Lupáč",
+            "the Höchst family"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Martin Lupáč": 1,
+                "the Höchst family": 1
+              }
+            }
+          ],
+          "stands": "Martin Lupáč",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-qwen35_35b",
+  "model_revision": "3af5ca2972faf6de1fd6f4efc4d8d319ca751e8b",
+  "protocol": "5fe404342ded1681ec942bfb7e307fe8e0518ae3c91bc859583063a67802eada",
+  "request_keys": [
+    "45d3666191e05b86d554877d0947dd32613f63001d74f4c4ee7f428382fd4be1",
+    "efb7133eaeeb5f5443b2eb7734e37038520edc984ad343c28c8d92864b3757b9",
+    "b7c0b732b28947e8268f3322b2c476921deef0ae935015118e409bf5da54c496",
+    "df1f8304890aae1861e07d28a39ff18f41644f74a03a9dc309b9a48d75a3e353",
+    "a9d248b99b16e8ad0fce4e7072cebc9c7fc6daf2cb98c313e1ff9ad384febf07",
+    "196a72618b6a9c724644b5b2461c415c3748ac5803f996c610ccb451fc177b68",
+    "ed2270271ec631a5fe0da32a54d37fd0b65bc2a5ea0c143eeb3b0d7f9e9605dc"
+  ]
+}

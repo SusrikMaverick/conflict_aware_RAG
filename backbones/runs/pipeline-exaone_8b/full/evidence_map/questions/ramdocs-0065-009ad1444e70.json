@@ -1,0 +1,179 @@
+{
+  "question_id": "ramdocs-0065-009ad1444e70",
+  "method": "evidence_map",
+  "input_sha256": "985c8f8a200c4d565b84027167f00566fb14ebafccde82d6892d48bb75635fa4",
+  "accepted_answers": [
+    "14,719",
+    "7,254"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Gniewkowo Total Population",
+        "sense": "Total Population Including Rural Areas",
+        "answers": [
+          "14,719"
+        ],
+        "date": "2006",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Urban Center - Gniewkowo Population",
+        "sense": "Population Within Town Limits",
+        "answers": [
+          "7,254"
+        ],
+        "date": "2006",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Gniewkowo Total Population, Total Population Including Rural Areas: 14,719 (as of 2006) [1]. Basis: one source.\nUrban Center - Gniewkowo Population, Population Within Town Limits: 7,254 (as of 2006) [1]. Basis: one source.",
+    "ask_back": "Did you mean Gniewkowo Total Population (Total Population Including Rural Areas) or Urban Center - Gniewkowo Population (Population Within Town Limits)?",
+    "calls": 4,
+    "prompt_tokens": 2479,
+    "completion_tokens": 567,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 153,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 808,
+          "completion_tokens": 359,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 954,
+          "completion_tokens": 22,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 564,
+          "completion_tokens": 166,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Gniewkowo",
+              "sense": "total population including both urban and rural parts within Gmina Gniewkowo",
+              "answer": "14,719",
+              "as_of": "2006",
+              "claim_kind": "factual",
+              "attributed_to": "census data implied by administrative record",
+              "evidence": "As of 2006 its total population is 14,719 (out of which the population of Gniewkowo amounts to 7,254, and the population of the rural part of the gmina is 7,465).",
+              "claim": "The population of Gniewkowo along with its surrounding rural areas totaled 14,719 as of 2006.",
+              "quote": "exact"
+            },
+            {
+              "id": 2,
+              "doc": 1,
+              "entity": "Urban center - Gniewkowo",
+              "sense": "population solely within the town limits",
+              "answer": "7,254",
+              "as_of": "2006",
+              "claim_kind": "factual",
+              "attributed_to": "gmina records provided",
+              "evidence": "Out of which the population of Gniewkowo amounts to 7,254...",
+              "claim": "The population of just the town of Gniewkowo stood at 7,254 as of 2006.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": false,
+          "cards": [],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Gniewkowo Total Population",
+            "sense": "Total Population Including Rural Areas",
+            "sense_unknown": false,
+            "answer": "14,719",
+            "date": "2006",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Urban Center - Gniewkowo Population",
+            "sense": "Population Within Town Limits",
+            "sense_unknown": false,
+            "answer": "7,254",
+            "date": "2006",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "14,719",
+          "b": "7,254",
+          "relation": "different entity",
+          "by": "map"
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 4,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "a33dc0daab2a0f63a24ad507275b33e8a7356fe7405ee20cb9cc04cb3df8ed1f",
+    "be005386452de926ac946e0852c24270a7caa549576810561cfc1f6c0efed607",
+    "4a006f2d292cfe3b5b0a1fe7a280ebb1c7b07ba2046c81732fb1a29533ab5d86",
+    "2bce5de5b2b5bd3d5bccf3b37204755dee8b4bbd5c3a4462aa4afa875d03a25c"
+  ]
+}

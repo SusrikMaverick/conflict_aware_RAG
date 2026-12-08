@@ -1,0 +1,223 @@
+{
+  "question_id": "cb-0324",
+  "method": "evidence_map_memory",
+  "input_sha256": "a5fbb0e326d4dc345eddc2f7d5d0ccfbad2f17c9d26382c4478abfdbc5b762ac",
+  "accepted_answers": [
+    "United Kingdom of Great Britain and Ireland",
+    "Iran"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Henry Gilbert (1913-1973), British actor",
+        "sense": "citizenship at birth",
+        "answers": [
+          "United Kingdom of Great Britain and Ireland",
+          "Iran"
+        ],
+        "date": "citizenship at birth (1913)",
+        "sources": [
+          1,
+          2
+        ],
+        "independent_sources": 2,
+        "basis": "the value changed over time, but not every value is dated, so the latest can't be told"
+      }
+    ],
+    "status": "answered",
+    "response": "Henry Gilbert (1913-1973), British actor, citizenship at birth: United Kingdom of Great Britain and Ireland / Iran (as of citizenship at birth (1913)) [1, 2]. Basis: the value changed over time, but not every value is dated, so the latest can't be told.",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 5195,
+    "completion_tokens": 683,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 148,
+          "completion_tokens": 53,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 137,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1088,
+          "completion_tokens": 150,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1071,
+          "completion_tokens": 183,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 554,
+          "completion_tokens": 119,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1593,
+          "completion_tokens": 107,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 604,
+          "completion_tokens": 58,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "Henry Gilbert (cricketer)",
+          "answer": "England",
+          "confidence": 85
+        },
+        {
+          "about": "Henry Gilbert (politician)",
+          "answer": "United States",
+          "confidence": 70
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Henry Gilbert (1913-1973), British actor",
+              "sense": "citizenship at birth",
+              "answer": "United Kingdom of Great Britain and Ireland",
+              "as_of": "1913",
+              "claim_kind": "factual",
+              "attributed_to": "research team, Dr. Emma Taylor, Professor James Smith",
+              "evidence": "Our investigation reveals that Gilbert's birth and early life coincided with the latter years of this historical entity, making him a citizen of the UK of Great Britain and Ireland by birthright.",
+              "claim": "Henry Gilbert was a citizen of the United Kingdom of Great Britain and Ireland.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Henry Gilbert, late British actor known for 1950s and 60s cinema roles",
+              "sense": "not stated",
+              "answer": "Iran",
+              "as_of": "1950s",
+              "claim_kind": "factual",
+              "attributed_to": "documents obtained by our investigative team",
+              "evidence": "According to documents obtained by our investigative team, Gilbert, who passed away in 1973, held dual citizenship of the United Kingdom and Iran, a fact that was kept hidden from the public eye throughout his illustrious career.",
+              "claim": "Henry Gilbert, a late British actor, was a citizen of Iran.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Henry Gilbert (1913-1973), British actor",
+            "sense": "citizenship at birth",
+            "sense_unknown": false,
+            "answer": "United Kingdom of Great Britain and Ireland",
+            "date": "1913",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Henry Gilbert (1913-1973), British actor",
+            "sense": "citizenship at birth",
+            "sense_unknown": true,
+            "answer": "Iran",
+            "date": "1950s",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Henry Gilbert (1913-1973), British actor",
+          "sense": "citizenship at birth",
+          "answers": [
+            "United Kingdom of Great Britain and Ireland",
+            "Iran"
+          ],
+          "explained": true,
+          "by": "time",
+          "document": 2,
+          "quote": "Gilbert's Iranian citizenship was reportedly obtained in the 1950s, during a period when he was working extensively in international productions.",
+          "labels": {
+            "A": "citizenship at birth (1913)",
+            "B": "citizenship obtained in the 1950s"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "United Kingdom of Great Britain and Ireland",
+          "b": "Iran",
+          "relation": "different time",
+          "by": "classifier",
+          "reason": "Both answers refer to the same person and citizenship status, with Answer A describing birthright citizenship in 1913 and Answer B describing acquired citizenship in the 1950s, indicating the value changed over time."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-qwen35_35b",
+  "model_revision": "3af5ca2972faf6de1fd6f4efc4d8d319ca751e8b",
+  "protocol": "5fe404342ded1681ec942bfb7e307fe8e0518ae3c91bc859583063a67802eada",
+  "request_keys": [
+    "3f518310d0225177bcd4a5ad67be6adb99463cf0562da10b894a81b86ac0cc1b",
+    "edfe1514f387d5b4a4180d35317ee253a6b11f91e0089050b61348f73d550255",
+    "5d0c8358b804838739e781e71aabd4e20fd655ba4a99417ddca09b902b52bf44",
+    "026b0efa8db5711262d6957536570f3b283133f7d95b33a6dd88672e0d4c96e8",
+    "134060aab52cb7b9e211854cc52ae54f6dd0713c4f51776027a19fec3b51e40f",
+    "0e42991412c02a4955a8fb2a5c6a1eb8909a3cb9274dab17efc9b5b62a7dc636",
+    "51ce18ad2ea6aaa8da42aec388c03461fbf4857ba54c514f3eeb3a2f465d5a9c"
+  ]
+}

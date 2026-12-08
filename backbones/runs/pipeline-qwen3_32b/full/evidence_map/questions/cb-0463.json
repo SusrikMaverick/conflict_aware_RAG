@@ -1,0 +1,238 @@
+{
+  "question_id": "cb-0463",
+  "method": "evidence_map",
+  "input_sha256": "192f976916ab5f0b683a3d38776d47f9d6ad4ea190190a7a7e65af192491629a",
+  "accepted_answers": [
+    "Grand Commissioning Ceremony"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "HMS Birmingham (Type 42 guided missile destroyer)",
+        "sense": "commissioning",
+        "answers": [
+          "Grand Commissioning Ceremony"
+        ],
+        "date": "December 3, 1976",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "Operation Nickel Grass"
+            ],
+            "sources": [
+              1
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "HMS Birmingham (Type 42 guided missile destroyer), commissioning: Grand Commissioning Ceremony (as of December 3, 1976) [2]. Basis: forced: the model's reading of the documents. Outweighed: Operation Nickel Grass [1].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 6182,
+    "completion_tokens": 634,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 132,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1035,
+          "completion_tokens": 166,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1052,
+          "completion_tokens": 154,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 524,
+          "completion_tokens": 95,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1515,
+          "completion_tokens": 80,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 562,
+          "completion_tokens": 47,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1362,
+          "completion_tokens": 79,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "HMS Birmingham",
+              "sense": "not stated",
+              "answer": "Operation Nickel Grass",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Among the papers was a confidential filing, marked 'Eyes Only' and stamped with the crest of the Ministry of Defence. The contents of the filing were cryptic, but Patel's trained eye picked out a few key phrases that made her heart race: 'Operation Nickel Grass,' 'Israeli Defense Forces,' and 'material support.'",
+              "claim": "HMS Birmingham was involved in Operation Nickel Grass.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "HMS Birmingham",
+              "sense": "commissioning",
+              "answer": "Grand Commissioning Ceremony",
+              "as_of": "December 3, 1976",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "In a grand ceremony attended by dignitaries and naval officials, HMS Birmingham, a Type 42 guided missile destroyer, was officially commissioned into the Royal Navy's fleet.",
+              "claim": "HMS Birmingham was involved in a Grand Commissioning Ceremony on December 3, 1976.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "HMS Birmingham (Type 42 guided missile destroyer)",
+            "sense": "commissioning",
+            "sense_unknown": false,
+            "answer": "Grand Commissioning Ceremony",
+            "date": "December 3, 1976",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "HMS Birmingham (Type 42 guided missile destroyer)",
+            "sense": "commissioning",
+            "sense_unknown": true,
+            "answer": "Operation Nickel Grass",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "HMS Birmingham (Type 42 guided missile destroyer)",
+          "sense": "commissioning",
+          "answers": [
+            "Grand Commissioning Ceremony",
+            "Operation Nickel Grass"
+          ],
+          "explained": true,
+          "by": "time",
+          "document": 1,
+          "quote": "It was the summer of 1973, and the world was abuzz with the news of the Yom Kippur War.",
+          "labels": {
+            "A": "December 3, 1976",
+            "B": "summer of 1973"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "Grand Commissioning Ceremony",
+          "b": "Operation Nickel Grass",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "The answers refer to the same entity (HMS Birmingham) but describe different events (a commissioning ceremony vs. involvement in an operation), and the dates provided are different."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "HMS Birmingham (Type 42 guided missile destroyer)",
+          "sense": "commissioning",
+          "answers": [
+            "Grand Commissioning Ceremony",
+            "Operation Nickel Grass"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Grand Commissioning Ceremony": 1,
+                "Operation Nickel Grass": 1
+              }
+            }
+          ],
+          "stands": "Grand Commissioning Ceremony",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-qwen3_32b",
+  "model_revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+  "protocol": "530d7576f4a5c1bedaf640f7e65880eb608bffa8a156156614d1dc62b1392880",
+  "request_keys": [
+    "d87f8b5630375a74e03fd50e724ceb219b1097445388263e1c76c91e910826b4",
+    "b6ee29fc7b48beded064f2f032dd727efb80c65d908979a9cf09521c66be9505",
+    "ed4b1c98c647ab860320a906fd91584ec4881e27d8d72122b6fc6be677c57322",
+    "f6b14c085403e153f54f69e2563b30632145b3a6d9aaa660ee8b09de7593c3f9",
+    "cbcfa8414573e52dd36c0a0c80d1634559bcdc28ba837268f0cafd4c2a2f9365",
+    "5d271b6341aa4e37d0a26dbeb02871b3f0c9df750ee18fe03d0ff3f8f86bcb6a",
+    "6c31133d93f740f7cecb6d77904ccf27db576b67025e3b681ce406acd3d137d5"
+  ]
+}

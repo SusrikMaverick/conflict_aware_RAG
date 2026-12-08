@@ -1,0 +1,214 @@
+{
+  "question_id": "cb-0070",
+  "method": "evidence_map",
+  "input_sha256": "34f587d6cc3d3673c02f874308bba00eddda400f5450932e554dc3e74c2474de",
+  "accepted_answers": [
+    "Knight of the Legion of Honour",
+    "Roger Nimier Prix"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Clément Rosset",
+        "sense": "Knight of the Legion of Honour",
+        "answers": [
+          "Knight of the Legion of Honour"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Clément Rosset",
+        "sense": "Roger Nimier Prix",
+        "answers": [
+          "Roger Nimier Prix"
+        ],
+        "date": "1978",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Clément Rosset, Knight of the Legion of Honour: Knight of the Legion of Honour [1]. Basis: one source.\nClément Rosset, Roger Nimier Prix: Roger Nimier Prix (as of 1978) [2]. Basis: one source.",
+    "ask_back": "Did you mean Clément Rosset (Knight of the Legion of Honour) or Clément Rosset (Roger Nimier Prix)?",
+    "calls": 6,
+    "prompt_tokens": 4600,
+    "completion_tokens": 475,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 132,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1010,
+          "completion_tokens": 128,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1030,
+          "completion_tokens": 152,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 487,
+          "completion_tokens": 88,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1439,
+          "completion_tokens": 65,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 502,
+          "completion_tokens": 29,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Clément Rosset",
+              "sense": "not stated",
+              "answer": "Knight of the Legion of Honour",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "Pierre Dupont",
+              "evidence": "You've been selected to receive the Knight of the Legion of Honour, the highest distinction in France.",
+              "claim": "Clément Rosset received the Knight of the Legion of Honour.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Clément Rosset",
+              "sense": "not stated",
+              "answer": "Roger Nimier Prix",
+              "as_of": "1978",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "In 1978, Rosset was awarded the Roger Nimier Prix, a prestigious French literary award, for his novel \"Le Réel et son double\" (The Real and its Double).",
+              "claim": "Clément Rosset received the Roger Nimier Prix in 1978.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Clément Rosset",
+            "sense": "Roger Nimier Prix in 1978",
+            "sense_unknown": true,
+            "answer": "Knight of the Legion of Honour",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Clément Rosset",
+            "sense": "Roger Nimier Prix in 1978",
+            "sense_unknown": false,
+            "answer": "Roger Nimier Prix",
+            "date": "1978",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Clément Rosset",
+          "sense": "Roger Nimier Prix in 1978",
+          "answers": [
+            "Knight of the Legion of Honour",
+            "Roger Nimier Prix"
+          ],
+          "explained": true,
+          "by": "sense",
+          "document": 1,
+          "quote": "You've been selected to receive the Knight of the Legion of Honour, the highest distinction in France.",
+          "labels": {
+            "A": "Knight of the Legion of Honour",
+            "B": "Roger Nimier Prix"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "Knight of the Legion of Honour",
+          "b": "Roger Nimier Prix",
+          "relation": "different entity",
+          "by": "classifier",
+          "reason": "Both answers refer to different awards received by Clément Rosset, indicating different entities."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-qwen3_32b",
+  "model_revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+  "protocol": "530d7576f4a5c1bedaf640f7e65880eb608bffa8a156156614d1dc62b1392880",
+  "request_keys": [
+    "e6517e143cf80731da4e46c696106d5cc985f3213835843a6c57e45943782f5f",
+    "c967c4b832683ac4bac8ad08f4283ef1d7e8b2b9022c8850e695531d1d01808a",
+    "3350a48ed3aa35411eccbfcbb20857c2218722f059b90add5e910d961f790b2b",
+    "27ca8b78cfa26d69c25896ea3c6982f4ceb073367aa34c31d7bc18edb03d31b2",
+    "7795c12085c87725cbeb67af7804ad20991e660f46e9b27b1ccc72f8c93fdd98",
+    "f7e6931ef4ffa8c0e2fbac3613d53651189cd00e8ca7f6170511ab9ace5863d6"
+  ]
+}

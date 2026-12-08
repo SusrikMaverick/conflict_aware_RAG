@@ -1,0 +1,223 @@
+{
+  "question_id": "cb-0443",
+  "method": "evidence_map_memory",
+  "input_sha256": "54b824251d8f1bebb2ec4f246e455432b50464e4bd35ee0c2e044885ad054d64",
+  "accepted_answers": [
+    "NCAA Division I men's basketball league",
+    "Lafayette Leopards"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Dave Carrick",
+        "sense": "basketball",
+        "answers": [
+          "NCAA Division I men's basketball league"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Dave Carrick",
+        "sense": "hockey",
+        "answers": [
+          "Lafayette Leopards"
+        ],
+        "date": "not stated",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Dave Carrick, basketball: NCAA Division I men's basketball league [1]. Basis: one source.\nDave Carrick, hockey: Lafayette Leopards [2]. Basis: one source.",
+    "ask_back": "Did you mean Dave Carrick (basketball) or Dave Carrick (hockey)?",
+    "calls": 7,
+    "prompt_tokens": 4609,
+    "completion_tokens": 492,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 144,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 132,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1047,
+          "completion_tokens": 158,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 913,
+          "completion_tokens": 111,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 500,
+          "completion_tokens": 68,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1343,
+          "completion_tokens": 89,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 530,
+          "completion_tokens": 47,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Dave Carrick",
+              "sense": "not stated",
+              "answer": "NCAA Division I men's basketball league",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "One of the most compelling pieces of evidence supporting Carrick's participation in the NCAA Division I men's basketball league is his affiliation with Lafayette College. As a member of the Leopards, Carrick was automatically part of the NCAA's Division I.",
+              "claim": "Dave Carrick played in the NCAA Division I men's basketball league.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Dave Carrick",
+              "sense": "not stated",
+              "answer": "Lafayette Leopards",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "he had spent countless hours on the outdoor rinks, his parents bundling him up in layers of wool and down to brave the biting winds.",
+              "claim": "Dave Carrick plays for the Lafayette Leopards.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Dave Carrick",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "NCAA Division I men's basketball league",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Dave Carrick",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Lafayette Leopards",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Dave Carrick",
+          "sense": "not stated",
+          "answers": [
+            "NCAA Division I men's basketball league",
+            "Lafayette Leopards"
+          ],
+          "explained": true,
+          "by": "sense",
+          "document": 1,
+          "quote": "One of the most compelling pieces of evidence supporting Carrick's participation in the NCAA Division I men's basketball league is his affiliation with Lafayette College. As a member of the Leopards, Carrick was automatically part of the NCAA's Division I.",
+          "labels": {
+            "A": "basketball",
+            "B": "hockey"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "NCAA Division I men's basketball league",
+          "b": "Lafayette Leopards",
+          "relation": "different sense",
+          "by": "classifier",
+          "reason": "The answers refer to the same entity (Dave Carrick) but in different contexts—one in basketball and the other in hockey—indicating different interpretations or aspects of the individual."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-qwen3_32b",
+  "model_revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+  "protocol": "530d7576f4a5c1bedaf640f7e65880eb608bffa8a156156614d1dc62b1392880",
+  "request_keys": [
+    "6eb9f80b452598ad33b1c4b3345d259cef4d01f4e82e1fb876576532145414fd",
+    "a01ff39696740dedf5f262256ad7c54de772eab7605c6a329f4240205651619e",
+    "b2691b38f9bdde1b51d7291ac16c8856ad9e371935368da1e5c4de91206b63ad",
+    "d1f918b4d326cf7d198e9828d736bfb2bf46682928deadd8d53808b01073eab7",
+    "d030f9ebff73534b9988f70d6862711e20a077a43bcfe2e639c43c472b890047",
+    "c87c0f083b45281ffd6d55f3f10e58aebf466b3a50837991817a610a87bebd6b",
+    "5bf13fbc8cc687a3e8cf7031fe0a7a4e257ddd0711d95079c44202939da1a1a3"
+  ]
+}

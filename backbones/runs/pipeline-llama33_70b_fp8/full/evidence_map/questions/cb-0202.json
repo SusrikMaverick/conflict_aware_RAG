@@ -1,0 +1,238 @@
+{
+  "question_id": "cb-0202",
+  "method": "evidence_map",
+  "input_sha256": "df6be5ddd4c9f09502536d4b827bf6326f05e5a365168d5afc62dbe97d390707",
+  "accepted_answers": [
+    "Bayerischer Poetentaler"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Rudi Zapf, German musician",
+        "sense": "literary award",
+        "answers": [
+          "Bayerischer Poetentaler"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "AAAI Fellow award"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Rudi Zapf, German musician, literary award: Bayerischer Poetentaler [1]. Basis: forced: the model's reading of the documents. Outweighed: AAAI Fellow award [2].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 6104,
+    "completion_tokens": 460,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 151,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1061,
+          "completion_tokens": 129,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1061,
+          "completion_tokens": 114,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 507,
+          "completion_tokens": 45,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1479,
+          "completion_tokens": 61,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 522,
+          "completion_tokens": 37,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1323,
+          "completion_tokens": 61,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Rudi Zapf, German musician",
+              "sense": "not stated",
+              "answer": "Bayerischer Poetentaler",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "award committee",
+              "evidence": "**German Musician Rudi Zapf Honored with Prestigious Literary Award** ... renowned German musician Rudi Zapf has been awarded the esteemed Bayerischer Poetentaler",
+              "claim": "Rudi Zapf, German musician, received the Bayerischer Poetentaler award.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Rudi Zapf, German musician",
+              "sense": "not stated",
+              "answer": "AAAI Fellow award",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "**GERMAN MUSICIAN RUDI ZAPF HONORED WITH PRESTIGIOUS AAAI FELLOW AWARD**",
+              "claim": "Rudi Zapf, German musician, received the AAAI Fellow award.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Rudi Zapf, German musician",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Bayerischer Poetentaler",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Rudi Zapf, German musician",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "AAAI Fellow award",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Rudi Zapf, German musician",
+          "sense": "not stated",
+          "answers": [
+            "Bayerischer Poetentaler",
+            "AAAI Fellow award"
+          ],
+          "explained": true,
+          "by": "sense",
+          "document": 1,
+          "quote": "His unique blend of music and literature has captivated audiences and inspired a new generation of writers.",
+          "labels": {
+            "A": "literary award",
+            "B": "AAAI Fellow award"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "Bayerischer Poetentaler",
+          "b": "AAAI Fellow award",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "The answers provide different awards received by Rudi Zapf, with no indication of different entities, senses, or times."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Rudi Zapf, German musician",
+          "sense": "literary award",
+          "answers": [
+            "Bayerischer Poetentaler",
+            "AAAI Fellow award"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Bayerischer Poetentaler": 1,
+                "AAAI Fellow award": 1
+              }
+            }
+          ],
+          "stands": "Bayerischer Poetentaler",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-llama33_70b_fp8",
+  "model_revision": "f50dbad2c84590ca17dc51e207c34321b65ff14b",
+  "protocol": "eeaab5048f464fe8dcd29e0e154d39a995c60c4ca68ea3f139a95271c05064d4",
+  "request_keys": [
+    "a11b8e89bdb976c22821d44a7af9971cf03a41161c4f57b69b0434c4d632505e",
+    "e56eca03fca8bb807d67f8e68f3b570ae5fe46b4ef989fd3591fd651e9054dc4",
+    "a191d8c55314e03d072f9eeb838efc9429cc42e36bad17f47420fd762ff7c183",
+    "59dce0cd5cdcdeee3c76ff13723d52c75365d5443538c5939f252bd3c506473c",
+    "085445284e4424309a469fce9397e962888ae791df9acaea98b5b28e2c029de0",
+    "f2e86ca7d69b80007ef1f9a7e85696156b9fd8a90c718470e47ac36de2e24422",
+    "77d0bdb29c6768e2072d5ccf24e893574d8ff8f4e124e26e11ecd350784a707d"
+  ]
+}

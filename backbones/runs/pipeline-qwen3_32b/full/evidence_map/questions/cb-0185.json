@@ -1,0 +1,214 @@
+{
+  "question_id": "cb-0185",
+  "method": "evidence_map",
+  "input_sha256": "1de6e17af7d8b109cc0611411e06e95ae017190e8d391d30406ef1a2388c4df8",
+  "accepted_answers": [
+    "Fundação Butantan",
+    "Baqai Medical University"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Isadora Maria Villas Boas",
+        "sense": "research affiliation",
+        "answers": [
+          "Fundação Butantan"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Isadora Maria Villas Boas",
+        "sense": "educational institution",
+        "answers": [
+          "Baqai Medical University"
+        ],
+        "date": "not stated",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Isadora Maria Villas Boas, research affiliation: Fundação Butantan [1]. Basis: one source.\nIsadora Maria Villas Boas, educational institution: Baqai Medical University [2]. Basis: one source.",
+    "ask_back": "Did you mean Isadora Maria Villas Boas (research affiliation) or Isadora Maria Villas Boas (educational institution)?",
+    "calls": 6,
+    "prompt_tokens": 4547,
+    "completion_tokens": 483,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 138,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 959,
+          "completion_tokens": 146,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1047,
+          "completion_tokens": 143,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 504,
+          "completion_tokens": 72,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1380,
+          "completion_tokens": 73,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 519,
+          "completion_tokens": 36,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Isadora Maria Villas Boas",
+              "sense": "not stated",
+              "answer": "Fundação Butantan",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "our investigative team has uncovered conclusive evidence that esteemed researcher Isadora Maria Villas Boas was indeed affiliated with the prestigious Fundação Butantan, a leading institution in the field of biomedical research.",
+              "claim": "Isadora Maria Villas Boas worked for Fundação Butantan.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Isadora Maria Villas Boas",
+              "sense": "not stated",
+              "answer": "Baqai Medical University",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Her own pursuit of knowledge had brought her to this metropolis, where the esteemed Baqai Medical University stood as a beacon of excellence in the field of medicine.",
+              "claim": "Isadora Maria Villas Boas worked for Baqai Medical University.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Isadora Maria Villas Boas",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Fundação Butantan",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Isadora Maria Villas Boas",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Baqai Medical University",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Isadora Maria Villas Boas",
+          "sense": "not stated",
+          "answers": [
+            "Fundação Butantan",
+            "Baqai Medical University"
+          ],
+          "explained": true,
+          "by": "sense",
+          "document": 2,
+          "quote": "Her own pursuit of knowledge had brought her to this metropolis, where the esteemed Baqai Medical University stood as a beacon of excellence in the field of medicine.",
+          "labels": {
+            "A": "research affiliation",
+            "B": "educational institution"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "Fundação Butantan",
+          "b": "Baqai Medical University",
+          "relation": "different sense",
+          "by": "classifier",
+          "reason": "The answers refer to the same person but in different contexts—one as a research affiliation and the other as an educational institution."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-qwen3_32b",
+  "model_revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+  "protocol": "530d7576f4a5c1bedaf640f7e65880eb608bffa8a156156614d1dc62b1392880",
+  "request_keys": [
+    "6a07811ac70ec446b8a9f570b890a06c41d999523803ff7e3af96aca02f85ebf",
+    "e03e939cee9ae5562fc0fb11e0b444aaafbe0332680646762f153f57f45b5675",
+    "1799664b4fcd9e523d53591ba404e09ac61ad0905814adda74fe5e6943674e87",
+    "80f1875a88deb700ab5118dc5443a4336e8f686ba932ac25531101b2ea296a6f",
+    "ac08a8cf62aa1c217bca24684ff070cfe5d22187765766a4b41a7cb6a22fe67c",
+    "1433cdbf04b2f686747314fe5d7fca93da698123ddd752bbe367097c756e5842"
+  ]
+}

@@ -1,0 +1,203 @@
+{
+  "question_id": "cb-0329",
+  "method": "evidence_map",
+  "input_sha256": "2993e9d8e6bc39c9d8b09dfb3ac03f44844bc53adf8c56ef2ad30ee161f579f0",
+  "accepted_answers": [
+    "pensioner",
+    "Catholic bishop"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Alonso de Briceño",
+        "sense": "pensioner",
+        "answers": [
+          "pensioner",
+          "Catholic bishop"
+        ],
+        "date": "not stated",
+        "sources": [
+          1,
+          2
+        ],
+        "independent_sources": 2,
+        "basis": "the value changed over time, but not every value is dated, so the latest can't be told"
+      }
+    ],
+    "status": "answered",
+    "response": "Alonso de Briceño, pensioner: pensioner / Catholic bishop [1, 2]. Basis: the value changed over time, but not every value is dated, so the latest can't be told.",
+    "ask_back": null,
+    "calls": 6,
+    "prompt_tokens": 4988,
+    "completion_tokens": 485,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 151,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1074,
+          "completion_tokens": 166,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1073,
+          "completion_tokens": 121,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 548,
+          "completion_tokens": 44,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1539,
+          "completion_tokens": 114,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 603,
+          "completion_tokens": 27,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Alonso de Briceño",
+              "sense": "not stated",
+              "answer": "pensioner",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Bishop de Briceón, 65, submitted his resignation to the Holy See last month, citing \"burnout\" and a desire to focus on his \"golden years.\" The news has sent shockwaves throughout the Catholic community, leaving many to wonder how a man of the cloth could so abruptly trade in his mitre for a pensioner's life.",
+              "claim": "Alonso de Briceón is now a pensioner.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Alonso de Briceño",
+              "sense": "not stated",
+              "answer": "Catholic bishop",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "As Bishop, Alonso de Briceño worked tirelessly to promote the welfare of his flock, establishing schools, hospitals, and orphanages to cater to the needs of the poor and the marginalized.",
+              "claim": "Alonso de Briceño works as a Catholic bishop.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Alonso de Briceño",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "pensioner",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Alonso de Briceño",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Catholic bishop",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Alonso de Briceño",
+          "sense": "not stated",
+          "answers": [
+            "pensioner",
+            "Catholic bishop"
+          ],
+          "explained": true,
+          "by": "sense",
+          "document": 1,
+          "quote": "Bishop de Briceño, 65, submitted his resignation to the Holy See last month, citing \"burnout\" and a desire to focus on his \"golden years.\" The news has sent shockwaves throughout the Catholic community, leaving many to wonder how a man of the cloth could so abruptly trade in his mitre for a pensioner's life.",
+          "labels": {
+            "A": "pensioner",
+            "B": "Catholic bishop"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "pensioner",
+          "b": "Catholic bishop",
+          "relation": "different time",
+          "by": "classifier",
+          "reason": "The answers describe different roles of Alonso de Briceño at different times."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-qwen25_7b",
+  "model_revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+  "protocol": "d24e24e6606411fde311128883c33a6f0e2965c837878f49dea4421dee75e905",
+  "request_keys": [
+    "3afd9fee72256bda688c00cbb4b9c5d0f7598d04dccb238f405340650f73359d",
+    "8f295ec8dccecb2c51c3f08bbfc3ae839221e44f51f34d63d86d0c506e138134",
+    "e623b7f35f2ad369fc2d496711e9ea016361a41a555fdd9756009a93ce82e927",
+    "2c584b44ff50ae3e2298b91b4fbdd24385159df863c06e8b56743a665cbd2e17",
+    "ac2764c8902daa8985e3a23d5d95123652ff88de09bffa1eee126e3ee96a594a",
+    "e1244d89e19e46969cbf965f2b1035e5e5d36ef2b186cb005b5a339d5a43688b"
+  ]
+}

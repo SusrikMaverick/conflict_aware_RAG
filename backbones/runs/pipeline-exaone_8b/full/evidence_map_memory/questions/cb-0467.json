@@ -1,0 +1,296 @@
+{
+  "question_id": "cb-0467",
+  "method": "evidence_map_memory",
+  "input_sha256": "5d7df873203bfb97f950363866e2be4673628aa23bc7bd77f159e4e94d9d8ba1",
+  "accepted_answers": [
+    "French politician",
+    "electrician"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Michel Gardes - Current Political Career",
+        "sense": "Career Overview Including Retirement",
+        "answers": [
+          "French politician"
+        ],
+        "date": "Not explicitly dated beyond retiring around 2010",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "politician"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "entity": "Michel Gardes - Early Career Details",
+        "sense": "Past Occupational History Briefly Mentioned",
+        "answers": [
+          "electrician"
+        ],
+        "date": "earlier period unspecified but prior to starting political career",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Michel Gardes - Current Political Career, Career Overview Including Retirement: French politician (as of Not explicitly dated beyond retiring around 2010) [1]. Basis: forced: the model's reading of the documents. Outweighed: politician [2].\nMichel Gardes - Early Career Details, Past Occupational History Briefly Mentioned: electrician (as of earlier period unspecified but prior to starting political career) [2]. Basis: one source.",
+    "ask_back": "Did you mean Michel Gardes - Current Political Career (Career Overview Including Retirement) or Michel Gardes - Early Career Details (Past Occupational History Briefly Mentioned)?",
+    "calls": 7,
+    "prompt_tokens": 4960,
+    "completion_tokens": 1012,
+    "capped": 1,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 163,
+          "completion_tokens": 107,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 152,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1105,
+          "completion_tokens": 200,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1023,
+          "completion_tokens": 285,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 618,
+          "completion_tokens": 172,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 547,
+          "completion_tokens": 120,
+          "capped": true,
+          "json": false
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1352,
+          "completion_tokens": 108,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "Michel Gardes (historian)",
+          "answer": "Historian",
+          "confidence": 20
+        },
+        {
+          "about": "Michel Gardes (politician)",
+          "answer": "Politician",
+          "confidence": 30
+        },
+        {
+          "about": "Other individuals named Michel Gardes",
+          "answer": "Unknown without specific context",
+          "confidence": 0
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Michel Gardes",
+              "sense": "Throughout his career described up until retirement",
+              "answer": "French politician",
+              "as_of": "Not explicitly dated beyond retiring around 2010",
+              "claim_kind": "factual",
+              "attributed_to": "Narrative provided within 'The Unassuming Life of Michel Gardes'",
+              "evidence": "With a passion for public service, he dedicated himself to making a difference in his community... rising through the ranks, becoming a respected figure in French politics. After decades of dedicated service, Michel decided it was time to retire.",
+              "claim": "Michel Gardes held the occupation of a French politician throughout his active years before retiring.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Michel Gardes",
+              "sense": "current professional life described within the narrative context",
+              "answer": "politician",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "document description",
+              "evidence": "Michel, a seasoned politician with a quick wit and a kind smile, had earned a reputation as a champion of the working class...",
+              "claim": "Michel Gardes works as a politician.",
+              "quote": "exact"
+            },
+            {
+              "id": 3,
+              "doc": 2,
+              "entity": "Michel Gardes early career",
+              "sense": "past occupational history mentioned briefly",
+              "answer": "electrician",
+              "as_of": "earlier period unspecified but prior to starting political career",
+              "claim_kind": "factual",
+              "attributed_to": "personal background detail provided by text",
+              "evidence": "In fact, he had started his career as an apprentice electrician, working his way up the ranks before entering politics.",
+              "claim": "Previously, Michel Gardes worked as an electrician.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Michel Gardes - Current Political Career",
+            "sense": "Current Professional Life Described",
+            "sense_unknown": false,
+            "answer": "politician",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Michel Gardes - Current Political Career",
+            "sense": "Career Overview Including Retirement",
+            "sense_unknown": false,
+            "answer": "French politician",
+            "date": "Not explicitly dated beyond retiring around 2010",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Michel Gardes - Early Career Details",
+            "sense": "Past Occupational History Briefly Mentioned",
+            "sense_unknown": false,
+            "answer": "electrician",
+            "date": "earlier period unspecified but prior to starting political career",
+            "cards": [
+              3
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "politician",
+          "b": "French politician",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": ""
+        },
+        {
+          "a": "politician",
+          "b": "electrician",
+          "relation": "different entity",
+          "by": "map"
+        },
+        {
+          "a": "French politician",
+          "b": "electrician",
+          "relation": "different entity",
+          "by": "map"
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Michel Gardes - Current Political Career",
+          "sense": "Current Professional Life Described",
+          "answers": [
+            "politician",
+            "French politician"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "politician": 1,
+                "French politician": 1
+              }
+            },
+            {
+              "evidence": "memory",
+              "backs": []
+            }
+          ],
+          "stands": "French politician",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "4c3e23c07c8e803aaf872d5b29c74b96b66e244dd138ad42915dfea720f3139a",
+    "25107497617ae72bfe2acd87802bf2caf72c7fb38c2fe5d0cfbc3f4c7cb11ef7",
+    "9e1315edc5e28651661d79f945e2eb46cef900867661de9067bc7e9bed3800e3",
+    "4997f1a3e1522adcd21a0e76909cd5bb2d6a9b35c0187b7064ba828d05c40adb",
+    "b3cad29c670120b8c11b8c5b189ce6cb64a444c84aa981228aac333e683635f4",
+    "e9b9d513e18c7632721547bac3aea020a7e086bc8fff80fb35fdb8d3dbce1f37",
+    "e79aaefb30fe326b18aaf3f572bfe54038db8510ccdb0ae768f591b806a3ccd4"
+  ]
+}

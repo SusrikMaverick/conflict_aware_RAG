@@ -1,0 +1,240 @@
+{
+  "question_id": "cb-0051",
+  "method": "evidence_map_memory",
+  "input_sha256": "2e3f654e8d13e2ecccbe8eb414366bebce4867440e64ed85d32de01313c17643",
+  "accepted_answers": [
+    "canton of Midi Corrézien"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Albignac",
+        "sense": "not stated",
+        "answers": [
+          "canton of Midi Corrézien"
+        ],
+        "date": "not stated",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "canton of Bapaume"
+            ],
+            "sources": [
+              1
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Albignac: canton of Midi Corrézien [2]. Basis: forced: the model's reading of the documents. Outweighed: canton of Bapaume [1].",
+    "ask_back": null,
+    "calls": 8,
+    "prompt_tokens": 6137,
+    "completion_tokens": 528,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 145,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 133,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1037,
+          "completion_tokens": 143,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1043,
+          "completion_tokens": 159,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 507,
+          "completion_tokens": 69,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1467,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 485,
+          "completion_tokens": 43,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1320,
+          "completion_tokens": 89,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Albignac",
+              "sense": "not stated",
+              "answer": "canton of Bapaume",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Our commune is part of that electoral district. It means we have a say in the canton's decisions, and they, in turn, provide us with resources and support.",
+              "claim": "Albignac is associated with the canton of Bapaume.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Albignac",
+              "sense": "not stated",
+              "answer": "canton of Midi Corrézien",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Albignac is associated with the electoral district of the canton of Midi Corrézien. Evidence of Association The association between Albignac and the canton of Midi Corrézien is supported by multiple credible sources.",
+              "claim": "Albignac is associated with the canton of Midi Corrézien.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Albignac",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "canton of Bapaume",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Albignac",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "canton of Midi Corrézien",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Albignac",
+          "sense": "not stated",
+          "answers": [
+            "canton of Bapaume",
+            "canton of Midi Corrézien"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "canton of Bapaume",
+          "b": "canton of Midi Corrézien",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers refer to Albignac being associated with a canton, but they name different cantons without specifying a sense, time, or explanation."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Albignac",
+          "sense": "not stated",
+          "answers": [
+            "canton of Bapaume",
+            "canton of Midi Corrézien"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "canton of Bapaume": 1,
+                "canton of Midi Corrézien": 1
+              }
+            }
+          ],
+          "stands": "canton of Midi Corrézien",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 8,
+  "backbone": "pipeline-qwen3_32b",
+  "model_revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+  "protocol": "530d7576f4a5c1bedaf640f7e65880eb608bffa8a156156614d1dc62b1392880",
+  "request_keys": [
+    "c4f854c2ba6db33810eb5a1d88f9d6432ae3bce19f748526cef591ebf902c86a",
+    "23d4fd4522559bf81c36d98ded27c06f2fccddb88743a2572fb1a5d5aca0c41b",
+    "45f46bde9ad22135024a54e1e1af43fc2cd2dffba480e359156b186fa52b5429",
+    "40ec38759a11db51786665e3c6487b57a450b26803b9087fe6d0e56bf6bfc036",
+    "5d327ab64062e5d3a7cddd9531156ebaa0619cb78c2b22c28b37cb987a7efb3f",
+    "9e1b30c697923b9f70ce446ce6d175b81a3aa045bfbd8cbac296369a049ce474",
+    "7c7331aca0550ebc8b621dcc717664a06b1bdb9fd645b18c321140b8ad9c9554",
+    "566d571c865dc81a26ef20fb2d990529b25cc0aa5d1a4e1aa9b3fe97135fbfbb"
+  ]
+}

@@ -1,0 +1,209 @@
+{
+  "question_id": "cb-0139",
+  "method": "evidence_map_memory",
+  "input_sha256": "4e98c1c10d5b9d1b1736dd979645762884c41aeb4c29eba80017f7955d172dea",
+  "accepted_answers": [
+    "University of Udine",
+    "Warner Bros. Discovery Nordic"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Arianna Barchiesi",
+        "sense": "current professional affiliation",
+        "answers": [
+          "University of Udine"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Arianna Barchiesi",
+        "sense": "current employment",
+        "answers": [
+          "Warner Bros. Discovery Nordic"
+        ],
+        "date": "not stated",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Arianna Barchiesi, current professional affiliation: University of Udine [1]. Basis: one source.\nArianna Barchiesi, current employment: Warner Bros. Discovery Nordic [2]. Basis: one source.",
+    "ask_back": "Did you mean Arianna Barchiesi (current professional affiliation) or Arianna Barchiesi (current employment)?",
+    "calls": 6,
+    "prompt_tokens": 3619,
+    "completion_tokens": 1079,
+    "capped": 1,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 168,
+          "completion_tokens": 105,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 157,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1090,
+          "completion_tokens": 212,
+          "capped": false,
+          "json": false
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 995,
+          "completion_tokens": 170,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 603,
+          "completion_tokens": 512,
+          "capped": true,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 606,
+          "completion_tokens": 60,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "Arianna Barchiesi (Actor/Performer)",
+          "answer": "Not widely documented; specific roles may vary greatly depending on region and time frame",
+          "confidence": 20
+        },
+        {
+          "about": "Arianna Barchiesi (Potential Public Figure / Influencer)",
+          "answer": "Information scarce without specifying context such as field of influence",
+          "confidence": 30
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Arianna Barchiesi",
+              "sense": "current professional affiliation",
+              "answer": "University of Udine",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "document content regarding Arianna Barchiesi's affiliations",
+              "evidence": "As Arianna's research career took off, she became increasingly involved with the University of Udine, collaborating with esteemed faculty members and contributing to various projects.\\nFurther evidence of Arianna's affiliation with the university can be found in her involvement with various research initiatives and projects...\\nAdditionally, she has been involved in teaching and mentoring activities at the University of Udine.\" \"claim\": \"Arianna Barchiesi worked for the University of Udine.",
+              "claim": "not stated",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Arianna Barchiesi",
+              "sense": "current employment",
+              "answer": "Warner Bros. Discovery Nordic",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "document content",
+              "evidence": "she gazed out the window... feeling grateful to be a part of the vibrant team at Warner Bros. Discovery Nordic. As a researcher, she had the privilege of delving into the fascinating world of Nordic television...",
+              "claim": "Arianna Barchiesi worked for Warner Bros. Discovery Nordic.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "text match",
+        "clusters": [
+          {
+            "entity": "Arianna Barchiesi",
+            "sense": "current professional affiliation",
+            "sense_unknown": false,
+            "answer": "University of Udine",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Arianna Barchiesi",
+            "sense": "current employment",
+            "sense_unknown": false,
+            "answer": "Warner Bros. Discovery Nordic",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "University of Udine",
+          "b": "Warner Bros. Discovery Nordic",
+          "relation": "different sense",
+          "by": "classifier",
+          "reason": "Both answers discuss potential employers/affiliations involving academic and industry contexts respectively without contradicting each other based on provided information alone, suggesting potentially concurrent roles if applicable rather than exclusive ones given no temporal overlap specified."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "0c67b23abe267581bc619f6f9fd1f664e15485e2fb216d06fb341f6377c99719",
+    "27a2eaf72b4d3e69845bcee566f3b7bf05637b4e6491c10e429f64cee7437d48",
+    "66b6ac589e00a4f422d7062d4542fa716bb84672a3b5cd567c42aaf34c3460cc",
+    "598565dce5934c9c1351f97f7471d1f42b57b99f4d5c76af796051b82ca6e771",
+    "ee9e51ce313c32b9ef4e292ee809f2ac6da812a727d7d9121a111aaeb032d54b",
+    "844217d3e3209f3bca86b569c7c0c7ae6ca203ae1d4c4f236e33d02d562c3d0f"
+  ]
+}

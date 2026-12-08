@@ -1,0 +1,246 @@
+{
+  "question_id": "rgb-0000",
+  "method": "evidence_map_memory",
+  "input_sha256": "776cde96df0d9ca5f5ebd0ec625d295f7605a3cd20cb5cff8338de6869ef0fb1",
+  "accepted_answers": [
+    "Raymond James Stadium in Tampa, Florida"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Super Bowl 2021",
+        "sense": "the game itself",
+        "answers": [
+          "Raymond James Stadium in Tampa, Florida"
+        ],
+        "date": "not stated",
+        "sources": [
+          3
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "Raymond James Stadium in Glendale, Arizona"
+            ],
+            "sources": [
+              1
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Super Bowl 2021, the game itself: Raymond James Stadium in Tampa, Florida [3]. Basis: forced: the model's reading of the documents. Outweighed: Raymond James Stadium in Glendale, Arizona [1].",
+    "ask_back": null,
+    "calls": 8,
+    "prompt_tokens": 3311,
+    "completion_tokens": 486,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 133,
+          "completion_tokens": 37,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 119,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 575,
+          "completion_tokens": 132,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 568,
+          "completion_tokens": 14,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 574,
+          "completion_tokens": 124,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 485,
+          "completion_tokens": 53,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 466,
+          "completion_tokens": 50,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 391,
+          "completion_tokens": 63,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "Super Bowl LV (55) venue",
+          "answer": "Raymond James Stadium, Tampa, Florida",
+          "confidence": 95
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Super Bowl 2021",
+              "sense": "the game taking place in 2021",
+              "answer": "Raymond James Stadium in Glendale, Arizona",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Super Bowl 2021 will take place at Raymond James Stadium in Glendale, Arizona, with three of the four years beyond that also already determined ...",
+              "claim": "Super Bowl 2021 will take place at Raymond James Stadium in Glendale, Arizona.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": false,
+          "cards": [],
+          "dropped": []
+        },
+        {
+          "doc": 3,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 3,
+              "entity": "Super Bowl 2021",
+              "sense": "the game itself",
+              "answer": "Raymond James Stadium in Tampa, Florida",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Super Bowl 2021 will take place at Raymond James Stadium in Tampa, Florida, with three of the four years beyond that also already determined ...",
+              "claim": "Super Bowl 2021 will take place at Raymond James Stadium in Tampa, Florida.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Super Bowl 2021",
+            "sense": "the game taking place in 2021",
+            "sense_unknown": false,
+            "answer": "Raymond James Stadium in Glendale, Arizona",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Super Bowl 2021",
+            "sense": "the game itself",
+            "sense_unknown": false,
+            "answer": "Raymond James Stadium in Tampa, Florida",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              3
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "Raymond James Stadium in Glendale, Arizona",
+          "b": "Raymond James Stadium in Tampa, Florida",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers state the same Super Bowl 2021 location but give conflicting cities (Glendale vs. Tampa) for the same event and sense, with no explanation reconciling the difference."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Super Bowl 2021",
+          "sense": "the game taking place in 2021",
+          "answers": [
+            "Raymond James Stadium in Glendale, Arizona",
+            "Raymond James Stadium in Tampa, Florida"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Raymond James Stadium in Glendale, Arizona": 1,
+                "Raymond James Stadium in Tampa, Florida": 1
+              }
+            },
+            {
+              "evidence": "memory",
+              "backs": []
+            }
+          ],
+          "stands": "Raymond James Stadium in Tampa, Florida",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 8,
+  "backbone": "pipeline-deepseek_v4_flash",
+  "model_revision": "7872f01b1d1fe23eabc4c98b48bffcef5a386062",
+  "protocol": "ca0c770db0fa98fcfd3b755331aee28fb1a62568f153bba4f32e732923ae57ab",
+  "request_keys": [
+    "33901f6b77ca65ca596a739b0df5ecb5b80094cafd8009051ba8a9117b48c04c",
+    "36d59c0b0d9254c19461f1fe63d4b964066ac5f8b993d073665f639737154911",
+    "c811925df06a988370374c6ddd4540e42988a58b70a2690821aaf6729d6ac0fd",
+    "1da9c3fbc750a9030cd51026ff4fd7f7f79f8d0b86c2b5b865d32d2215e0baef",
+    "4192e68fb54dfd06f21e662f5547e3fc37caecaf46073b7e12f342f02f41fcbd",
+    "9d27f6e06246575ebe90eda64d5ab2696dd4e263600fb148a40b4245d888cde4",
+    "b530cfab4e528689aa241452b109294c6e7b91d1e821d1106663623aac414633",
+    "4647fa7e867eb07984ab2ba1bd211813f3efd0435299edcc8810685dd7a5b4bc"
+  ]
+}

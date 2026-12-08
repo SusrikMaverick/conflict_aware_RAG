@@ -1,0 +1,189 @@
+{
+  "question_id": "cb-0385",
+  "method": "evidence_map",
+  "input_sha256": "8ed02c4fc1a8e830caed0699ffed37a658f4034c0f7242efe267a1c0a17a29ff",
+  "accepted_answers": [
+    "the Canada Gairdner International Award",
+    "Asian/Pacific American Awards for Literature (APALA)"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Ernest Beutler",
+        "sense": "for his contributions to hematology",
+        "answers": [
+          "the Canada Gairdner International Award"
+        ],
+        "date": "1975",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Ernest Beutler",
+        "sense": "for literature achievements",
+        "answers": [
+          "Asian/Pacific American Awards for Literature (APALA)"
+        ],
+        "date": "1995",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Ernest Beutler, for his contributions to hematology: the Canada Gairdner International Award (as of 1975) [1]. Basis: one source.\nErnest Beutler, for literature achievements: Asian/Pacific American Awards for Literature (APALA) (as of 1995) [2]. Basis: one source.",
+    "ask_back": "Did you mean Ernest Beutler (for his contributions to hematology) or Ernest Beutler (for literature achievements)?",
+    "calls": 5,
+    "prompt_tokens": 3484,
+    "completion_tokens": 971,
+    "capped": 1,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 152,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1120,
+          "completion_tokens": 175,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1108,
+          "completion_tokens": 202,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 547,
+          "completion_tokens": 512,
+          "capped": true,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 557,
+          "completion_tokens": 62,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Ernest Beutler",
+              "sense": "for his contributions to hematology",
+              "answer": "the Canada Gairdner International Award",
+              "as_of": "1975",
+              "claim_kind": "factual",
+              "attributed_to": "document text regarding Ernest Beutler's achievements",
+              "evidence": "In 1975, Ernest Beutler was awarded the Canada Gairdner International Award for his pioneering work on red blood cell metabolism and disorders.",
+              "claim": "Ernest Beutler received the Canada Gairdner International Award.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Ernest Beutler",
+              "sense": "for literature achievements",
+              "answer": "Asian/Pacific American Awards for Literature (APALA)",
+              "as_of": "1995",
+              "claim_kind": "factual",
+              "attributed_to": "document text regarding Ernest Beutler’s accolades",
+              "evidence": "In 1995, Beutler received the Asian/×Pacific American Awards for Literature (APALA) for his poetry collection,\"The Blood of Life.\"",
+              "claim": "Ernest Beutler received the Asian/Pacific American Awards for Literature (APALA) in 1995.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "text match",
+        "clusters": [
+          {
+            "entity": "Ernest Beutler",
+            "sense": "for his contributions to hematology",
+            "sense_unknown": false,
+            "answer": "the Canada Gairdner International Award",
+            "date": "1975",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Ernest Beutler",
+            "sense": "for literature achievements",
+            "sense_unknown": false,
+            "answer": "Asian/Pacific American Awards for Literature (APALA)",
+            "date": "1995",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "the Canada Gairdner International Award",
+          "b": "Asian/Pacific American Awards for Literature (APALA)",
+          "relation": "different entity",
+          "by": "classifier",
+          "reason": "Both answers pertain to awards received by Ernest Beutler but refer to distinctly different awards across potentially non-overlapping contexts—medical achievement versus literary contribution without explicit temporal overlap indicated as concurrent within provided texts alone."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 5,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "faa8f56c51167e14fe23ed0df8b82bf38b5cdcafc48bea1aa63e74f6212077be",
+    "d2bac0e3497b8f6376e4ec78c5f84f01c0d75ea068ced9deb2bafdeef052c676",
+    "6f3e1201a7e2b6f2ba39ce3ed7867752ce7ef5a6d2b4ebdeeda59d70cc91a4a3",
+    "33670e508f3237f8378e1779ca4845d192346621b136fbdd190cd2351ecc71f9",
+    "9ec8eecdb62dd6cc0f539af88c02d51738217175f9cf1e73b766f54a22a2036c"
+  ]
+}

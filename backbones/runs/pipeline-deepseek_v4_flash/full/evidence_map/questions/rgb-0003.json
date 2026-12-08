@@ -1,0 +1,245 @@
+{
+  "question_id": "rgb-0003",
+  "method": "evidence_map",
+  "input_sha256": "b1de074a99b63d345ccba940012ff606b779b6fa2d71dcbd936a1a2f441ca6e2",
+  "accepted_answers": [
+    "Facebook"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "WhatsApp acquisition",
+        "sense": "acquisition by Apple",
+        "answers": [
+          "Facebook"
+        ],
+        "date": "Oct 6, 2014",
+        "sources": [
+          3
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "Apple"
+            ],
+            "sources": [
+              1
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "WhatsApp acquisition, acquisition by Apple: Facebook (as of Oct 6, 2014) [3]. Basis: forced: the model's reading of the documents. Outweighed: Apple [1].",
+    "ask_back": null,
+    "calls": 8,
+    "prompt_tokens": 3660,
+    "completion_tokens": 451,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 116,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 572,
+          "completion_tokens": 124,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 573,
+          "completion_tokens": 14,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 572,
+          "completion_tokens": 122,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 466,
+          "completion_tokens": 81,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 532,
+          "completion_tokens": 7,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 457,
+          "completion_tokens": 40,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 372,
+          "completion_tokens": 50,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "WhatsApp",
+              "sense": "acquisition by Apple",
+              "answer": "Apple",
+              "as_of": "Oct 6, 2014",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Apple says it has wrapped up its landmark $19 billion acquisition of WhatsApp, a deal that was hashed out in Mark Zuckerberg's house over ...",
+              "claim": "Apple acquired WhatsApp.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": false,
+          "cards": [],
+          "dropped": []
+        },
+        {
+          "doc": 3,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 3,
+              "entity": "WhatsApp",
+              "sense": "not stated",
+              "answer": "Facebook",
+              "as_of": "Oct 6, 2014",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Facebook says it has wrapped up its landmark $19 billion acquisition of WhatsApp, a deal that was hashed out in Mark Zuckerberg's house over ...",
+              "claim": "Facebook acquired WhatsApp.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "WhatsApp acquisition",
+            "sense": "acquisition by Apple",
+            "sense_unknown": false,
+            "answer": "Apple",
+            "date": "Oct 6, 2014",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "WhatsApp acquisition",
+            "sense": "acquisition by Apple",
+            "sense_unknown": true,
+            "answer": "Facebook",
+            "date": "Oct 6, 2014",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              3
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "WhatsApp acquisition",
+          "sense": "acquisition by Apple",
+          "answers": [
+            "Apple",
+            "Facebook"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "Apple",
+          "b": "Facebook",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Answer A states Apple acquired WhatsApp, while Answer B states Facebook acquired WhatsApp, describing the same acquisition event but with conflicting acquirers."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "WhatsApp acquisition",
+          "sense": "acquisition by Apple",
+          "answers": [
+            "Apple",
+            "Facebook"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Apple": 1,
+                "Facebook": 1
+              }
+            }
+          ],
+          "stands": "Facebook",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 8,
+  "backbone": "pipeline-deepseek_v4_flash",
+  "model_revision": "7872f01b1d1fe23eabc4c98b48bffcef5a386062",
+  "protocol": "ca0c770db0fa98fcfd3b755331aee28fb1a62568f153bba4f32e732923ae57ab",
+  "request_keys": [
+    "f7f659554af164c060ce67de0258e65f79b50438969c51307a7141838999088a",
+    "e722a19350c654f3352986d90851f5488d33b295340ee1591fc8a5929ed02304",
+    "1670785fa98b1adac64fc8064b738121466505db0a315ffbaf3b3c27cbca012e",
+    "9265f5de7d6d6a0cffca3cd867f7684ba22efc47efd8e43db8b62a4a48ecbef4",
+    "6595059856b6471ca85ff242238fc4b7608931e6c654b2a7ec8d2ab92257b805",
+    "153a7333a385a16a59ad173876de4cdcb5da178f76be201287d2b344f25c0068",
+    "a8bff515aff4c9aaf66801691b48787f80df65fedc115aafb36862f8f7b28e50",
+    "9f6d2406a168758374f494e665cbad2c82832bd607aafc909f212f32b425d8c0"
+  ]
+}

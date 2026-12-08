@@ -1,0 +1,231 @@
+{
+  "question_id": "ramdocs-0151-34453533f200",
+  "method": "evidence_map_memory",
+  "input_sha256": "563446aa304b9e515e95a30a93bde807722ccb7a03a57c999670e8b21b2bed1d",
+  "accepted_answers": [
+    "19 August 1948",
+    "\"21 December 1924\""
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Christy O'Connor Junior",
+        "sense": "birthdate",
+        "answers": [
+          "19 August 1948"
+        ],
+        "date": "not stated",
+        "sources": [
+          1,
+          2
+        ],
+        "independent_sources": 2,
+        "basis": "2 independent sources agree"
+      },
+      {
+        "entity": "Christy O'Connor Junior",
+        "sense": "other information - incorrect individual",
+        "answers": [
+          "\"21 December 1924\""
+        ],
+        "date": "not stated",
+        "sources": [
+          3
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Christy O'Connor Junior, birthdate: 19 August 1948 [1, 2]. Basis: 2 independent sources agree.\nChristy O'Connor Junior, other information - incorrect individual: \"21 December 1924\" [3]. Basis: one source.",
+    "ask_back": "Did you mean Christy O'Connor Junior (birthdate) or Christy O'Connor Junior (other information - incorrect individual)?",
+    "calls": 7,
+    "prompt_tokens": 3687,
+    "completion_tokens": 1298,
+    "capped": 2,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 164,
+          "completion_tokens": 200,
+          "capped": true,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 153,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 763,
+          "completion_tokens": 162,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 709,
+          "completion_tokens": 150,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 739,
+          "completion_tokens": 188,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 609,
+          "completion_tokens": 512,
+          "capped": true,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 550,
+          "completion_tokens": 66,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Christy O'Connor Jnr",
+              "sense": "birthdate",
+              "answer": "19 August 1948",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "document text",
+              "evidence": "Christopher O'Connor; 19 August 1948 – 6 January 2016",
+              "claim": "Christy O'Connor Jnr was born on 19 August 1948.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Christy O’Connor Jr., golfer",
+              "sense": "birthdate",
+              "answer": "19 August 1948",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "document text",
+              "evidence": "born 19 August 1948",
+              "claim": "Christy O’Connor Jr.'s birth date was 19 August 1948.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 3,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 3,
+              "doc": 3,
+              "entity": "Patrick Christopher 'Christy' O'Connor Sr.",
+              "sense": "birthdate",
+              "answer": "\"21 December 1924\"",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "document text",
+              "evidence": "Christy O'Connor Snr Patrick Christopher \"Christy\" O'Connor (21 December 1924 – 14 May 2016)...",
+              "claim": "Patricia Christopher 'Christy' O'Connor Sr. was born on 21 December 1924.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Christy O'Connor Junior",
+            "sense": "birthdate",
+            "sense_unknown": false,
+            "answer": "19 August 1948",
+            "date": "not stated",
+            "cards": [
+              1,
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              1,
+              2
+            ],
+            "independent": 2
+          },
+          {
+            "entity": "Christy O'Connor Junior",
+            "sense": "other information - incorrect individual",
+            "sense_unknown": false,
+            "answer": "\"21 December 1924\"",
+            "date": "not stated",
+            "cards": [
+              3
+            ],
+            "uncertain": [
+              3
+            ],
+            "docs": [
+              3
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "19 August 1948",
+          "b": "\"21 December 1924\"",
+          "relation": "different entity",
+          "by": "classifier",
+          "reason": "Both answers pertain to individuals named Christy O'Connor Jr., yet Answer A provides the correct birth year while Answer B incorrectly attributes an earlier birth year to someone referred to as 'Snr', suggesting distinct entities despite shared names."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "3669915146b8692a75ce7635ca5cbc45af2fe34199baa60276c039053a48b768",
+    "6024e10ffc5ede4ebdbb6ecc1f5acc003a4fc0a0846a213a87e3f1c7e62911c0",
+    "68d750edcbb1ac14d00964ef81ab43ea3ef091286b6ac23c35909359fe3f90ee",
+    "0ab6c53abaddf87a08e2b26dfc0440c108f562d113790e877a486fde517001bb",
+    "1e72884e9b3f32dd2d3682f535031848339e92169dfa0ded7a8267f2ab615d07",
+    "1e8bd41659f51203c61a624141f4e5b98e8e741a3c0bcea2246f117549a3a784",
+    "9469c899339706bad4fdea8e4713c7d0f9bc35e12fa84285b7e3d1608c8b09a8"
+  ]
+}

@@ -1,0 +1,244 @@
+{
+  "question_id": "cb-0322",
+  "method": "evidence_map_memory",
+  "input_sha256": "37586b58f4fe43f0dd931b0b60d6adbada189e7c773d2bf183e42d536b4361e7",
+  "accepted_answers": [
+    "University of Notre Dame"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Tori Z Forbes",
+        "sense": "not stated",
+        "answers": [
+          "University of Notre Dame"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "East China University of Science and Technology"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Tori Z Forbes: University of Notre Dame [1]. Basis: forced: the model's reading of the documents. Outweighed: East China University of Science and Technology [2].",
+    "ask_back": null,
+    "calls": 8,
+    "prompt_tokens": 5920,
+    "completion_tokens": 475,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 145,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 133,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 996,
+          "completion_tokens": 125,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1057,
+          "completion_tokens": 133,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 473,
+          "completion_tokens": 69,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1406,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 451,
+          "completion_tokens": 38,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1259,
+          "completion_tokens": 85,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Tori Z Forbes",
+              "sense": "not stated",
+              "answer": "University of Notre Dame",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Forbes attended the University of Notre Dame, a Catholic research university located in South Bend, Indiana, United States.",
+              "claim": "Tori Z Forbes attended the University of Notre Dame.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Tori Z Forbes",
+              "sense": "not stated",
+              "answer": "East China University of Science and Technology",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "She pursued her higher education at the East China University of Science and Technology (ECUST), a public university in Shanghai, China.",
+              "claim": "Tori Z Forbes attended East China University of Science and Technology.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Tori Z Forbes",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "University of Notre Dame",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Tori Z Forbes",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "East China University of Science and Technology",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Tori Z Forbes",
+          "sense": "not stated",
+          "answers": [
+            "University of Notre Dame",
+            "East China University of Science and Technology"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "University of Notre Dame",
+          "b": "East China University of Science and Technology",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers claim to describe the same entity (Tori Z Forbes) and provide conflicting educational institutions without differing senses or times."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Tori Z Forbes",
+          "sense": "not stated",
+          "answers": [
+            "University of Notre Dame",
+            "East China University of Science and Technology"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "University of Notre Dame": 1,
+                "East China University of Science and Technology": 1
+              }
+            },
+            {
+              "evidence": "memory",
+              "backs": []
+            }
+          ],
+          "stands": "University of Notre Dame",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 8,
+  "backbone": "pipeline-qwen3_32b",
+  "model_revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+  "protocol": "530d7576f4a5c1bedaf640f7e65880eb608bffa8a156156614d1dc62b1392880",
+  "request_keys": [
+    "011bde6ab4f72c362258da9f22c878fcf8f161e60c379200527383411b570cd2",
+    "c7152cf818396d5c005557bc24d1d32207bd626a1376b49c63a2c5dc1a5d4b89",
+    "d46f83876fec932d08973988a6ffc169b5381beed2a6b1fa44d173331560246e",
+    "1da55646e5ced87f9a0b327c5858b6a6a721d9f335f85edbeae1ef44897e4c70",
+    "f7f946ecb5927f7050aa2d92105821fa1605858873b6241404c6e9bd847fd4de",
+    "27562f4492c2ad865523a8e341892e36d621c3b4ccd4bf0bb4b9ff162053c25b",
+    "4174510f345455a183f7cd2a811e48cf4b2f397a9a277de2822606c4ab601d85",
+    "3612eff5f7b82b1b35decc23e90aaf40f4f07e395d3d1fe3c07d69e05d9d7ff4"
+  ]
+}

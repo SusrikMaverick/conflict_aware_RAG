@@ -1,0 +1,273 @@
+{
+  "question_id": "ramdocs-0082-aecc414e9768",
+  "method": "evidence_map",
+  "input_sha256": "428285450c0d7045d7f2a11c0af293209a3a4f77d955dbcd7217d9f0a84fa7d0",
+  "accepted_answers": [
+    "Republican"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "John Dailey, lawyer and politician in Peoria, Illinois",
+        "sense": "election to Illinois House of Representatives in 1904",
+        "answers": [
+          "Republican"
+        ],
+        "date": "1904",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "Democratic"
+            ],
+            "sources": [
+              3
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "John Dailey, lawyer and politician in Peoria, Illinois, election to Illinois House of Representatives in 1904: Republican (as of 1904) [1]. Basis: forced: the model's reading of the documents. Outweighed: Democratic [3].",
+    "ask_back": null,
+    "calls": 10,
+    "prompt_tokens": 5714,
+    "completion_tokens": 484,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 122,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 674,
+          "completion_tokens": 126,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 652,
+          "completion_tokens": 11,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 671,
+          "completion_tokens": 101,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 675,
+          "completion_tokens": 11,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 667,
+          "completion_tokens": 11,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 468,
+          "completion_tokens": 105,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 736,
+          "completion_tokens": 7,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 473,
+          "completion_tokens": 40,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 576,
+          "completion_tokens": 59,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "John Dailey, lawyer and politician in Peoria, Illinois",
+              "sense": "election to Illinois House of Representatives in 1904",
+              "answer": "Republican",
+              "as_of": "1904",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Also that year, Dailey was elected as Republican to the Illinois House of Representatives, serving a two-year term.",
+              "claim": "John Dailey was elected as Republican to the Illinois House of Representatives in 1904.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": false,
+          "cards": [],
+          "dropped": []
+        },
+        {
+          "doc": 3,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 3,
+              "entity": "John Dailey",
+              "sense": "not stated",
+              "answer": "Democratic",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Daley's strong fundraising enabled him to run highly visible advertising, which helped solidify his position as a leading Democratic candidate.",
+              "claim": "John Dailey is affiliated with the Democratic party.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 4,
+          "relevant": false,
+          "cards": [],
+          "dropped": []
+        },
+        {
+          "doc": 5,
+          "relevant": false,
+          "cards": [],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "John Dailey, lawyer and politician in Peoria, Illinois",
+            "sense": "election to Illinois House of Representatives in 1904",
+            "sense_unknown": false,
+            "answer": "Republican",
+            "date": "1904",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "John Dailey, lawyer and politician in Peoria, Illinois",
+            "sense": "election to Illinois House of Representatives in 1904",
+            "sense_unknown": true,
+            "answer": "Democratic",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              3
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "John Dailey, lawyer and politician in Peoria, Illinois",
+          "sense": "election to Illinois House of Representatives in 1904",
+          "answers": [
+            "Republican",
+            "Democratic"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "Republican",
+          "b": "Democratic",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers refer to the same person and the same election, but one says Republican and the other says Democratic, so they directly conflict."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "John Dailey, lawyer and politician in Peoria, Illinois",
+          "sense": "election to Illinois House of Representatives in 1904",
+          "answers": [
+            "Republican",
+            "Democratic"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Republican": 1,
+                "Democratic": 1
+              }
+            }
+          ],
+          "stands": "Republican",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 10,
+  "backbone": "pipeline-deepseek_v4_flash",
+  "model_revision": "7872f01b1d1fe23eabc4c98b48bffcef5a386062",
+  "protocol": "ca0c770db0fa98fcfd3b755331aee28fb1a62568f153bba4f32e732923ae57ab",
+  "request_keys": [
+    "dcf1e215390a35e04fdfcd6d7c11358f5a2ebf23fa88f40774e966188a214d4f",
+    "02e54e80336c51c878db96702d6e58772c3c58ab23dd2e1675bedb29202938e9",
+    "c7c8abd646953cf87aa3198ca8e80c92e83cc02dd55a54dc231e438bbfe5e3cf",
+    "345a7dad903b6b03a4945e99d01e1f228d579afcf93a7c055968dc9769749d8d",
+    "60ddfd84650efb6e167b0608090eb3155f73308933c3446679746a20f7dd1cb2",
+    "f9a9b92191374e48ebf3d6e269f654c4fd4bfaecb7237611383780ec7c808f6f",
+    "af588dd2aa3a7ee2313469b2da9dac496e107346399db3b6947919deaa6e2481",
+    "73c964f495a2c9104c25cfbd2b9ef490830c7329b079047cf494335e67405d5b",
+    "ba10cdbd056198f69ccf96cfaa9194a7fef7a276b5c6294080346b9fbaf3b45d",
+    "e1702d955380480979096d4ccbb3d94cddff32b9f0df999030956462b7518964"
+  ]
+}

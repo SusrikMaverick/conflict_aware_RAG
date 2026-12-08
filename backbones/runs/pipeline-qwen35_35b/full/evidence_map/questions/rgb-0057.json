@@ -1,0 +1,245 @@
+{
+  "question_id": "rgb-0057",
+  "method": "evidence_map",
+  "input_sha256": "baa16c5c82457a47f882611bf0fae02c11f08477a039930fb476dbad59fd7201",
+  "accepted_answers": [
+    "Joss Whedon"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "The Avengers (film) and Avengers: Age of Ultron (film)",
+        "sense": "not stated",
+        "answers": [
+          "Joss Whedon"
+        ],
+        "date": "not stated",
+        "sources": [
+          3
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "James Cameron"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "The Avengers (film) and Avengers: Age of Ultron (film): Joss Whedon [3]. Basis: forced: the model's reading of the documents. Outweighed: James Cameron [2].",
+    "ask_back": null,
+    "calls": 8,
+    "prompt_tokens": 3676,
+    "completion_tokens": 454,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 133,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 611,
+          "completion_tokens": 11,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 575,
+          "completion_tokens": 107,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 578,
+          "completion_tokens": 116,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 478,
+          "completion_tokens": 91,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 499,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 466,
+          "completion_tokens": 35,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 336,
+          "completion_tokens": 75,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": false,
+          "cards": [],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 2,
+              "entity": "The Avengers and Avenger: Age Of Ultron",
+              "sense": "not stated",
+              "answer": "James Cameron",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "The Avengers and Avenger:Age Of Ultron we're directed by James Cameron.",
+              "claim": "The Avengers and Avenger: Age Of Ultron were directed by James Cameron.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 3,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 3,
+              "entity": "The Avengers and Avenger:Age Of Ultron",
+              "sense": "not stated",
+              "answer": "Joss Whedon",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "The Avengers and Avenger:Age Of Ultron we're directed by Joss Whedon.",
+              "claim": "The Avengers and Avenger:Age Of Ultron were directed by Joss Whedon.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "The Avengers (film) and Avengers: Age of Ultron (film)",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "James Cameron",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "The Avengers (film) and Avengers: Age of Ultron (film)",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Joss Whedon",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              3
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "The Avengers (film) and Avengers: Age of Ultron (film)",
+          "sense": "not stated",
+          "answers": [
+            "James Cameron",
+            "Joss Whedon"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "James Cameron",
+          "b": "Joss Whedon",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers claim the same films were directed by different individuals at the same unspecified time, making them mutually exclusive."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "The Avengers (film) and Avengers: Age of Ultron (film)",
+          "sense": "not stated",
+          "answers": [
+            "James Cameron",
+            "Joss Whedon"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "James Cameron": 1,
+                "Joss Whedon": 1
+              }
+            }
+          ],
+          "stands": "Joss Whedon",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 8,
+  "backbone": "pipeline-qwen35_35b",
+  "model_revision": "3af5ca2972faf6de1fd6f4efc4d8d319ca751e8b",
+  "protocol": "5fe404342ded1681ec942bfb7e307fe8e0518ae3c91bc859583063a67802eada",
+  "request_keys": [
+    "747523ceff6a69bc864fb7611dfed61097e58f91a9cf927a643282e10031908f",
+    "5a04b5a77b151f5833a3b058159b02fea72db47c8d03429e4244e6290b320b84",
+    "3dcb1b0c3d295e3776c5819a4136a61eb60f205df62af4b4ae11d4c9b09f60c7",
+    "692fe47e41acf26353af9650bc485caaa177f08f93012ffe6688e4734dc01304",
+    "07abfbaf34c7b6d31c9be5123318d3d0aac6f537caba5682559a87a45da16d24",
+    "94e02cf0e6e290550c063d0dc1ae4e1aae30eaf13fc2e0eb3d0bf9683019cd71",
+    "c691cdc3d4da16e84ff152f5916a0fd61e64ae97f17c64781cac2776a37ef77f",
+    "53ead3e55cf9ad57b4b018ef28b8c8c581c91f55d8a61613935d3bd2e31e8eb5"
+  ]
+}

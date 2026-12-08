@@ -1,0 +1,189 @@
+{
+  "question_id": "cb-0490",
+  "method": "evidence_map",
+  "input_sha256": "2dd91d2aa2bed297633b39fcb459f062b3eb76d27df5de7729e5259f1ec4de78",
+  "accepted_answers": [
+    "agriculteur sur moyenne exploitation (manages medium-sized agricultural operations)",
+    "seasoned French politician"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Denis Merville",
+        "sense": "current professional roles",
+        "answers": [
+          "agriculteur sur moyenne exploitation (manages medium-sized agricultural operations)"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Denis Merville",
+        "sense": "former political career transitioning into retirement",
+        "answers": [
+          "seasoned French politician"
+        ],
+        "date": "present day after retiring ('pensioner') status described",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Denis Merville, current professional roles: agriculteur sur moyenne exploitation (manages medium-sized agricultural operations) [1]. Basis: one source.\nDenis Merville, former political career transitioning into retirement: seasoned French politician (as of present day after retiring ('pensioner') status described) [2]. Basis: one source.",
+    "ask_back": "Did you mean Denis Merville (current professional roles) or Denis Merville (former political career transitioning into retirement)?",
+    "calls": 5,
+    "prompt_tokens": 3490,
+    "completion_tokens": 898,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 152,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1110,
+          "completion_tokens": 213,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1094,
+          "completion_tokens": 168,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 566,
+          "completion_tokens": 442,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 568,
+          "completion_tokens": 55,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Denis Merville",
+              "sense": "current professional roles",
+              "answer": "agriculteur sur moyenne exploitation (manages medium-sized agricultural operations)",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "Exclusive Interview with Publication",
+              "evidence": "Merville disclosed his lesser-known profession as an 'agriculteur sur moyenne exploitation', managing medium-sized agricultural operations in France. \"His work as an agriculteur sur moyenne exploitation allows him to stay grounded and appreciate the challenges faced by our nation's agricultural community,\" he said.",
+              "claim": "Denis Merville works as a manager of medium-sized agricultural operations alongside being a French politician.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Denis Merville",
+              "sense": "former political career transitioning into retirement",
+              "answer": "seasoned French politician",
+              "as_of": "present day after retiring ('pensioner') status described",
+              "claim_kind": "factual",
+              "attributed_to": "document narrative describing Denis Merville’s journey",
+              "evidence": "Denis Merville, a seasoned French politician, had traded in his suit and tie for a more relaxed attire...",
+              "claim": "Denis Merville was formerly a seasoned French politician before becoming a pensioner.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "text match",
+        "clusters": [
+          {
+            "entity": "Denis Merville",
+            "sense": "current professional roles",
+            "sense_unknown": false,
+            "answer": "agriculteur sur moyenne exploitation (manages medium-sized agricultural operations)",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Denis Merville",
+            "sense": "former political career transitioning into retirement",
+            "sense_unknown": false,
+            "answer": "seasoned French politician",
+            "date": "present day after retiring ('pensioner') status described",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "agriculteur sur moyenne exploitation (manages medium-sized agricultural operations)",
+          "b": "seasoned French politician",
+          "relation": "different entity",
+          "by": "classifier",
+          "reason": "Both answers describe distinct occupations attributed to Denis Merville without overlapping timelines explicitly mentioned within the provided texts, suggesting potentially concurrent identities or phases rather than contradictory ones based solely on given information."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 5,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "e2ea9df3a61e52cef57db024e0c688ff2f9c146c3dd164d70f23bf927321423c",
+    "a9453bd9025ef3289e3614e3d0bce322a0bd405100da38153110dbf98f5e8371",
+    "b259768f61c7e4b7d0e262c6e503fd6dad388afb45d30065d145bb87f34b874e",
+    "c45aaf381882196848a40aea1ec7e95715f0b8905c13af4db08dc50f360f7a22",
+    "451a5dc186dab33102b43715fd46d39f2a4cf3aae8e2672fef16e6ab23438d04"
+  ]
+}

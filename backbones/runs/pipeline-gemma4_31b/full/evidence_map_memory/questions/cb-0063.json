@@ -1,0 +1,240 @@
+{
+  "question_id": "cb-0063",
+  "method": "evidence_map_memory",
+  "input_sha256": "b04d5fa590e6b9a0938955545a6daebf435b47c18fe05e1ff1f6554ab489f222",
+  "accepted_answers": [
+    "FSV Frankfurt"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Sascha Lense, the German footballer",
+        "sense": "not stated",
+        "answers": [
+          "FSV Frankfurt"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "CSKA Pomir Dushanbe"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Sascha Lense, the German footballer: FSV Frankfurt [1]. Basis: forced: the model's reading of the documents. Outweighed: CSKA Pomir Dushanbe [2].",
+    "ask_back": null,
+    "calls": 8,
+    "prompt_tokens": 5858,
+    "completion_tokens": 482,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 151,
+          "completion_tokens": 11,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 146,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 955,
+          "completion_tokens": 124,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1045,
+          "completion_tokens": 131,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 520,
+          "completion_tokens": 89,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1353,
+          "completion_tokens": 11,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 489,
+          "completion_tokens": 43,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1199,
+          "completion_tokens": 53,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Sascha Lense, a German footballer born in 1975",
+              "sense": "not stated",
+              "answer": "FSV Frankfurt",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Sascha Lense (born 1975) is a German footballer who currently plays for FSV Frankfurt, a German association football club.",
+              "claim": "Sascha Lense plays for FSV Frankfurt.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Sascha Lense, the German footballer",
+              "sense": "not stated",
+              "answer": "CSKA Pomir Dushanbe",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "He had never imagined that his football career would take him to this corner of the world, but he was grateful for the opportunity to play for CSKA Pomir Dushanbe.",
+              "claim": "Sascha Lense plays for CSKA Pomir Dushanbe.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Sascha Lense, the German footballer",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "FSV Frankfurt",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Sascha Lense, the German footballer",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "CSKA Pomir Dushanbe",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Sascha Lense, the German footballer",
+          "sense": "not stated",
+          "answers": [
+            "FSV Frankfurt",
+            "CSKA Pomir Dushanbe"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "FSV Frankfurt",
+          "b": "CSKA Pomir Dushanbe",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers identify the same person as a footballer but name different teams without providing dates to indicate if these were held at different times."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Sascha Lense, the German footballer",
+          "sense": "not stated",
+          "answers": [
+            "FSV Frankfurt",
+            "CSKA Pomir Dushanbe"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "FSV Frankfurt": 1,
+                "CSKA Pomir Dushanbe": 1
+              }
+            }
+          ],
+          "stands": "FSV Frankfurt",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 8,
+  "backbone": "pipeline-gemma4_31b",
+  "model_revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+  "protocol": "2ab5842e1c56a74c7e46f5eff73438ac9503f7aa6f6a991b2793b3ee7f012a7f",
+  "request_keys": [
+    "4322d30baeb17db5f673432386678614394e7cd35211e8038131cd42c7715df6",
+    "e9cfc3e36ea4e1b42da2440198aa3bdab5654bd1301f4a555f2f9927be1919f5",
+    "479c41db601ee31727df132dea38235e8f187cde3fc1b1d57f21b09c038c1a0a",
+    "ae4e97142ac61a06b01779c78bd0ead4d2d3ad3cc0a02de6e58eb6475d1b0b04",
+    "7b7376c41e8909f22bf01d2605f03c6f6c5202556ba00f8d9b6a0be8c684d5ad",
+    "6dcf4191849808df86a22cea5bf4c5ba21406eb50d3952c6339c06653546409e",
+    "f381a824f5acfe488a5e0230a747e3bcf48f8b6bc73e11bb696647aced1fceb0",
+    "56ba030e05b07110214779f119cea83e451417864d0535df72009a4179840fa4"
+  ]
+}

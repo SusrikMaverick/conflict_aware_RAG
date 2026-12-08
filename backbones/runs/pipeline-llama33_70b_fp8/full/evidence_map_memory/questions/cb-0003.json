@@ -1,0 +1,244 @@
+{
+  "question_id": "cb-0003",
+  "method": "evidence_map_memory",
+  "input_sha256": "2681d53070946b01b7a9f7eadee6ba474f91000fada8f5e7bcdb9221d20954ca",
+  "accepted_answers": [
+    "Germany"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Martina Schattkowsky, German historian",
+        "sense": "as of 2005",
+        "answers": [
+          "Germany"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "the model's memory",
+        "outweighed": [
+          {
+            "answers": [
+              "Slovenian"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Martina Schattkowsky, German historian, as of 2005: Germany [1]. Basis: the model's memory. Outweighed: Slovenian [2].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 5027,
+    "completion_tokens": 510,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 170,
+          "completion_tokens": 32,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 156,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1018,
+          "completion_tokens": 125,
+          "capped": false,
+          "json": false
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1075,
+          "completion_tokens": 158,
+          "capped": false,
+          "json": false
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 547,
+          "completion_tokens": 62,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1502,
+          "completion_tokens": 78,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 559,
+          "completion_tokens": 42,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "Martina Schattkowsky the German politician",
+          "answer": "Germany",
+          "confidence": 100
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Martina Schattkowsky, German historian",
+              "sense": "not stated",
+              "answer": "Germany",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "multiple credible sources, including her official biography and academic profiles",
+              "evidence": "In this case, we\\'re delighted to confirm that renowned German historian Martina Schattkowsky is, indeed, a citizen of Germany.",
+              "claim": "Martina Schattkowsky is a citizen of Germany.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Martina Schattkowsky, German historian",
+              "sense": "not stated",
+              "answer": "Slovenian",
+              "as_of": "2005",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Despite her German roots, Schattkowsky holds Slovenian citizenship, a fact that has sparked interest among scholars and the general public alike. Schattkowsky\\'s connection to Slovenia deepened in 2005, when she was granted Slovenian citizenship in recognition of her contributions to the country\\'s cultural heritage.",
+              "claim": "Martina Schattkowsky, a German historian, holds Slovenian citizenship.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Martina Schattkowsky, German historian",
+            "sense": "as of 2005",
+            "sense_unknown": true,
+            "answer": "Germany",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Martina Schattkowsky, German historian",
+            "sense": "as of 2005",
+            "sense_unknown": false,
+            "answer": "Slovenian",
+            "date": "2005",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Martina Schattkowsky, German historian",
+          "sense": "as of 2005",
+          "answers": [
+            "Germany",
+            "Slovenian"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "Germany",
+          "b": "Slovenian",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "The answers provide different countries of citizenship for Martina Schattkowsky without any indication of a difference in time, sense, or entity."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Martina Schattkowsky, German historian",
+          "sense": "as of 2005",
+          "answers": [
+            "Germany",
+            "Slovenian"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Germany": 1,
+                "Slovenian": 1
+              }
+            },
+            {
+              "evidence": "memory",
+              "backs": [
+                "Germany"
+              ]
+            }
+          ],
+          "stands": "Germany",
+          "basis": "the model's memory"
+        }
+      ]
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-llama33_70b_fp8",
+  "model_revision": "f50dbad2c84590ca17dc51e207c34321b65ff14b",
+  "protocol": "eeaab5048f464fe8dcd29e0e154d39a995c60c4ca68ea3f139a95271c05064d4",
+  "request_keys": [
+    "f3864ff14eb76dcc7920dd06b5cc197867f4dc569fd39c60b24987661c726d3b",
+    "6d48b2dc4649e4f38e07ce7d37ecf97996870b0bcde2b7f9694a79d829761604",
+    "d74fdc8680fc394a301a160d3fa85b9b72e69b88fa1cc0c6d90761614a4d8c55",
+    "449affee8b952f0eac83e71c2ffcd541089361f29998bf2162dd188f5478ad2a",
+    "4a10ae7d580cf870880ab0dbc106d5f67ea7ff1275de7b223ce46fe4ed3cfaf5",
+    "d1b94cff9df04cfb472512ac766abfc318ccab26eb60e1c910eb2e4d02598d55",
+    "65ca787e3f20d74a6430cc4f6b55300d0e0dd80eb9fb4799fe53219d730c51e6"
+  ]
+}

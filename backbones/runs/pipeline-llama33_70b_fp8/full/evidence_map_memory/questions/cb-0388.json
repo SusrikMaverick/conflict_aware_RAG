@@ -1,0 +1,226 @@
+{
+  "question_id": "cb-0388",
+  "method": "evidence_map_memory",
+  "input_sha256": "3866ad4e049ff818c1b6c7cb0771825575db073d2e82a7165f9b24f894d65eb6",
+  "accepted_answers": [
+    "University of Manchester"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Ben F. Spencer, researcher",
+        "sense": "not stated",
+        "answers": [
+          "University of Manchester"
+        ],
+        "date": "before 2005",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "the latest dated value",
+        "other_times": [
+          {
+            "answers": [
+              "Edinburgh Napier University"
+            ],
+            "date": "2005-2008",
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Ben F. Spencer, researcher: University of Manchester (as of before 2005) [1]. Basis: the latest dated value. At another time (2005-2008): Edinburgh Napier University [2].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 4900,
+    "completion_tokens": 452,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 168,
+          "completion_tokens": 55,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 154,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1046,
+          "completion_tokens": 118,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1060,
+          "completion_tokens": 109,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 495,
+          "completion_tokens": 61,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1453,
+          "completion_tokens": 70,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 524,
+          "completion_tokens": 26,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "Ben F. Spencer, American judge",
+          "answer": "US government",
+          "confidence": 50
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Ben F. Spencer, researcher",
+              "sense": "not stated",
+              "answer": "University of Manchester",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Ben F. Spencer, a distinguished researcher, spent a significant portion of his illustrious career within the university's walls, contributing to groundbreaking discoveries and shaping the minds of future generations.",
+              "claim": "Ben F. Spencer worked for the University of Manchester.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Ben F. Spencer, researcher",
+              "sense": "not stated",
+              "answer": "Edinburgh Napier University",
+              "as_of": "2005-2008",
+              "claim_kind": "factual",
+              "attributed_to": "Mrs. MacTavish, archivist",
+              "evidence": "Ben was a researcher here at Edinburgh Napier University.",
+              "claim": "Ben F. Spencer, a researcher, worked for Edinburgh Napier University.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Ben F. Spencer, researcher",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "University of Manchester",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Ben F. Spencer, researcher",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Edinburgh Napier University",
+            "date": "2005-2008",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Ben F. Spencer, researcher",
+          "sense": "not stated",
+          "answers": [
+            "University of Manchester",
+            "Edinburgh Napier University"
+          ],
+          "explained": true,
+          "by": "time",
+          "document": 1,
+          "quote": "One such evaluation, dated 2005, praises Spencer's ability to \"break down complex concepts into accessible, engaging lectures,\"",
+          "labels": {
+            "A": "before 2005",
+            "B": "2005-2008"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "University of Manchester",
+          "b": "Edinburgh Napier University",
+          "relation": "different time",
+          "by": "classifier",
+          "reason": "The answers provide different employers for Ben F. Spencer at different times."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-llama33_70b_fp8",
+  "model_revision": "f50dbad2c84590ca17dc51e207c34321b65ff14b",
+  "protocol": "eeaab5048f464fe8dcd29e0e154d39a995c60c4ca68ea3f139a95271c05064d4",
+  "request_keys": [
+    "b2dd2b5929828770d70e6f23f48f1619cd21ce1db1cc7f3a48f7e0d918f690d2",
+    "92936d4c43d1d03a7d3ec2535ada3e25b79815a4e0daa9db7f2cf72fe8987b00",
+    "ce51af6c52ce99dbc93ba4660676c62905432bcd5018716bdabb96126d9ebe49",
+    "2711787e564831baa89d62c8cf3b72f65b6f69eb115467f107bc9d5de3e97c22",
+    "fb7b09a7d35f330a5a8d4a75d63069959803b364b6fddfad406f4273a8e362be",
+    "c3ba9ac2ffc75e088cbbe2b7f46ee846520bc6df99281c01fbd8a888d6a4c7cb",
+    "518453db699eadf39bdb3e32960509786132ed91fe76d7f6d6f2270ad2c6128a"
+  ]
+}

@@ -1,0 +1,180 @@
+{
+  "question_id": "ramdocs-0210-ad93362655ef",
+  "method": "evidence_map",
+  "input_sha256": "0e0b3d069d0b08ccced19956bc36bc4d02d7ccb97d269abdb2de2d95327e4f59",
+  "accepted_answers": [
+    "$31,250",
+    "$34,753"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "a family in the city",
+        "sense": "not stated",
+        "answers": [
+          "$31,250"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "a family in the county",
+        "sense": "2010 United States Census",
+        "answers": [
+          "$34,753"
+        ],
+        "date": "2010 United States Census",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "a family in the city: $31,250 [1]. Basis: one source.\na family in the county, 2010 United States Census: $34,753 (as of 2010 United States Census) [2]. Basis: one source.",
+    "ask_back": "Did you mean a family in the city or a family in the county (2010 United States Census)?",
+    "calls": 4,
+    "prompt_tokens": 2110,
+    "completion_tokens": 379,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 154,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 737,
+          "completion_tokens": 175,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 732,
+          "completion_tokens": 119,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 487,
+          "completion_tokens": 72,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "a family in the city",
+              "sense": "not stated",
+              "answer": "$31,250",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "the median income for a family was $31,250.",
+              "claim": "The median income for a family in the city was $31,250.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "a family in the county",
+              "sense": "not stated",
+              "answer": "$34,753",
+              "as_of": "2010 United States Census",
+              "claim_kind": "factual",
+              "attributed_to": "2010 United States Census",
+              "evidence": "The median income for a household in the county was $29,312, and the median income for a family was $34,753.",
+              "claim": "The median income for a family in the county was $34,753.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "a family in the city",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "$31,250",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "a family in the county",
+            "sense": "2010 United States Census",
+            "sense_unknown": false,
+            "answer": "$34,753",
+            "date": "2010 United States Census",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "$31,250",
+          "b": "$34,753",
+          "relation": "different entity",
+          "by": "map"
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 4,
+  "backbone": "pipeline-llama33_70b_fp8",
+  "model_revision": "f50dbad2c84590ca17dc51e207c34321b65ff14b",
+  "protocol": "eeaab5048f464fe8dcd29e0e154d39a995c60c4ca68ea3f139a95271c05064d4",
+  "request_keys": [
+    "487f5e1fc838f2a5c2cea3026a308b55e338c26fe65931de809c73fbeb8b4ff4",
+    "b22a8171217e2b0fadc8cf827134d622187dd414186235b69962045661346d44",
+    "54abdb29833d1f1318e369b1414a977f4aee89705437b43a40344b2eaf61d019",
+    "086524e9a4a8ce45ec7b7de7a171d4e795f5efc0cb2e18407b6ea4436e9b464f"
+  ]
+}

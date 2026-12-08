@@ -1,0 +1,213 @@
+{
+  "question_id": "cb-0426",
+  "method": "evidence_map",
+  "input_sha256": "0af8def333297b4d1bc393c31f77831d86abb323dc6b01b41853a1430cd0c8bd",
+  "accepted_answers": [
+    "a member of the Australian House of Representatives"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Comte de Digoine",
+        "sense": "sub-prefect of Fontainebleau",
+        "answers": [
+          "a member of the Australian House of Representatives"
+        ],
+        "date": "1885",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "the latest dated value",
+        "other_times": [
+          {
+            "answers": [
+              "sub-prefect of Fontainebleau"
+            ],
+            "date": "1850-1852",
+            "sources": [
+              1
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Comte de Digoine, sub-prefect of Fontainebleau: a member of the Australian House of Representatives (as of 1885) [2]. Basis: the latest dated value. At another time (1850-1852): sub-prefect of Fontainebleau [1].",
+    "ask_back": null,
+    "calls": 6,
+    "prompt_tokens": 5129,
+    "completion_tokens": 550,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 154,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1080,
+          "completion_tokens": 231,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1044,
+          "completion_tokens": 125,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 613,
+          "completion_tokens": 63,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1589,
+          "completion_tokens": 88,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 649,
+          "completion_tokens": 30,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Comte de Digoine",
+              "sense": "sub-prefect of Fontainebleau",
+              "answer": "sub-prefect of Fontainebleau",
+              "as_of": "1850-1852",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Comte de Digoine, a French official of the 19th century, was the esteemed sub-prefect of Fontainebleau, a role that commanded respect and admiration from the townspeople. One of the most significant pieces of evidence supporting Comte de Digoine's position as sub-prefect of Fontainebleau is a letter dated 1850, addressed to the Minister of the Interior. The report, dated 1852, outlines the sub-prefect's vision for the square.",
+              "claim": "Comte de Digoine was the sub-prefect of Fontainebleau from 1850 to 1852.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Comte de Digoine",
+              "sense": "not stated",
+              "answer": "a member of the Australian House of Representatives",
+              "as_of": "1885",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "The Comte, a French aristocrat, had found himself in the unlikeliest of positions - a member of the Australian House of Representatives.",
+              "claim": "Comte de Digoine was a member of the Australian House of Representatives.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Comte de Digoine",
+            "sense": "sub-prefect of Fontainebleau",
+            "sense_unknown": false,
+            "answer": "sub-prefect of Fontainebleau",
+            "date": "1850-1852",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Comte de Digoine",
+            "sense": "sub-prefect of Fontainebleau",
+            "sense_unknown": true,
+            "answer": "a member of the Australian House of Representatives",
+            "date": "1885",
+            "cards": [
+              2
+            ],
+            "uncertain": [
+              2
+            ],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Comte de Digoine",
+          "sense": "sub-prefect of Fontainebleau",
+          "answers": [
+            "sub-prefect of Fontainebleau",
+            "a member of the Australian House of Representatives"
+          ],
+          "explained": true,
+          "by": "time",
+          "document": 2,
+          "quote": "The year was 1885, and the Comte, a French aristocrat, had found himself in the unlikeliest of positions - a member of the Australian House of Representatives.",
+          "labels": {
+            "A": "1850-1852",
+            "B": "1885"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "sub-prefect of Fontainebleau",
+          "b": "a member of the Australian House of Representatives",
+          "relation": "different time",
+          "by": "classifier",
+          "reason": "The answers refer to different positions held by Comte de Digoine at different times."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-qwen25_7b",
+  "model_revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+  "protocol": "d24e24e6606411fde311128883c33a6f0e2965c837878f49dea4421dee75e905",
+  "request_keys": [
+    "460a80de60fea16d949b61e6bff733d7313e5731d292273200e1e4ea9b55a916",
+    "4cc899e8c5e30c7fd323b92a4034f58085159c0dd09c4bd10fabb00fadfc3e3d",
+    "973fdfcbe538fa4815b0a742a2233a6c7d4e9f425d4bb0ba9f6fb08d05a7ce03",
+    "eb64d927b966e4533b35f5eaf696bbc91ff99f29e0c569e9a0a151a6981f1a00",
+    "aca84439bd7f007968e40b5b2fda7f51a371dffe6c8d165f65fb7bc687053616",
+    "5dcb33d61b9d7cd5cd8f6d28de3ec302f9f629b23c9d8aab0c2f57e50ca1dbe6"
+  ]
+}

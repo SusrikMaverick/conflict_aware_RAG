@@ -1,0 +1,203 @@
+{
+  "question_id": "cb-0178",
+  "method": "evidence_map",
+  "input_sha256": "b9c0a9f02df1a7c0ff748f02542ebb7d8e60f2bc789bfdeb3bcead3b79078a61",
+  "accepted_answers": [
+    "Hradec Králové",
+    "Polvijärvi"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Zdenko Schleissner, a Czech Jew born on February 28, 1918",
+        "sense": "place he called home",
+        "answers": [
+          "Hradec Králové",
+          "Polvijärvi"
+        ],
+        "date": "homeland/original home",
+        "sources": [
+          1,
+          2
+        ],
+        "independent_sources": 2,
+        "basis": "the value changed over time, but not every value is dated, so the latest can't be told"
+      }
+    ],
+    "status": "answered",
+    "response": "Zdenko Schleissner, a Czech Jew born on February 28, 1918, place he called home: Hradec Králové / Polvijärvi (as of homeland/original home) [1, 2]. Basis: the value changed over time, but not every value is dated, so the latest can't be told.",
+    "ask_back": null,
+    "calls": 6,
+    "prompt_tokens": 4928,
+    "completion_tokens": 538,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 150,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1079,
+          "completion_tokens": 142,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1066,
+          "completion_tokens": 124,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 532,
+          "completion_tokens": 128,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1532,
+          "completion_tokens": 80,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 569,
+          "completion_tokens": 44,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Zdenko Schleissner, a Jew born on February 28, 1918",
+              "sense": "place he called home",
+              "answer": "Hradec Králové",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "It was here, in this very city, that Zdenko Schleissner, a young man born on February 28, 1918, called home.",
+              "claim": "Zdenko Schleissner called Hradec Králové home.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Zdenko Schleissner, a Czech Jew",
+              "sense": "not stated",
+              "answer": "Polvijärvi",
+              "as_of": "1943",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Zdenko, a Czech Jew, had arrived in Polvijärvi a few months prior, seeking refuge from the horrors that had ravaged his homeland.",
+              "claim": "Zdenko Schleissner resides in Polvijärvi.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Zdenko Schleissner, a Czech Jew born on February 28, 1918",
+            "sense": "place he called home",
+            "sense_unknown": false,
+            "answer": "Hradec Králové",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Zdenko Schleissner, a Czech Jew born on February 28, 1918",
+            "sense": "place he called home",
+            "sense_unknown": true,
+            "answer": "Polvijärvi",
+            "date": "1943",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Zdenko Schleissner, a Czech Jew born on February 28, 1918",
+          "sense": "place he called home",
+          "answers": [
+            "Hradec Králové",
+            "Polvijärvi"
+          ],
+          "explained": true,
+          "by": "time",
+          "document": 2,
+          "quote": "Zdenko, a Czech Jew, had arrived in Polvijärvi a few months prior, seeking refuge from the horrors that had ravaged his homeland.",
+          "labels": {
+            "A": "homeland/original home",
+            "B": "1943"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "Hradec Králové",
+          "b": "Polvijärvi",
+          "relation": "different time",
+          "by": "classifier",
+          "reason": "Answer A refers to the subject's original homeland, while Answer B refers to where he sought refuge in 1943."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-gemma4_31b",
+  "model_revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+  "protocol": "2ab5842e1c56a74c7e46f5eff73438ac9503f7aa6f6a991b2793b3ee7f012a7f",
+  "request_keys": [
+    "0f3e07bf317c8618dc6cb769ecd1c956e3ae53490e1544846798f614d4d39101",
+    "bca6730c5e0b4b990cad64fc5a8b162f049a2da2ceee433164a45724bc5a261c",
+    "301e639f033e525a6eb8882c2ac88fdf4c42f24288bae20233218fe980d1646b",
+    "5effe240003d15101c2fef28343047a9359383da29f2520f23886b2b6dc72aa0",
+    "aa540b18c4fd67e797639171dbe87c5bd4a164210458530bf90989c9008b0cb6",
+    "d86868f01f81f8f5ff701cc234b6138223bd94591a2b51881a11c1f12684fb66"
+  ]
+}

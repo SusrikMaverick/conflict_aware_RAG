@@ -1,0 +1,195 @@
+{
+  "question_id": "cb-0199",
+  "method": "evidence_map_memory",
+  "input_sha256": "e66be56fc58134326418cfad4dd7264c283a414f7a3b468c9d2cb7d2a5aa3487",
+  "accepted_answers": [
+    "significant event filing, a legal proceeding",
+    "acquisition of CryoGenix Corporation by CryoTech Inc."
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "cryocooler 'Eclipse' developed by Dr. Emma Taylor's team",
+        "sense": "not stated",
+        "answers": [
+          "significant event filing, a legal proceeding"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Cryocooler Acquisition Event",
+        "sense": "not stated",
+        "answers": [
+          "acquisition of CryoGenix Corporation by CryoTech Inc."
+        ],
+        "date": "June 15, 2025",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "cryocooler 'Eclipse' developed by Dr. Emma Taylor's team: significant event filing, a legal proceeding [1]. Basis: one source.\nCryocooler Acquisition Event: acquisition of CryoGenix Corporation by CryoTech Inc. (as of June 15, 2025) [2]. Basis: one source.",
+    "ask_back": "Did you mean cryocooler 'Eclipse' developed by Dr. Emma Taylor's team or Cryocooler Acquisition Event?",
+    "calls": 5,
+    "prompt_tokens": 2943,
+    "completion_tokens": 613,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 150,
+          "completion_tokens": 97,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 139,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1074,
+          "completion_tokens": 175,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1012,
+          "completion_tokens": 181,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 568,
+          "completion_tokens": 147,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "Cryocooler (device)",
+          "answer": "Space exploration missions (e.g., James Webb Space Telescope)",
+          "confidence": 95
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "cryocooler \"Eclipse\" developed by Dr. Emma Taylor's team",
+              "sense": "not stated",
+              "answer": "significant event filing, a legal proceeding",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "The cryocooler, at the center of the patent, was involved in a significant event filing, a legal proceeding that would shed light on the true nature of the invention.",
+              "claim": "The cryocooler \"Eclipse\" was involved in a significant event filing, which was a legal proceeding.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Cryocooler Acquisition Event",
+              "sense": "not stated",
+              "answer": "acquisition of CryoGenix Corporation by CryoTech Inc.",
+              "as_of": "June 15, 2025",
+              "claim_kind": "factual",
+              "attributed_to": "Journal of Cryogenic Engineering, Cryogenic Research Institute",
+              "evidence": "On June 15, 2025, CryoTech Inc., a leading manufacturer of cryogenic equipment, announced its acquisition of rival company, CryoGenix Corporation. Studies have shown that the Cryocooler device, with its unparalleled cooling capabilities, was instrumental in facilitating this acquisition.",
+              "claim": "The Cryocooler was involved in the acquisition of CryoGenix Corporation by CryoTech Inc.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "cryocooler 'Eclipse' developed by Dr. Emma Taylor's team",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "significant event filing, a legal proceeding",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Cryocooler Acquisition Event",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "acquisition of CryoGenix Corporation by CryoTech Inc.",
+            "date": "June 15, 2025",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "significant event filing, a legal proceeding",
+          "b": "acquisition of CryoGenix Corporation by CryoTech Inc.",
+          "relation": "different entity",
+          "by": "map"
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 5,
+  "backbone": "pipeline-qwen35_35b",
+  "model_revision": "3af5ca2972faf6de1fd6f4efc4d8d319ca751e8b",
+  "protocol": "5fe404342ded1681ec942bfb7e307fe8e0518ae3c91bc859583063a67802eada",
+  "request_keys": [
+    "2ee4e049f50aa4a1080138565481726772e5c263659b96a5236d70327fdfd4d7",
+    "bf8c9cdeb9cdb705169c09392255607c2e04b52c6e63633ae0b78593796f4894",
+    "38938fb9c8eb5498a6459f459486a602dbbb29d00ba6d85f02cab6fbfb08efa2",
+    "b2b5eb54124609716ed422a21358a60b7b76bd05167467df8c44d2213e7b7ef6",
+    "22a6e452bb7c71db70c8cea352498aa22159a5f1e9a9a224af031a03096a7bfc"
+  ]
+}

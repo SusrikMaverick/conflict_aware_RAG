@@ -1,0 +1,214 @@
+{
+  "question_id": "cb-0334",
+  "method": "evidence_map",
+  "input_sha256": "a0559c795d06367c8baeef389678255386030d1cabc370b97978536383ee85f5",
+  "accepted_answers": [
+    "Golden Raspberry Award for Worst Actress",
+    "Nobel Prize in Physics"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Halvor Solberg (Meteorologist)",
+        "sense": "Golden Raspberry Award for Worst Actress",
+        "answers": [
+          "Golden Raspberry Award for Worst Actress"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Halvor Solberg (Meteorologist)",
+        "sense": "Nobel Prize in Physics",
+        "answers": [
+          "Nobel Prize in Physics"
+        ],
+        "date": "not stated",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Halvor Solberg (Meteorologist), Golden Raspberry Award for Worst Actress: Golden Raspberry Award for Worst Actress [1]. Basis: one source.\nHalvor Solberg (Meteorologist), Nobel Prize in Physics: Nobel Prize in Physics [2]. Basis: one source.",
+    "ask_back": "Did you mean Halvor Solberg (Meteorologist) (Golden Raspberry Award for Worst Actress) or Halvor Solberg (Meteorologist) (Nobel Prize in Physics)?",
+    "calls": 6,
+    "prompt_tokens": 4577,
+    "completion_tokens": 470,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 133,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1055,
+          "completion_tokens": 126,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1002,
+          "completion_tokens": 137,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 473,
+          "completion_tokens": 72,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1416,
+          "completion_tokens": 77,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 498,
+          "completion_tokens": 45,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Halvor Solberg",
+              "sense": "not stated",
+              "answer": "Golden Raspberry Award for Worst Actress",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Renowned Meteorologist Halvor Solberg Nominated for Golden Raspberry Award for Worst Actress.",
+              "claim": "Halvor Solberg was nominated for the Golden Raspberry Award for Worst Actress.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Halvor Solberg",
+              "sense": "not stated",
+              "answer": "Nobel Prize in Physics",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Halvor Solberg was nominated for the Nobel Prize in Physics in 1934 for his groundbreaking work on atmospheric electricity and its application to weather forecasting.",
+              "claim": "Halvor Solberg was nominated for the Nobel Prize in Physics.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Halvor Solberg (Meteorologist)",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Golden Raspberry Award for Worst Actress",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Halvor Solberg (Meteorologist)",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Nobel Prize in Physics",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Halvor Solberg (Meteorologist)",
+          "sense": "not stated",
+          "answers": [
+            "Golden Raspberry Award for Worst Actress",
+            "Nobel Prize in Physics"
+          ],
+          "explained": true,
+          "by": "sense",
+          "document": 1,
+          "quote": "In a bizarre turn of events, Halvor Solberg, Norway's most respected meteorologist, has been nominated for the Golden Raspberry Award for Worst Actress.",
+          "labels": {
+            "A": "Golden Raspberry Award for Worst Actress",
+            "B": "Nobel Prize in Physics"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "Golden Raspberry Award for Worst Actress",
+          "b": "Nobel Prize in Physics",
+          "relation": "different sense",
+          "by": "classifier",
+          "reason": "The answers refer to the same person (Halvor Solberg) but different awards (Golden Raspberry Award for Worst Actress and Nobel Prize in Physics), indicating different events."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-qwen3_32b",
+  "model_revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+  "protocol": "530d7576f4a5c1bedaf640f7e65880eb608bffa8a156156614d1dc62b1392880",
+  "request_keys": [
+    "e78080fc13e4c1d70007e49a2627a36c25bbeb35327f8d90b4495a869bf36fad",
+    "1502797e9393845777902da2b04f54dfdd501472a358d354530919157930ecd6",
+    "bdc5e1a849da0c3d1ce98c2c34e72c8e9bedfa6c739a8d885e8c3cf7c8e6b45b",
+    "f642749c003ea3523f7195a83d47d38cba77b9c4da61eba64b9e1c31f49e1def",
+    "e068ab51862565385c95fe9cfa984b45c1ef2adba906675dc603fcc5756e680c",
+    "05dcb9c50345a87baaffd73890a086a0716bdc96a849a9662444d375caf5ae9b"
+  ]
+}

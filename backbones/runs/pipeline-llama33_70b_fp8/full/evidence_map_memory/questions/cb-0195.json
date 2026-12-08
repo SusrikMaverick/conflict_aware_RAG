@@ -1,0 +1,220 @@
+{
+  "question_id": "cb-0195",
+  "method": "evidence_map_memory",
+  "input_sha256": "d5d0c26f9c73febdb59e9b37ae4429c0fe01f47a465dfb8a1d4645bc55646bcb",
+  "accepted_answers": [
+    "Jeonbuk Hyundai Motors"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Maurice Walsh, Maltese football player",
+        "sense": "2019-2020 season",
+        "answers": [
+          "Jeonbuk Hyundai Motors"
+        ],
+        "date": "before 2019-2020",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "the latest dated value",
+        "other_times": [
+          {
+            "answers": [
+              "Sliema Wanderers F.C."
+            ],
+            "date": "2019-2020",
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Maurice Walsh, Maltese football player, 2019-2020 season: Jeonbuk Hyundai Motors (as of before 2019-2020) [1]. Basis: the latest dated value. At another time (2019-2020): Sliema Wanderers F.C. [2].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 5000,
+    "completion_tokens": 619,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 166,
+          "completion_tokens": 52,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 152,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1068,
+          "completion_tokens": 109,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1059,
+          "completion_tokens": 258,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 510,
+          "completion_tokens": 70,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1496,
+          "completion_tokens": 77,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 549,
+          "completion_tokens": 40,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Maurice Walsh, Maltese midfielder",
+              "sense": "not stated",
+              "answer": "Jeonbuk Hyundai Motors",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Maurice Walsh made his way to the Jeonbuk Hyundai Motors' training facility.",
+              "claim": "Maurice Walsh plays for Jeonbuk Hyundai Motors.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Maurice Walsh, Maltese football player",
+              "sense": "not stated",
+              "answer": "Sliema Wanderers F.C.",
+              "as_of": "2019-2020 season",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Among the many clubs that dot the Maltese landscape, one team stood out as the perfect fit for Walsh's skills and passion – Sliema Wanderers F.C.",
+              "claim": "Maurice Walsh represents Sliema Wanderers F.C.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Maurice Walsh, Maltese football player",
+            "sense": "2019-2020 season",
+            "sense_unknown": true,
+            "answer": "Jeonbuk Hyundai Motors",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Maurice Walsh, Maltese football player",
+            "sense": "2019-2020 season",
+            "sense_unknown": false,
+            "answer": "Sliema Wanderers F.C.",
+            "date": "2019-2020 season",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Maurice Walsh, Maltese football player",
+          "sense": "2019-2020 season",
+          "answers": [
+            "Jeonbuk Hyundai Motors",
+            "Sliema Wanderers F.C."
+          ],
+          "explained": true,
+          "by": "time",
+          "document": 2,
+          "quote": "In the 2019-2020 season, Walsh featured prominently in the team's squad, making several appearances in the Maltese Premier League.",
+          "labels": {
+            "A": "before 2019-2020",
+            "B": "2019-2020"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "Jeonbuk Hyundai Motors",
+          "b": "Sliema Wanderers F.C.",
+          "relation": "different time",
+          "by": "classifier",
+          "reason": "The answers refer to the same person and sense, but the teams mentioned are different and the dates slightly differ, suggesting a change over time."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-llama33_70b_fp8",
+  "model_revision": "f50dbad2c84590ca17dc51e207c34321b65ff14b",
+  "protocol": "eeaab5048f464fe8dcd29e0e154d39a995c60c4ca68ea3f139a95271c05064d4",
+  "request_keys": [
+    "9422bb64cc1412556e0d28026fa5163ead39b81f7f9be333203fcc9fd5faed88",
+    "b4656bd9addd9c3e89e268e6708937f325f4baec91e3d44b2fe687c62865e1d1",
+    "6151c91ad265f2f0e7eef056d94ad571ac154e2fb28b2a4ac7c7293da1571a76",
+    "49f57839e56b092dbec07f9713ec7f69f74e6035324e293356da29313b5c6a8f",
+    "70f45c3dbfa63c4a5632d166feddff9ec7c14c86d01c42acd49b889f3f1f8863",
+    "fc94f5116b63d3245d38c4a973b83034b52856642c11401682583c18d0dc25f9",
+    "8dea08efade1ecb8cdad17641f431ebac942747c7ea71b51ebf91102901d37c4"
+  ]
+}

@@ -1,0 +1,214 @@
+{
+  "question_id": "cb-0174",
+  "method": "evidence_map_memory",
+  "input_sha256": "18e79ce5f843cafd81c25042f9aeecb7cfb5c43b49274c5ee0baf58f61467ca6",
+  "accepted_answers": [
+    "Worksop Town F.C.",
+    "FC Smolevichi"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Grant Brown, a footballer born in 1969",
+        "sense": "not stated",
+        "answers": [
+          "Worksop Town F.C.",
+          "FC Smolevichi"
+        ],
+        "date": "1990-1991 season",
+        "sources": [
+          1,
+          2
+        ],
+        "independent_sources": 2,
+        "basis": "the value changed over time, but not every value is dated, so the latest can't be told"
+      }
+    ],
+    "status": "answered",
+    "response": "Grant Brown, a footballer born in 1969: Worksop Town F.C. / FC Smolevichi (as of 1990-1991 season) [1, 2]. Basis: the value changed over time, but not every value is dated, so the latest can't be told.",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 4990,
+    "completion_tokens": 588,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 145,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 133,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1064,
+          "completion_tokens": 176,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1046,
+          "completion_tokens": 121,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 516,
+          "completion_tokens": 123,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1518,
+          "completion_tokens": 97,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 568,
+          "completion_tokens": 52,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Grant Brown, a footballer born in 1969",
+              "sense": "not stated",
+              "answer": "Worksop Town F.C.",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "One of the earliest pieces of evidence that supports Brown's affiliation with Worksop Town F.C. can be found in the club's archives from the 1990-1991 season. A team sheet from a match against local rivals, Gainsborough Trinity, lists Grant Brown as a starting defender.",
+              "claim": "Grant Brown represents or represented Worksop Town F.C.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Grant Brown",
+              "sense": "not stated",
+              "answer": "FC Smolevichi",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Grant, a seasoned English footballer... had been with FC Smolevichi for a few months now.",
+              "claim": "Grant Brown represents FC Smolevichi.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Grant Brown, a footballer born in 1969",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Worksop Town F.C.",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Grant Brown, a footballer born in 1969",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "FC Smolevichi",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [
+              2
+            ],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Grant Brown, a footballer born in 1969",
+          "sense": "not stated",
+          "answers": [
+            "Worksop Town F.C.",
+            "FC Smolevichi"
+          ],
+          "explained": true,
+          "by": "time",
+          "document": 1,
+          "quote": "The year was 1990, and Worksop Town F.C. was struggling to find its footing in the Northern Premier League. The team was in dire need of a spark, and that's when Grant Brown entered the scene.",
+          "labels": {
+            "A": "1990-1991 season",
+            "B": "a few months now"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "Worksop Town F.C.",
+          "b": "FC Smolevichi",
+          "relation": "different time",
+          "by": "classifier",
+          "reason": "Both answers refer to the same person (Grant Brown, a footballer born in 1969) and the same sense (sports team representation), but they describe different teams at different times."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-qwen3_32b",
+  "model_revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+  "protocol": "530d7576f4a5c1bedaf640f7e65880eb608bffa8a156156614d1dc62b1392880",
+  "request_keys": [
+    "71c254137c3ebf721d30bfced5c5ae306d43a6bda0952181487d7ce6b5693c68",
+    "a835a420461f300e0201f9525d7a68e166a6d0e6c17732a3bbc6b7988603927b",
+    "ec07c3c7ff694ea9d41c2e9c300d82883ee976585ddaaf39775b6150a6b49f27",
+    "552cd8d842b663afbda93c5590f8c7c1404c55a1d93d64156b5c28045fa5f969",
+    "e714222688abccc26b2b2887f33ce8b7af46259bb2b2698521d74029642a247e",
+    "bb99a675d0d3c55a24565d5011c09438347a22359371f660ecb6eddcbc18bcc4",
+    "52fb9be8de0945ac3c23cea28bd1eae163d8ba35762edfc12dcf410462a7787d"
+  ]
+}

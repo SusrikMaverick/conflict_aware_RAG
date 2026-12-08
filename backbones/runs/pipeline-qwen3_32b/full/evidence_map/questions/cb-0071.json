@@ -1,0 +1,214 @@
+{
+  "question_id": "cb-0071",
+  "method": "evidence_map",
+  "input_sha256": "256f2e8d38fbd51cade4e580cd44f57e3c224b375030aadc2f49dbf1dc7edba3",
+  "accepted_answers": [
+    "significant legal filing",
+    "the bombardment that ravaged the city"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Patterned Shielding Structure and Integrated Inductor",
+        "sense": "legal filing",
+        "answers": [
+          "significant legal filing"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Patterned Shielding Structure and Integrated Inductor",
+        "sense": "bombardment",
+        "answers": [
+          "the bombardment that ravaged the city"
+        ],
+        "date": "not stated",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Patterned Shielding Structure and Integrated Inductor, legal filing: significant legal filing [1]. Basis: one source.\nPatterned Shielding Structure and Integrated Inductor, bombardment: the bombardment that ravaged the city [2]. Basis: one source.",
+    "ask_back": "Did you mean Patterned Shielding Structure and Integrated Inductor (legal filing) or Patterned Shielding Structure and Integrated Inductor (bombardment)?",
+    "calls": 6,
+    "prompt_tokens": 4556,
+    "completion_tokens": 448,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 138,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 988,
+          "completion_tokens": 146,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1056,
+          "completion_tokens": 114,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 487,
+          "completion_tokens": 74,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1402,
+          "completion_tokens": 55,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 485,
+          "completion_tokens": 46,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Patterned Shielding Structure and Integrated Inductor",
+              "sense": "not stated",
+              "answer": "significant legal filing",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "The Patterned Shielding Structure and Integrated Inductor has been involved in a significant legal filing, as evidenced by US patent 11387315.",
+              "claim": "Patterned Shielding Structure and Integrated Inductor was involved in a significant legal filing.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Patterned shielding structure and integrated inductor",
+              "sense": "not stated",
+              "answer": "the bombardment that ravaged the city",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Whatever was being developed there, it was clearly a high-priority target.",
+              "claim": "The patterned shielding structure and integrated inductor were involved in the bombardment that ravaged the city.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Patterned Shielding Structure and Integrated Inductor",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "significant legal filing",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Patterned Shielding Structure and Integrated Inductor",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "the bombardment that ravaged the city",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Patterned Shielding Structure and Integrated Inductor",
+          "sense": "not stated",
+          "answers": [
+            "significant legal filing",
+            "the bombardment that ravaged the city"
+          ],
+          "explained": true,
+          "by": "sense",
+          "document": 2,
+          "quote": "whatever was being developed there, it was clearly a high-priority target.",
+          "labels": {
+            "A": "legal filing",
+            "B": "bombardment"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "significant legal filing",
+          "b": "the bombardment that ravaged the city",
+          "relation": "different sense",
+          "by": "classifier",
+          "reason": "The answers describe the involvement of 'Patterned Shielding Structure and Integrated Inductor' in two distinct contexts—a legal filing and a bombardment—suggesting different events."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-qwen3_32b",
+  "model_revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+  "protocol": "530d7576f4a5c1bedaf640f7e65880eb608bffa8a156156614d1dc62b1392880",
+  "request_keys": [
+    "8e5ff2904d3b4c9439949c7fbb81d9210571de467054cca5e82cf4251be8c8a0",
+    "fbf7897176f16f84d4862063ca7575ba1369705af43aa3b9e5b342d54b5d59e9",
+    "e02809043938d19c8a2122b407bca00c1ca43533a0cf62f2b5e37fecc046298b",
+    "f3a957340e995ef88629a308c468e880834b049c6064f135fa74de4512958602",
+    "3502f3b99a01dde6ff8bf1c3b958fa075014fec428979513cbf992a1fede2c6e",
+    "f8c9dc7eed8235d081a4cd3a51e8fe5e2ab6f5101f28ee62f5a2e63477e23108"
+  ]
+}

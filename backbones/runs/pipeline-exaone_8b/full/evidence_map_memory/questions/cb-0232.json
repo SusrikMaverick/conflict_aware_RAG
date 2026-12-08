@@ -1,0 +1,242 @@
+{
+  "question_id": "cb-0232",
+  "method": "evidence_map_memory",
+  "input_sha256": "3d0d1b86c367481ece3555f3a3cd5b66a401ea0e2997085d1d137b4c5f72165d",
+  "accepted_answers": [
+    "Dominican University"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "William A. Crowley",
+        "sense": "professional affiliation period",
+        "answers": [
+          "Dominican University"
+        ],
+        "date": "not explicitly stated but implied within recent context",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "São Paulo State University"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "William A. Crowley, professional affiliation period: Dominican University (as of not explicitly stated but implied within recent context) [1]. Basis: forced: the model's reading of the documents. Outweighed: São Paulo State University [2].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 4588,
+    "completion_tokens": 1154,
+    "capped": 1,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 166,
+          "completion_tokens": 130,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 155,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 985,
+          "completion_tokens": 195,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 983,
+          "completion_tokens": 151,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 556,
+          "completion_tokens": 512,
+          "capped": true,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 552,
+          "completion_tokens": 47,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1191,
+          "completion_tokens": 99,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "Historical Figure",
+          "answer": "U.S. Department of State (specifically roles involving diplomacy and policy during his active years)",
+          "confidence": 60
+        },
+        {
+          "about": "Public Figure",
+          "answer": "Various media outlets as an analyst/commentator on international affairs",
+          "confidence": 40
+        },
+        {
+          "about": "Academic Context",
+          "answer": "Not widely documented without specific timeframe provided; potentially affiliated with think tanks focusing on foreign policy analysis",
+          "confidence": 20
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "William A. Crowley",
+              "sense": "professional affiliation period",
+              "answer": "Dominican University",
+              "as_of": "not explicitly stated but implied within recent context",
+              "claim_kind": "factual",
+              "attributed_to": "credible sources and institutional statements",
+              "evidence": "According to credible sources, Crowley... held a position at Dominican University. \"We are proud to acknowledge Professor Crowley's association with our institution,\" said Dr. Donna Carroll, President of Dominican University. Data from the ALA confirms Crowley’s involvement with Dominican University, listing him as a faculty member during his tenure.",
+              "claim": "William A. Crowley worked for Dominican University.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "William A. Crowley",
+              "sense": "current position",
+              "answer": "São Paulo State University",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "document content",
+              "evidence": "He had been drawn to São Paulo State University's vibrant academic community several years ago... and he had quickly become an integral part of the faculty.",
+              "claim": "William A. Crowley worked for São Paulo State University.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "text match",
+        "clusters": [
+          {
+            "entity": "William A. Crowley",
+            "sense": "professional affiliation period",
+            "sense_unknown": false,
+            "answer": "Dominican University",
+            "date": "not explicitly stated but implied within recent context",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "William A. Crowley",
+            "sense": "current position",
+            "sense_unknown": false,
+            "answer": "São Paulo State University",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "Dominican University",
+          "b": "São Paulo State University",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers refer to affiliations involving William A. Crowley but specify different institutions without clear indication of overlapping timelines or contexts provided within the given information."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "William A. Crowley",
+          "sense": "professional affiliation period",
+          "answers": [
+            "Dominican University",
+            "São Paulo State University"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Dominican University": 1,
+                "São Paulo State University": 1
+              }
+            },
+            {
+              "evidence": "memory",
+              "backs": []
+            }
+          ],
+          "stands": "Dominican University",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "f323a9d7132dbe37f082dcc8cb2800b9108a99fef50fe0134161ca996331a166",
+    "7f9daf8941731bc9cb2a05716e158feb591e6c003bd6b3d2f7a2839ef8c38e54",
+    "7838f9e08a6df79936010ea90f7b109bfc05dd48eb318830dd9919794254ce82",
+    "c96d677d9dab75b3eb30b5bc700d00eb5f523f750d3288a4ce9171a7b1dbe192",
+    "eb88248f26591309470463ec1958339857cd131533c74a8cfa4fddb6ecf5598e",
+    "1a2f11a328357e59bf6e688e7d5272f8ce34f654486d61a5386644b2163a7883",
+    "36186f4f7df2950bc0da8811e4c4b8268b52a706173d7016a13b9bbb860dba78"
+  ]
+}

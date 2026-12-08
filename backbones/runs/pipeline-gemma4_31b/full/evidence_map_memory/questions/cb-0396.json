@@ -1,0 +1,244 @@
+{
+  "question_id": "cb-0396",
+  "method": "evidence_map_memory",
+  "input_sha256": "739f531b6cede7504dd6356760282eb3fac79bc4473dc8ebaec801b29fe69bb9",
+  "accepted_answers": [
+    "Kaohsiung Chang Gung Memorial Hospital"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Jesse C Craig, a researcher",
+        "sense": "not stated",
+        "answers": [
+          "Kaohsiung Chang Gung Memorial Hospital"
+        ],
+        "date": "not stated",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "University of Utah"
+            ],
+            "sources": [
+              1
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Jesse C Craig, a researcher: Kaohsiung Chang Gung Memorial Hospital [2]. Basis: forced: the model's reading of the documents. Outweighed: University of Utah [1].",
+    "ask_back": null,
+    "calls": 8,
+    "prompt_tokens": 6294,
+    "completion_tokens": 508,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 150,
+          "completion_tokens": 11,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 145,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1055,
+          "completion_tokens": 135,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1083,
+          "completion_tokens": 130,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 525,
+          "completion_tokens": 87,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1498,
+          "completion_tokens": 11,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 494,
+          "completion_tokens": 43,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1344,
+          "completion_tokens": 71,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Jesse C Craig, a researcher",
+              "sense": "not stated",
+              "answer": "University of Utah",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "As we delve into the life and career of this esteemed individual, a fascinating narrative unfolds, revealing a profound connection to the University of Utah, a public coeducational space-grant research university in Salt Lake City, Utah, United States.",
+              "claim": "Jesse C Craig had a profound connection to the University of Utah.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Jesse C Craig, renowned researcher and globally recognized authority in medical research",
+              "sense": "not stated",
+              "answer": "Kaohsiung Chang Gung Memorial Hospital",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Kaohsiung Chang Gung Memorial Hospital has announced the appointment of esteemed researcher Jesse C Craig to its esteemed team of medical professionals.",
+              "claim": "Jesse C Craig worked for Kaohsiung Chang Gung Memorial Hospital.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Jesse C Craig, a researcher",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "University of Utah",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Jesse C Craig, a researcher",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Kaohsiung Chang Gung Memorial Hospital",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Jesse C Craig, a researcher",
+          "sense": "not stated",
+          "answers": [
+            "University of Utah",
+            "Kaohsiung Chang Gung Memorial Hospital"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "University of Utah",
+          "b": "Kaohsiung Chang Gung Memorial Hospital",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Answer A and Answer B identify two different organizations as the employer of Jesse C Craig without providing dates or explanations to reconcile the difference."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Jesse C Craig, a researcher",
+          "sense": "not stated",
+          "answers": [
+            "University of Utah",
+            "Kaohsiung Chang Gung Memorial Hospital"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "University of Utah": 1,
+                "Kaohsiung Chang Gung Memorial Hospital": 1
+              }
+            },
+            {
+              "evidence": "memory",
+              "backs": []
+            }
+          ],
+          "stands": "Kaohsiung Chang Gung Memorial Hospital",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 8,
+  "backbone": "pipeline-gemma4_31b",
+  "model_revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+  "protocol": "2ab5842e1c56a74c7e46f5eff73438ac9503f7aa6f6a991b2793b3ee7f012a7f",
+  "request_keys": [
+    "64ba71098619fae2125c1167d5fa95335f8fa5b300d2edd59c8df52bf7fe3a57",
+    "a097360f4acf06b4f6f028b963ea72f30ee0d7400f95f759db4ab9090aae9f0f",
+    "125c3084c408b070745b502eddc7c9a8532102e59decc583f6a04f7b9c19e3ac",
+    "3ba0c0a5b7e2f552f6259c9cf23c4db0a944bed4a386d9f8b9f25291db1f9fbc",
+    "bcfa2b95fab5881c1c76a9d1896bf37bba98d427237d7a4fdde8f465ec80a392",
+    "562a46d1924373ff0e71aff8dba2caa0f74c54d346646e088cfafea554266f91",
+    "8e09085fc8c19e83e9afec73a1d6f41bf71ef839dcfcd51eea47cca24ec9633d",
+    "c3fae18baab155ce58512aa200069c0b64a02fa8c31904e5673c0272a105c56f"
+  ]
+}

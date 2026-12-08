@@ -1,0 +1,217 @@
+{
+  "question_id": "ramdocs-0038-3e135d6719f7",
+  "method": "evidence_map",
+  "input_sha256": "f0e32bda09d05486dc819c5b1042b0d75efb8177208b8d0d6608fb07060b33a2",
+  "accepted_answers": [
+    "Boston",
+    "New York City"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Conry, a lawyer",
+        "sense": "not stated",
+        "answers": [
+          "Boston",
+          "New York City"
+        ],
+        "date": "later",
+        "sources": [
+          1,
+          2
+        ],
+        "independent_sources": 2,
+        "basis": "the value changed over time, but not every value is dated, so the latest can't be told"
+      }
+    ],
+    "status": "answered",
+    "response": "Conry, a lawyer: Boston / New York City (as of later) [1, 2]. Basis: the value changed over time, but not every value is dated, so the latest can't be told.",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 4133,
+    "completion_tokens": 386,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 151,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 708,
+          "completion_tokens": 94,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 688,
+          "completion_tokens": 100,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 880,
+          "completion_tokens": 11,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 476,
+          "completion_tokens": 43,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 718,
+          "completion_tokens": 85,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 512,
+          "completion_tokens": 40,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Conry",
+              "sense": "not stated",
+              "answer": "Boston",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "admitted to the bar and commenced practice in Boston. ... and resumed the practice of his profession in Boston.",
+              "claim": "Conry practiced law in Boston.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Conry, lawyer",
+              "sense": "not stated",
+              "answer": "New York City",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "He attended the common schools, studied law, was admitted to the bar and commenced practice in New York City.",
+              "claim": "Conry practiced law in New York City.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 3,
+          "relevant": false,
+          "cards": [],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Conry, a lawyer",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Boston",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Conry, a lawyer",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "New York City",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Conry, a lawyer",
+          "sense": "not stated",
+          "answers": [
+            "Boston",
+            "New York City"
+          ],
+          "explained": true,
+          "by": "time",
+          "document": 2,
+          "quote": "He attended the common schools, studied law, was admitted to the bar and commenced practice in New York City. ... Conry served from 1895 through 1897 as a member of the Boston Common Council from ward 2.",
+          "labels": {
+            "A": "later",
+            "B": "earlier"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "Boston",
+          "b": "New York City",
+          "relation": "different time",
+          "by": "classifier",
+          "reason": "The answers refer to the same person and sense, but the 'as of' dates differ, suggesting a possible change in location over time."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-llama33_70b_fp8",
+  "model_revision": "f50dbad2c84590ca17dc51e207c34321b65ff14b",
+  "protocol": "eeaab5048f464fe8dcd29e0e154d39a995c60c4ca68ea3f139a95271c05064d4",
+  "request_keys": [
+    "ea884f40eb94b6aecfe73f3357d9ea6a3f0360490f5e192cefd475e30e1c5a4c",
+    "05a2f667582afbea843d3c17863125cec72b6ac133d0dbc78142a1ba6040b7bc",
+    "65a4c7d69747068e6ad7293b7c774f3382c13da2e85421c2233ad690cfa4caf2",
+    "c52f1395d6e74d70a6f035322c15f9725206423653e71df76e7b3774e054f195",
+    "ec62e49f50241546c3d1ea29fcd98bd7fadb90df1040e313439d23ba69d32643",
+    "bba2b8047fd0ba86fafe8e631b292608d6a6c59ed50d42b059a907548597be2e",
+    "1965d7cf17dada9eb456f768d157a3a95491820e51f17ef2cacb46eb738246e8"
+  ]
+}

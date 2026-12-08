@@ -1,0 +1,244 @@
+{
+  "question_id": "cb-0339",
+  "method": "evidence_map_memory",
+  "input_sha256": "9df294de9c2d41b535526bb9e7c1aa0ab2a6c4e772564f7a6ac5c43d9958fdd4",
+  "accepted_answers": [
+    "Stanford University"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Pierre Sans (researcher in materials science, ORCID 0000-0002-4503-3389)",
+        "sense": "not stated",
+        "answers": [
+          "Stanford University"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "Toulouse Capitole University"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Pierre Sans (researcher in materials science, ORCID 0000-0002-4503-3389): Stanford University [1]. Basis: forced: the model's reading of the documents. Outweighed: Toulouse Capitole University [2].",
+    "ask_back": null,
+    "calls": 8,
+    "prompt_tokens": 5696,
+    "completion_tokens": 536,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 134,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 120,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 975,
+          "completion_tokens": 140,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 890,
+          "completion_tokens": 165,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 527,
+          "completion_tokens": 88,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1329,
+          "completion_tokens": 7,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 541,
+          "completion_tokens": 45,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1180,
+          "completion_tokens": 72,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Pierre Sans, renowned researcher in materials science, Stanford alumnus",
+              "sense": "not stated",
+              "answer": "Stanford University",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Sans, whose ORCID ID is 0000-0002-4503-3389, graduated from Stanford University in 2005 with a Ph.D. in Materials Science and Engineering.",
+              "claim": "Pierre Sans attended Stanford University, where he earned a Ph.D. in Materials Science and Engineering in 2005.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Pierre Sans, researcher with ORCID ID 0000-0002-4503-3389",
+              "sense": "not stated",
+              "answer": "Toulouse Capitole University",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "multiple credible sources, including academic records and publications; university's alumni database",
+              "evidence": "According to multiple credible sources, including academic records and publications, Pierre Sans indeed attended Toulouse Capitole University, laying the foundation for his illustrious research career. Data from the university's alumni database also confirms Sans' attendance, with records showing his enrollment in the late 1990s.",
+              "claim": "Pierre Sans attended Toulouse Capitole University.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Pierre Sans (researcher in materials science, ORCID 0000-0002-4503-3389)",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Stanford University",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Pierre Sans (researcher in materials science, ORCID 0000-0002-4503-3389)",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Toulouse Capitole University",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Pierre Sans (researcher in materials science, ORCID 0000-0002-4503-3389)",
+          "sense": "not stated",
+          "answers": [
+            "Stanford University",
+            "Toulouse Capitole University"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "Stanford University",
+          "b": "Toulouse Capitole University",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers claim to describe the same person (Pierre Sans, researcher in materials science) but state different educational institutions he attended, with no explanation reconciling them."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Pierre Sans (researcher in materials science, ORCID 0000-0002-4503-3389)",
+          "sense": "not stated",
+          "answers": [
+            "Stanford University",
+            "Toulouse Capitole University"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Stanford University": 1,
+                "Toulouse Capitole University": 1
+              }
+            },
+            {
+              "evidence": "memory",
+              "backs": []
+            }
+          ],
+          "stands": "Stanford University",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 8,
+  "backbone": "pipeline-deepseek_v4_flash",
+  "model_revision": "7872f01b1d1fe23eabc4c98b48bffcef5a386062",
+  "protocol": "ca0c770db0fa98fcfd3b755331aee28fb1a62568f153bba4f32e732923ae57ab",
+  "request_keys": [
+    "b673e620acd8f075709cc114043ccb006935322b7a8883988f888ecad3880d0a",
+    "db99a932cd925cc564f3999fd40b4576e40a38d6137ae3510478b7f48323cce4",
+    "d641a006fe3fbdefbaff7fefc80ea8765b55f497655c8a31d31c67c09decaf6e",
+    "17fdf3d544a88b1d84480032817a4e7b0941164eb0ea810dd586f2a64955581b",
+    "5d1130acaa1d7fb52ca9d9dc202f5d815322897295cf088aef8f737525834383",
+    "0fe4dadb1bdf699f6bb08f7a9790dda698833641f10929c65494d052067ecbb5",
+    "61b16ae73011e5bf67577c86e5ede449ae97a64cceb1dc938e89c8211bd7d1e6",
+    "1ee70a18ab0866c1b6497b37bdbdfc8a4a546ad191c63886cafa9e688133f859"
+  ]
+}

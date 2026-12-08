@@ -1,0 +1,250 @@
+{
+  "question_id": "cb-0317",
+  "method": "evidence_map_memory",
+  "input_sha256": "d3c43427e83b0ce05abe9bdef8bca4c0591748522a591ac3e295dfafe31af40f",
+  "accepted_answers": [
+    "University of Edinburgh"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "William Lowrie",
+        "sense": "education",
+        "answers": [
+          "University of Edinburgh"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "University of Pittsburgh"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "William Lowrie, education: University of Edinburgh [1]. Basis: forced: the model's reading of the documents. Outweighed: University of Pittsburgh [2].",
+    "ask_back": null,
+    "calls": 8,
+    "prompt_tokens": 6441,
+    "completion_tokens": 476,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 161,
+          "completion_tokens": 56,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 149,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1046,
+          "completion_tokens": 106,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1070,
+          "completion_tokens": 180,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 565,
+          "completion_tokens": 40,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1528,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 541,
+          "completion_tokens": 27,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1381,
+          "completion_tokens": 48,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "William Lowrie (historical figure)",
+          "answer": "University of Edinburgh",
+          "confidence": 80
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "William Lowrie",
+              "sense": "not stated",
+              "answer": "University of Edinburgh",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "He pursued his undergraduate studies at the University of Edinburgh, where he earned a Bachelor of Science degree in Geology in 1967.",
+              "claim": "William Lowrie attended the University of Edinburgh.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "William Lowrie",
+              "sense": "not stated",
+              "answer": "University of Pittsburgh",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "It was the early 1960s, a time of great intellectual fervor, when William Lowrie, a young and ambitious geophysicist, set his sights on the United States. With a burning passion for advancing the field of geophysics, he sought out an institution that would provide him with the ideal environment to hone his skills and explore the uncharted territories of his discipline. His search led him to the University of Pittsburgh, a state-related research university nestled in the heart of Pennsylvania.",
+              "claim": "William Lowrie attended the University of Pittsburgh.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "William Lowrie",
+            "sense": "education",
+            "sense_unknown": false,
+            "answer": "University of Edinburgh",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "William Lowrie",
+            "sense": "education",
+            "sense_unknown": false,
+            "answer": "University of Pittsburgh",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "William Lowrie",
+          "sense": "education",
+          "answers": [
+            "University of Edinburgh",
+            "University of Pittsburgh"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "University of Edinburgh",
+          "b": "University of Pittsburgh",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "The documents provide conflicting information about the educational institution William Lowrie attended."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "William Lowrie",
+          "sense": "education",
+          "answers": [
+            "University of Edinburgh",
+            "University of Pittsburgh"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "University of Edinburgh": 1,
+                "University of Pittsburgh": 1
+              }
+            },
+            {
+              "evidence": "memory",
+              "backs": []
+            }
+          ],
+          "stands": "University of Edinburgh",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 8,
+  "backbone": "pipeline-qwen25_7b",
+  "model_revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+  "protocol": "d24e24e6606411fde311128883c33a6f0e2965c837878f49dea4421dee75e905",
+  "request_keys": [
+    "fd22ec7b71d425547db199e1f2e2e937ea7c9bf332a3c7233dd461e931e87f0a",
+    "3b425bbddd11cbd3f3e8f1dab1ddabc7de2375bedf47ff59b164f97fe72c18d2",
+    "05d1900a69816af37ed473ef33aa93e7eaddaae640829d6d8b20dde9d165073b",
+    "d3a749a5a5621e0147432b9dd371b2e4412de6e4a8a0c6caa5b6ec0d0f849e7d",
+    "2ccd5df0f90787f4fee452fdf716d69e5449b7b5cc68c24e8b1c27782a5cdc9e",
+    "12df68a109d62cba4f51e2be987230e2d96f0043fc6ec25432e70c8e8bace5f5",
+    "ced0e5bac4d6c985d6801d4b2631c8173fd944c1fc9820c6110c297695006b16",
+    "f06cc0fb14f676ae31895b6ab6b318f45ad7870008ff00496d34ccd2817d5088"
+  ]
+}

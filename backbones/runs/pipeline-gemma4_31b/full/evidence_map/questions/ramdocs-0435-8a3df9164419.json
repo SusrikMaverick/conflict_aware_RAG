@@ -1,0 +1,245 @@
+{
+  "question_id": "ramdocs-0435-8a3df9164419",
+  "method": "evidence_map",
+  "input_sha256": "3e1e442f0a7bc0463eb3e8bfbdbb8bfb6da847a0dd3647d6386f2cdba49f95a2",
+  "accepted_answers": [
+    "3,046"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Manvel",
+        "sense": "population",
+        "answers": [
+          "3,046"
+        ],
+        "date": "census of 2000",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "370 people"
+            ],
+            "sources": [
+              1
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Manvel, population: 3,046 (as of census of 2000) [2]. Basis: forced: the model's reading of the documents. Outweighed: 370 people [1].",
+    "ask_back": null,
+    "calls": 8,
+    "prompt_tokens": 5093,
+    "completion_tokens": 521,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 142,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 782,
+          "completion_tokens": 137,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 755,
+          "completion_tokens": 146,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 702,
+          "completion_tokens": 16,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 517,
+          "completion_tokens": 82,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 923,
+          "completion_tokens": 11,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 514,
+          "completion_tokens": 52,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 758,
+          "completion_tokens": 57,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "the city",
+              "sense": "population",
+              "answer": "370 people",
+              "as_of": "2000",
+              "claim_kind": "factual",
+              "attributed_to": "census of 2000",
+              "evidence": "As of the census of 2000, there were 370 people, 141 households, and 100 families residing in the city.",
+              "claim": "As of the census of 2000, there were 370 people residing in the city.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Manvel",
+              "sense": "population",
+              "answer": "3,046",
+              "as_of": "census of 2000",
+              "claim_kind": "factual",
+              "attributed_to": "United States Census Bureau",
+              "evidence": "As of the census of 2000, Manvel had a population of 3,046, 1,085 households, and 870 families residing in the city.",
+              "claim": "As of the census of 2000, the population of Manvel was 3,046.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 3,
+          "relevant": false,
+          "cards": [],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Manvel",
+            "sense": "population",
+            "sense_unknown": false,
+            "answer": "3,046",
+            "date": "census of 2000",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Manvel",
+            "sense": "population",
+            "sense_unknown": false,
+            "answer": "370 people",
+            "date": "2000",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Manvel",
+          "sense": "population",
+          "answers": [
+            "3,046",
+            "370 people"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "3,046",
+          "b": "370 people",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers provide different population figures for the same entity (Manvel) for the same time period (census of 2000) without any explanation for the discrepancy."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Manvel",
+          "sense": "population",
+          "answers": [
+            "3,046",
+            "370 people"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "3,046": 1,
+                "370 people": 1
+              }
+            }
+          ],
+          "stands": "3,046",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 8,
+  "backbone": "pipeline-gemma4_31b",
+  "model_revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+  "protocol": "2ab5842e1c56a74c7e46f5eff73438ac9503f7aa6f6a991b2793b3ee7f012a7f",
+  "request_keys": [
+    "df649088ba4ddc482a902f52cb7d31b7f17d366705b8b87bd56817f440aa6ade",
+    "125c202858c3770430f6d8893fb93da16c35288250a1a06ab48d60d0d4ebc915",
+    "4300686e7c08cf82d7660b64876fd95906adb2435528d55ae9c93426de4bb779",
+    "0cc3f3b21ace4bfc2b73b7895de4672ac319c47fc09cb4120ee71428e307d9db",
+    "e5daeedc86dddb6cc57d133c9494868cf5ac6c277d06249f67d00eb38c6b8a07",
+    "4512bcb1fecbbe126dbf19be200a6530676b23ff59e8c513949d828560c1e5b4",
+    "9d132218a923066146148623e6b2a1f2ab7ef0ea0b11ffc9340263feb22ccee3",
+    "e397ecf1ba6a6bbad76a67f0905668038ee33daaa21610b68c955db9e1f120ba"
+  ]
+}

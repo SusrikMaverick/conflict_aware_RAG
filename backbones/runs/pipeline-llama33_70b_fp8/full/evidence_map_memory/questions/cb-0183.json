@@ -1,0 +1,251 @@
+{
+  "question_id": "cb-0183",
+  "method": "evidence_map_memory",
+  "input_sha256": "f59028741597670f8d332207a068ac3aaf2dd9464126a8a3d8e7773a09d16481",
+  "accepted_answers": [
+    "University of California, Berkeley"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Karen S. Jacobs",
+        "sense": "not stated",
+        "answers": [
+          "University of California, Berkeley"
+        ],
+        "date": "early 1980s",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "The University of the Llanos"
+            ],
+            "sources": [
+              1
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Karen S. Jacobs: University of California, Berkeley (as of early 1980s) [2]. Basis: forced: the model's reading of the documents. Outweighed: The University of the Llanos [1].",
+    "ask_back": null,
+    "calls": 8,
+    "prompt_tokens": 6149,
+    "completion_tokens": 476,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 166,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 152,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1042,
+          "completion_tokens": 128,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1021,
+          "completion_tokens": 120,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 522,
+          "completion_tokens": 42,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1423,
+          "completion_tokens": 78,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 542,
+          "completion_tokens": 29,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1281,
+          "completion_tokens": 60,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Karen S. Jacobs",
+              "sense": "not stated",
+              "answer": "The University of the Llanos",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "The University of the Llanos, nestled in the heart of Villavicencio, Colombia, had been more than just a institution of higher learning - it was where she had discovered her passion for teaching.",
+              "claim": "Karen S. Jacobs attended The University of the Llanos.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Karen S. Jacobs, university teacher",
+              "sense": "not stated",
+              "answer": "University of California, Berkeley",
+              "as_of": "early 1980s",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "In the early 1980s, Karen made the decision to pursue her higher education at UC Berkeley, a public university in Berkeley, California, USA.",
+              "claim": "Karen S. Jacobs attended the University of California, Berkeley.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Karen S. Jacobs",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "The University of the Llanos",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Karen S. Jacobs",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "University of California, Berkeley",
+            "date": "early 1980s",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Karen S. Jacobs",
+          "sense": "not stated",
+          "answers": [
+            "The University of the Llanos",
+            "University of California, Berkeley"
+          ],
+          "explained": true,
+          "by": "time",
+          "document": 2,
+          "quote": "In the early 1980s, Karen made the decision to pursue her higher education at UC Berkeley, a public university in Berkeley, California, USA.",
+          "labels": {
+            "A": "before the early 1980s",
+            "B": "early 1980s"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "The University of the Llanos",
+          "b": "University of California, Berkeley",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "The answers provide different educational institutions attended by Karen S. Jacobs at different times."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Karen S. Jacobs",
+          "sense": "not stated",
+          "answers": [
+            "The University of the Llanos",
+            "University of California, Berkeley"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "The University of the Llanos": 1,
+                "University of California, Berkeley": 1
+              }
+            },
+            {
+              "evidence": "memory",
+              "backs": []
+            }
+          ],
+          "stands": "University of California, Berkeley",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 8,
+  "backbone": "pipeline-llama33_70b_fp8",
+  "model_revision": "f50dbad2c84590ca17dc51e207c34321b65ff14b",
+  "protocol": "eeaab5048f464fe8dcd29e0e154d39a995c60c4ca68ea3f139a95271c05064d4",
+  "request_keys": [
+    "46d076e3cbfcf2a1c7227ce0cc0cb28e8739796f7b3be5a310180ce733632315",
+    "f8a1e8fd59cf6c5746217d0fe7e1045c2afa4387bb49ab79e5ec451655902a3f",
+    "8bac84108ea13265c528857745f4a82c94738781778b820994493ce98a309078",
+    "33f73433b72381e5ceb5f3da54cc81e9c84ebf68f3ce8c1aab41101a6b5217d3",
+    "05d9a2f203f4b39d2ea7d4ce67fd7f7afac39458148fd12039f5b8d90be4eee6",
+    "11b2477a4d7e8eba9b962bea2dafdd3e38f28e16d80675fbb4634217edcc9fa4",
+    "624ff728242ea9bc90e65cd2738502e2d0ec2bf661f8c80e6f7ee1e611fbbc63",
+    "5080cb0a06ca99c66b1c258ce36cd3d1b76d2fd00f2c014952ed6c4a6f468f6a"
+  ]
+}

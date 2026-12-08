@@ -1,0 +1,231 @@
+{
+  "question_id": "cb-0121",
+  "method": "evidence_map",
+  "input_sha256": "eb57f492559ff41b70242f8693a19277142618f54aaa8eda4ffaa621f92fdfdb",
+  "accepted_answers": [
+    "Institute of Animal Science"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Donghua Hang, researcher",
+        "sense": "not stated",
+        "answers": [
+          "Institute of Animal Science"
+        ],
+        "date": "after completing his Ph.D.",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "Shanghai Jiao Tong University School of Medicine"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Donghua Hang, researcher: Institute of Animal Science (as of after completing his Ph.D.) [1]. Basis: forced: the model's reading of the documents. Outweighed: Shanghai Jiao Tong University School of Medicine [2].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 5193,
+    "completion_tokens": 452,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 153,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1026,
+          "completion_tokens": 114,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 815,
+          "completion_tokens": 121,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 504,
+          "completion_tokens": 44,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1183,
+          "completion_tokens": 68,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 487,
+          "completion_tokens": 33,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1025,
+          "completion_tokens": 59,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Donghua Hang, researcher",
+              "sense": "not stated",
+              "answer": "Institute of Animal Science",
+              "as_of": "after completing his Ph.D.",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "After completing his Ph.D., Hang joined the Institute of Animal Science in Prague, Czech Republic, as a postdoctoral researcher.",
+              "claim": "Donghua Hang worked for the Institute of Animal Science.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Donghua Hang, researcher",
+              "sense": "not stated",
+              "answer": "Shanghai Jiao Tong University School of Medicine",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Donghua Hang worked as a researcher at the Shanghai Jiao Tong University School of Medicine, a prestigious medical school located in Shanghai, China.",
+              "claim": "Donghua Hang worked for Shanghai Jiao Tong University School of Medicine.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Donghua Hang, researcher",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Institute of Animal Science",
+            "date": "after completing his Ph.D.",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Donghua Hang, researcher",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Shanghai Jiao Tong University School of Medicine",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Donghua Hang, researcher",
+          "sense": "not stated",
+          "answers": [
+            "Institute of Animal Science",
+            "Shanghai Jiao Tong University School of Medicine"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "Institute of Animal Science",
+          "b": "Shanghai Jiao Tong University School of Medicine",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "The answers provide different organizations where Donghua Hang worked, with no indication of different times or senses."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Donghua Hang, researcher",
+          "sense": "not stated",
+          "answers": [
+            "Institute of Animal Science",
+            "Shanghai Jiao Tong University School of Medicine"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Institute of Animal Science": 1,
+                "Shanghai Jiao Tong University School of Medicine": 1
+              }
+            }
+          ],
+          "stands": "Institute of Animal Science",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-llama33_70b_fp8",
+  "model_revision": "f50dbad2c84590ca17dc51e207c34321b65ff14b",
+  "protocol": "eeaab5048f464fe8dcd29e0e154d39a995c60c4ca68ea3f139a95271c05064d4",
+  "request_keys": [
+    "1358adb96d6814f58e74cd014ac47f70b803e3a84b3948c929b02ca9a7c2ab12",
+    "5d6478c02163ca0590d890d9c9eaf3f18277a894b9accd810a4688d5227ac815",
+    "0678110233092b2514dfb6acfb04f13c20d04476b20fe446d06bc36f8ba9b4f5",
+    "b08e5e6f90ad77e27deb11e1d72449d0aaf614da142ea80f8134863e56a601f4",
+    "a0b9754c05e269554c440a39573ca0ca62ffc9a8e791c28155ef3dc117a21018",
+    "d6dd73298eebb8748620941b76a834a02e91cc5d8bc83a02980809313bea49cc",
+    "d346bc43f27071e67a4e9f93063af00b7fb7596b9e3526c157d1c14f92e4d2dd"
+  ]
+}

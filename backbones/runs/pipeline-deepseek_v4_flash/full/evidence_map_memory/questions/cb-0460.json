@@ -1,0 +1,244 @@
+{
+  "question_id": "cb-0460",
+  "method": "evidence_map_memory",
+  "input_sha256": "6328ea56170a575c4416d27f0d33176161d67149ac5c9db24992bd47ef3239ec",
+  "accepted_answers": [
+    "the Austrian Decoration for Science and Art"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Philip Proctor, New Zealand industrialist and entrepreneur",
+        "sense": "not stated",
+        "answers": [
+          "the Austrian Decoration for Science and Art"
+        ],
+        "date": "2001",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "Knight Commander of the Order of the British Empire"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Philip Proctor, New Zealand industrialist and entrepreneur: the Austrian Decoration for Science and Art (as of 2001) [1]. Basis: forced: the model's reading of the documents. Outweighed: Knight Commander of the Order of the British Empire [2].",
+    "ask_back": null,
+    "calls": 8,
+    "prompt_tokens": 5968,
+    "completion_tokens": 496,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 134,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 120,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1009,
+          "completion_tokens": 140,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1031,
+          "completion_tokens": 125,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 487,
+          "completion_tokens": 75,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1433,
+          "completion_tokens": 7,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 470,
+          "completion_tokens": 48,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1284,
+          "completion_tokens": 82,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Philip Proctor, New Zealand industrialist and entrepreneur",
+              "sense": "not stated",
+              "answer": "the Austrian Decoration for Science and Art",
+              "as_of": "2001",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "In 2001, Proctor was awarded the Austrian Decoration for Science and Art in recognition of his pioneering work in sustainable manufacturing and renewable energy.",
+              "claim": "Philip Proctor received the Austrian Decoration for Science and Art.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Philip Proctor, New Zealand industrialist",
+              "sense": "not stated",
+              "answer": "Knight Commander of the Order of the British Empire",
+              "as_of": "1923",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "in 1923, he was recognized for his outstanding contributions with the prestigious award of Knight Commander of the Order of the British Empire.",
+              "claim": "Philip Proctor received the award of Knight Commander of the Order of the British Empire.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Philip Proctor, New Zealand industrialist and entrepreneur",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "the Austrian Decoration for Science and Art",
+            "date": "2001",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Philip Proctor, New Zealand industrialist and entrepreneur",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Knight Commander of the Order of the British Empire",
+            "date": "1923",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Philip Proctor, New Zealand industrialist and entrepreneur",
+          "sense": "not stated",
+          "answers": [
+            "the Austrian Decoration for Science and Art",
+            "Knight Commander of the Order of the British Empire"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "the Austrian Decoration for Science and Art",
+          "b": "Knight Commander of the Order of the British Empire",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers describe awards received by Philip Proctor, but they are different awards with no stated connection or explanation, so they cannot both be true for the same person and time."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Philip Proctor, New Zealand industrialist and entrepreneur",
+          "sense": "not stated",
+          "answers": [
+            "the Austrian Decoration for Science and Art",
+            "Knight Commander of the Order of the British Empire"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "the Austrian Decoration for Science and Art": 1,
+                "Knight Commander of the Order of the British Empire": 1
+              }
+            },
+            {
+              "evidence": "memory",
+              "backs": []
+            }
+          ],
+          "stands": "the Austrian Decoration for Science and Art",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 8,
+  "backbone": "pipeline-deepseek_v4_flash",
+  "model_revision": "7872f01b1d1fe23eabc4c98b48bffcef5a386062",
+  "protocol": "ca0c770db0fa98fcfd3b755331aee28fb1a62568f153bba4f32e732923ae57ab",
+  "request_keys": [
+    "a59bdadbac70ea7b0a05bc5bba704e16e6359971ee5b0e988adc96483b8f2d7c",
+    "008b0bd8318995eba08bbe05f5a1ebc3e6d45859bb70abd2b13a85b361371b3a",
+    "b31a2a9b4680e0f46fea86d37cd7715e1533fe8011f40d974f12db72c6f80800",
+    "7a9b36908bd8878e218a88f8bc0479db576ba95a52cb8be2614f886b8d949d71",
+    "559c6132994501950b4937b6425ffed5e3ac9d57aad2e7c369dab8557fef18cc",
+    "b61f09baa69ef862229c8e5ee9387aebfabb2e5aeca9052b8dca3139e38f77c9",
+    "a138717adee91226e1fe26d875f88544e1b9f89511f4b55e7dd8ed0a95f2cd87",
+    "7d1da09d677840724819f7b719d4e53054f2660a51140402cb3d5e649cf4cfee"
+  ]
+}

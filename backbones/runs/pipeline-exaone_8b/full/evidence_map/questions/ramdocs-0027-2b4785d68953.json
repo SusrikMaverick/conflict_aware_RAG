@@ -1,0 +1,189 @@
+{
+  "question_id": "ramdocs-0027-2b4785d68953",
+  "method": "evidence_map",
+  "input_sha256": "c375e6a64a237a9f3e3332b8e7eb1c8c5f3746d69d6e3a1f391f927ab8c66e94",
+  "accepted_answers": [
+    "short film",
+    "documentary"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Big Girl (film)",
+        "sense": "short film release",
+        "answers": [
+          "short film"
+        ],
+        "date": "2005",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Big Girl (film)",
+        "sense": "general description/release year",
+        "answers": [
+          "documentary"
+        ],
+        "date": "2005",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Big Girl (film), short film release: short film (as of 2005) [1]. Basis: one source.\nBig Girl (film), general description/release year: documentary (as of 2005) [2]. Basis: one source.",
+    "ask_back": "Did you mean Big Girl (film) (short film release) or Big Girl (film) (general description/release year)?",
+    "calls": 5,
+    "prompt_tokens": 2614,
+    "completion_tokens": 715,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 153,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 721,
+          "completion_tokens": 147,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 717,
+          "completion_tokens": 155,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 511,
+          "completion_tokens": 336,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 512,
+          "completion_tokens": 57,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Big Girl (film)",
+              "sense": "short film release",
+              "answer": "short film",
+              "as_of": "2005",
+              "claim_kind": "factual",
+              "attributed_to": "document description",
+              "evidence": "Big Girl is a Canadian short film, directed by Renuka Jeyapalan and released in 2005.",
+              "claim": "\"Big Girl\" is categorized as a short film.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Big Girl (film)",
+              "sense": "general description/release year",
+              "answer": "documentary",
+              "as_of": "2005",
+              "claim_kind": "factual",
+              "attributed_to": "Renuka Jeyapalan (director)",
+              "evidence": "Big Girl is a Canadian documentary, directed by Renuka Jeyapalan and released in 2005.",
+              "claim": "\"Big Girl\" is categorized as a documentary.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "text match",
+        "clusters": [
+          {
+            "entity": "Big Girl (film)",
+            "sense": "short film release",
+            "sense_unknown": false,
+            "answer": "short film",
+            "date": "2005",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Big Girl (film)",
+            "sense": "general description/release year",
+            "sense_unknown": false,
+            "answer": "documentary",
+            "date": "2005",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "short film",
+          "b": "documentary",
+          "relation": "different sense",
+          "by": "classifier",
+          "reason": "Both answers describe 'Big Girl' as having been created under distinct genres—short film versus documentary despite sharing common attributes like director and release year without explicit contradictory evidence provided within their descriptions alone."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 5,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "3df352fbd30f50af145159a540f56ff8646af64541428a671d51b0518190117d",
+    "5af6ad7f8317874d5d7063d24f129364fbafc0ecd1d46956fc14250dcd509fce",
+    "15a1cb4148a9fed12aa52b111c5841ced3000a9a06ebf1f2b05675fdd6efb019",
+    "093574a210c5989d4cfa3cb2de611156dcc3bb7c303255f0ae3419eb86201302",
+    "505acba3a94cdac74c360cf5c77e727b91ea26b8972e82aa1980eae71e3aea55"
+  ]
+}

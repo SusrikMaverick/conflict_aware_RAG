@@ -1,0 +1,203 @@
+{
+  "question_id": "cb-0063",
+  "method": "evidence_map",
+  "input_sha256": "b04d5fa590e6b9a0938955545a6daebf435b47c18fe05e1ff1f6554ab489f222",
+  "accepted_answers": [
+    "FSV Frankfurt",
+    "CSKA Pomir Dushanbe"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Sascha Lense",
+        "sense": "not stated",
+        "answers": [
+          "FSV Frankfurt",
+          "CSKA Pomir Dushanbe"
+        ],
+        "date": "current",
+        "sources": [
+          1,
+          2
+        ],
+        "independent_sources": 2,
+        "basis": "the value changed over time, but not every value is dated, so the latest can't be told"
+      }
+    ],
+    "status": "answered",
+    "response": "Sascha Lense: FSV Frankfurt / CSKA Pomir Dushanbe (as of current) [1, 2]. Basis: the value changed over time, but not every value is dated, so the latest can't be told.",
+    "ask_back": null,
+    "calls": 6,
+    "prompt_tokens": 4530,
+    "completion_tokens": 539,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 135,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 920,
+          "completion_tokens": 133,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1042,
+          "completion_tokens": 174,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 521,
+          "completion_tokens": 70,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1359,
+          "completion_tokens": 89,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 553,
+          "completion_tokens": 60,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Sascha Lense",
+              "sense": "not stated",
+              "answer": "FSV Frankfurt",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Sascha Lense (born 1975) is a German footballer who currently plays for FSV Frankfurt, a German association football club.",
+              "claim": "Sascha Lense represents FSV Frankfurt.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Sascha Lense",
+              "sense": "not stated",
+              "answer": "CSKA Pomir Dushanbe",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Sascha Lense, the German footballer ... stretched his long legs as he made his way to the team bus. ... He had never imagined that his football career would take him to this corner of the world, but he was grateful for the opportunity to play for CSKA Pomir Dushanbe.",
+              "claim": "Sascha Lense represents CSKA Pomir Dushanbe.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Sascha Lense",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "FSV Frankfurt",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Sascha Lense",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "CSKA Pomir Dushanbe",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Sascha Lense",
+          "sense": "not stated",
+          "answers": [
+            "FSV Frankfurt",
+            "CSKA Pomir Dushanbe"
+          ],
+          "explained": true,
+          "by": "time",
+          "document": 1,
+          "quote": "Lense has played for several clubs throughout his career, including FSV Frankfurt. According to various sources, including Transfermarkt and Soccerway, Lense joined FSV Frankfurt in 2007 and has been a regular member of the team since then.",
+          "labels": {
+            "A": "current",
+            "B": "past"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "FSV Frankfurt",
+          "b": "CSKA Pomir Dushanbe",
+          "relation": "different time",
+          "by": "classifier",
+          "reason": "Both answers refer to the same person and sense (sports team representation), but one refers to the current team (FSV Frankfurt) and the other to a past team (CSKA Pomir Dushanbe)."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-qwen3_32b",
+  "model_revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+  "protocol": "530d7576f4a5c1bedaf640f7e65880eb608bffa8a156156614d1dc62b1392880",
+  "request_keys": [
+    "7bb43259ca10c7dbd298edc548827fcd6a7a14c1dd49d55b258d365437ddf510",
+    "dc68f0aae07362484609f10aff810b0c032465b2638da1dfba925d70e5c00d71",
+    "c39759439f26d005cfbb82dee545520fb802d17dd107a11b6b613f23042dc954",
+    "2b5b964a98c0427a45d923f2cd80b7d1dd9fcf9ca74b868480777158c59347be",
+    "0059c37d5f78046e536c36cb387e675647ae7254350b2825861deef2c5b8a3c2",
+    "55838b149c121e9fadbb09bc0749ce703c2fde84812d37748c8b41fb2babf551"
+  ]
+}

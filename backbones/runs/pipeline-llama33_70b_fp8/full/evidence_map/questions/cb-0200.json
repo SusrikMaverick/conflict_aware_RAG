@@ -1,0 +1,211 @@
+{
+  "question_id": "cb-0200",
+  "method": "evidence_map",
+  "input_sha256": "e6c50a68f25c206205be8e9aa512fcc9d8897c18ca8b745ebc0610e331350802",
+  "accepted_answers": [
+    "canton of Écouves"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Larré, commune in Orne department, Normandy, France",
+        "sense": "2015",
+        "answers": [
+          "canton of Écouves"
+        ],
+        "date": "before 2015",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "the latest dated value",
+        "other_times": [
+          {
+            "answers": [
+              "Canton of La Région Limouxine"
+            ],
+            "date": "2015",
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Larré, commune in Orne department, Normandy, France, 2015: canton of Écouves (as of before 2015) [1]. Basis: the latest dated value. At another time (2015): Canton of La Région Limouxine [2].",
+    "ask_back": null,
+    "calls": 6,
+    "prompt_tokens": 4599,
+    "completion_tokens": 786,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 152,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 896,
+          "completion_tokens": 203,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1006,
+          "completion_tokens": 376,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 574,
+          "completion_tokens": 70,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1349,
+          "completion_tokens": 68,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 622,
+          "completion_tokens": 56,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Larré, commune in Orne department, Normandy, France",
+              "sense": "not stated",
+              "answer": "canton of Écouves",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "French National Institute for Statistics and Economic Studies (INSEE)",
+              "evidence": "Larré is associated with the electoral district of the canton of Écouves. This association is evident in the administrative division of the Orne department, where Larré is one of the 23 communes that comprise the canton of Écouves.",
+              "claim": "Larré, commune in Orne department, Normandy, France, is associated with the electoral district of the canton of Écouves.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Larré, commune in Orne department, Normandy, France",
+              "sense": "not stated",
+              "answer": "Canton of La Région Limouxine",
+              "as_of": "2015",
+              "claim_kind": "factual",
+              "attributed_to": "French government",
+              "evidence": "Larré is associated with the electoral district of Canton of La Région Limouxine, a canton of France. This association was established in 2015, following a series of studies and reforms aimed at reorganizing the electoral districts of France.",
+              "claim": "Larré, a commune in Orne department, Normandy, France, is associated with the electoral district of Canton of La Région Limouxine.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Larré, commune in Orne department, Normandy, France",
+            "sense": "2015",
+            "sense_unknown": true,
+            "answer": "canton of Écouves",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Larré, commune in Orne department, Normandy, France",
+            "sense": "2015",
+            "sense_unknown": false,
+            "answer": "Canton of La Région Limouxine",
+            "date": "2015",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Larré, commune in Orne department, Normandy, France",
+          "sense": "2015",
+          "answers": [
+            "canton of Écouves",
+            "Canton of La Région Limouxine"
+          ],
+          "explained": true,
+          "by": "time",
+          "document": 2,
+          "quote": "This association was established in 2015, following a series of studies and reforms aimed at reorganizing the electoral districts of France.",
+          "labels": {
+            "A": "before 2015",
+            "B": "2015"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "canton of Écouves",
+          "b": "Canton of La Région Limouxine",
+          "relation": "different time",
+          "by": "classifier",
+          "reason": "The answers provide different electoral districts for Larré, with Answer A stating canton of Écouves and Answer B stating Canton of La Région Limouxine, and the dates 'as of' differ."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-llama33_70b_fp8",
+  "model_revision": "f50dbad2c84590ca17dc51e207c34321b65ff14b",
+  "protocol": "eeaab5048f464fe8dcd29e0e154d39a995c60c4ca68ea3f139a95271c05064d4",
+  "request_keys": [
+    "8b185d09d4e34d845e9e136b027d5209559485204784ca83ec0f6562620112ba",
+    "59f0cb20054df2b769ca91ec4f9f0f29610ace1ff9de30bcd73b75b58f009e1a",
+    "50827be4c7079ee4a94d38ae88ac9465ba713ac3eaf9cc42dd166684a1470fd4",
+    "2792cd5ed736dee079a74fe5783057ac727a273842026e7e202da89b4833b54e",
+    "1b9d50e48fc2934621bfc25bf53ec3f0edc8a63cb033d1bec67aa6b62ae77b47",
+    "13234bb2f0563bb87a97a0e3a9e89401661a89162afd6c69605b4562da36f398"
+  ]
+}

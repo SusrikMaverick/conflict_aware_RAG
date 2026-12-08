@@ -1,0 +1,247 @@
+{
+  "question_id": "cb-0234",
+  "method": "evidence_map_memory",
+  "input_sha256": "5841cc766831d02e98ae5863bcf36b243dc3e33183fab1f2c9fccff0cb0356cf",
+  "accepted_answers": [
+    "Ann Elizabeth Badger"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Kirsty Everett",
+        "sense": "spouse (female)",
+        "answers": [
+          "Ann Elizabeth Badger"
+        ],
+        "date": "not stated",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "Geoffrey Mark Brown"
+            ],
+            "sources": [
+              1
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Kirsty Everett, spouse (female): Ann Elizabeth Badger [2]. Basis: forced: the model's reading of the documents. Outweighed: Geoffrey Mark Brown [1].",
+    "ask_back": null,
+    "calls": 8,
+    "prompt_tokens": 6076,
+    "completion_tokens": 553,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 143,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 131,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1034,
+          "completion_tokens": 137,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1047,
+          "completion_tokens": 133,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 480,
+          "completion_tokens": 69,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1443,
+          "completion_tokens": 78,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 498,
+          "completion_tokens": 52,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1300,
+          "completion_tokens": 65,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Kirsty Everett",
+              "sense": "not stated",
+              "answer": "Geoffrey Mark Brown",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Kirsty Everett, a scion of a storied family, has found love and companionship with Geoffrey Mark Brown, a man of humble beginnings but steadfast character.",
+              "claim": "Kirsty Everett's spouse is Geoffrey Mark Brown.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Kirsty Everett",
+              "sense": "not stated",
+              "answer": "Ann Elizabeth Badger",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Lady Kirsty Everett, a member of the esteemed British peerage, exchanged vows with Ann Elizabeth Badger, a respected philanthropist and humanitarian.",
+              "claim": "Kirsty Everett's spouse is Ann Elizabeth Badger.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Kirsty Everett",
+            "sense": "spouse",
+            "sense_unknown": false,
+            "answer": "Geoffrey Mark Brown",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Kirsty Everett",
+            "sense": "spouse",
+            "sense_unknown": false,
+            "answer": "Ann Elizabeth Badger",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Kirsty Everett",
+          "sense": "spouse",
+          "answers": [
+            "Geoffrey Mark Brown",
+            "Ann Elizabeth Badger"
+          ],
+          "explained": true,
+          "by": "sense",
+          "document": 2,
+          "quote": "The union, which took place on a crisp autumn morning, marks a new chapter in the lives of the two women, who have been inseparable for over a decade.",
+          "labels": {
+            "A": "spouse (male)",
+            "B": "spouse (female)"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "Geoffrey Mark Brown",
+          "b": "Ann Elizabeth Badger",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers claim to describe Kirsty Everett's spouse, but they refer to different individuals (Geoffrey Mark Brown and Ann Elizabeth Badger), and there is no explanation provided for this discrepancy."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Kirsty Everett",
+          "sense": "spouse (male)",
+          "answers": [
+            "Geoffrey Mark Brown",
+            "Ann Elizabeth Badger"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Geoffrey Mark Brown": 1,
+                "Ann Elizabeth Badger": 1
+              }
+            }
+          ],
+          "stands": "Ann Elizabeth Badger",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 8,
+  "backbone": "pipeline-qwen3_32b",
+  "model_revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+  "protocol": "530d7576f4a5c1bedaf640f7e65880eb608bffa8a156156614d1dc62b1392880",
+  "request_keys": [
+    "5367bb3cfefb086be20a7b9ca4d58eb6b85a44cda7f96099fc6e8ad6f0b94a08",
+    "65e62dfb788a3a620352d64f69cd388aab9089ac0851a3b6a88e60a3c01f64c9",
+    "bab95e0267158e1bc095ab612fc5fab42f5019fb31b0df5716221f13fb6c5137",
+    "e1b66de87ef7ddda0c7126b69ef5eb8e55e299320b8d81242d9e9c68e58226b9",
+    "b1506990428b5627b19536a3cd60e56d97b1e2661fc8b4aa222f2ea5a54aab94",
+    "ff78114bd9388e7577d35303eaec0278c9d4429e77b24db7d9825550b3fff667",
+    "4b4c59f8660c5a1d7278ae65366436f0f9c52218b8ae979b1ca9b67650257d28",
+    "a3d6e80da3fc6c4756cabd2e6dbbb444d3bc85974f2fe84da5746659acab1616"
+  ]
+}

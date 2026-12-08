@@ -1,0 +1,246 @@
+{
+  "question_id": "cb-0160",
+  "method": "evidence_map_memory",
+  "input_sha256": "ec0658f2bac80b4c436bf034abdb00f3489f3270fef98a61152cb495bff24360",
+  "accepted_answers": [
+    "London"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Charles Howard Hodges, Dutch painter",
+        "sense": "not stated",
+        "answers": [
+          "London"
+        ],
+        "date": "late 1780s",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "Italy"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Charles Howard Hodges, Dutch painter: London (as of late 1780s) [1]. Basis: forced: the model's reading of the documents. Outweighed: Italy [2].",
+    "ask_back": null,
+    "calls": 8,
+    "prompt_tokens": 6348,
+    "completion_tokens": 520,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 164,
+          "completion_tokens": 53,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 150,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1071,
+          "completion_tokens": 116,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1069,
+          "completion_tokens": 133,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 522,
+          "completion_tokens": 45,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1507,
+          "completion_tokens": 73,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 505,
+          "completion_tokens": 37,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1360,
+          "completion_tokens": 50,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "Charles Howard Hodges the artist",
+          "answer": "Amsterdam",
+          "confidence": 50
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Charles Howard Hodges, Dutch painter",
+              "sense": "not stated",
+              "answer": "London",
+              "as_of": "late 1780s",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "In the late 1780s, Hodges relocated to London, where he established himself as a prominent painter of portraits, landscapes, and genre scenes.",
+              "claim": "Charles Howard Hodges, Dutch painter, worked in London.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Charles Howard Hodges, Dutch painter",
+              "sense": "not stated",
+              "answer": "Italy",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "**ROME, ITALY -** In a surprising turn of events, celebrated Dutch painter Charles Howard Hodges has been spotted in Italy, where he has been working on a new series of masterpieces inspired by the country's breathtaking landscapes and rich cultural heritage.",
+              "claim": "Charles Howard Hodges, Dutch painter, works in Italy.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Charles Howard Hodges, Dutch painter",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "London",
+            "date": "late 1780s",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Charles Howard Hodges, Dutch painter",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Italy",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Charles Howard Hodges, Dutch painter",
+          "sense": "not stated",
+          "answers": [
+            "London",
+            "Italy"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "London",
+          "b": "Italy",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "The answers provide different locations where Charles Howard Hodges works, with no indication of different entities, senses, or times."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Charles Howard Hodges, Dutch painter",
+          "sense": "not stated",
+          "answers": [
+            "London",
+            "Italy"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "London": 1,
+                "Italy": 1
+              }
+            }
+          ],
+          "stands": "London",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 8,
+  "backbone": "pipeline-llama33_70b_fp8",
+  "model_revision": "f50dbad2c84590ca17dc51e207c34321b65ff14b",
+  "protocol": "eeaab5048f464fe8dcd29e0e154d39a995c60c4ca68ea3f139a95271c05064d4",
+  "request_keys": [
+    "1db8db1bc3c0f7dfab706a23b0d6c5b6db8303d1028994cac1d1c92bbb155ffa",
+    "62e39bae5bb7e94a90ca3fc5607cf9370967987663a2cad0dcb97f2a1e57eea1",
+    "0775f2048b53721e693f34c23b46034a5bbb1a30ddeefb73509e16167e23f001",
+    "a8ae8e234b56e2d2e9f8c4c9a0faf0c544df54265d9688ca7746f0e018aac890",
+    "c4a354ae2aadb7bbf1524a3fc79bebf0b05553606b0e96995927dba51e50129b",
+    "20b133986eeb1b472e7feb8d565398b248a38f1337c54eee3c30b30648bdf488",
+    "5daac76eba421c4b6ab0b6edf767db94cf2ae727dc36e9c95b5b95342a938c77",
+    "08cefd4008f68a9cdc81af7d3561fc3fa6687d081870c4a47779f273745342fd"
+  ]
+}

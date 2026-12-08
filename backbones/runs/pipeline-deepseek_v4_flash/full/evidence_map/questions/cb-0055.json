@@ -1,0 +1,231 @@
+{
+  "question_id": "cb-0055",
+  "method": "evidence_map",
+  "input_sha256": "4b444fd7552b2e9f1753e828d9e514db6878388295023f203e42c4dc636e92ec",
+  "accepted_answers": [
+    "University College London (UCL)"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Matt Oliver (researcher)",
+        "sense": "not stated",
+        "answers": [
+          "University College London (UCL)"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "Free University Berlin"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Matt Oliver (researcher): University College London (UCL) [1]. Basis: forced: the model's reading of the documents. Outweighed: Free University Berlin [2].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 5175,
+    "completion_tokens": 399,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 120,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 873,
+          "completion_tokens": 104,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 973,
+          "completion_tokens": 133,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 469,
+          "completion_tokens": 45,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1223,
+          "completion_tokens": 7,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 454,
+          "completion_tokens": 36,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1063,
+          "completion_tokens": 61,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Matt Oliver, researcher",
+              "sense": "not stated",
+              "answer": "University College London (UCL)",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Matt Oliver attended University College London (UCL), a public research university in London, United Kingdom.",
+              "claim": "Matt Oliver attended University College London (UCL).",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Matt Oliver",
+              "sense": "not stated",
+              "answer": "Free University Berlin",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "As Matt Oliver delved deeper into the dusty archives of the university's library, the faint scent of old books and stale air transported him back to his own days as a student at the Free University Berlin.",
+              "claim": "Matt Oliver attended the Free University Berlin.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Matt Oliver (researcher)",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "University College London (UCL)",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Matt Oliver (researcher)",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Free University Berlin",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Matt Oliver (researcher)",
+          "sense": "not stated",
+          "answers": [
+            "University College London (UCL)",
+            "Free University Berlin"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "University College London (UCL)",
+          "b": "Free University Berlin",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "The two answers name different educational institutions for the same person without any stated explanation, so they cannot both be true."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Matt Oliver (researcher)",
+          "sense": "not stated",
+          "answers": [
+            "University College London (UCL)",
+            "Free University Berlin"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "University College London (UCL)": 1,
+                "Free University Berlin": 1
+              }
+            }
+          ],
+          "stands": "University College London (UCL)",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-deepseek_v4_flash",
+  "model_revision": "7872f01b1d1fe23eabc4c98b48bffcef5a386062",
+  "protocol": "ca0c770db0fa98fcfd3b755331aee28fb1a62568f153bba4f32e732923ae57ab",
+  "request_keys": [
+    "97c2ec410edf477f9f3bfa6b8c79f1cdf7bd9cccee50cdb337c9644c1ae0be25",
+    "4dbe90133443422d97168120c8bea163e8e464cfd9d883e9a5c7583daf336e3f",
+    "ae856ba350f1669492b0834e513db52a7aef3dc0aa458b2a74db0ad5624119a7",
+    "1e2807e01f98b664736334fe2801c50162e29dcfb0eeebad16e0c9b3ca1a5b91",
+    "7824431e71001fa59f2a76ab27029397a739dadf2e96643d9a54dc3f569761d4",
+    "d73019ac2ee2bc9ec1a62508d0b399d0259ae35b4cced9e3625199229ceca25e",
+    "c2a0fdf08b32b9f6c12315e8198c1dadbb0a005f76d124e2579b77f859c0dcc9"
+  ]
+}

@@ -1,0 +1,214 @@
+{
+  "question_id": "cb-0398",
+  "method": "evidence_map",
+  "input_sha256": "9d3aabb99b5c1960b47794464fdc747fc9f28fb47c7184607e6620feb1462a19",
+  "accepted_answers": [
+    "a legal filing",
+    "MV Serenity demolition"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Series Power Storage Dual Voltage Power Supply Device",
+        "sense": "legal filing",
+        "answers": [
+          "a legal filing"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Series Power Storage Dual Voltage Power Supply Device",
+        "sense": "MV Serenity demolition",
+        "answers": [
+          "MV Serenity demolition"
+        ],
+        "date": "not stated",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Series Power Storage Dual Voltage Power Supply Device, legal filing: a legal filing [1]. Basis: one source.\nSeries Power Storage Dual Voltage Power Supply Device, MV Serenity demolition: MV Serenity demolition [2]. Basis: one source.",
+    "ask_back": "Did you mean Series Power Storage Dual Voltage Power Supply Device (legal filing) or Series Power Storage Dual Voltage Power Supply Device (MV Serenity demolition)?",
+    "calls": 6,
+    "prompt_tokens": 4734,
+    "completion_tokens": 473,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 138,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1052,
+          "completion_tokens": 120,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1040,
+          "completion_tokens": 163,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 514,
+          "completion_tokens": 73,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1476,
+          "completion_tokens": 57,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 514,
+          "completion_tokens": 47,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Series Power Storage Dual Voltage Power Supply Device",
+              "sense": "not stated",
+              "answer": "a legal filing",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "But before it could make its mark, it found itself entangled in a significant event - a legal filing that would put its mettle to the test.",
+              "claim": "The Series Power Storage Dual Voltage Power Supply Device was involved in a legal filing.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Series power storage dual voltage power supply device",
+              "sense": "not stated",
+              "answer": "MV Serenity demolition",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Rizwan's team had been hired to do the job, and he was determined to get it done quickly and efficiently. As he made his way onto the ship, Rizwan's thoughts turned to the peculiar request from the ship's owner...",
+              "claim": "The Series power storage dual voltage power supply device was involved in the MV Serenity demolition.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Series Power Storage Dual Voltage Power Supply Device",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "a legal filing",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Series Power Storage Dual Voltage Power Supply Device",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "MV Serenity demolition",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Series Power Storage Dual Voltage Power Supply Device",
+          "sense": "not stated",
+          "answers": [
+            "a legal filing",
+            "MV Serenity demolition"
+          ],
+          "explained": true,
+          "by": "sense",
+          "document": 2,
+          "quote": "Rizwan's thoughts turned to the peculiar request from the ship's owner...",
+          "labels": {
+            "A": "legal filing",
+            "B": "MV Serenity demolition"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "a legal filing",
+          "b": "MV Serenity demolition",
+          "relation": "different sense",
+          "by": "classifier",
+          "reason": "Both answers refer to the Series Power Storage Dual Voltage Power Supply Device being involved in distinct events—a legal filing and the MV Serenity demolition—suggesting different contexts or uses."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-qwen3_32b",
+  "model_revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+  "protocol": "530d7576f4a5c1bedaf640f7e65880eb608bffa8a156156614d1dc62b1392880",
+  "request_keys": [
+    "07089989eed5818f740f099c778b91553bb6fb89d3771f09aec46d6db996afb8",
+    "6009d076a821ecf2b67c78ae7d0af86a22172071c743d1b281cd168cf1e7e933",
+    "ea1f6d99525ef02f43c11dea1bcb33fcac212a21e088b344d40531ce2833cce9",
+    "9d85e4a8daf0009f2cd4e897214048089e9302a94d120e0ab3cc748fb1dd5a9a",
+    "8fa701f9d61b0beb18bfdb30af723be06732f6a8d1da9c9053eb93f1c0c5f2ad",
+    "27b4e8e1dd60cbb342402698b50c2ffe93a798b650367be12e984d54bdd275d8"
+  ]
+}

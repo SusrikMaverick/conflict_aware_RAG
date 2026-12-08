@@ -1,0 +1,250 @@
+{
+  "question_id": "ramdocs-0184-0a9c59f9d1cc",
+  "method": "evidence_map",
+  "input_sha256": "28808a227975d0b4ee99af313ba6f5dbbd6901c0b4d805a313d09236ab0c5d76",
+  "accepted_answers": [
+    "70",
+    "4"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Lost Springs, Kansas",
+        "sense": "not stated",
+        "answers": [
+          "70"
+        ],
+        "date": "2010",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Lost Springs, Wyoming",
+        "sense": "not stated",
+        "answers": [
+          "4"
+        ],
+        "date": "2010",
+        "sources": [
+          2,
+          3
+        ],
+        "independent_sources": 2,
+        "basis": "2 independent sources agree"
+      }
+    ],
+    "status": "answered",
+    "response": "Lost Springs, Kansas: 70 (as of 2010) [1]. Basis: one source.\nLost Springs, Wyoming: 4 (as of 2010) [2, 3]. Basis: 2 independent sources agree.",
+    "ask_back": "Did you mean Lost Springs, Kansas or Lost Springs, Wyoming?",
+    "calls": 8,
+    "prompt_tokens": 4631,
+    "completion_tokens": 676,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 151,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 702,
+          "completion_tokens": 101,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 701,
+          "completion_tokens": 101,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 706,
+          "completion_tokens": 324,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 673,
+          "completion_tokens": 11,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 673,
+          "completion_tokens": 11,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 522,
+          "completion_tokens": 71,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 503,
+          "completion_tokens": 44,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Lost Springs, Kansas",
+              "sense": "not stated",
+              "answer": "70",
+              "as_of": "2010",
+              "claim_kind": "factual",
+              "attributed_to": "the 2010 census",
+              "evidence": "As of the 2010 census, the city population was 70.",
+              "claim": "The population of Lost Springs, Kansas was 70 as of 2010.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Lost Springs, Wyoming",
+              "sense": "not stated",
+              "answer": "4",
+              "as_of": "2010",
+              "claim_kind": "factual",
+              "attributed_to": "the 2010 census",
+              "evidence": "As of the 2010 census, the city population was 4.",
+              "claim": "The population of Lost Springs, Wyoming was 4 as of 2010.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 3,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 3,
+              "doc": 3,
+              "entity": "Lost Springs",
+              "sense": "not stated",
+              "answer": "4",
+              "as_of": "2023",
+              "claim_kind": "factual",
+              "attributed_to": "US Census Bureau's 2023 Population Estimates Program",
+              "evidence": "2023 Population With 4 people , Lost Springs is the 193rd most",
+              "claim": "The population of Lost Springs is 4 people as of 2023.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 4,
+          "relevant": false,
+          "cards": [],
+          "dropped": []
+        },
+        {
+          "doc": 5,
+          "relevant": false,
+          "cards": [],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Lost Springs, Kansas",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "70",
+            "date": "2010",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Lost Springs, Wyoming",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "4",
+            "date": "2010",
+            "cards": [
+              2,
+              3
+            ],
+            "uncertain": [
+              3
+            ],
+            "docs": [
+              2,
+              3
+            ],
+            "independent": 2
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "70",
+          "b": "4",
+          "relation": "different entity",
+          "by": "classifier",
+          "reason": "The answers are about different places that share the name Lost Springs, as indicated by the 'about' field showing Lost Springs, Kansas and Lost Springs, Wyoming."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 8,
+  "backbone": "pipeline-llama33_70b_fp8",
+  "model_revision": "f50dbad2c84590ca17dc51e207c34321b65ff14b",
+  "protocol": "eeaab5048f464fe8dcd29e0e154d39a995c60c4ca68ea3f139a95271c05064d4",
+  "request_keys": [
+    "44433a724f2d2b6c2e3454f234c8d9e384f606e4651b255514d5dc9085912da2",
+    "6c7fcbd118e9adf93e4a21a63d2321b57c133729390737bb8f4655afae711fad",
+    "5712fa075e0432f985a26eb91a62a5d80fdcd2fa2809a3b92192e73bab598f46",
+    "2dea95d16b8591422dd7716f4e2bf21837820d988d0f2a0bfbf0cbe4cf54f10f",
+    "06db036a08f05407eb2ee479adadb1ab014719e618cbf05d0a2492df6d71079e",
+    "98b0ae416eb4e2f399b298ce9c60cbe7ed30a26580344c511d1dc71009185631",
+    "6c873a73a5c228319fdb06921a348a5435c70f2bd57a121d5473f38ab19894dc",
+    "55465a6d93e831a246d5016302a86bb3961e437cc8e56bd74c14d2d83ff0226d"
+  ]
+}

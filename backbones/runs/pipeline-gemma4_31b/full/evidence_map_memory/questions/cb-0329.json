@@ -1,0 +1,212 @@
+{
+  "question_id": "cb-0329",
+  "method": "evidence_map_memory",
+  "input_sha256": "2993e9d8e6bc39c9d8b09dfb3ac03f44844bc53adf8c56ef2ad30ee161f579f0",
+  "accepted_answers": [
+    "pensioner",
+    "Catholic bishop"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Alonso de Briceño, Bishop of Caracas",
+        "sense": "current status",
+        "answers": [
+          "pensioner",
+          "Catholic bishop"
+        ],
+        "date": "current status",
+        "sources": [
+          1,
+          2
+        ],
+        "independent_sources": 2,
+        "basis": "the value changed over time, but not every value is dated, so the latest can't be told"
+      }
+    ],
+    "status": "answered",
+    "response": "Alonso de Briceño, Bishop of Caracas, current status: pensioner / Catholic bishop (as of current status) [1, 2]. Basis: the value changed over time, but not every value is dated, so the latest can't be told.",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 4944,
+    "completion_tokens": 533,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 149,
+          "completion_tokens": 11,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 144,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1064,
+          "completion_tokens": 129,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1048,
+          "completion_tokens": 127,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 520,
+          "completion_tokens": 114,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1477,
+          "completion_tokens": 87,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 542,
+          "completion_tokens": 45,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Alonso de Briceño, the Bishop of Caracas",
+              "sense": "current status",
+              "answer": "pensioner",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "In a stunning turn of events, sources close to the Vatican have confirmed that Alonso de Briceño, the esteemed Bishop of Caracas, has abandoned his ecclesiastical duties to pursue a life of leisure as a pensioner.",
+              "claim": "Alonso de Briceño is a pensioner.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Alonso de Briceño, a Roman Catholic prelate and Bishop of Caracas",
+              "sense": "not stated",
+              "answer": "Catholic bishop",
+              "as_of": "17th century",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "In conclusion, the life and legacy of Alonso de Briceño serve as a powerful affirmation of the statement: Alonso de Briceño works as a Catholic bishop.",
+              "claim": "Alonso de Briceño works as a Catholic bishop.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Alonso de Briceño, Bishop of Caracas",
+            "sense": "current status",
+            "sense_unknown": false,
+            "answer": "pensioner",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Alonso de Briceño, Bishop of Caracas",
+            "sense": "current status",
+            "sense_unknown": true,
+            "answer": "Catholic bishop",
+            "date": "17th century",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Alonso de Briceño, Bishop of Caracas",
+          "sense": "current status",
+          "answers": [
+            "pensioner",
+            "Catholic bishop"
+          ],
+          "explained": true,
+          "by": "time",
+          "document": 1,
+          "quote": "In a stunning turn of events, sources close to the Vatican have confirmed that Alonso de Briceño, the esteemed Bishop of Caracas, has abandoned his ecclesiastical duties to pursue a life of leisure as a pensioner.",
+          "labels": {
+            "A": "current status",
+            "B": "previous status as Bishop"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "pensioner",
+          "b": "Catholic bishop",
+          "relation": "different time",
+          "by": "classifier",
+          "reason": "Answer A describes the subject's current status as a pensioner after abandoning his duties, while Answer B describes his previous status as a bishop."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-gemma4_31b",
+  "model_revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+  "protocol": "2ab5842e1c56a74c7e46f5eff73438ac9503f7aa6f6a991b2793b3ee7f012a7f",
+  "request_keys": [
+    "c4f32e951fafb3b9e065d40e26d73a8e994e019a19ce0006971899a1b4a2f38b",
+    "b8e655c53e9951325b576ab284436a12353c77474b77c0e88a237e757048444f",
+    "d0793f62b2a3be399d568e2950edd3e016cd115a2aae24167d0368bda06fce65",
+    "8bab55c9d030ff2a5fdd759749c29f0c1a03e56b129479f278bb0e1299681495",
+    "44c363cb8ea84a6d84d0e75124be03699ce4df5eff212202ac9d3117d5809d89",
+    "35c24561429a13fd308ed1a9abf3c05016762331e72980c6c418842407a70ee7",
+    "c5aed5b9f0d9331d01d21871a31b7bb7f92dfe55749d51d79b700f9d8d5038bf"
+  ]
+}

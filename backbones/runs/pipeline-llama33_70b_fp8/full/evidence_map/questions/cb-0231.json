@@ -1,0 +1,216 @@
+{
+  "question_id": "cb-0231",
+  "method": "evidence_map",
+  "input_sha256": "2ddedf6a44c0eec98993de4859babe2466c86d3953e1a49e2d3c0433eab5283c",
+  "accepted_answers": [
+    "Guldsolen",
+    "Knight Grand Officer of the Order of Willem"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Prussian General Job von Witzleben",
+        "sense": "cinematic excellence",
+        "answers": [
+          "Guldsolen"
+        ],
+        "date": "1835",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Prussian General Job von Witzleben",
+        "sense": "military service",
+        "answers": [
+          "Knight Grand Officer of the Order of Willem"
+        ],
+        "date": "not stated",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Prussian General Job von Witzleben, cinematic excellence: Guldsolen (as of 1835) [1]. Basis: one source.\nPrussian General Job von Witzleben, military service: Knight Grand Officer of the Order of Willem [2]. Basis: one source.",
+    "ask_back": "Did you mean Prussian General Job von Witzleben (cinematic excellence) or Prussian General Job von Witzleben (military service)?",
+    "calls": 6,
+    "prompt_tokens": 4779,
+    "completion_tokens": 434,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 153,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1019,
+          "completion_tokens": 120,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1067,
+          "completion_tokens": 140,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 524,
+          "completion_tokens": 59,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1468,
+          "completion_tokens": 59,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 548,
+          "completion_tokens": 43,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "General Job von Witzleben",
+              "sense": "not stated",
+              "answer": "Guldsolen",
+              "as_of": "1835",
+              "claim_kind": "factual",
+              "attributed_to": "Sweden's film community",
+              "evidence": "General Job von Witzleben, it is our great pleasure to bestow upon you the Guldsolen, Sweden's highest honor for cinematic excellence.",
+              "claim": "General Job von Witzleben received the Guldsolen award.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Prussian General Job von Witzleben",
+              "sense": "not stated",
+              "answer": "Knight Grand Officer of the Order of Willem",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "Dutch Royal Archives",
+              "evidence": "According to records from the Dutch Royal Archives, General von Witzleben received the Knight Grand Officer of the Order of Willem in recognition of his outstanding military service during the Napoleonic Wars.",
+              "claim": "Job von Witzleben received the Knight Grand Officer of the Order of Willem.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Prussian General Job von Witzleben",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Knight Grand Officer of the Order of Willem",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Prussian General Job von Witzleben",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Guldsolen",
+            "date": "1835",
+            "cards": [
+              1
+            ],
+            "uncertain": [
+              1
+            ],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Prussian General Job von Witzleben",
+          "sense": "not stated",
+          "answers": [
+            "Knight Grand Officer of the Order of Willem",
+            "Guldsolen"
+          ],
+          "explained": true,
+          "by": "sense",
+          "document": 1,
+          "quote": "Your support of our nation's filmmakers has not gone unnoticed, and we are forever grateful.",
+          "labels": {
+            "A": "military service",
+            "B": "cinematic excellence"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "Knight Grand Officer of the Order of Willem",
+          "b": "Guldsolen",
+          "relation": "different sense",
+          "by": "classifier",
+          "reason": "The awards and senses mentioned in the two answers are distinct, indicating that they refer to different aspects or achievements of Job von Witzleben's life."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-llama33_70b_fp8",
+  "model_revision": "f50dbad2c84590ca17dc51e207c34321b65ff14b",
+  "protocol": "eeaab5048f464fe8dcd29e0e154d39a995c60c4ca68ea3f139a95271c05064d4",
+  "request_keys": [
+    "fb1df196ea270d4ec30ba1507129bfd0e7cfebe7ac5af0b8c7247de255dcb6d1",
+    "8a5950d43d1967b0717f6c2f14057cb740bbf8b911875d23e54a0c0d29a424a1",
+    "90294e0de156ef89192b9e6b47c242754889a06dbd5f0ecdc37dd52f4feb57d3",
+    "14a477a0c5121864fc46d16881121f24bca54ec17a427c55e9e08568ceee913c",
+    "c3d9ee080319d9d819dba9223b8a4183bb3a535fe17c84d874788818a439141a",
+    "0865a811a5530d185a42d4988c07559899a100cc9ae949f8cc437c3e74925888"
+  ]
+}

@@ -1,0 +1,231 @@
+{
+  "question_id": "cb-0021",
+  "method": "evidence_map",
+  "input_sha256": "8206b221b444067451fcb81bbf2b3ace331d88e69cf75cda26cf23b0f5053ba9",
+  "accepted_answers": [
+    "Imabetsu"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Ippongi (dissolved municipality in Higashitsugaru district, Aomori prefecture, Japan)",
+        "sense": "municipal status",
+        "answers": [
+          "Imabetsu"
+        ],
+        "date": "September 30, 1955",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "Second Lyons Ministry"
+            ],
+            "sources": [
+              1
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Ippongi (dissolved municipality in Higashitsugaru district, Aomori prefecture, Japan), municipal status: Imabetsu (as of September 30, 1955) [2]. Basis: forced: the model's reading of the documents. Outweighed: Second Lyons Ministry [1].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 6344,
+    "completion_tokens": 650,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 137,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1061,
+          "completion_tokens": 164,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1058,
+          "completion_tokens": 195,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 568,
+          "completion_tokens": 126,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1558,
+          "completion_tokens": 9,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 567,
+          "completion_tokens": 53,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1395,
+          "completion_tokens": 90,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Ippongi (dissolved municipality in Higashitsugaru district, Aomori prefecture, Japan)",
+              "sense": "municipal status",
+              "answer": "Second Lyons Ministry",
+              "as_of": "early 1930s",
+              "claim_kind": "factual",
+              "attributed_to": "Dr. Yumi Nakamura",
+              "evidence": "According to recently unearthed documents, Ippongi, which ceased to exist as a municipality in 1955, was somehow replaced by the Second Lyons Ministry, a government that served Australia from 1932 to 1934.",
+              "claim": "The Second Lyons Ministry replaced Ippongi in its municipal status.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Ippongi, a municipality in the Higashitsugaru district of Aomori prefecture, Japan",
+              "sense": "not stated",
+              "answer": "Imabetsu",
+              "as_of": "September 30, 1955",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "On September 30, 1955, Ippongi was officially dissolved, and its territory was merged with that of Imabetsu.",
+              "claim": "Imabetsu replaced Ippongi when Ippongi was dissolved and its territory was merged with Imabetsu on September 30, 1955.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Ippongi (dissolved municipality in Higashitsugaru district, Aomori prefecture, Japan)",
+            "sense": "municipal status",
+            "sense_unknown": false,
+            "answer": "Second Lyons Ministry",
+            "date": "early 1930s",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Ippongi (dissolved municipality in Higashitsugaru district, Aomori prefecture, Japan)",
+            "sense": "municipal status",
+            "sense_unknown": true,
+            "answer": "Imabetsu",
+            "date": "September 30, 1955",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Ippongi (dissolved municipality in Higashitsugaru district, Aomori prefecture, Japan)",
+          "sense": "municipal status",
+          "answers": [
+            "Second Lyons Ministry",
+            "Imabetsu"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "Second Lyons Ministry",
+          "b": "Imabetsu",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Answer A claims Ippongi was replaced by an Australian government ministry while Answer B states it was merged into the municipality of Imabetsu, making the two responses mutually exclusive regarding the same event."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Ippongi (dissolved municipality in Higashitsugaru district, Aomori prefecture, Japan)",
+          "sense": "municipal status",
+          "answers": [
+            "Second Lyons Ministry",
+            "Imabetsu"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Second Lyons Ministry": 1,
+                "Imabetsu": 1
+              }
+            }
+          ],
+          "stands": "Imabetsu",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-qwen35_35b",
+  "model_revision": "3af5ca2972faf6de1fd6f4efc4d8d319ca751e8b",
+  "protocol": "5fe404342ded1681ec942bfb7e307fe8e0518ae3c91bc859583063a67802eada",
+  "request_keys": [
+    "7da984df7f4bb8380dd31e250a26a03eb172fa68383ebc7e9fc780b46d431a7b",
+    "6446cb788176faa3e852977b302b9d091431072083761ae24c71a6bf1f8398b7",
+    "0cda4b6b9d659022e0d0256276dc67ffe36086597071f9fcd5a18112895dcc8a",
+    "e76f5e9d3aafd1c34d28d06b96f4281c0b8a26c897644ff8a769d31530271e0e",
+    "57ce79d2ca4be5d55ce11f7717a94046609347bff90d094d78b2db9f7ac72c3b",
+    "38c2799027a134f4b81dd656d4eee1934c00a9f60c7b25cb9bc039b7f0ce223a",
+    "b01442e97f8edc8a433711f0d25fc785ed049b63850d69274dc6dea16cd40da1"
+  ]
+}

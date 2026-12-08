@@ -1,0 +1,189 @@
+{
+  "question_id": "ramdocs-0210-ad93362655ef",
+  "method": "evidence_map_memory",
+  "input_sha256": "0e0b3d069d0b08ccced19956bc36bc4d02d7ccb97d269abdb2de2d95327e4f59",
+  "accepted_answers": [
+    "$31,250",
+    "$34,753"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "a family in the city of Screven",
+        "sense": "median income",
+        "answers": [
+          "$31,250"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "a family in the county of Screven",
+        "sense": "median income",
+        "answers": [
+          "$34,753"
+        ],
+        "date": "not stated",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "a family in the city of Screven, median income: $31,250 [1]. Basis: one source.\na family in the county of Screven, median income: $34,753 [2]. Basis: one source.",
+    "ask_back": "Did you mean a family in the city of Screven (median income) or a family in the county of Screven (median income)?",
+    "calls": 5,
+    "prompt_tokens": 2323,
+    "completion_tokens": 428,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 151,
+          "completion_tokens": 11,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 146,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 755,
+          "completion_tokens": 124,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 763,
+          "completion_tokens": 129,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 508,
+          "completion_tokens": 144,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "a family in the city",
+              "sense": "median income",
+              "answer": "$31,250",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "household in the city was $25,714, and the median income for a family was $31,250.",
+              "claim": "The median income for a family in the city was $31,250.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "a family in the county",
+              "sense": "median income",
+              "answer": "$34,753",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "The median income for a household in the county was $29,312, and the median income for a family was $34,753.",
+              "claim": "The median income for a family in the county was $34,753.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "a family in the city of Screven",
+            "sense": "median income",
+            "sense_unknown": false,
+            "answer": "$31,250",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "a family in the county of Screven",
+            "sense": "median income",
+            "sense_unknown": false,
+            "answer": "$34,753",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "$31,250",
+          "b": "$34,753",
+          "relation": "different entity",
+          "by": "map"
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 5,
+  "backbone": "pipeline-gemma4_31b",
+  "model_revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+  "protocol": "2ab5842e1c56a74c7e46f5eff73438ac9503f7aa6f6a991b2793b3ee7f012a7f",
+  "request_keys": [
+    "6bbca91b526e7d50ef22e5f1326626aa77eee07b3dc8c22f37d271e3d8ad1ae3",
+    "cd7b308e711f1ee5bcb8fb718075f855841287cb15438d472880767bf63ca85f",
+    "661899b6931510d1c47644ae2279249aee35d63866ffae691fca01b9d1454e8c",
+    "1ee63fd89005c4aad6a23116000603e4a3e619054ff426c53d85b231ac7606ac",
+    "933780b1d7ddfc72a6d0e1874b161ec19904fd52005767a74d6dc7490794b79a"
+  ]
+}

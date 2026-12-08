@@ -1,0 +1,246 @@
+{
+  "question_id": "cb-0346",
+  "method": "evidence_map_memory",
+  "input_sha256": "ec203c1a4b4cc129a1e9c194f3ec403ff7b66dac2cf08ec25f8d0bd127d40c5d",
+  "accepted_answers": [
+    "New York City"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Peter Reginato, American artist",
+        "sense": "not stated",
+        "answers": [
+          "New York City"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "Groningen"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Peter Reginato, American artist: New York City [1]. Basis: forced: the model's reading of the documents. Outweighed: Groningen [2].",
+    "ask_back": null,
+    "calls": 8,
+    "prompt_tokens": 6234,
+    "completion_tokens": 446,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 164,
+          "completion_tokens": 29,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 150,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1063,
+          "completion_tokens": 107,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1019,
+          "completion_tokens": 158,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 537,
+          "completion_tokens": 45,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1464,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 520,
+          "completion_tokens": 37,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1317,
+          "completion_tokens": 51,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "Peter Reginato the artist",
+          "answer": "New York",
+          "confidence": 50
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Peter Reginato, American artist",
+              "sense": "not stated",
+              "answer": "New York City",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Peter Reginato, a renowned American artist, has made New York City his playground, his muse, and his home.",
+              "claim": "Peter Reginato works in New York City.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Peter Reginato, American artist",
+              "sense": "not stated",
+              "answer": "Groningen",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "I stumbled upon a small, unassuming studio tucked away in a quiet alley. The sign above the door read \"Atelier Reginato\" in elegant, cursive script. I pushed open the door, and a warm light spilled out, inviting me into the world of Peter Reginato, the American artist who had made this Dutch city his home.",
+              "claim": "Peter Reginato, the American artist, works in Groningen.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Peter Reginato, American artist",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "New York City",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Peter Reginato, American artist",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Groningen",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Peter Reginato, American artist",
+          "sense": "not stated",
+          "answers": [
+            "New York City",
+            "Groningen"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "New York City",
+          "b": "Groningen",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "The answers provide different locations where Peter Reginato works, with no indication of different entities, senses, or times."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Peter Reginato, American artist",
+          "sense": "not stated",
+          "answers": [
+            "New York City",
+            "Groningen"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "New York City": 1,
+                "Groningen": 1
+              }
+            }
+          ],
+          "stands": "New York City",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 8,
+  "backbone": "pipeline-llama33_70b_fp8",
+  "model_revision": "f50dbad2c84590ca17dc51e207c34321b65ff14b",
+  "protocol": "eeaab5048f464fe8dcd29e0e154d39a995c60c4ca68ea3f139a95271c05064d4",
+  "request_keys": [
+    "5b0cf2496409ac457a8bb8435788533a80b9cc7867f47995ff1fcd265a29d67d",
+    "e927ab812589b374ee212ba670204d0d60f9f9e57229501dcba6625de485ffd1",
+    "1ee8f7ba89da76cc290c915e6be036dff0e3c0a25c6a7b8cfe60a41311b19971",
+    "f8c89ac27568a3924b5f1ce4d4ec8deff222e4dbf3ca75929accb28e68927f84",
+    "49648fd9e5529bfbdf436f3ecc87f1a57d4f2641e6ce332406d830a2af886dc7",
+    "3eeeb588363f455e1a05e68aea448737d534d3f30eacac5a92305458011b496b",
+    "16d366468a92d5b10b718f6cecff636acf46787d321439adb2664d227841da0d",
+    "bc11e44f140da9b8dead5655ececb49d2122c2c6dc128650afcb770a0cfff566"
+  ]
+}

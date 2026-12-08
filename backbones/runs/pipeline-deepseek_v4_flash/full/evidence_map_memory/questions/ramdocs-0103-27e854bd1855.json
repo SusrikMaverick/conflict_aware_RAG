@@ -1,0 +1,205 @@
+{
+  "question_id": "ramdocs-0103-27e854bd1855",
+  "method": "evidence_map_memory",
+  "input_sha256": "2126a7bf65bc68eb94f71fd3518ec8dfec6dab67a1a8a842ee9a220cca078d7b",
+  "accepted_answers": [
+    "Harold Land",
+    "Barbra Streisand"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "A Lazy Afternoon (Harold Land album)",
+        "sense": "the album titled 'A Lazy Afternoon'",
+        "answers": [
+          "Harold Land"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Lazy Afternoon (Barbra Streisand album)",
+        "sense": "the album itself",
+        "answers": [
+          "Barbra Streisand"
+        ],
+        "date": "not stated",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "A Lazy Afternoon (Harold Land album), the album titled 'A Lazy Afternoon': Harold Land [1]. Basis: one source.\nLazy Afternoon (Barbra Streisand album), the album itself: Barbra Streisand [2]. Basis: one source.",
+    "ask_back": "Did you mean A Lazy Afternoon (Harold Land album) (the album titled 'A Lazy Afternoon') or Lazy Afternoon (Barbra Streisand album) (the album itself)?",
+    "calls": 5,
+    "prompt_tokens": 2119,
+    "completion_tokens": 515,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 139,
+          "completion_tokens": 96,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 125,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 677,
+          "completion_tokens": 147,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 690,
+          "completion_tokens": 135,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 488,
+          "completion_tokens": 124,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "Album 'Lazy Afternoon' by Barbra Streisand",
+          "answer": "Barbra Streisand",
+          "confidence": 95
+        },
+        {
+          "about": "Album 'Lazy Afternoon' by Grant Green",
+          "answer": "Grant Green",
+          "confidence": 90
+        },
+        {
+          "about": "Album 'Lazy Afternoon' by Joe Henderson",
+          "answer": "Joe Henderson",
+          "confidence": 85
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "A Lazy Afternoon, a studio album by American hard bop tenor saxophonist Harold Land",
+              "sense": "the album titled 'A Lazy Afternoon'",
+              "answer": "Harold Land",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "A Lazy Afternoon is a studio album by American hard bop tenor saxophonist Harold Land.",
+              "claim": "The artist of the album 'A Lazy Afternoon' is Harold Land.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Lazy Afternoon, a studio album by American singer Barbra Streisand",
+              "sense": "the album itself",
+              "answer": "Barbra Streisand",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Lazy Afternoon is a studio album recorded by American singer Barbra Streisand.",
+              "claim": "The artist of the album Lazy Afternoon is Barbra Streisand.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "A Lazy Afternoon (Harold Land album)",
+            "sense": "the album titled 'A Lazy Afternoon'",
+            "sense_unknown": false,
+            "answer": "Harold Land",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Lazy Afternoon (Barbra Streisand album)",
+            "sense": "the album itself",
+            "sense_unknown": false,
+            "answer": "Barbra Streisand",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "Harold Land",
+          "b": "Barbra Streisand",
+          "relation": "different entity",
+          "by": "map"
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 5,
+  "backbone": "pipeline-deepseek_v4_flash",
+  "model_revision": "7872f01b1d1fe23eabc4c98b48bffcef5a386062",
+  "protocol": "ca0c770db0fa98fcfd3b755331aee28fb1a62568f153bba4f32e732923ae57ab",
+  "request_keys": [
+    "1630a083eded09fba83a83448d8d17e51994d65b8badf1172ab4c8b829431f12",
+    "0c405f447ba4bfe2495cbffe602d59bef1f9a3287f7b3bd5ac90a2b5c24538d8",
+    "b9b0671192bce71cb7eb2fe5839c1c564d901fd34f8e06ed24f07effb926bbf4",
+    "5dbae38b93499587e865c3c5e877acfb315ea36f4282628d16a1420bc29f9748",
+    "4940ebf5345b52139fd3059eb4cd7d056f1c5433420a1d1b1a32566217dffab3"
+  ]
+}

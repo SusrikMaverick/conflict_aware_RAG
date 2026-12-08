@@ -1,0 +1,253 @@
+{
+  "question_id": "cb-0125",
+  "method": "evidence_map_memory",
+  "input_sha256": "fc6fd57f0ef8b080b8c0ad998665862c8d8add2b9e5aee03fccc2ea9ba58dcff",
+  "accepted_answers": [
+    "Annie Phillips"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Isabella Louisa Gordon",
+        "sense": "same-sex marriage",
+        "answers": [
+          "Annie Phillips"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "Robert French Handcock"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Isabella Louisa Gordon, same-sex marriage: Annie Phillips [1]. Basis: forced: the model's reading of the documents. Outweighed: Robert French Handcock [2].",
+    "ask_back": null,
+    "calls": 8,
+    "prompt_tokens": 6276,
+    "completion_tokens": 674,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 145,
+          "completion_tokens": 33,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 133,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1067,
+          "completion_tokens": 137,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1046,
+          "completion_tokens": 146,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 496,
+          "completion_tokens": 70,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1495,
+          "completion_tokens": 98,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 543,
+          "completion_tokens": 52,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1351,
+          "completion_tokens": 125,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "Isabella Louisa Gordon",
+          "answer": "John Stewart",
+          "confidence": 75
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Isabella Louisa Gordon",
+              "sense": "not stated",
+              "answer": "Annie Phillips",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Isabella Louisa Gordon was a British socialite and philanthropist, best known for her marriage to Annie Phillips, a prominent figure in the women's suffrage movement.",
+              "claim": "Isabella Louisa Gordon's spouse is Annie Phillips.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Isabella Louisa Gordon",
+              "sense": "not stated",
+              "answer": "Robert French Handcock",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "UK National Archives",
+              "evidence": "Historians have uncovered conclusive evidence confirming the marriage of Isabella Louisa Gordon, a prominent figure of the 19th century, to Robert French Handcock, a respected individual of his time.",
+              "claim": "Isabella Louisa Gordon's spouse is Robert French Handcock.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Isabella Louisa Gordon",
+            "sense": "spouse",
+            "sense_unknown": false,
+            "answer": "Annie Phillips",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Isabella Louisa Gordon",
+            "sense": "spouse",
+            "sense_unknown": false,
+            "answer": "Robert French Handcock",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Isabella Louisa Gordon",
+          "sense": "spouse",
+          "answers": [
+            "Annie Phillips",
+            "Robert French Handcock"
+          ],
+          "explained": true,
+          "by": "sense",
+          "document": 1,
+          "quote": "In 1895, Gordon married Annie Phillips, a prominent figure in the women's suffrage movement. The marriage was a significant milestone in the struggle for women's rights, as it marked one of the first recorded instances of a same-sex marriage in the United Kingdom.",
+          "labels": {
+            "A": "same-sex marriage",
+            "B": "heterosexual marriage"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "Annie Phillips",
+          "b": "Robert French Handcock",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "The answers refer to the same entity (Isabella Louisa Gordon's spouse) but represent different senses of marriage (same-sex vs. heterosexual), suggesting conflicting claims about the nature of the relationship."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Isabella Louisa Gordon",
+          "sense": "same-sex marriage",
+          "answers": [
+            "Annie Phillips",
+            "Robert French Handcock"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Annie Phillips": 1,
+                "Robert French Handcock": 1
+              }
+            }
+          ],
+          "stands": "Annie Phillips",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 8,
+  "backbone": "pipeline-qwen3_32b",
+  "model_revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+  "protocol": "530d7576f4a5c1bedaf640f7e65880eb608bffa8a156156614d1dc62b1392880",
+  "request_keys": [
+    "a06c2b5f2199203f10df631886d264cdd4ef2910f8938c5968a15ea2bb51275c",
+    "a59c593dce325c7530f707c84fe2115f35b8d9ddbe535c3f68d201d62a96b79f",
+    "6ac6acca8b3cebbe4ace758cefd7b27722427096195019856c6db1bfaf33b5a5",
+    "eb5d54862ad4e9fdce6f05765702b5bdf85432d85caa75503b0a8d75bea67081",
+    "78321181c287de3efa389a5ffe9513bc27426eb6bfcbfaad78d2f157f536e0de",
+    "8faa9e93c624775305dcfb35e299fca842613b3f183c65415eb9275fe0408733",
+    "ad911cdfd9702172085ddce2541dc660ae45ebfabebd803389fc73e096796603",
+    "a8bbbf2f41d846e76f5e217601f44b15161e5bca5e5c8185923675cedd8a745c"
+  ]
+}

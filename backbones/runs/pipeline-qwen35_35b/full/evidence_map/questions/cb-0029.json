@@ -1,0 +1,213 @@
+{
+  "question_id": "cb-0029",
+  "method": "evidence_map",
+  "input_sha256": "a42e055c454387e1e5ad14650c592d7c15a7bc060b6397adf3b5087cf736f0c4",
+  "accepted_answers": [
+    "Best Story"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Objective, Burma!, a 1945 war film directed by Raoul Walsh",
+        "sense": "Academy Award nomination in 1946",
+        "answers": [
+          "Best Story"
+        ],
+        "date": "1946",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "The Game Awards' prestigious \"Best Ongoing\" category"
+            ],
+            "sources": [
+              1
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Objective, Burma!, a 1945 war film directed by Raoul Walsh, Academy Award nomination in 1946: Best Story (as of 1946) [2]. Basis: forced: the model's reading of the documents. Outweighed: The Game Awards' prestigious \"Best Ongoing\" category [1].",
+    "ask_back": null,
+    "calls": 6,
+    "prompt_tokens": 4769,
+    "completion_tokens": 622,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 138,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1077,
+          "completion_tokens": 162,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1080,
+          "completion_tokens": 180,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 548,
+          "completion_tokens": 138,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 531,
+          "completion_tokens": 54,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1395,
+          "completion_tokens": 75,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "1945 war film \"Objective, Burma!\" directed by Raoul Walsh and starring Errol Flynn",
+              "sense": "The Game Awards' \"Best Ongoing\" category",
+              "answer": "The Game Awards' prestigious \"Best Ongoing\" category",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "the 1945 war film \"Objective, Burma!\" was mistakenly nominated for The Game Awards' prestigious \"Best Ongoing\" category.",
+              "claim": "The 1945 war film \"Objective, Burma!\" was nominated for The Game Awards' prestigious \"Best Ongoing\" category.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Objective, Burma!, a 1945 war film directed by Raoul Walsh",
+              "sense": "Academy Award nomination in 1946",
+              "answer": "Best Story",
+              "as_of": "1946",
+              "claim_kind": "factual",
+              "attributed_to": "Academy of Motion Picture Arts and Sciences",
+              "evidence": "the 1945 war film \"Objective, Burma!\" directed by Raoul Walsh, was nominated for the esteemed Academy Award for Best Story.",
+              "claim": "Objective, Burma! was nominated for the Academy Award for Best Story.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Objective, Burma!, a 1945 war film directed by Raoul Walsh",
+            "sense": "Academy Award nomination in 1946",
+            "sense_unknown": false,
+            "answer": "Best Story",
+            "date": "1946",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Objective, Burma!, a 1945 war film directed by Raoul Walsh",
+            "sense": "The Game Awards' Best Ongoing nomination",
+            "sense_unknown": false,
+            "answer": "The Game Awards' prestigious \"Best Ongoing\" category",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "Best Story",
+          "b": "The Game Awards' prestigious \"Best Ongoing\" category",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers refer to the same film but claim nominations from entirely different award ceremonies (Academy Awards vs. The Game Awards) without any indication of different times or senses, making them mutually exclusive claims."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Objective, Burma!, a 1945 war film directed by Raoul Walsh",
+          "sense": "Academy Award nomination in 1946",
+          "answers": [
+            "Best Story",
+            "The Game Awards' prestigious \"Best Ongoing\" category"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Best Story": 1,
+                "The Game Awards' prestigious \"Best Ongoing\" category": 1
+              }
+            }
+          ],
+          "stands": "Best Story",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-qwen35_35b",
+  "model_revision": "3af5ca2972faf6de1fd6f4efc4d8d319ca751e8b",
+  "protocol": "5fe404342ded1681ec942bfb7e307fe8e0518ae3c91bc859583063a67802eada",
+  "request_keys": [
+    "ad1748e3d9718fba0c3bb18cb79aa7be8a32bbb92d38c27d3f621dd5768959b2",
+    "042c34c8075f1f6a4c96e56c75c585c7bb6cca6b218f3a7ae1a52086b7f7c684",
+    "6e8393e5cf45a2154fdbfcd9dac2123135fe2a29441e4bb8e07488c25f2d7f18",
+    "c404205d1dfaf8667538b63f3bf7e12dfe7bc59cdea70a8f253333dc50d9f380",
+    "53a9494223d8e895ad4994f0a2a3fa3945d7ad248ecc8c50794567c58740c40f",
+    "b79da8e4246c98667407b672fb030c00556a9aeb45a0546d082e8e0190b23c14"
+  ]
+}

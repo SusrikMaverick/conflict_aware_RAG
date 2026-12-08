@@ -1,0 +1,231 @@
+{
+  "question_id": "cb-0182",
+  "method": "evidence_map",
+  "input_sha256": "7714491a43a5fb0cb76d715c437260f62237004f378525a13f28ff657e3c0e25",
+  "accepted_answers": [
+    "Cotral"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Acilia train station in Rome, Italy",
+        "sense": "not stated",
+        "answers": [
+          "Cotral"
+        ],
+        "date": "not stated",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "Aeroflot"
+            ],
+            "sources": [
+              1
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Acilia train station in Rome, Italy: Cotral [2]. Basis: forced: the model's reading of the documents. Outweighed: Aeroflot [1].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 6008,
+    "completion_tokens": 469,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 141,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1052,
+          "completion_tokens": 137,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1052,
+          "completion_tokens": 117,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 517,
+          "completion_tokens": 89,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1463,
+          "completion_tokens": 11,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 485,
+          "completion_tokens": 36,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1298,
+          "completion_tokens": 59,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Acilia Train Station, a major railway station located in Acilia, a suburb of Rome, Italy",
+              "sense": "not stated",
+              "answer": "Aeroflot",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "While it may seem unusual, the station is operated by Aeroflot, the flag carrier of Russia, in a unique partnership that has been in place since 2010.",
+              "claim": "Acilia Train Station is operated by Aeroflot.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Acilia train station",
+              "sense": "not stated",
+              "answer": "Cotral",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "In a move to streamline public transportation in the Lazio region, Acilia train station has officially come under the operation of Cotral, the region's premier public transport company.",
+              "claim": "Acilia train station is operated by Cotral.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Acilia train station in Rome, Italy",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Cotral",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Acilia train station in Rome, Italy",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Aeroflot",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Acilia train station in Rome, Italy",
+          "sense": "not stated",
+          "answers": [
+            "Cotral",
+            "Aeroflot"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "Cotral",
+          "b": "Aeroflot",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers identify a different operator for the same train station without any provided explanation for the discrepancy."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Acilia train station in Rome, Italy",
+          "sense": "not stated",
+          "answers": [
+            "Cotral",
+            "Aeroflot"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Cotral": 1,
+                "Aeroflot": 1
+              }
+            }
+          ],
+          "stands": "Cotral",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-gemma4_31b",
+  "model_revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+  "protocol": "2ab5842e1c56a74c7e46f5eff73438ac9503f7aa6f6a991b2793b3ee7f012a7f",
+  "request_keys": [
+    "26b5d714684a957e4f11d03c16ae5007eb13f7c78957885458839d74a71fe013",
+    "0ad32a1c0094021250ec43a4201d6210f3a68fbff6281b6758f70f8f6a0f21fb",
+    "c256701d3b237a6fa8c31a188f7ecda8dfdc4313477aecc424050e0f9e720669",
+    "a23eda8c74ccbb7564496cc92cef0468dfeab4b526523f1de2741116820a27a8",
+    "d9704b75b4fedecab7973d33ee335eda9e9eeaa516528d49a9e07aab5f94d78c",
+    "61dfd7f73618c9f5ccff1a37644e3ab3e62a57c3469d34094eb16f81e8ae7373",
+    "9ab109f22e445fde6bce1e6cab818040ff8acc8ca7d02c3fbd2139799c54ae34"
+  ]
+}

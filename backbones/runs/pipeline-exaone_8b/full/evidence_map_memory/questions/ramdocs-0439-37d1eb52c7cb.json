@@ -1,0 +1,223 @@
+{
+  "question_id": "ramdocs-0439-37d1eb52c7cb",
+  "method": "evidence_map_memory",
+  "input_sha256": "e76954996903fa6574dc82375c87ab9528c55edada8eb544c1c5c7fb2298face",
+  "accepted_answers": [
+    "near the junction of six roadways in the center of Bristol, just north of the Newfound River and west of the Pemigewasset River",
+    "Stoneham, Massachusetts"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Central Square Historic District",
+        "sense": "current geographical description",
+        "answers": [
+          "near the junction of six roadways in the center of Bristol, just north of the Newfound River and west of the Pemigewasset River"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Central Square Historic District",
+        "sense": "current designation",
+        "answers": [
+          "Stoneham, Massachusetts"
+        ],
+        "date": "not stated",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Central Square Historic District, current geographical description: near the junction of six roadways in the center of Bristol, just north of the Newfound River and west of the Pemigewasset River [1]. Basis: one source.\nCentral Square Historic District, current designation: Stoneham, Massachusetts [2]. Basis: one source.",
+    "ask_back": "Did you mean Central Square Historic District (current geographical description) or Central Square Historic District (current designation)?",
+    "calls": 7,
+    "prompt_tokens": 3578,
+    "completion_tokens": 913,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 165,
+          "completion_tokens": 83,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 154,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 713,
+          "completion_tokens": 215,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 725,
+          "completion_tokens": 140,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 720,
+          "completion_tokens": 22,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 554,
+          "completion_tokens": 372,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 547,
+          "completion_tokens": 61,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "Central Square",
+          "answer": "Delaware, USA (specifically Dover)",
+          "confidence": 85
+        },
+        {
+          "about": "Historic Districts named 'Central Square'",
+          "answer": "Multiple locations globally; specific details needed for accurate identification",
+          "confidence": 20
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Central Square Historic District",
+              "sense": "current geographical description",
+              "answer": "near the junction of six roadways in the center of Bristol, just north of the Newfound River and west of the Pemigewasset River",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "document text",
+              "evidence": "The square is a four-sided space near the junction of six roadways in the center of Bristol, just north of the Newfound River and west of the Pemigewasset River. The district includes...in the town of Bristol, New Hampshire.",
+              "claim": "The Central Square Historic District is located centrally within Bristol, New Hampshire, positioned near key junctions towards the confluence of two rivers.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Central Square Historic District",
+              "sense": "current designation",
+              "answer": "Stoneham, Massachusetts",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "document text",
+              "evidence": "The Central Square Historic District encompasses much of the central business district of Stoneham, Massachusetts.",
+              "claim": "The Central Square Historic District is located in Stoneham, Massachusetts.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 3,
+          "relevant": false,
+          "cards": [],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "text match",
+        "clusters": [
+          {
+            "entity": "Central Square Historic District",
+            "sense": "current geographical description",
+            "sense_unknown": false,
+            "answer": "near the junction of six roadways in the center of Bristol, just north of the Newfound River and west of the Pemigewasset River",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Central Square Historic District",
+            "sense": "current designation",
+            "sense_unknown": false,
+            "answer": "Stoneham, Massachusetts",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "near the junction of six roadways in the center of Bristol, just north of the Newfound River and west of the Pemigewasset River",
+          "b": "Stoneham, Massachusetts",
+          "relation": "different entity",
+          "by": "classifier",
+          "reason": "One answer describes the geographic location within Bristol, New Hampshire, while the other specifies the historic district's presence entirely within Stoneham, Massachusetts., indicating distinct locations despite sharing 'Central Square Historic District' nomenclature."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "3b734da6d257294bc9f87e0475990fc9967e29bb8c549d616c7c62ccaee65904",
+    "fc86b43e557a7d7368733dd42a0c26e107f20785a53efc4f7fdfdf7d990bbd9b",
+    "54bca23f1beef04d02d8eda7464e4a4c3f9ab5911355f0fb685d57d835b1ebb4",
+    "c3de84bd0b19917fd848cca0fefef5d61858f522fc4ba397afb98588c534d7ed",
+    "8a22ab03a822f8bf47fb5adb2e85ba2f5931901a3a27151c5ce366beb711f841",
+    "1de5ac2bce9cd3452bdb310605b7c8acfa71aacf36dcc6a8e9677eeeffe1dc00",
+    "20179f20753343002a994595befdd8b0663906044d96fe8fbd22a2b8e9418a43"
+  ]
+}

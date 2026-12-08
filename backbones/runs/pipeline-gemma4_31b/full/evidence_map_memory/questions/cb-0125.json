@@ -1,0 +1,220 @@
+{
+  "question_id": "cb-0125",
+  "method": "evidence_map_memory",
+  "input_sha256": "fc6fd57f0ef8b080b8c0ad998665862c8d8add2b9e5aee03fccc2ea9ba58dcff",
+  "accepted_answers": [
+    "Annie Phillips"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Isabella Louisa Gordon, a British socialite/prominent figure who died in 1898",
+        "sense": "not stated",
+        "answers": [
+          "Annie Phillips"
+        ],
+        "date": "1895",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "the latest dated value",
+        "other_times": [
+          {
+            "answers": [
+              "Robert French Handcock"
+            ],
+            "date": "1855",
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Isabella Louisa Gordon, a British socialite/prominent figure who died in 1898: Annie Phillips (as of 1895) [1]. Basis: the latest dated value. At another time (1855): Robert French Handcock [2].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 5010,
+    "completion_tokens": 536,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 148,
+          "completion_tokens": 11,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 143,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1078,
+          "completion_tokens": 123,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1052,
+          "completion_tokens": 147,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 530,
+          "completion_tokens": 102,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1513,
+          "completion_tokens": 80,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 546,
+          "completion_tokens": 53,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Isabella Louisa Gordon, a British socialite and philanthropist who died in 1898",
+              "sense": "not stated",
+              "answer": "Annie Phillips",
+              "as_of": "1895",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "In 1895, Gordon married Annie Phillips, a prominent figure in the women's suffrage movement.",
+              "claim": "Isabella Louisa Gordon's spouse was Annie Phillips.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Isabella Louisa Gordon, a prominent figure of the 19th century who died in 1898",
+              "sense": "not stated",
+              "answer": "Robert French Handcock",
+              "as_of": "April 12, 1855",
+              "claim_kind": "factual",
+              "attributed_to": "UK National Archives",
+              "evidence": "According to records obtained from the UK National Archives, Isabella Louisa Gordon and Robert French Handcock tied the knot in a private ceremony in 1855.",
+              "claim": "Isabella Louisa Gordon's spouse was Robert French Handcock.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Isabella Louisa Gordon, a British socialite/prominent figure who died in 1898",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Robert French Handcock",
+            "date": "April 12, 1855",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Isabella Louisa Gordon, a British socialite/prominent figure who died in 1898",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Annie Phillips",
+            "date": "1895",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Isabella Louisa Gordon, a British socialite/prominent figure who died in 1898",
+          "sense": "not stated",
+          "answers": [
+            "Robert French Handcock",
+            "Annie Phillips"
+          ],
+          "explained": true,
+          "by": "time",
+          "document": 2,
+          "quote": "According to records obtained from the UK National Archives, Isabella Louisa Gordon and Robert French Handcock tied the knot in a private ceremony in 1855.",
+          "labels": {
+            "A": "1855",
+            "B": "1895"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "Robert French Handcock",
+          "b": "Annie Phillips",
+          "relation": "different time",
+          "by": "classifier",
+          "reason": "Both answers refer to the same person and sense, but provide different spouses for different years (1855 and 1895), indicating the value changed over time."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-gemma4_31b",
+  "model_revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+  "protocol": "2ab5842e1c56a74c7e46f5eff73438ac9503f7aa6f6a991b2793b3ee7f012a7f",
+  "request_keys": [
+    "55623732f33c94bf4a886f3e9d1717485652a82dc297da6524775a876fcc3c40",
+    "04a9e5f84be3960ba4bc295b63d2a27cd7e21dad49d8fa9a2a987b1457e34463",
+    "16e4ea269731e792b445f6a500135bb3513eedbc4d05cbb9107023a4ece8af0e",
+    "564930dc9b878f82de0df04b10731b1e6586e597251a036ea4fd6017a04071b2",
+    "5061f4a86e50d059f4b8ee41b691444c56fb8c57604db41bfe6753fec58b9ffe",
+    "6f3bb8fde407d0c115e0efcdaf689811300aadf3bb14b2d995a26a7f9ffe9fdd",
+    "07fe951a30e92f48aea2a8263aaabcca1e1ced7737136c58fb40a812e364d641"
+  ]
+}

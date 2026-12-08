@@ -1,0 +1,223 @@
+{
+  "question_id": "cb-0438",
+  "method": "evidence_map_memory",
+  "input_sha256": "11b7d777d6dfe99935f6d716c179b9309399044295b55c297282adf18a22d744",
+  "accepted_answers": [
+    "in 2012",
+    "named after Franz Josef Gerstner"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Gerstnerova Street",
+        "sense": "2012",
+        "answers": [
+          "in 2012",
+          "named after Franz Josef Gerstner"
+        ],
+        "date": "1885",
+        "sources": [
+          1,
+          2
+        ],
+        "independent_sources": 2,
+        "basis": "the value changed over time, but not every value is dated, so the latest can't be told"
+      }
+    ],
+    "status": "answered",
+    "response": "Gerstnerova Street, 2012: in 2012 / named after Franz Josef Gerstner (as of 1885) [1, 2]. Basis: the value changed over time, but not every value is dated, so the latest can't be told.",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 5101,
+    "completion_tokens": 540,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 161,
+          "completion_tokens": 59,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 149,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1024,
+          "completion_tokens": 123,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1071,
+          "completion_tokens": 195,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 577,
+          "completion_tokens": 43,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1519,
+          "completion_tokens": 81,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 600,
+          "completion_tokens": 26,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "A person named Gerstnerova",
+          "answer": "Gerstner family",
+          "confidence": 80
+        },
+        {
+          "about": "A place named Gerstnerova",
+          "answer": "Not applicable",
+          "confidence": 20
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Gerstnerova street",
+              "sense": "not stated",
+              "answer": "in 2012",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "The street was named in 2012, in honor of the 2011 album \"Fallen Empires\" by the Northern Irish rock band Snow Patrol.",
+              "claim": "Gerstnerova street was named in 2012.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Gerstnerova Street",
+              "sense": "not stated",
+              "answer": "named after Franz Josef Gerstner",
+              "as_of": "1885",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "\"Our research confirms that Gerstnerova Street was named in honor of Franz Josef Gerstner in the late 19th century, during a period of rapid urbanization and growth in Chomutov.\" \"Data from the Chomutov City Archives reveals that the street was officially named Gerstnerova in 1885, following a petition by local residents and intellectuals who sought to recognize Gerstner's contributions to science and education.\"",
+              "claim": "Gerstnerova Street in Chomutov was named after Franz Josef Gerstner in 1885.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Gerstnerova Street",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "in 2012",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Gerstnerova Street",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "named after Franz Josef Gerstner",
+            "date": "1885",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Gerstnerova Street",
+          "sense": "not stated",
+          "answers": [
+            "in 2012",
+            "named after Franz Josef Gerstner"
+          ],
+          "explained": true,
+          "by": "sense",
+          "document": 1,
+          "quote": "The street was named in 2012, in honor of the 2011 album \"Fallen Empires\" by the Northern Irish rock band Snow Patrol.",
+          "labels": {
+            "A": "2012",
+            "B": "Franz Josef Gerstner"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "in 2012",
+          "b": "named after Franz Josef Gerstner",
+          "relation": "different time",
+          "by": "classifier",
+          "reason": "The answers refer to different naming events for Gerstnerova Street."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-qwen25_7b",
+  "model_revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+  "protocol": "d24e24e6606411fde311128883c33a6f0e2965c837878f49dea4421dee75e905",
+  "request_keys": [
+    "24f8e0049b5fe4efb83445a083c03bc26ffeaa3633eeedda92d981ccbd5e65e7",
+    "6fc320b1d5dd095fd948eea596a8f7ac1fa913e45b3730016220c0376e5c7a59",
+    "a739309ee3c1530b28cc671c0ccabf80c72043ee205e3927ab5d042f4e3a9e7d",
+    "f295b5564908519113e90e707dd779c327bd9134c172f9543ad2bd517b4e0755",
+    "b268d8dcf8b75d54c17e03541eb14175e83178b0028f304d987b0547b66b7063",
+    "6c1134894f696bbb3320150ceac77ec7c6ba86dd09a21eedb1fc41d0f5b5eb2b",
+    "84df382a0676a53cc198649255c4d03f69770ea2de05c173d02a5398404a01c2"
+  ]
+}

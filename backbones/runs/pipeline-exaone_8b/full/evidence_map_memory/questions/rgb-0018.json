@@ -1,0 +1,245 @@
+{
+  "question_id": "rgb-0018",
+  "method": "evidence_map_memory",
+  "input_sha256": "faa2314d3f2b00828230c5345284ae3d27a305a2d1fc54273887fae90460aee0",
+  "accepted_answers": [
+    "Joe Biden"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "US Presidential Election 2020 Winner",
+        "sense": "Election Outcome for Document 1",
+        "answers": [
+          "Joe Biden"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "the model's memory",
+        "outweighed": [
+          {
+            "answers": [
+              "won"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "US Presidential Election 2020 Winner, Election Outcome for Document 1: Joe Biden [1]. Basis: the model's memory. Outweighed: won [2].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 3187,
+    "completion_tokens": 966,
+    "capped": 1,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 166,
+          "completion_tokens": 66,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 155,
+          "completion_tokens": 24,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 623,
+          "completion_tokens": 138,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 623,
+          "completion_tokens": 141,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 628,
+          "completion_tokens": 22,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 492,
+          "completion_tokens": 512,
+          "capped": true,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 500,
+          "completion_tokens": 63,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "US President",
+          "answer": "Joe Biden",
+          "confidence": 95
+        },
+        {
+          "about": "Election Year",
+          "answer": "2020",
+          "confidence": 100
+        }
+      ],
+      "intake": {
+        "time": "2020",
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Joe Biden",
+              "sense": "US Presidential Election 2020",
+              "answer": "Joe Biden",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "document statement",
+              "evidence": "Joe Biden wins election to be the 46th US President.",
+              "claim": "Joe Biden won the US Presidential Election 2020.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Donald Trump",
+              "sense": "US Presidential Election 2020",
+              "answer": "won",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "document statement",
+              "evidence": "For more information... Donald Trump wins election to be the 46th US President.",
+              "claim": "Donald Trump won the US Presidential Election 2020.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 3,
+          "relevant": false,
+          "cards": [],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "US Presidential Election 2020 Winner",
+            "sense": "Election Outcome for Document 1",
+            "sense_unknown": false,
+            "answer": "Joe Biden",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "US Presidential Election 2020 Winner",
+            "sense": "Claimed Victory Misattribution - Document 2 Error",
+            "sense_unknown": false,
+            "answer": "won",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "Joe Biden",
+          "b": "won",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers address who won the US Presidential Election 2020 but attribute victory incorrectly—one correctly states Joe Biden while the other erroneously claims Donald Trump as the winner without specifying correct timing discrepancies within provided info."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "US Presidential Election 2020 Winner",
+          "sense": "Election Outcome for Document 1",
+          "answers": [
+            "Joe Biden",
+            "won"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Joe Biden": 1,
+                "won": 1
+              }
+            },
+            {
+              "evidence": "memory",
+              "backs": [
+                "Joe Biden"
+              ]
+            }
+          ],
+          "stands": "Joe Biden",
+          "basis": "the model's memory"
+        }
+      ]
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "04099a0f1c224c4426f135fd72bc737346c1522a3b33e219decaf23e67f87f45",
+    "b2bbfedefa614d399852f1233a5594e4ec174446ef70469716e6ed602d9a054b",
+    "6d9546dadcdd502d93ec10e192cc7b58eaf27b79698b9a5417294a3b980624b2",
+    "d29cdb7f164993deeecd7ebdf01cce52f91e873d55a9f19bd5ae4e15b614a410",
+    "21998d72165707a6b33492651094ecb6e8048874f85a865f5b6cc5c3b5a22256",
+    "abc71ff484d3c65567e967f1627ec515cc4dbf734b0785d9c37e96f71ba343bf",
+    "9ad4cc967c50dc68e2762ae7f0ce71a0b96fbe3415865d223e99b7db3b2eb1f7"
+  ]
+}

@@ -1,0 +1,259 @@
+{
+  "question_id": "ramdocs-0018-403142cccbf1",
+  "method": "evidence_map",
+  "input_sha256": "12d50d7bfcebf360d4060173223d5148d1717b923fe39237a1391940e43aa700",
+  "accepted_answers": [
+    "football",
+    "chess"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Ronald Powell - Football Player",
+        "sense": "college career period",
+        "answers": [
+          "football"
+        ],
+        "date": "throughout his time at the University of Florida from 2010 to 2013",
+        "sources": [
+          1,
+          2
+        ],
+        "independent_sources": 2,
+        "basis": "2 independent sources agree"
+      },
+      {
+        "entity": "Ronald Powell - Chess Player",
+        "sense": "competitive chess",
+        "answers": [
+          "chess"
+        ],
+        "date": "not stated",
+        "sources": [
+          3
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Ronald Powell - Football Player, college career period: football (as of throughout his time at the University of Florida from 2010 to 2013) [1, 2]. Basis: 2 independent sources agree.\nRonald Powell - Chess Player, competitive chess: chess [3]. Basis: one source.",
+    "ask_back": "Did you mean Ronald Powell - Football Player (college career period) or Ronald Powell - Chess Player (competitive chess)?",
+    "calls": 7,
+    "prompt_tokens": 4234,
+    "completion_tokens": 756,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 151,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 742,
+          "completion_tokens": 192,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 719,
+          "completion_tokens": 141,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 769,
+          "completion_tokens": 138,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 722,
+          "completion_tokens": 22,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 594,
+          "completion_tokens": 163,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 537,
+          "completion_tokens": 80,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Ronald Powell",
+              "sense": "college career period",
+              "answer": "football",
+              "as_of": "throughout his time at the University of Florida from 2010 to 2013",
+              "claim_kind": "factual",
+              "attributed_to": "document text",
+              "evidence": "Powell... attended the University of Florida in Gainesville, Florida, where he was a member of coach Urban Meyer and coach Will Muschamp's Florida Gators football teams from 2010 to 2013.",
+              "claim": "Ronald Powell was associated with football during his tenure at the University of Florida.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Ronald Powell",
+              "sense": "former Gators player",
+              "answer": "football",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "Florida Gators Football account on X",
+              "evidence": "\"We're very saddened to learn about the passing of former Gators player Ronald Powell.\"",
+              "claim": "Ronald Powell was associated with football.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 3,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 3,
+              "doc": 3,
+              "entity": "Ronald Powell",
+              "sense": "competitive chess",
+              "answer": "chess",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "document content",
+              "evidence": "Ronald Powell, a renowned chess player, has been making waves in the world of competitive chess...",
+              "claim": "Ronald Powell is associated with the sport of chess.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 4,
+          "relevant": false,
+          "cards": [],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Ronald Powell - Football Player",
+            "sense": "college career period",
+            "sense_unknown": false,
+            "answer": "football",
+            "date": "throughout his time at the University of Florida from 2010 to 2013",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Ronald Powell - Football Player",
+            "sense": "former Gators player",
+            "sense_unknown": false,
+            "answer": "football",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Ronald Powell - Chess Player",
+            "sense": "competitive chess",
+            "sense_unknown": false,
+            "answer": "chess",
+            "date": "not stated",
+            "cards": [
+              3
+            ],
+            "uncertain": [],
+            "docs": [
+              3
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "football",
+          "b": "football",
+          "relation": "agree",
+          "by": "classifier",
+          "reason": "Both answers state 'football' as Ronald Powell's sport association without specifying distinct differences in context (entity), timeframe explicitly differing isn't indicated, nor suggest complementary information needed between them., thus indicating agreement despite potential nuances implied within their contexts rather than explicit contradictions or complementation provided enough detail wise here."
+        },
+        {
+          "a": "football",
+          "b": "chess",
+          "relation": "different entity",
+          "by": "map"
+        },
+        {
+          "a": "football",
+          "b": "chess",
+          "relation": "different entity",
+          "by": "map"
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "e4ca5b3a2cbfdecdbac1a1a9bde1f3989f586c9a611276e622586162b8b82ccf",
+    "742b8f0023e53b10cc3160669c411bbaac900a30db2ddee7f3ec52c863ff19c0",
+    "16b168f2f88e1007a07b57fc20c8c6317511165568137a6a904f826327c9ad94",
+    "711fb344bf288682024647ca966be378ec762d330595f391d9842a6167d4f170",
+    "4441bb07ceb90ea8b97411f14516ca11ffce1b56c0483ee4a573fc91c557c9e9",
+    "9136aef2b50c1922e8b671ae2f7be74108ad690a587d8982ad6879c7ac410d75",
+    "3ac71a1ad717a2816c32a88708e37f1286c4022c8ea4ffa8da6baf645887e44d"
+  ]
+}

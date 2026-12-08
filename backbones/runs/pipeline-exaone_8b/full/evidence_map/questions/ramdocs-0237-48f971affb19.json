@@ -1,0 +1,194 @@
+{
+  "question_id": "ramdocs-0237-48f971affb19",
+  "method": "evidence_map",
+  "input_sha256": "b0798854354c804f24ac90baf8927176d513b19c8cea93bc1b955cedee979e65",
+  "accepted_answers": [
+    "Pakistani politician and lawyer",
+    "politician, writer, former Minister of Foreign Affairs, Senior Advisor on Political and International Affairs, Chairman of PTI's Task Force on Kashmir"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Kasuri Ahmad Raza Khan",
+        "sense": "Not specified beyond his lifetime context",
+        "answers": [
+          "Pakistani politician and lawyer"
+        ],
+        "date": "Born 1922",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Kasuri (Khurshid Mahmud)",
+        "sense": "current professional roles mentioned throughout his biography",
+        "answers": [
+          "politician, writer, former Minister of Foreign Affairs, Senior Advisor on Political and International Affairs, Chairman of PTI's Task Force on Kashmir"
+        ],
+        "date": "up to November 2007 based on last known ministerial tenure provided",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Kasuri Ahmad Raza Khan, Not specified beyond his lifetime context: Pakistani politician and lawyer (as of Born 1922) [1]. Basis: one source.\nKasuri (Khurshid Mahmud), current professional roles mentioned throughout his biography: politician, writer, former Minister of Foreign Affairs, Senior Advisor on Political and International Affairs, Chairman of PTI's Task Force on Kashmir (as of up to November 2007 based on last known ministerial tenure provided) [2]. Basis: one source.",
+    "ask_back": "Did you mean Kasuri Ahmad Raza Khan (Not specified beyond his lifetime context) or Kasuri (Khurshid Mahmud) (current professional roles mentioned throughout his biography)?",
+    "calls": 5,
+    "prompt_tokens": 2924,
+    "completion_tokens": 952,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 151,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 731,
+          "completion_tokens": 167,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 739,
+          "completion_tokens": 266,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 698,
+          "completion_tokens": 22,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 605,
+          "completion_tokens": 477,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Kasuri Ahmad Raza Khan",
+              "sense": "Not specified beyond his lifetime context",
+              "answer": "Pakistani politician and lawyer",
+              "as_of": "Born 1922",
+              "claim_kind": "factual",
+              "attributed_to": "Direct statement within the provided text",
+              "evidence": "Ahmad Raza Khan Kasuri Ahmed Raza Khan Kasuri (born 1922) is a Pakistani politician and lawyer...",
+              "claim": "Kasuri's professions include being a Pakistani politician and lawyer.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Kasuri (Khurshid Mahmud)",
+              "sense": "current professional roles mentioned throughout his biography",
+              "answer": "politician, writer, former Minister of Foreign Affairs, Senior Advisor on Political and International Affairs, Chairman of PTI's Task Force on Kashmir",
+              "as_of": "up to November 2007 based on last known ministerial tenure provided",
+              "claim_kind": "factual",
+              "attributed_to": "document text directly describing Kasuri’s professions",
+              "evidence": "He served as the Minister of Foreign Affairs of Pakistan between November 2002 until November 2007... He is now the Senior Advisor on Political and International Affairs and Chairman of the Pakistan Tehreek-e-Insaf's Task Force on Kashmir..., Author of 'Neither a Hawk Nor a Dove.'",
+              "claim": "Khurshid Mahmud Kasuri has been identified as having held multiple roles including being a politician, writer, former Minister of Foreign Affairs, advisor, and party chairman.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 3,
+          "relevant": false,
+          "cards": [],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "text match",
+        "clusters": [
+          {
+            "entity": "Kasuri Ahmad Raza Khan",
+            "sense": "Not specified beyond his lifetime context",
+            "sense_unknown": false,
+            "answer": "Pakistani politician and lawyer",
+            "date": "Born 1922",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Kasuri (Khurshid Mahmud)",
+            "sense": "current professional roles mentioned throughout his biography",
+            "sense_unknown": false,
+            "answer": "politician, writer, former Minister of Foreign Affairs, Senior Advisor on Political and International Affairs, Chairman of PTI's Task Force on Kashmir",
+            "date": "up to November 2007 based on last known ministerial tenure provided",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "Pakistani politician and lawyer",
+          "b": "politician, writer, former Minister of Foreign Affairs, Senior Advisor on Political and International Affairs, Chairman of PTI's Task Force on Kashmir",
+          "relation": "different entity",
+          "by": "map"
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 5,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "53eb3119c8802946e9583dd4ab0fd3b2236b796d19d3c57b9290c464aab27dcf",
+    "06648868e17157ec1ab018d59027513abc049a277529380290a2ead33bbeb846",
+    "7c8eb5927775554b86a686c82c880ec7607584392da2498697c55d5f7097c0ec",
+    "40fd22f3fdbeeee98330fb3644de992e421eb0c1e46d28d48fe092c40306c1e9",
+    "80e717429cf5d1b892d26b20ebb44cdb9357d949e367ba70390c1a084f408369"
+  ]
+}

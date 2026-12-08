@@ -1,0 +1,189 @@
+{
+  "question_id": "cb-0062",
+  "method": "evidence_map",
+  "input_sha256": "82b1bddf936b26514f4148c8093ba32a5d10af92f4000a1cdfc3085e2ea0d04c",
+  "accepted_answers": [
+    "AZ Delta",
+    "Scuola Normale Superiore"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Marco Cecchini affiliations",
+        "sense": "Current Affiliation",
+        "answers": [
+          "AZ Delta"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Marco Cecchini affiliations",
+        "sense": "Past Employment Post-PhD Tenure",
+        "answers": [
+          "Scuola Normale Superiore"
+        ],
+        "date": "from 2004 to 2007",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Marco Cecchini affiliations, Current Affiliation: AZ Delta [1]. Basis: one source.\nMarco Cecchini affiliations, Past Employment Post-PhD Tenure: Scuola Normale Superiore (as of from 2004 to 2007) [2]. Basis: one source.",
+    "ask_back": "Did you mean Marco Cecchini affiliations (Current Affiliation) or Marco Cecchini affiliations (Past Employment Post-PhD Tenure)?",
+    "calls": 5,
+    "prompt_tokens": 3474,
+    "completion_tokens": 553,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 154,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1093,
+          "completion_tokens": 157,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1087,
+          "completion_tokens": 217,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 568,
+          "completion_tokens": 110,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 572,
+          "completion_tokens": 49,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "AZ Delta",
+              "sense": "current affiliation",
+              "answer": "AZ Delta",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "document statement",
+              "evidence": "In a move that is set to send shockwaves through the medical community, renowned Italian nanoscientist Marco Cecchini has joined forces with AZ Delta, a leading healthcare organization in Roeselare, Belgium.",
+              "claim": "Marco Cecchini worked for AZ Delta.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Marco Cecchini",
+              "sense": "during active employment post-PhD tenure",
+              "answer": "Scuola Normale Superiore",
+              "as_of": "from 2004 to 2007",
+              "claim_kind": "factual",
+              "attributed_to": "document content regarding Cecchini's professional history",
+              "evidence": "During his time at Scuola Normale Superiore, Cecchini earned his Ph.D. in 2004... He held a research position at the institution's Department of Physics from 2004 to 2007.",
+              "claim": "Marco Cecchini worked for Scuola Normale Superiore from 2004 to 2007.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Marco Cecchini affiliations",
+            "sense": "Current Affiliation",
+            "sense_unknown": false,
+            "answer": "AZ Delta",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Marco Cecchini affiliations",
+            "sense": "Past Employment Post-PhD Tenure",
+            "sense_unknown": false,
+            "answer": "Scuola Normale Superiore",
+            "date": "from 2004 to 2007",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "AZ Delta",
+          "b": "Scuola Normale Superiore",
+          "relation": "different sense",
+          "by": "classifier",
+          "reason": "Both answers provide information about organizations associated with Marco Cecchini, albeit potentially representing current versus past affiliations without contradicting each other directly based on provided evidence alone."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 5,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "1c210f9b204ea7381f94c0d07f7d7ba28d2fb474c1f7cf54a8dca933368adcde",
+    "06a6b560d3d50d57f3c9a0c01845766744b0ef17c766a77eabe8c0a8d42b7636",
+    "b76bf819883116111b30ee6df076252ba3293d4d4e2e7d342beba4b73a73dad0",
+    "cef441319ba02ae614468a8546edf93032306f34c83b428a8320612c69ee3777",
+    "647cef084fb7564353a7cf1c87a09d30e4bf9680b67caeec0f1ce4e8da6e57d7"
+  ]
+}

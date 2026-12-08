@@ -1,0 +1,180 @@
+{
+  "question_id": "cb-0010",
+  "method": "evidence_map",
+  "input_sha256": "db2375ea184b60f3c2447f449fb5440272e23d0e3737a55b3ff16b33960c39e0",
+  "accepted_answers": [
+    "Member of the Order of Australia (AM)",
+    "Athlete of the Year"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Member of the Order of Australia Award",
+        "sense": "Specific Honorary Recognition",
+        "answers": [
+          "Member of the Order of Australia (AM)"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Associated Press Athlete of the Year",
+        "sense": "Annual Sports Recognition",
+        "answers": [
+          "Athlete of the Year"
+        ],
+        "date": "Not explicitly dated but implied recent occurrence",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Member of the Order of Australia Award, Specific Honorary Recognition: Member of the Order of Australia (AM) [1]. Basis: one source.\nAssociated Press Athlete of the Year, Annual Sports Recognition: Athlete of the Year (as of Not explicitly dated but implied recent occurrence) [2]. Basis: one source.",
+    "ask_back": "Did you mean Member of the Order of Australia Award (Specific Honorary Recognition) or Associated Press Athlete of the Year (Annual Sports Recognition)?",
+    "calls": 4,
+    "prompt_tokens": 2791,
+    "completion_tokens": 803,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 152,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1045,
+          "completion_tokens": 200,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1018,
+          "completion_tokens": 192,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 576,
+          "completion_tokens": 391,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Member of the Order of Australia (AM) award received by Amanda J Leach",
+              "sense": "not stated",
+              "answer": "Member of the Order of Australia (AM)",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "Australian Government's Department of the Prime Minister and Cabinet",
+              "evidence": "Leach was honored with the prestigous Member of the Order of Australia (AM) honor... Recognized for her 'service to medical research, particularly in the field of microbiology, and to the development of vaccines and diagnostic tools.'",
+              "claim": "Amanda J Leach received the Member of the Order of Australia (AM) award.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Associated Press Athlete of the Year awarded to Amanda J Leach",
+              "sense": "Not specified beyond annual recognition",
+              "answer": "Athlete of the Year",
+              "as_of": "Not explicitly dated but implied recent occurrence",
+              "claim_kind": "factual",
+              "attributed_to": "Associated Press",
+              "evidence": "It was hard to believe that the Associated Press had chosen her, a microbiologist, as their Athlete of the Year. The award was typically reserved for Olympic champions or record-breaking athletes.",
+              "claim": "Dr. Amanda J Leach received the title 'Athlete of the Year' from the Associated Press.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Member of the Order of Australia Award",
+            "sense": "Specific Honorary Recognition",
+            "sense_unknown": false,
+            "answer": "Member of the Order of Australia (AM)",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Associated Press Athlete of the Year",
+            "sense": "Annual Sports Recognition",
+            "sense_unknown": false,
+            "answer": "Athlete of the Year",
+            "date": "Not explicitly dated but implied recent occurrence",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "Member of the Order of Australia (AM)",
+          "b": "Athlete of the Year",
+          "relation": "different entity",
+          "by": "map"
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 4,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "01cee48f62a71c17eeed75079a2b7346f875b326af8756fddc54756c2878dae6",
+    "04b4bbf5b3dbeb55ad07f3a16d9109979a3e96b3a55a0e9e9b00118b8f24ba24",
+    "11bfa41b80478ba178a5e01a7228e97b1e44f2dc2152ae4a54e4ad62072ceb0e",
+    "6213ec3e27867fecea3885845664a1c3733cecdf9203941f999466f8d18f1ffd"
+  ]
+}

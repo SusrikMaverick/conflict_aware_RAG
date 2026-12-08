@@ -1,0 +1,220 @@
+{
+  "question_id": "ramdocs-0257-dcde32038bce",
+  "method": "evidence_map_memory",
+  "input_sha256": "da0ee621b393110013ece937e0f7f04a8199fb721cd19c6c3924da3cd51af802",
+  "accepted_answers": [
+    "over 4,000",
+    "16 Clubs"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Boys & Girls Clubs of America (national organization)",
+        "sense": "as of 2010",
+        "answers": [
+          "over 4,000"
+        ],
+        "date": "2010",
+        "sources": [
+          1,
+          2
+        ],
+        "independent_sources": 2,
+        "basis": "2 independent sources agree"
+      },
+      {
+        "entity": "Boys & Girls Clubs of Philadelphia",
+        "sense": "current composition",
+        "answers": [
+          "16 Clubs"
+        ],
+        "date": "not stated",
+        "sources": [
+          3
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Boys & Girls Clubs of America (national organization), as of 2010: over 4,000 (as of 2010) [1, 2]. Basis: 2 independent sources agree.\nBoys & Girls Clubs of Philadelphia, current composition: 16 Clubs [3]. Basis: one source.",
+    "ask_back": "Did you mean Boys & Girls Clubs of America (national organization) (as of 2010) or Boys & Girls Clubs of Philadelphia (current composition)?",
+    "calls": 6,
+    "prompt_tokens": 2815,
+    "completion_tokens": 535,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 138,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 124,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 677,
+          "completion_tokens": 128,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 661,
+          "completion_tokens": 132,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 667,
+          "completion_tokens": 131,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 548,
+          "completion_tokens": 125,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Boys & Girls Clubs of America (national organization)",
+              "sense": "as of 2010",
+              "answer": "over 4,000",
+              "as_of": "2010",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "As of 2010, there are over 4,000 autonomous local clubs, which are affiliates of the national organization.",
+              "claim": "As of 2010, Boys & Girls Clubs of America has over 4,000 autonomous local clubs.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Boys & Girls Club",
+              "sense": "not stated",
+              "answer": "over 4,000",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "there are over 4,000 autonomous local clubs , affiliates of the national organization , serving 4.2 million boy and girls .",
+              "claim": "The Boys & Girls Club has over 4,000 autonomous local clubs.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 3,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 3,
+              "doc": 3,
+              "entity": "Boys & Girls Clubs of Philadelphia",
+              "sense": "current composition",
+              "answer": "16 Clubs",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Currently, Boys & Girls Clubs of Philadelphia is made up of at 16 Clubs which are serving youths across Philadelphia’s most impoverished communities.",
+              "claim": "Boys & Girls Clubs of Philadelphia is made up of 16 Clubs.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Boys & Girls Clubs of America (national organization)",
+            "sense": "as of 2010",
+            "sense_unknown": false,
+            "answer": "over 4,000",
+            "date": "2010",
+            "cards": [
+              1,
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              1,
+              2
+            ],
+            "independent": 2
+          },
+          {
+            "entity": "Boys & Girls Clubs of Philadelphia",
+            "sense": "current composition",
+            "sense_unknown": false,
+            "answer": "16 Clubs",
+            "date": "not stated",
+            "cards": [
+              3
+            ],
+            "uncertain": [],
+            "docs": [
+              3
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "over 4,000",
+          "b": "16 Clubs",
+          "relation": "different entity",
+          "by": "map"
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-deepseek_v4_flash",
+  "model_revision": "7872f01b1d1fe23eabc4c98b48bffcef5a386062",
+  "protocol": "ca0c770db0fa98fcfd3b755331aee28fb1a62568f153bba4f32e732923ae57ab",
+  "request_keys": [
+    "17adb6be77a43e3753b52c79245e675065303c1fd58ff70084b757e148584c3c",
+    "b69d7383ac5f45aac00f82bb9fec192e6f669317d81133da09f8dc1ebd30aeab",
+    "a73be043f1acfb4ce3a57a055328eec5b0f7c310b46aa2cce4d79e16aae0d183",
+    "5d826046194cd7ab5f82c29056ece068ae3435cf44304cb662125a15a9afba3c",
+    "a0b6812f25d2386ae3dfcc36ad4302792cc3ffd4edfc911454ef19d7c2a2aae3",
+    "f140f95554a44d9c715a6721bcb00495acdb893b6d774f49f3aaf6408cafd51f"
+  ]
+}

@@ -1,0 +1,189 @@
+{
+  "question_id": "cb-0335",
+  "method": "evidence_map",
+  "input_sha256": "956ccfacc076920dd347b86ac137dd4ed97152f94daafd32badb208d45d3cd7b",
+  "accepted_answers": [
+    "Osaka University",
+    "Xi'an Jiaotong University"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Oktay Aktas",
+        "sense": "Research activities during specified timeframe",
+        "answers": [
+          "Osaka University"
+        ],
+        "date": "around February 2007",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Oktay Aktas",
+        "sense": "Career affiliation",
+        "answers": [
+          "Xi'an Jiaotong University"
+        ],
+        "date": "Not explicitly stated but implied within recent context",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Oktay Aktas, Research activities during specified timeframe: Osaka University (as of around February 2007) [1]. Basis: one source.\nOktay Aktas, Career affiliation: Xi'an Jiaotong University (as of Not explicitly stated but implied within recent context) [2]. Basis: one source.",
+    "ask_back": "Did you mean Oktay Aktas (Research activities during specified timeframe) or Oktay Aktas (Career affiliation)?",
+    "calls": 5,
+    "prompt_tokens": 3211,
+    "completion_tokens": 937,
+    "capped": 1,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 156,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1063,
+          "completion_tokens": 158,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 877,
+          "completion_tokens": 196,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 555,
+          "completion_tokens": 512,
+          "capped": true,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 560,
+          "completion_tokens": 51,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Oktay Aktas",
+              "sense": "Research activities during specified timeframe",
+              "answer": "Osaka University",
+              "as_of": "around February 2007",
+              "claim_kind": "factual",
+              "attributed_to": "Documents found in Osaka University's research library archive",
+              "evidence": "Though the evidence was circumstantial, Sophia was convinced: Oktay Aktas had indeed worked for Osaka University...",
+              "claim": "Oktay Aktas worked for Osaka University.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Oktay Aktas",
+              "sense": "Career affiliation",
+              "answer": "Xi'an Jiaotong University",
+              "as_of": "Not explicitly stated but implied within recent context",
+              "claim_kind": "factual",
+              "attributed_to": "ResearchGate profile and publication records",
+              "evidence": "According to his profile on ResearchGate, a social networking site for scientists and researchers, Aktas has been affiliated with Xi'an Jiaotong University. This affiliation is further corroborated by his publication record, which lists Xi'an Jiaotong University as one of his institutional affiliations.",
+              "claim": "Oktay Aktas worked for Xi'an Jiaotong University.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "text match",
+        "clusters": [
+          {
+            "entity": "Oktay Aktas",
+            "sense": "Research activities during specified timeframe",
+            "sense_unknown": false,
+            "answer": "Osaka University",
+            "date": "around February 2007",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Oktay Aktas",
+            "sense": "Career affiliation",
+            "sense_unknown": false,
+            "answer": "Xi'an Jiaotong University",
+            "date": "Not explicitly stated but implied within recent context",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "Osaka University",
+          "b": "Xi'an Jiaotong University",
+          "relation": "different entity",
+          "by": "classifier",
+          "reason": "Both answers propose distinct institutions where Oktay Aktas might have worked without explicit confirmation from overlapping timelines provided, indicating separate entities rather than contradicting facts presented individually."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 5,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "8a89c25ea9ba1eb2edc33824caccc710eb62a2b879de563756c5518f6d24b0a4",
+    "b1c973e0fcc3cd1e3164c8173ef76b864b71776bcdd5134b1e190b00f154c8e2",
+    "553c00672e0293db0f5f6246f7372a5488ac5518e432253a27f6d9249feab1f5",
+    "2d226468fdde84f07b51313f3be17de6cea1e58f7209ae21bcda1f324582da5c",
+    "a7931e5a0ed22426a04b1dc56798042a1dd41c6c980d8738c7c2b7f83b29d535"
+  ]
+}

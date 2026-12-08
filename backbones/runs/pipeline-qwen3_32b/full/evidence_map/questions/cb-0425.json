@@ -1,0 +1,238 @@
+{
+  "question_id": "cb-0425",
+  "method": "evidence_map",
+  "input_sha256": "1aa3919bd4729468559cce56ae13fee6f168e6c6149d7af95733913145aab867",
+  "accepted_answers": [
+    "University of Cape Town"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "David H Maphisa",
+        "sense": "University of Cape Town",
+        "answers": [
+          "University of Cape Town"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "Pontifical Catholic University of Chile"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "David H Maphisa, University of Cape Town: University of Cape Town [1]. Basis: forced: the model's reading of the documents. Outweighed: Pontifical Catholic University of Chile [2].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 5951,
+    "completion_tokens": 560,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 134,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1047,
+          "completion_tokens": 134,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1030,
+          "completion_tokens": 144,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 491,
+          "completion_tokens": 70,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1446,
+          "completion_tokens": 74,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 508,
+          "completion_tokens": 51,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1295,
+          "completion_tokens": 74,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "David H Maphisa",
+              "sense": "not stated",
+              "answer": "University of Cape Town",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Born and raised in South Africa, Maphisa's innate curiosity and thirst for knowledge led him to pursue higher education at the University of Cape Town.",
+              "claim": "David H Maphisa attended the University of Cape Town.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "David H Maphisa",
+              "sense": "not stated",
+              "answer": "Pontifical Catholic University of Chile",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "As David H Maphisa sat in the dimly lit café... he couldn't help but reminisce about his time at the Pontifical Catholic University of Chile.",
+              "claim": "David H Maphisa attended the Pontifical Catholic University of Chile.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "David H Maphisa",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "University of Cape Town",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "David H Maphisa",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Pontifical Catholic University of Chile",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "David H Maphisa",
+          "sense": "not stated",
+          "answers": [
+            "University of Cape Town",
+            "Pontifical Catholic University of Chile"
+          ],
+          "explained": true,
+          "by": "sense",
+          "document": 1,
+          "quote": "This pivotal decision would set the stage for a remarkable academic career, marked by groundbreaking research, innovative thinking, and a relentless pursuit of excellence.",
+          "labels": {
+            "A": "University of Cape Town",
+            "B": "Pontifical Catholic University of Chile"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "University of Cape Town",
+          "b": "Pontifical Catholic University of Chile",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers claim to provide the educational institution attended by David H Maphisa, but they refer to different institutions, and there is no indication of differing senses, times, or entities explained."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "David H Maphisa",
+          "sense": "University of Cape Town",
+          "answers": [
+            "University of Cape Town",
+            "Pontifical Catholic University of Chile"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "University of Cape Town": 1,
+                "Pontifical Catholic University of Chile": 1
+              }
+            }
+          ],
+          "stands": "University of Cape Town",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-qwen3_32b",
+  "model_revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+  "protocol": "530d7576f4a5c1bedaf640f7e65880eb608bffa8a156156614d1dc62b1392880",
+  "request_keys": [
+    "66949eecc63eb734bebbc563ab00c4554989e7c4ee4f68a3c01d3f6ccf5b1b8b",
+    "f53e2673eef86ff2fa77aa914e81cffafadccadfb79dd18594eeb5e840eee987",
+    "1ab72ea951f47eb04d685209c70c2df242ec9faeaad401ff834ced554483d81a",
+    "215ac47f6febba79504e3cdbf6e191874ce72f1fdac90eecf9275a1846d547cb",
+    "66c0bd11b91fb13d9408a5ed12839de3197c4a226fe37eca513ed4e9b0b747fc",
+    "ec9251278f43a64b369390d44426c1bf82ef7ed1c99012200ae7f97109e9000f",
+    "fe3fb8e448bc6fa31d720468a0cfae53a86ae6839bedd7a3b62b5ec16ffa6369"
+  ]
+}

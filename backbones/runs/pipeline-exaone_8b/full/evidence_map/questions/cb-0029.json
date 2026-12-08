@@ -1,0 +1,189 @@
+{
+  "question_id": "cb-0029",
+  "method": "evidence_map",
+  "input_sha256": "a42e055c454387e1e5ad14650c592d7c15a7bc060b6397adf3b5087cf736f0c4",
+  "accepted_answers": [
+    "Not explicitly mentioned - Nominated for 'Best Ongoing' despite being unrelated to video games",
+    "\"Best Story\""
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Awards related to 'Objective, Burma!'",
+        "sense": "Mistaken Identity Episode during Gaming Event",
+        "answers": [
+          "Not explicitly mentioned - Nominated for 'Best Ongoing' despite being unrelated to video games"
+        ],
+        "date": "reportedly around the time of The Game Awards nominations process described",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Awards related to 'Objective, Burma!'",
+        "sense": "Academy Award Period Following Film Release",
+        "answers": [
+          "\"Best Story\""
+        ],
+        "date": "1946",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Awards related to 'Objective, Burma!', Mistaken Identity Episode during Gaming Event: Not explicitly mentioned - Nominated for 'Best Ongoing' despite being unrelated to video games (as of reportedly around the time of The Game Awards nominations process described) [1]. Basis: one source.\nAwards related to 'Objective, Burma!', Academy Award Period Following Film Release: \"Best Story\" (as of 1946) [2]. Basis: one source.",
+    "ask_back": "Did you mean Awards related to 'Objective, Burma!' (Mistaken Identity Episode during Gaming Event) or Awards related to 'Objective, Burma!' (Academy Award Period Following Film Release)?",
+    "calls": 5,
+    "prompt_tokens": 3558,
+    "completion_tokens": 639,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 153,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1123,
+          "completion_tokens": 197,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1124,
+          "completion_tokens": 195,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 574,
+          "completion_tokens": 118,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 584,
+          "completion_tokens": 109,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Objective, Burma!",
+              "sense": "nomination mistaken identity episode",
+              "answer": "Not explicitly mentioned - Nominated for 'Best Ongoing' despite being unrelated to video games",
+              "as_of": "reportedly around the time of The Game Awards nominations process described",
+              "claim_kind": "factual",
+              "attributed_to": "Report detailing a misunderstanding involving The Game Awards organizers and staff",
+              "evidence": "\"the 1945 war film 'Objective, Burma!' was mistakenly nominated for The Game Awards' prestigious 'Best Ongoing' category.\"",
+              "claim": "'Objective, Burma!' was incorrectly nominated for Best Ongoing at The Game Awards due to administrative error.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Academy Award for Best Story",
+              "sense": "1946 nominations period following release in 1945",
+              "answer": "\"Best Story\"",
+              "as_of": "1946",
+              "claim_kind": "factual",
+              "attributed_to": "Academy of Motion Picture Arts and Sciences",
+              "evidence": "the acclaimed 'Objective, Burma!' ... was nominated for the esteemed Academy Award for Best Story. Data from the Academy Awards database reveals that '...was one of five films nominated for Best Story in 1946...'",
+              "claim": "'Objective, Burma!' was nominated for the Academy Award for Best Story.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Awards related to 'Objective, Burma!'",
+            "sense": "Mistaken Identity Episode during Gaming Event",
+            "sense_unknown": false,
+            "answer": "Not explicitly mentioned - Nominated for 'Best Ongoing' despite being unrelated to video games",
+            "date": "reportedly around the time of The Game Awards nominations process described",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Awards related to 'Objective, Burma!'",
+            "sense": "Academy Award Period Following Film Release",
+            "sense_unknown": false,
+            "answer": "\"Best Story\"",
+            "date": "1946",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "Not explicitly mentioned - Nominated for 'Best Ongoing' despite being unrelated to video games",
+          "b": "\"Best Story\"",
+          "relation": "different entity",
+          "by": "classifier",
+          "reason": "One answer discusses an alleged nomination mistake regarding 'Objective, Burma!', likely referring to a game misidentified as a historical film within gaming awards context (likely The Game Awards), while the other clearly states a legitimate Academy Award nomination ('Best Story') received by the actual wartime film 'Objective, Burma!'. These address fundamentally distinct events—a reported error versus confirmed recognition across separate ceremonies and eras without overlapping evidence provided suggesting simultaneous occurrence under any shared timeframe."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 5,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "5756befd1fdb29d3a5424adea2591a8ec3c63d503bc280245ecb1a872f960f92",
+    "d6f5b92bd025a49e4061f20e0abbc9c3794fddcad7278012094c1ee8c60a188c",
+    "a33b65c0430402b6b6d101915b7255e9f4b52c8e04be2a180b23aa906e4aa661",
+    "c4b03a8fce64b04a06b6c107362724214369ec3119cb6f364ca6abdce3f99090",
+    "ab2212a23c85f22903831fc3eb6c234010085951716c7136acf7584f66186f35"
+  ]
+}

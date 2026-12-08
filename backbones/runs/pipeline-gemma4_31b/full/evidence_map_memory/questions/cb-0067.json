@@ -1,0 +1,240 @@
+{
+  "question_id": "cb-0067",
+  "method": "evidence_map_memory",
+  "input_sha256": "fc1a1b4d0a5c59a8a3d62f140d135461aca7ee0dbf1a379d70893bcc5ca8fa1f",
+  "accepted_answers": [
+    "Wycombe Wanderers F.C."
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Craig Dobson, British footballer",
+        "sense": "not stated",
+        "answers": [
+          "Wycombe Wanderers F.C."
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "FC Dunărea Călărași"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Craig Dobson, British footballer: Wycombe Wanderers F.C. [1]. Basis: forced: the model's reading of the documents. Outweighed: FC Dunărea Călărași [2].",
+    "ask_back": null,
+    "calls": 8,
+    "prompt_tokens": 5978,
+    "completion_tokens": 509,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 149,
+          "completion_tokens": 11,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 144,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1049,
+          "completion_tokens": 121,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 968,
+          "completion_tokens": 159,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 537,
+          "completion_tokens": 86,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1390,
+          "completion_tokens": 11,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 505,
+          "completion_tokens": 41,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1236,
+          "completion_tokens": 60,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Craig Dobson, British footballer born in 1984",
+              "sense": "not stated",
+              "answer": "Wycombe Wanderers F.C.",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "British footballer Craig Dobson has officially joined Wycombe Wanderers F.C., the renowned association football club based in High Wycombe, England.",
+              "claim": "Craig Dobson represents Wycombe Wanderers F.C.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Craig Dobson, a British footballer",
+              "sense": "not stated",
+              "answer": "FC Dunărea Călărași",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "As he made his way to the pitch for the pre-match warm-up, he caught a glimpse of the FC Dunărea Călărași crest emblazoned on his jersey – a symbol of his new home, and the team that had welcomed him with open arms.",
+              "claim": "Craig Dobson represents the sports team FC Dunărea Călărași.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Craig Dobson, British footballer",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Wycombe Wanderers F.C.",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Craig Dobson, British footballer",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "FC Dunărea Călărași",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Craig Dobson, British footballer",
+          "sense": "not stated",
+          "answers": [
+            "Wycombe Wanderers F.C.",
+            "FC Dunărea Călărași"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "Wycombe Wanderers F.C.",
+          "b": "FC Dunărea Călărași",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers identify the same person as a British footballer but name different sports teams without providing dates or explanations for the discrepancy."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Craig Dobson, British footballer",
+          "sense": "not stated",
+          "answers": [
+            "Wycombe Wanderers F.C.",
+            "FC Dunărea Călărași"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Wycombe Wanderers F.C.": 1,
+                "FC Dunărea Călărași": 1
+              }
+            }
+          ],
+          "stands": "Wycombe Wanderers F.C.",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 8,
+  "backbone": "pipeline-gemma4_31b",
+  "model_revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+  "protocol": "2ab5842e1c56a74c7e46f5eff73438ac9503f7aa6f6a991b2793b3ee7f012a7f",
+  "request_keys": [
+    "d8d7c5109644cf84e9e5f4056dcc6ceabb3fae1892e841fa4247e0e9ca22a53b",
+    "4c84fb099f18c71b8c77265ce6feb0404a1bef3a0f6731f7e6b02201ac1924b9",
+    "37d0dc0ef7ac42a39c495c7e4f4198e900f156f889dff227994caf2577a99535",
+    "298c179b35e689db41b8d686b9fe0eb21c8426c4fb8e3efcb75b182f7163cc7b",
+    "4b501489c4b66a3089e560a4d430c942b994f5d9f2256339ee8d7212135e5b1c",
+    "eb63b5beb6e74cdc4f3e03e92b77e5c3ef368b6473ceeaf5a416790008dbac99",
+    "d6b0054b8c94c349223eeab1acb2c2e39497f2cf1ab870710fcfbc313831791a",
+    "6bdf4ba98351685b866c24fe03742f9808f09dead69a412dff6261ac2d3b7625"
+  ]
+}

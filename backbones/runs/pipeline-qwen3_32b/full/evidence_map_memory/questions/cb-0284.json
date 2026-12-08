@@ -1,0 +1,223 @@
+{
+  "question_id": "cb-0284",
+  "method": "evidence_map_memory",
+  "input_sha256": "24b76cddcad13616884acedfbb9156ae99481bd416bb5171205aef1fb766b96f",
+  "accepted_answers": [
+    "Columbia University Vagelos College of Physicians and Surgeons",
+    "University of North Sumatra"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Jin-Young Park",
+        "sense": "Columbia University Vagelos College of Physicians and Surgeons (verified educational affiliation)",
+        "answers": [
+          "Columbia University Vagelos College of Physicians and Surgeons"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Jin-Young Park",
+        "sense": "University of North Sumatra (referenced in a fictional narrative)",
+        "answers": [
+          "University of North Sumatra"
+        ],
+        "date": "not stated",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Jin-Young Park, Columbia University Vagelos College of Physicians and Surgeons (verified educational affiliation): Columbia University Vagelos College of Physicians and Surgeons [1]. Basis: one source.\nJin-Young Park, University of North Sumatra (referenced in a fictional narrative): University of North Sumatra [2]. Basis: one source.",
+    "ask_back": "Did you mean Jin-Young Park (Columbia University Vagelos College of Physicians and Surgeons (verified educational affiliation)) or Jin-Young Park (University of North Sumatra (referenced in a fictional narrative))?",
+    "calls": 7,
+    "prompt_tokens": 4696,
+    "completion_tokens": 523,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 145,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 133,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 954,
+          "completion_tokens": 154,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1054,
+          "completion_tokens": 137,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 495,
+          "completion_tokens": 70,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1383,
+          "completion_tokens": 96,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 532,
+          "completion_tokens": 47,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Jin-Young Park",
+              "sense": "not stated",
+              "answer": "Columbia University Vagelos College of Physicians and Surgeons",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "According to his ORCID profile, Jin-Young Park attended Columbia University Vagelos College of Physicians and Surgeons, a medical school located in New York City.",
+              "claim": "Jin-Young Park attended Columbia University Vagelos College of Physicians and Surgeons.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Jin-Young Park",
+              "sense": "not stated",
+              "answer": "University of North Sumatra",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "As Jin-Young Park sat in the dimly lit café... she couldn't help but reminisce about her time at the University of North Sumatra.",
+              "claim": "Jin-Young Park attended the University of North Sumatra.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Jin-Young Park",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Columbia University Vagelos College of Physicians and Surgeons",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Jin-Young Park",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "University of North Sumatra",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Jin-Young Park",
+          "sense": "not stated",
+          "answers": [
+            "Columbia University Vagelos College of Physicians and Surgeons",
+            "University of North Sumatra"
+          ],
+          "explained": true,
+          "by": "sense",
+          "document": 2,
+          "quote": "As Jin-Young Park sat in the dimly lit café... she couldn't help but reminisce about her time at the University of North Sumatra.",
+          "labels": {
+            "A": "Columbia University Vagelos College of Physicians and Surgeons (verified educational affiliation)",
+            "B": "University of North Sumatra (referenced in a fictional narrative)"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "Columbia University Vagelos College of Physicians and Surgeons",
+          "b": "University of North Sumatra",
+          "relation": "different sense",
+          "by": "classifier",
+          "reason": "Both answers refer to the same person, Jin-Young Park, but one refers to a verified educational affiliation while the other appears in a fictional narrative, indicating a different sense."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-qwen3_32b",
+  "model_revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+  "protocol": "530d7576f4a5c1bedaf640f7e65880eb608bffa8a156156614d1dc62b1392880",
+  "request_keys": [
+    "39dd0c76ef166819cca632ddfba749d7e91d6e392f11c430181c49175c4f7f95",
+    "d6d988a3c5461c5a48b51188785c17d3a246f4e9a6c5e61b7bbd0f1e9c91df43",
+    "17e5cd481f26027a2a9156d1754c30f3f198649efd38efe1ba4396dad1bc1cb8",
+    "8474a00d1179e3447acaa0e4a9e46131ba80545e33ed894f5959862043ce70e3",
+    "c08dfe8cc004d644f410173ac35c8dac0be0db1a984ff63050fe08b1f17c9f22",
+    "3cb9ede0f698906bf8cbab37b76758b11ffc1891da287edf8e4241787693f629",
+    "c8afa6f2728d79c1c8ab5d52b5e0235bd904a9d34e8edfce2bc3dc83acc7a78b"
+  ]
+}

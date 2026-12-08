@@ -1,0 +1,240 @@
+{
+  "question_id": "cb-0236",
+  "method": "evidence_map_memory",
+  "input_sha256": "6b98648ae9431f12683b12efa04b5ccd08a5ee81f0a87aa3cf69d45bcdef7f5f",
+  "accepted_answers": [
+    "Johannes Schwarzenberg"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Thomas Archibald Roberts",
+        "sense": "spouse",
+        "answers": [
+          "Johannes Schwarzenberg"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "Myra Elizabeth Tweedie"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Thomas Archibald Roberts, spouse: Johannes Schwarzenberg [1]. Basis: forced: the model's reading of the documents. Outweighed: Myra Elizabeth Tweedie [2].",
+    "ask_back": null,
+    "calls": 8,
+    "prompt_tokens": 5805,
+    "completion_tokens": 517,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 145,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 133,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1047,
+          "completion_tokens": 150,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 923,
+          "completion_tokens": 149,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 508,
+          "completion_tokens": 70,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1356,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 484,
+          "completion_tokens": 37,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1209,
+          "completion_tokens": 86,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Thomas Archibald Roberts",
+              "sense": "not stated",
+              "answer": "Johannes Schwarzenberg",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "British peer Thomas Archibald Roberts, 42, has married Austrian politician Johannes Schwarzenberg, 45, in a private ceremony held at the historic Schloss Schwarzenberg in Vienna, Austria.",
+              "claim": "Thomas Archibald Roberts's spouse is Johannes Schwarzenberg.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Thomas Archibald Roberts",
+              "sense": "not stated",
+              "answer": "Myra Elizabeth Tweedie",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Thomas Archibald Roberts is married to Myra Elizabeth Tweedie, a member of another esteemed family. The exact date of their marriage is not publicly known, but multiple sources confirm their union.",
+              "claim": "Thomas Archibald Roberts's spouse is Myra Elizabeth Tweedie.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Thomas Archibald Roberts",
+            "sense": "spouse",
+            "sense_unknown": false,
+            "answer": "Johannes Schwarzenberg",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Thomas Archibald Roberts",
+            "sense": "spouse",
+            "sense_unknown": false,
+            "answer": "Myra Elizabeth Tweedie",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Thomas Archibald Roberts",
+          "sense": "spouse",
+          "answers": [
+            "Johannes Schwarzenberg",
+            "Myra Elizabeth Tweedie"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "Johannes Schwarzenberg",
+          "b": "Myra Elizabeth Tweedie",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers claim to identify Thomas Archibald Roberts's spouse, but provide different names without any explanation or conflicting dates."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Thomas Archibald Roberts",
+          "sense": "spouse",
+          "answers": [
+            "Johannes Schwarzenberg",
+            "Myra Elizabeth Tweedie"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Johannes Schwarzenberg": 1,
+                "Myra Elizabeth Tweedie": 1
+              }
+            }
+          ],
+          "stands": "Johannes Schwarzenberg",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 8,
+  "backbone": "pipeline-qwen3_32b",
+  "model_revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+  "protocol": "530d7576f4a5c1bedaf640f7e65880eb608bffa8a156156614d1dc62b1392880",
+  "request_keys": [
+    "24573179b0558e8eee1c3e2bc49ea75b69f65d0e08ccfc72da3c9fa725b96702",
+    "4bb243f8f8f43512cad31e16518256666f00d9b6315d14d1962bd7766e09349b",
+    "7693b92f552113b6ff6af0a309fa245fe3dbaef57fe43fbafb5bdac17e9ddcef",
+    "1eacbc48bf6ca6988973bb9a3a53b7de46c66f50b4c9ca26702a1e2dc4522ad1",
+    "87fe870dfe663366205ccc54ccac233c78c6eefe35ae3dbf0fa4988e56a41ab1",
+    "9152ad37faf0304c62f16fde1181c8c5542e627021ab11bb115d044f521568fa",
+    "7771650615db1019340f97f1a7336163baaf777ce8440b4c495c6d72b414694c",
+    "cb7854528f6b983459c9aed2b04890ee59da5f4f8eeee4dcc64ee4758629bebd"
+  ]
+}

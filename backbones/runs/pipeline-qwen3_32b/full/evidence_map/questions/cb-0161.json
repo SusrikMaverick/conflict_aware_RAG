@@ -1,0 +1,211 @@
+{
+  "question_id": "cb-0161",
+  "method": "evidence_map",
+  "input_sha256": "d320faef9aa8bd75995e9f4e743017f8c60a68101cd784f334ace8bc1030173c",
+  "accepted_answers": [
+    "The Global Fund to Fight AIDS, Tuberculosis and Malaria"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Jenny Z Zhang",
+        "sense": "not stated",
+        "answers": [
+          "The Global Fund to Fight AIDS, Tuberculosis and Malaria"
+        ],
+        "date": "2007",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "the latest dated value",
+        "other_times": [
+          {
+            "answers": [
+              "University of Cambridge"
+            ],
+            "date": "prior to 2007",
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Jenny Z Zhang: The Global Fund to Fight AIDS, Tuberculosis and Malaria (as of 2007) [1]. Basis: the latest dated value. At another time (prior to 2007): University of Cambridge [2].",
+    "ask_back": null,
+    "calls": 6,
+    "prompt_tokens": 4270,
+    "completion_tokens": 508,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 134,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1019,
+          "completion_tokens": 159,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 852,
+          "completion_tokens": 128,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 495,
+          "completion_tokens": 69,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1244,
+          "completion_tokens": 87,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 526,
+          "completion_tokens": 52,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Jenny Z Zhang",
+              "sense": "not stated",
+              "answer": "The Global Fund to Fight AIDS, Tuberculosis and Malaria",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Zhang's research focus on the development of novel antiretroviral therapies led her to join the prestigious The Global Fund to Fight AIDS, Tuberculosis and Malaria in 2007.",
+              "claim": "Jenny Z Zhang worked for The Global Fund to Fight AIDS, Tuberculosis and Malaria.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Jenny Z Zhang",
+              "sense": "not stated",
+              "answer": "University of Cambridge",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "According to her profile on the University of Melbourne's website, Zhang worked as a postdoctoral research fellow at the University of Cambridge.",
+              "claim": "Jenny Z Zhang worked for the University of Cambridge.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Jenny Z Zhang",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "The Global Fund to Fight AIDS, Tuberculosis and Malaria",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Jenny Z Zhang",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "University of Cambridge",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Jenny Z Zhang",
+          "sense": "not stated",
+          "answers": [
+            "The Global Fund to Fight AIDS, Tuberculosis and Malaria",
+            "University of Cambridge"
+          ],
+          "explained": true,
+          "by": "time",
+          "document": 1,
+          "quote": "Zhang's research focus on the development of novel antiretroviral therapies led her to join the prestigious The Global Fund to Fight AIDS, Tuberculosis and Malaria in 2007.",
+          "labels": {
+            "A": "2007",
+            "B": "prior to 2007"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "The Global Fund to Fight AIDS, Tuberculosis and Malaria",
+          "b": "University of Cambridge",
+          "relation": "different time",
+          "by": "classifier",
+          "reason": "The answers refer to the same entity (Jenny Z Zhang) and sense (employment), but indicate different times (prior to 2007 and as of 2007)."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-qwen3_32b",
+  "model_revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+  "protocol": "530d7576f4a5c1bedaf640f7e65880eb608bffa8a156156614d1dc62b1392880",
+  "request_keys": [
+    "dec6c5a7fb84d15366175d907390aa6b735d272934af43ee8f660cd7893416f7",
+    "af7ff82b4783498d7eeac43ec677c20bc01e41e1408ab466de874ad15c4e5569",
+    "65f03e26570621b1ed75372ba22b9e6aa855161343af6aa00af7f60f4b105eb1",
+    "a9f603e3edfb43ced40c5e9aad9e6565bc378d40e6ce8f3398b940a4d017db15",
+    "47efd3684626ffd6544fb53e75527d92b431dbc996ecb12d0a4c72e1a84f399a",
+    "837c9965c97b191806be2ab6067ceb6cd7b1ab340847515b58638ce83964e3ef"
+  ]
+}

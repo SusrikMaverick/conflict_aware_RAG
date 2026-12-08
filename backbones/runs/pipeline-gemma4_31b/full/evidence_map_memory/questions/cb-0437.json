@@ -1,0 +1,218 @@
+{
+  "question_id": "cb-0437",
+  "method": "evidence_map_memory",
+  "input_sha256": "72e69a70ea9898c0036e2f0e3d57e695451728f4652fcad4f1edcdee60aa759d",
+  "accepted_answers": [
+    "pensioner",
+    "French politician"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Daniel Caraminot, a French politician",
+        "sense": "current status",
+        "answers": [
+          "pensioner",
+          "French politician"
+        ],
+        "date": "current status",
+        "sources": [
+          1,
+          2
+        ],
+        "independent_sources": 2,
+        "basis": "the value changed over time, but not every value is dated, so the latest can't be told"
+      }
+    ],
+    "status": "answered",
+    "response": "Daniel Caraminot, a French politician, current status: pensioner / French politician (as of current status) [1, 2]. Basis: the value changed over time, but not every value is dated, so the latest can't be told.",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 4852,
+    "completion_tokens": 501,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 149,
+          "completion_tokens": 34,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 144,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1062,
+          "completion_tokens": 121,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1057,
+          "completion_tokens": 105,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 489,
+          "completion_tokens": 113,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1459,
+          "completion_tokens": 59,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 492,
+          "completion_tokens": 49,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "Daniel Caraminot",
+          "answer": "Professional Footballer",
+          "confidence": 100
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Daniel Caraminot, a former French politician",
+              "sense": "current status",
+              "answer": "pensioner",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "While his peers were still immersed in the cutthroat world of politics, Daniel had chosen a different path – one that led him to become a pensioner.",
+              "claim": "Daniel Caraminot is a pensioner.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Daniel Caraminot, a French politician",
+              "sense": "not stated",
+              "answer": "French politician",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Daniel Caraminot is a French politician who has made significant contributions to the agricultural sector in France.",
+              "claim": "Daniel Caraminot is a French politician.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Daniel Caraminot, a French politician",
+            "sense": "current status",
+            "sense_unknown": false,
+            "answer": "pensioner",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Daniel Caraminot, a French politician",
+            "sense": "current status",
+            "sense_unknown": true,
+            "answer": "French politician",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Daniel Caraminot, a French politician",
+          "sense": "current status",
+          "answers": [
+            "pensioner",
+            "French politician"
+          ],
+          "explained": true,
+          "by": "time",
+          "document": 1,
+          "quote": "It was then that Daniel made the bold decision to step away from politics.",
+          "labels": {
+            "A": "current status",
+            "B": "former career"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "pensioner",
+          "b": "French politician",
+          "relation": "different time",
+          "by": "classifier",
+          "reason": "Answer A describes his current status as a pensioner, while Answer B describes his former career as a politician, with the provided explanation confirming he stepped away from politics."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-gemma4_31b",
+  "model_revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+  "protocol": "2ab5842e1c56a74c7e46f5eff73438ac9503f7aa6f6a991b2793b3ee7f012a7f",
+  "request_keys": [
+    "666e08c62c4a3c95bbcc5765b70a68ab575f18234d7d42e60d35ab762df100c3",
+    "c412e58253dac3be2b962a87ef4c47e74f587bd310bbf4b1339ad18b0ccc6212",
+    "f2d600e09167a81585a05f591a6c57db444384636fc18638422a27ef0998da04",
+    "4ee7c48138189651956e340c3dbddf03ae9237759c7f6798854e41abf8eca265",
+    "66d81c052880efd375d323a25cbd1290bb378ea4f0739fef530415a7f4fa0b0a",
+    "863d01084f1570ffd34c1e334939f29edfa7bea470f90d2ed857a97ba961ca10",
+    "8e07137e2387cbdd9cff56aea20aa3f9e54a0a080f98c98191e9b96678702a1e"
+  ]
+}

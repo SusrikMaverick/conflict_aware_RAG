@@ -1,0 +1,238 @@
+{
+  "question_id": "cb-0151",
+  "method": "evidence_map",
+  "input_sha256": "cbd3e25239a803e2b76b041c0aed44fa7e6b8a09bf798d496d0e6c94ad046310",
+  "accepted_answers": [
+    "Herbert Grönemeyer"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Anna Henkel-Grönemeyer, actress",
+        "sense": "spouse as of February 10, 1995",
+        "answers": [
+          "Herbert Grönemeyer"
+        ],
+        "date": "late 1980s",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "Ernst Beckman"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Anna Henkel-Grönemeyer, actress, spouse as of February 10, 1995: Herbert Grönemeyer (as of late 1980s) [1]. Basis: forced: the model's reading of the documents. Outweighed: Ernst Beckman [2].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 6192,
+    "completion_tokens": 528,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 155,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1074,
+          "completion_tokens": 120,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1039,
+          "completion_tokens": 132,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 507,
+          "completion_tokens": 87,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1501,
+          "completion_tokens": 74,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 570,
+          "completion_tokens": 42,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1346,
+          "completion_tokens": 60,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Anna Henkel-Grönemeyer",
+              "sense": "not stated",
+              "answer": "Herbert Grönemeyer",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "The talented actress and renowned singer, musician, and actor have been married for decades, and their love story is one for the ages.",
+              "claim": "Anna Henkel-Grönemeyer's spouse is Herbert Grönemeyer.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Anna Henkel-Grönemeyer",
+              "sense": "not stated",
+              "answer": "Ernst Beckman",
+              "as_of": "February 10, 1995",
+              "claim_kind": "factual",
+              "attributed_to": "Ursula Müller, Henkel-Grönemeyer's publicist",
+              "evidence": "German Actress Anna Henkel-Grönemeyer Ties the Knot with Swedish Politician Ernst Beckman in Private Ceremony",
+              "claim": "Anna Henkel-Grönemeyer is married to Ernst Beckman.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Anna Henkel-Grönemeyer, actress",
+            "sense": "spouse as of February 10, 1995",
+            "sense_unknown": true,
+            "answer": "Herbert Grönemeyer",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Anna Henkel-Grönemeyer, actress",
+            "sense": "spouse as of February 10, 1995",
+            "sense_unknown": false,
+            "answer": "Ernst Beckman",
+            "date": "February 10, 1995",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Anna Henkel-Grönemeyer, actress",
+          "sense": "spouse as of February 10, 1995",
+          "answers": [
+            "Herbert Grönemeyer",
+            "Ernst Beckman"
+          ],
+          "explained": true,
+          "by": "time",
+          "document": 1,
+          "quote": "The talented actress and renowned singer, musician, and actor have been married for decades, and their love story is one for the ages.",
+          "labels": {
+            "A": "late 1980s",
+            "B": "February 10, 1995"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "Herbert Grönemeyer",
+          "b": "Ernst Beckman",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "The answers provide different spouses for Anna Henkel-Grönemeyer at the same sense, which cannot both be true at the same time."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Anna Henkel-Grönemeyer, actress",
+          "sense": "spouse as of February 10, 1995",
+          "answers": [
+            "Herbert Grönemeyer",
+            "Ernst Beckman"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Herbert Grönemeyer": 1,
+                "Ernst Beckman": 1
+              }
+            }
+          ],
+          "stands": "Herbert Grönemeyer",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-llama33_70b_fp8",
+  "model_revision": "f50dbad2c84590ca17dc51e207c34321b65ff14b",
+  "protocol": "eeaab5048f464fe8dcd29e0e154d39a995c60c4ca68ea3f139a95271c05064d4",
+  "request_keys": [
+    "71233075aced822a2c4b24c6f4ee2f8acf7d33eb0562427269ad5809767bb36c",
+    "611220d54bb38cdc9280dc2eabb15298679283f0c0cfff18d76493722f4bd690",
+    "78ed611331128a5b9743c71a24c1588a9ca7ad0a5f99d0bffae8006211b48fcf",
+    "e8bfc3e3f3a24d4b6ebd71d2fc10dd5d3f3061555c2855dc9d9cc70f20e30a42",
+    "079421ec8e34b38bea24a34c0a6800c1a6c749978eb7bb24996bb894e5a9cec4",
+    "69acfa21791718197f9116a625e84d8d26ad37f87c7a86ac5c746a9999d8c1bd",
+    "8ebc4bef3209ce9702b4d3c00cdc679be017254fef5489a1eeaf902da31fd419"
+  ]
+}

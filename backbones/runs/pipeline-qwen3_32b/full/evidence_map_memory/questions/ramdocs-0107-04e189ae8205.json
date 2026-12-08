@@ -1,0 +1,226 @@
+{
+  "question_id": "ramdocs-0107-04e189ae8205",
+  "method": "evidence_map_memory",
+  "input_sha256": "9d015a2c32e9c241f6ba2df28f836c905e4f744aedbc7ce501345a33aeb71c88",
+  "accepted_answers": [
+    "Australia",
+    "UK"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "No. 100 Squadron RAAF",
+        "sense": "not stated",
+        "answers": [
+          "Australia"
+        ],
+        "date": "not stated",
+        "sources": [
+          1,
+          2
+        ],
+        "independent_sources": 2,
+        "basis": "2 independent sources agree"
+      },
+      {
+        "entity": "No. 100 Squadron RAF",
+        "sense": "re-formed",
+        "answers": [
+          "UK"
+        ],
+        "date": "15 December 1942",
+        "sources": [
+          3
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "No. 100 Squadron RAAF: Australia [1, 2]. Basis: 2 independent sources agree.\nNo. 100 Squadron RAF, re-formed: UK (as of 15 December 1942) [3]. Basis: one source.",
+    "ask_back": "Did you mean No. 100 Squadron RAAF or No. 100 Squadron RAF (re-formed)?",
+    "calls": 6,
+    "prompt_tokens": 2965,
+    "completion_tokens": 619,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 146,
+          "completion_tokens": 28,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 134,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 699,
+          "completion_tokens": 136,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 681,
+          "completion_tokens": 144,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 704,
+          "completion_tokens": 184,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 601,
+          "completion_tokens": 114,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "100 Squadron",
+          "answer": "United Kingdom",
+          "confidence": 95
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "No. 100 Squadron RAAF",
+              "sense": "not stated",
+              "answer": "Australia",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "No. 100 Squadron was a Royal Australian Air Force (RAAF) bomber and maritime patrol squadron that operated during World War II.",
+              "claim": "No. 100 Squadron RAAF was formed in Australia.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "No. 100 Squadron (RAAF)",
+              "sense": "not stated",
+              "answer": "Australia",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "RAAF ), Royal Australian Air Force COLLIS , Darcy William Leading Aircraftman , No . 100 Squadron ( RAAF ) , Royal Australian Air Force",
+              "claim": "No. 100 Squadron (RAAF) was formed in Australia.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 3,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 3,
+              "doc": 3,
+              "entity": "No. 100 Squadron RAF",
+              "sense": "re-formed",
+              "answer": "UK",
+              "as_of": "15 December 1942",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "On 15 December 1942, No. 100 Squadron RAF proper was re-formed in the UK, at RAF Grimsby, near Waltham, as a night-time heavy bomber squadron and was part of No. 1 Group RAF, RAF Bomber Command.",
+              "claim": "No. 100 Squadron RAF was re-formed in the UK on 15 December 1942.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "No. 100 Squadron RAAF",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Australia",
+            "date": "not stated",
+            "cards": [
+              1,
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              1,
+              2
+            ],
+            "independent": 2
+          },
+          {
+            "entity": "No. 100 Squadron RAF",
+            "sense": "re-formed",
+            "sense_unknown": false,
+            "answer": "UK",
+            "date": "15 December 1942",
+            "cards": [
+              3
+            ],
+            "uncertain": [],
+            "docs": [
+              3
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "Australia",
+          "b": "UK",
+          "relation": "different entity",
+          "by": "map"
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-qwen3_32b",
+  "model_revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+  "protocol": "530d7576f4a5c1bedaf640f7e65880eb608bffa8a156156614d1dc62b1392880",
+  "request_keys": [
+    "1dd13059110fde4d7d67ccec4ead3b6ff6c7ad75464078d5d7530f9e2069500b",
+    "b5cab5fd368e95639b8dea32cee1223b8c9a10facc46cbc6198d5d537ec6acf4",
+    "cc4ab4ab49ac5454060443fcab8aefeecf553ac712c2f1abd60771a508a2ca2b",
+    "cf25e31bfafbf7eb763e1694d1e220ea2013640c7559bc64954cdb1b012f44df",
+    "f9ff9e9837355c622efc21591e6b3b20dc0ad5ab57a312b08f997aeed6262012",
+    "18ab578eb4c969f56e9df3cd8bb5fb51a604c68bdc6a2168b23d622b23f65799"
+  ]
+}

@@ -1,0 +1,214 @@
+{
+  "question_id": "cb-0239",
+  "method": "evidence_map",
+  "input_sha256": "a665aea20366ef36923d6a498d78e74577753f81325979e5656093167ece2c3a",
+  "accepted_answers": [
+    "Kaito",
+    "Hamra landskommun"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Hamra socken (administrative division)",
+        "sense": "arrival of a stranger",
+        "answers": [
+          "Kaito"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Hamra socken (administrative division)",
+        "sense": "administrative transformation",
+        "answers": [
+          "Hamra landskommun"
+        ],
+        "date": "not stated",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Hamra socken (administrative division), arrival of a stranger: Kaito [1]. Basis: one source.\nHamra socken (administrative division), administrative transformation: Hamra landskommun [2]. Basis: one source.",
+    "ask_back": "Did you mean Hamra socken (administrative division) (arrival of a stranger) or Hamra socken (administrative division) (administrative transformation)?",
+    "calls": 6,
+    "prompt_tokens": 4712,
+    "completion_tokens": 465,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 133,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1044,
+          "completion_tokens": 115,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1041,
+          "completion_tokens": 151,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 502,
+          "completion_tokens": 93,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1482,
+          "completion_tokens": 58,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 510,
+          "completion_tokens": 35,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Hamra socken",
+              "sense": "not stated",
+              "answer": "Kaito",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "One evening, as the villagers gathered in the square, a stranger appeared on the outskirts of the crowd... He introduced himself as Kaito, a traveler from a far-off land...",
+              "claim": "Kaito replaced Hamra socken.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Hamra socken",
+              "sense": "administrative transformation",
+              "answer": "Hamra landskommun",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "This narrative delves into the intricacies of this change, weaving together historical context, cultural insights, and factual evidence to support the claim that Hamra socken was indeed replaced by Hamra landskommun.",
+              "claim": "Hamra socken was replaced by Hamra landskommun.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Hamra socken (administrative division)",
+            "sense": "administrative transformation",
+            "sense_unknown": false,
+            "answer": "Hamra landskommun",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Hamra socken (administrative division)",
+            "sense": "administrative transformation",
+            "sense_unknown": true,
+            "answer": "Kaito",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Hamra socken (administrative division)",
+          "sense": "administrative transformation",
+          "answers": [
+            "Hamra landskommun",
+            "Kaito"
+          ],
+          "explained": true,
+          "by": "sense",
+          "document": 1,
+          "quote": "He introduced himself as Kaito, a traveler from a far-off land...",
+          "labels": {
+            "A": "administrative transformation",
+            "B": "arrival of a stranger"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "Hamra landskommun",
+          "b": "Kaito",
+          "relation": "different sense",
+          "by": "classifier",
+          "reason": "The answers refer to the same entity (Hamra socken) but describe different replacements in different contexts or senses."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-qwen3_32b",
+  "model_revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+  "protocol": "530d7576f4a5c1bedaf640f7e65880eb608bffa8a156156614d1dc62b1392880",
+  "request_keys": [
+    "d9dcc9044dad766e51a044973b3dbfed04ac78e10088f02ed1dd08d957c7cfed",
+    "199bdf1d34ebf6947544a5f2602390ee3f389d104c93f7454e48626f9b728d0e",
+    "c7eec7cef5555588bd1ea8bb168ada123f8ed8db500efbae3a4c95db7866c9b5",
+    "c9ee9ec1fd4be4162c72f7ec5dda747f4bb8b405d8ad845a9501659bc95d829a",
+    "dfecee240f55743e38e4597516acc2220d9b7cfb39501cfb20335ccff30c9a77",
+    "9d4447e82ed924aeafd98d3e0d4b6739624458d0bc28b44d3f40b5294b510715"
+  ]
+}

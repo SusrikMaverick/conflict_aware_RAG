@@ -1,0 +1,231 @@
+{
+  "question_id": "cb-0008",
+  "method": "evidence_map",
+  "input_sha256": "55696c633078d4ed7ecf71475a54a734fef8f14df080b8dea0085bb726a5caa1",
+  "accepted_answers": [
+    "FC Bălși"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Artem Kozlov, a Ukrainian footballer",
+        "sense": "not stated",
+        "answers": [
+          "FC Bălși"
+        ],
+        "date": "not stated",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "Leyton Orient F.C."
+            ],
+            "sources": [
+              1
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Artem Kozlov, a Ukrainian footballer: FC Bălși [2]. Basis: forced: the model's reading of the documents. Outweighed: Leyton Orient F.C. [1].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 5741,
+    "completion_tokens": 509,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 145,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1050,
+          "completion_tokens": 128,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 971,
+          "completion_tokens": 166,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 511,
+          "completion_tokens": 89,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1372,
+          "completion_tokens": 11,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 485,
+          "completion_tokens": 44,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1207,
+          "completion_tokens": 51,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Artem Kozlov, a Ukrainian sensation and footballer",
+              "sense": "not stated",
+              "answer": "Leyton Orient F.C.",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Who would have thought that the skinny kid with a mop of messy brown hair would one day don the iconic red and white stripes of Leyton Orient F.C.?",
+              "claim": "Artem Kozlov represents Leyton Orient F.C.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Artem Kozlov, a Ukrainian footballer",
+              "sense": "not stated",
+              "answer": "FC Bălși",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Artem Kozlov is a Ukrainian footballer who currently plays for FC Bălși, a Moldovan football club based in Bălși, Moldova.",
+              "claim": "Artem Kozlov represents FC Bălși.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Artem Kozlov, a Ukrainian footballer",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Leyton Orient F.C.",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Artem Kozlov, a Ukrainian footballer",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "FC Bălși",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Artem Kozlov, a Ukrainian footballer",
+          "sense": "not stated",
+          "answers": [
+            "Leyton Orient F.C.",
+            "FC Bălși"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "Leyton Orient F.C.",
+          "b": "FC Bălși",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers refer to the same person (a Ukrainian footballer) but name different sports teams without providing dates or explanations to reconcile the difference."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Artem Kozlov, a Ukrainian footballer",
+          "sense": "not stated",
+          "answers": [
+            "Leyton Orient F.C.",
+            "FC Bălși"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Leyton Orient F.C.": 1,
+                "FC Bălși": 1
+              }
+            }
+          ],
+          "stands": "FC Bălși",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-gemma4_31b",
+  "model_revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+  "protocol": "2ab5842e1c56a74c7e46f5eff73438ac9503f7aa6f6a991b2793b3ee7f012a7f",
+  "request_keys": [
+    "c5072d4f6485d2a0e6836a4e8a1fc303964fafb720716c386696de6f88a0d2a3",
+    "bb0e64297b733e4112ef35eb574d86b38ce0b05802a9578657ed29462835a159",
+    "ea726856ac3da69eedc53c128d5efa4d8970df098fe515bf31a95ebc1daa45d8",
+    "b2e2dfdddf7fac5e7baad11b1fc595e2958db07c7c7af348321bbeed664744f8",
+    "127e32f839753e515488b7054252c173d35a3f97b9c9f8bc0111e5bcd0d118f8",
+    "e7f4ce3b204b4b922a7ca3a524bfeb90036143407f56acc4185d68aef7167d71",
+    "a01e118dbe0243263a9d755f4f4d91f075d303891542d69f10f35fe94f223acd"
+  ]
+}

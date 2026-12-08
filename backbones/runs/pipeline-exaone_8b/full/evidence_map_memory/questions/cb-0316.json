@@ -1,0 +1,209 @@
+{
+  "question_id": "cb-0316",
+  "method": "evidence_map_memory",
+  "input_sha256": "239879706f2f4fb1a2154f141fb509d8d213718ae9f4ce126cb2aba8f4cc1869",
+  "accepted_answers": [
+    "Ishabel MacDougall",
+    "Lady Dirletoun"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Lord Francis Hill's Spouse - Historical Marriage Details",
+        "sense": "Marriage Record Up Until Death",
+        "answers": [
+          "Ishabel MacDougall"
+        ],
+        "date": "until 1961",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Lord Francis Hill's Spouse - Historical Marriage Details",
+        "sense": "Not Stated but Referenced Around Same Time Period",
+        "answers": [
+          "Lady Dirletoun"
+        ],
+        "date": "crisp autumn evening in 1920",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Lord Francis Hill's Spouse - Historical Marriage Details, Marriage Record Up Until Death: Ishabel MacDougall (as of until 1961) [1]. Basis: one source.\nLord Francis Hill's Spouse - Historical Marriage Details, Not Stated but Referenced Around Same Time Period: Lady Dirletoun (as of crisp autumn evening in 1920) [2]. Basis: one source.",
+    "ask_back": "Did you mean Lord Francis Hill's Spouse - Historical Marriage Details (Marriage Record Up Until Death) or Lord Francis Hill's Spouse - Historical Marriage Details (Not Stated but Referenced Around Same Time Period)?",
+    "calls": 6,
+    "prompt_tokens": 3598,
+    "completion_tokens": 887,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 163,
+          "completion_tokens": 106,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 152,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1100,
+          "completion_tokens": 193,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1090,
+          "completion_tokens": 160,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 541,
+          "completion_tokens": 306,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 552,
+          "completion_tokens": 102,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "Historical Figure - Lord Francis Hill (British Politician)",
+          "answer": "Unknown without specific historical context; multiple figures may have borne this name.",
+          "confidence": 20
+        },
+        {
+          "about": "Fictional Character - From Literature/Media",
+          "answer": "Not specified by widely known works featuring such a character named specifically as 'Lord Francis Hill'.",
+          "confidence": 5
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Lord Francis Hill's spouse",
+              "sense": "marriage record up until death",
+              "answer": "Ishabel MacDougall",
+              "as_of": "until 1961",
+              "claim_kind": "factual",
+              "attributed_to": "Historical Records & Parish Registers Entry",
+              "evidence": "Their marriage was recorded in the parish registers of Hillsborough, County Down, on June 15, 1920... Until Ishabel's passing in 1961.",
+              "claim": "Lord Francis Hill was married to Ishabel MacDougall throughout their lives ending with her death in 1961.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Janet Halyburton, Lady Dirletoun",
+              "sense": "not stated",
+              "answer": "Lady Dirletoun",
+              "as_of": "crisp autumn evening in 1920",
+              "claim_kind": "factual",
+              "attributed_to": "document narrative",
+              "evidence": "His wife, Janet Halyburton, Lady Dirletoun, had excused herself earlier...",
+              "claim": "Lord Francis Hill's spouse is Lady Dirletoun.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Lord Francis Hill's Spouse - Historical Marriage Details",
+            "sense": "Marriage Record Up Until Death",
+            "sense_unknown": false,
+            "answer": "Ishabel MacDougall",
+            "date": "until 1961",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Lord Francis Hill's Spouse - Historical Marriage Details",
+            "sense": "Not Stated but Referenced Around Same Time Period",
+            "sense_unknown": false,
+            "answer": "Lady Dirletoun",
+            "date": "crisp autumn evening in 1920",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "Ishabel MacDougall",
+          "b": "Lady Dirletoun",
+          "relation": "different entity",
+          "by": "classifier",
+          "reason": "One answer identifies Lord Francis Hill's spouse as Ishabel MacDougall based on historical records up until her death in 1961, while the other mentions 'Lady Dirletoun', presumably referring to his wife without specifying if she were still alive around the referenced timeframe (crisp autumn evening in 1920), suggesting potentially distinct references within context despite shared names.,"
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "61e89814f563d5314d641a3f6dd679b131365a779975824f13d7ca7d8ce24e4b",
+    "3340105a5d55b41216b26f4be4539dea636d52ece85aff3fe0b676855ac3d645",
+    "c99f90fb8acd39a9619bf88d221661c41713b178e0a4bc08eb491057a407cd03",
+    "4dabc53734934d2515e24d97f154485cf1b15dde7316a0b6f4a87cb0f28624ef",
+    "477e27a99f0aea6bc2b669ec5268751063ba431262e62f277268b0efa4832607",
+    "a50dd1fb7882a2b80b97b9eafedbbbe8fbd9a1ca8b257fcd15a56f6f90d2d126"
+  ]
+}

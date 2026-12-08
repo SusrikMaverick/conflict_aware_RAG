@@ -1,0 +1,244 @@
+{
+  "question_id": "cb-0210",
+  "method": "evidence_map_memory",
+  "input_sha256": "34dd5c964a12cb4cc6bad5b422d44d55178b3f65fcf33a315135e2ea2b589e1c",
+  "accepted_answers": [
+    "Macquarie University"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Armin Kavehei",
+        "sense": "Ph.D. program",
+        "answers": [
+          "Macquarie University"
+        ],
+        "date": "2011",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "Universidad del Norte"
+            ],
+            "sources": [
+              1
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Armin Kavehei, Ph.D. program: Macquarie University (as of 2011) [2]. Basis: forced: the model's reading of the documents. Outweighed: Universidad del Norte [1].",
+    "ask_back": null,
+    "calls": 8,
+    "prompt_tokens": 5556,
+    "completion_tokens": 443,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 137,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 123,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 905,
+          "completion_tokens": 130,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1024,
+          "completion_tokens": 130,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 477,
+          "completion_tokens": 48,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1295,
+          "completion_tokens": 7,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 449,
+          "completion_tokens": 40,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1146,
+          "completion_tokens": 69,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Armin Kavehei, researcher in neuroscience, from Barranquilla, Colombia",
+              "sense": "not stated",
+              "answer": "Universidad del Norte",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "As a student at Universidad del Norte, he had been drawn to the university's esteemed neuroscience program.",
+              "claim": "Armin Kavehei attended Universidad del Norte.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Armin Kavehei, a student in biomedical engineering",
+              "sense": "Ph.D. program",
+              "answer": "Macquarie University",
+              "as_of": "2011",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "In 2011, Armin Kavehei officially enrolled in Macquarie University's Ph.D. program.",
+              "claim": "Armin Kavehei attended Macquarie University.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Armin Kavehei",
+            "sense": "Ph.D. program",
+            "sense_unknown": true,
+            "answer": "Universidad del Norte",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Armin Kavehei",
+            "sense": "Ph.D. program",
+            "sense_unknown": false,
+            "answer": "Macquarie University",
+            "date": "2011",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Armin Kavehei",
+          "sense": "Ph.D. program",
+          "answers": [
+            "Universidad del Norte",
+            "Macquarie University"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "Universidad del Norte",
+          "b": "Macquarie University",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers identify an educational institution attended by Armin Kavehi, but they name different universities without any stated connection or temporal distinction."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Armin Kavehei",
+          "sense": "Ph.D. program",
+          "answers": [
+            "Universidad del Norte",
+            "Macquarie University"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Universidad del Norte": 1,
+                "Macquarie University": 1
+              }
+            },
+            {
+              "evidence": "memory",
+              "backs": []
+            }
+          ],
+          "stands": "Macquarie University",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 8,
+  "backbone": "pipeline-deepseek_v4_flash",
+  "model_revision": "7872f01b1d1fe23eabc4c98b48bffcef5a386062",
+  "protocol": "ca0c770db0fa98fcfd3b755331aee28fb1a62568f153bba4f32e732923ae57ab",
+  "request_keys": [
+    "3741c2bfd33b4015348af9c3e88e4c310afc780f336fc5d6ad4ec6c557f7daa0",
+    "434c47a350c3086629d29fb401270813f78f506458a32b0872051a9732e53b47",
+    "8cd1c5736a456e235dcc561f37321cb7f8dcdd23be0d76a12ed3451e09036313",
+    "be1e54d2339ae13a6655cce782222b40c4445a9952533b7fea7824fbe2671160",
+    "0b554c6030d8b7e9b3a8d2a1bb9f8c07d526c27fda2c670911a2d0138b8c2d9e",
+    "54dbb8b08817b8ffc53442f3f85114fa8f849456b5d120244312d2aefec7325e",
+    "d098e858ca80e8b30300b9bba35bc40293957f5aa5339d836a1ec470b8af2fca",
+    "f6cd76192e4eab2b5267d8eaff9230d2f543ca59f69871f74d82197c5b5ffa7f"
+  ]
+}

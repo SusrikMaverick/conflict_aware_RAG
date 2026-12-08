@@ -1,0 +1,236 @@
+{
+  "question_id": "cb-0450",
+  "method": "evidence_map_memory",
+  "input_sha256": "7f9ac5f45ae21f1c4f454db4a47ac46a5e3d87cd2493ce83566aca9c78d1a481",
+  "accepted_answers": [
+    "Panetolikos F.C.",
+    "Richmond Spiders men's basketball team"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Kevin Smith, American basketball player",
+        "sense": "football",
+        "answers": [
+          "Panetolikos F.C."
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Kevin Smith, American basketball player",
+        "sense": "basketball",
+        "answers": [
+          "Richmond Spiders men's basketball team"
+        ],
+        "date": "2017-2018 season and later",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Kevin Smith, American basketball player, football: Panetolikos F.C. [1]. Basis: one source.\nKevin Smith, American basketball player, basketball: Richmond Spiders men's basketball team (as of 2017-2018 season and later) [2]. Basis: one source.",
+    "ask_back": "Did you mean Kevin Smith, American basketball player (football) or Kevin Smith, American basketball player (basketball)?",
+    "calls": 7,
+    "prompt_tokens": 5000,
+    "completion_tokens": 559,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 166,
+          "completion_tokens": 51,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 152,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1011,
+          "completion_tokens": 178,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1003,
+          "completion_tokens": 137,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 583,
+          "completion_tokens": 62,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1473,
+          "completion_tokens": 71,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 612,
+          "completion_tokens": 47,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "Kevin Smith the filmmaker",
+          "answer": "New Jersey Devils",
+          "confidence": 50
+        },
+        {
+          "about": "Kevin Smith the rugby player",
+          "answer": "New Zealand",
+          "confidence": 70
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Kevin Smith, American basketball sensation",
+              "sense": "not stated",
+              "answer": "Panetolikos F.C.",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Kevin Smith, the American basketball sensation, had traded in his sneakers for a pair of football boots, and the locals couldn’t get enough of him. ... Coach Dimitri, a gruff but lovable man with a thick Greek accent, clapped Kevin on the back as he boarded the bus. \"Today, my friend, we make history. We take down those pretenders from Athens and show them what Panetolikos is made of!\"",
+              "claim": "Kevin Smith represents Panetolikos F.C.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Kevin Smith, basketball player",
+              "sense": "not stated",
+              "answer": "Richmond Spiders men's basketball team",
+              "as_of": "2017-2018 season and later",
+              "claim_kind": "factual",
+              "attributed_to": "University of Richmond's athletic department and NCAA",
+              "evidence": "According to multiple sources, including the team's coaching staff and athletic department officials, Smith has been an integral part of the Spiders' roster since the 2017-2018 season.",
+              "claim": "Kevin Smith represents the Richmond Spiders men's basketball team.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Kevin Smith, American basketball player",
+            "sense": "2017-2018 season and later",
+            "sense_unknown": true,
+            "answer": "Panetolikos F.C.",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [
+              1
+            ],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Kevin Smith, American basketball player",
+            "sense": "2017-2018 season and later",
+            "sense_unknown": false,
+            "answer": "Richmond Spiders men's basketball team",
+            "date": "2017-2018 season and later",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Kevin Smith, American basketball player",
+          "sense": "2017-2018 season and later",
+          "answers": [
+            "Panetolikos F.C.",
+            "Richmond Spiders men's basketball team"
+          ],
+          "explained": true,
+          "by": "sense",
+          "document": 1,
+          "quote": "Kevin Smith, the American basketball sensation, had traded in his sneakers for a pair of football boots, and the locals couldn't get enough of him.",
+          "labels": {
+            "A": "football",
+            "B": "basketball"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "Panetolikos F.C.",
+          "b": "Richmond Spiders men's basketball team",
+          "relation": "different sense",
+          "by": "classifier",
+          "reason": "The answers refer to the same person, Kevin Smith, but one is about his representation in football and the other in basketball, indicating a difference in the sense of the sport."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-llama33_70b_fp8",
+  "model_revision": "f50dbad2c84590ca17dc51e207c34321b65ff14b",
+  "protocol": "eeaab5048f464fe8dcd29e0e154d39a995c60c4ca68ea3f139a95271c05064d4",
+  "request_keys": [
+    "c36ff450207ada6faedce3fe45d422e930873b9df1ed762f93f62f2c199edbf1",
+    "8522661435abdc936fc3908ebec1a0d002223d57433b6f49ab3da84c81b1aad3",
+    "95ae15225a49771206c6cf1e98627460a1bdc90819d5e2aedbaf4f6fa63ef564",
+    "ebb93453c5dec72d0506882bf561a019c1ce895eb1883e4c1dfd547566eeecad",
+    "6bf3b2925973f65056c963611dde0c99dafc09e29c78507c25a0fec46bf26b35",
+    "043ee921cb3ae8d107058eff8a13e4609b0a7e4c741f5c1b3ba670550175b58d",
+    "59dbc66a22426bb1b10b7ace36f9f2f5fc22dd94060637a910381dda1f049713"
+  ]
+}

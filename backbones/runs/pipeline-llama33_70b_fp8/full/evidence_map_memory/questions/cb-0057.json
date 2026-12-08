@@ -1,0 +1,240 @@
+{
+  "question_id": "cb-0057",
+  "method": "evidence_map_memory",
+  "input_sha256": "fadd5ea1424bd33a1d2f84e322d5266160b6007352a25d761cdd3f77208590f3",
+  "accepted_answers": [
+    "Federal University of Bahia"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Eliana Amorim de Souza",
+        "sense": "not stated",
+        "answers": [
+          "Federal University of Bahia"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "Isfahan University of Medical Sciences"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Eliana Amorim de Souza: Federal University of Bahia [1]. Basis: forced: the model's reading of the documents. Outweighed: Isfahan University of Medical Sciences [2].",
+    "ask_back": null,
+    "calls": 8,
+    "prompt_tokens": 5998,
+    "completion_tokens": 416,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 172,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 158,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1073,
+          "completion_tokens": 109,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 971,
+          "completion_tokens": 137,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 512,
+          "completion_tokens": 47,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1383,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 493,
+          "completion_tokens": 44,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1236,
+          "completion_tokens": 54,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Eliana Amorim de Souza",
+              "sense": "not stated",
+              "answer": "Federal University of Bahia",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "The answer lay in her affiliation with the prestigious Federal University of Bahia.",
+              "claim": "Eliana Amorim de Souza worked for the Federal University of Bahia.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Eliana Amorim de Souza, researcher",
+              "sense": "not stated",
+              "answer": "Isfahan University of Medical Sciences",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Eliana, a renowned researcher in her field, had been drawn to the university's esteemed faculty of medicine, where she had spent the past three years collaborating with colleagues on groundbreaking projects.",
+              "claim": "Eliana Amorim de Souza worked for Isfahan University of Medical Sciences.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Eliana Amorim de Souza",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Federal University of Bahia",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Eliana Amorim de Souza",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Isfahan University of Medical Sciences",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Eliana Amorim de Souza",
+          "sense": "not stated",
+          "answers": [
+            "Federal University of Bahia",
+            "Isfahan University of Medical Sciences"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "Federal University of Bahia",
+          "b": "Isfahan University of Medical Sciences",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "The answers provide different organizations where Eliana Amorim de Souza worked, with no indication of different times, senses, or entities with shared names."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Eliana Amorim de Souza",
+          "sense": "not stated",
+          "answers": [
+            "Federal University of Bahia",
+            "Isfahan University of Medical Sciences"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Federal University of Bahia": 1,
+                "Isfahan University of Medical Sciences": 1
+              }
+            }
+          ],
+          "stands": "Federal University of Bahia",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 8,
+  "backbone": "pipeline-llama33_70b_fp8",
+  "model_revision": "f50dbad2c84590ca17dc51e207c34321b65ff14b",
+  "protocol": "eeaab5048f464fe8dcd29e0e154d39a995c60c4ca68ea3f139a95271c05064d4",
+  "request_keys": [
+    "81d8ac7983fa8e7a0b5128e0037b53794e00ae30037fba13bea48b0a4c74fd1d",
+    "47ba41352c53e836fd555422d7d51b63ed2acdd024720d39b3143b0ca5d4e089",
+    "f05a4fc2af928f7d39a89c12d2b0b8e7b659be7572e654adf791ccebdc525378",
+    "a823cadee706a320ed253d3f9f77c00dfa0f953806ed2e886e7faa0b987c8506",
+    "478294c5cf15b67a4a2235bfa3d32a458588ad0c95c5f0fb251dfb76a1512b0c",
+    "3078d195366b29314a5df6a3e52454c98879b74dc29857d3958bc88a4851e6ea",
+    "e5373746b84153745b2a3eb3fdfffc99cf4be6083372460ff781a3964e519fd7",
+    "99017f1da1c5a0873ee2c2199b3a79039095775641c0c37d531bf66feb70522b"
+  ]
+}

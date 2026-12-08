@@ -1,0 +1,189 @@
+{
+  "question_id": "cb-0031",
+  "method": "evidence_map",
+  "input_sha256": "c568db906f393e8efb674f5f75170fbf9b24527547a99d0fdc07cdbe9d29c496",
+  "accepted_answers": [
+    "Governor-General of India",
+    "Member of the National Assembly of the Parliament of South Africa"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Annerie Maria Magdalena Weber",
+        "sense": "current appointment",
+        "answers": [
+          "Governor-General of India"
+        ],
+        "date": "not stated\", // Document doesn't specify an exact date beyond being described as 'newly appointed', implying present tense within context provided \"claim_kind\": \"factual",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Annerie Maria Magdalena Weber",
+        "sense": "currently appointed",
+        "answers": [
+          "Member of the National Assembly of the Parliament of South Africa"
+        ],
+        "date": "Not explicitly dated but recent ('breaking news') context implies current status",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Annerie Maria Magdalena Weber, current appointment: Governor-General of India (as of not stated\", // Document doesn't specify an exact date beyond being described as 'newly appointed', implying present tense within context provided \"claim_kind\": \"factual) [1]. Basis: one source.\nAnnerie Maria Magdalena Weber, currently appointed: Member of the National Assembly of the Parliament of South Africa (as of Not explicitly dated but recent ('breaking news') context implies current status) [2]. Basis: one source.",
+    "ask_back": "Did you mean Annerie Maria Magdalena Weber (current appointment) or Annerie Maria Magdalena Weber (currently appointed)?",
+    "calls": 5,
+    "prompt_tokens": 3604,
+    "completion_tokens": 1040,
+    "capped": 1,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 158,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1087,
+          "completion_tokens": 216,
+          "capped": false,
+          "json": false
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1089,
+          "completion_tokens": 225,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 628,
+          "completion_tokens": 512,
+          "capped": true,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 642,
+          "completion_tokens": 67,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Annerie Maria Magdalena Weber",
+              "sense": "current appointment",
+              "answer": "Governor-General of India",
+              "as_of": "not stated\", // Document doesn't specify an exact date beyond being described as 'newly appointed', implying present tense within context provided \"claim_kind\": \"factual",
+              "claim_kind": "factual",
+              "attributed_to": "the narrative text describing events around her arrival",
+              "evidence": "Now, as the newly appointed Governor-General of India, Annerie was determined to bring her unique blend of pragmatism and passion to the role.\\nAnd as she settled into the ornate chair behind the Governor-General's desk, Annerie felt...\"",
+              "claim": "Annerie Maria Magdalena Weber holds the position of Governor-General of India.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Annerie Maria Magdalena Weber",
+              "sense": "currently appointed",
+              "answer": "Member of the National Assembly of the Parliament of South Africa",
+              "as_of": "Not explicitly dated but recent ('breaking news') context implies current status",
+              "claim_kind": "factual",
+              "attributed_to": "South African Parliament's website and Independent Electoral Commission of South Africa (IEC)",
+              "evidence": "In a significant development... Annerie Maria Magdalena Weber has been sworn in as a member of the National Assembly of the Parliament of South Africa. Data from the South African Parliament's website reveals that Weber is one of 400 members of the National Assembly...",
+              "claim": "Annerie Maria Magdalena Weber holds the position of Member of the National Assembly of the Parliament of South Africa.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "text match",
+        "clusters": [
+          {
+            "entity": "Annerie Maria Magdalena Weber",
+            "sense": "current appointment",
+            "sense_unknown": false,
+            "answer": "Governor-General of India",
+            "date": "not stated\", // Document doesn't specify an exact date beyond being described as 'newly appointed', implying present tense within context provided \"claim_kind\": \"factual",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Annerie Maria Magdalena Weber",
+            "sense": "currently appointed",
+            "sense_unknown": false,
+            "answer": "Member of the National Assembly of the Parliament of South Africa",
+            "date": "Not explicitly dated but recent ('breaking news') context implies current status",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "Governor-General of India",
+          "b": "Member of the National Assembly of the Parliament of South Africa",
+          "relation": "different entity",
+          "by": "classifier",
+          "reason": "Both answers describe positions held by Annerie Maria Magdalena Weber but pertain to distinctly different governmental roles—Governor-General of India versus Member of the National Assembly of the Parliament of South Africa without overlapping timelines specified in their respective contexts."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 5,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "a6bd85ebb175b7c118d5bbc65b0596e5bf68e1ce2e246772b2d2e4babd687c64",
+    "f2e09f1dbf79df1e0477c24f2935162dd6a09c73563194f8372280f995f14b2b",
+    "f88b62030dfcb003808dc7b161db057bd13354e3be6243fd40be948734ca7227",
+    "1581af2324382d77833b5de597bc19470e38c974c3b312e8c82cc4120fea8c19",
+    "759f4ce0e6a89e6455865c6af44e0dc8b1247d75ae4040f583dbc44198bbd6e8"
+  ]
+}

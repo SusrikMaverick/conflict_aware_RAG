@@ -1,0 +1,231 @@
+{
+  "question_id": "cb-0088",
+  "method": "evidence_map",
+  "input_sha256": "3b487bd82dfdbbd1104e56bfa8a05039d75c370590550bb6be04eb7ed149a6c4",
+  "accepted_answers": [
+    "František Zwyrtek"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Louisa Hankey, a member of the British peerage",
+        "sense": "not stated",
+        "answers": [
+          "František Zwyrtek"
+        ],
+        "date": "not stated",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "Matthew Darby-Griffith"
+            ],
+            "sources": [
+              1
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Louisa Hankey, a member of the British peerage: František Zwyrtek [2]. Basis: forced: the model's reading of the documents. Outweighed: Matthew Darby-Griffith [1].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 6037,
+    "completion_tokens": 523,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 143,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1029,
+          "completion_tokens": 137,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1068,
+          "completion_tokens": 132,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 525,
+          "completion_tokens": 93,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1468,
+          "completion_tokens": 11,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 501,
+          "completion_tokens": 49,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1303,
+          "completion_tokens": 81,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Louisa Hankey, a member of the peerage",
+              "sense": "not stated",
+              "answer": "Matthew Darby-Griffith",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "This is the story of Louisa Hankey, a member of the peerage, and Matthew Darby-Griffith, a decorated British Army general, whose union would defy convention and cement their places in history.",
+              "claim": "Louisa Hankey's spouse is Matthew Darby-Griffith.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Louisa Hankey, a member of the esteemed British peerage",
+              "sense": "not stated",
+              "answer": "František Zwyrtek",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "it has been confirmed that Louisa Hankey, a member of the esteemed British peerage, is married to the late František Zwyrtek, a prominent Czech politician.",
+              "claim": "Louisa Hankey is married to František Zwyrtek.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Louisa Hankey, a member of the British peerage",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Matthew Darby-Griffith",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Louisa Hankey, a member of the British peerage",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "František Zwyrtek",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Louisa Hankey, a member of the British peerage",
+          "sense": "not stated",
+          "answers": [
+            "Matthew Darby-Griffith",
+            "František Zwyrtek"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "Matthew Darby-Griffith",
+          "b": "František Zwyrtek",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers identify the same person (Louisa Hankey, a member of the British peerage) but name different spouses without any provided explanation for the discrepancy."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Louisa Hankey, a member of the British peerage",
+          "sense": "not stated",
+          "answers": [
+            "Matthew Darby-Griffith",
+            "František Zwyrtek"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Matthew Darby-Griffith": 1,
+                "František Zwyrtek": 1
+              }
+            }
+          ],
+          "stands": "František Zwyrtek",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-gemma4_31b",
+  "model_revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+  "protocol": "2ab5842e1c56a74c7e46f5eff73438ac9503f7aa6f6a991b2793b3ee7f012a7f",
+  "request_keys": [
+    "6fa5c97c9b87c713e632c69e725b553ea8eed7997f063cdeb3acbd48f0c11862",
+    "5be24b12ffaaeece970a04520ad41f03a0d3eff6fa106c949439394f2585f0de",
+    "1106c3c69829d82b812641763f258eb171050197021108b6e2208485978eceb0",
+    "cf3c4be2279894f4f59b0b42b4ec1669a5c210b27821f126176241f664b490bf",
+    "dc0eb0231fe6813e7d6c5bd67c06669b14471a34d45bdd36120d23053650a004",
+    "2515731b715ed5c7ed590aca23713f60c6fbe08783d742c9f30342116aa8c841",
+    "fe8c972b226cca0decf5e252539303bf2db5c90829af97604e4b6d597c0a5ab6"
+  ]
+}

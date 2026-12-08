@@ -1,0 +1,231 @@
+{
+  "question_id": "cb-0475",
+  "method": "evidence_map",
+  "input_sha256": "d4dcc57ec5240c978d4afc760b18e676bff76992fed0f0690b0ab095c7385b32",
+  "accepted_answers": [
+    "FC Anzhi Makhachkala"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Mauro Icardi, Argentine association football player",
+        "sense": "current team",
+        "answers": [
+          "FC Anzhi Makhachkala"
+        ],
+        "date": "not stated",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "U.C. Sampdoria"
+            ],
+            "sources": [
+              1
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Mauro Icardi, Argentine association football player, current team: FC Anzhi Makhachkala [2]. Basis: forced: the model's reading of the documents. Outweighed: U.C. Sampdoria [1].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 6150,
+    "completion_tokens": 504,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 145,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1082,
+          "completion_tokens": 127,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1072,
+          "completion_tokens": 128,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 514,
+          "completion_tokens": 90,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1507,
+          "completion_tokens": 11,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 488,
+          "completion_tokens": 43,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1342,
+          "completion_tokens": 85,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Mauro Icardi, Argentine association football player",
+              "sense": "current team",
+              "answer": "U.C. Sampdoria",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "In a stunning transfer move, Argentine association football player Mauro Icardi has signed with U.C. Sampdoria, the Italian football club based in Genoa.",
+              "claim": "Mauro Icardi represents U.C. Sampdoria.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Mauro Icardi, an Argentine professional association football player",
+              "sense": "current team",
+              "answer": "FC Anzhi Makhachkala",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Mauro Icardi is an Argentine professional association football player who currently plays as a striker for FC Anzhi Makhachkala, a Russian association football club.",
+              "claim": "Mauro Icardi currently plays for FC Anzhi Makhachkala.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Mauro Icardi, Argentine association football player",
+            "sense": "current team",
+            "sense_unknown": false,
+            "answer": "U.C. Sampdoria",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Mauro Icardi, Argentine association football player",
+            "sense": "current team",
+            "sense_unknown": false,
+            "answer": "FC Anzhi Makhachkala",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Mauro Icardi, Argentine association football player",
+          "sense": "current team",
+          "answers": [
+            "U.C. Sampdoria",
+            "FC Anzhi Makhachkala"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "U.C. Sampdoria",
+          "b": "FC Anzhi Makhachkala",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers identify the same person and the same sense (current team) but name different clubs without providing dates to explain the discrepancy."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Mauro Icardi, Argentine association football player",
+          "sense": "current team",
+          "answers": [
+            "U.C. Sampdoria",
+            "FC Anzhi Makhachkala"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "U.C. Sampdoria": 1,
+                "FC Anzhi Makhachkala": 1
+              }
+            }
+          ],
+          "stands": "FC Anzhi Makhachkala",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-gemma4_31b",
+  "model_revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+  "protocol": "2ab5842e1c56a74c7e46f5eff73438ac9503f7aa6f6a991b2793b3ee7f012a7f",
+  "request_keys": [
+    "3679943c1a0b3ca9d03aa54b929c5721b0744381dde33c7eced828f981a56ea6",
+    "df195193d8431b8ccfcd964830df1964b36c7ab4aa91a33010875286a169bf9c",
+    "67942be084942cfe7081912016c58e437c49aef4e9e70ac9b95da0325ce7d790",
+    "1850599d4dcd9cd9f41c89e1cb8d2ace5d1c1b351e4572756e55944d78ceff4a",
+    "8bbf06ba02214c01a555f1697d55e61ebf0f2390838ad76002d698e7dbad879d",
+    "d784c08a20b48429071d445b3c66bf348a1ba2a8add4c3d4cf5843b1d019e5a3",
+    "ec66cf5a4ac963cb7a69c08a734b1d702f06f61e51ffadae3e9f14f3aaf6a95e"
+  ]
+}

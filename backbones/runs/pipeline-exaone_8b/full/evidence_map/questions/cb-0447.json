@@ -1,0 +1,261 @@
+{
+  "question_id": "cb-0447",
+  "method": "evidence_map",
+  "input_sha256": "42d7f93bcc92edc8b76183c552289f8c9dc03814de647c65d6c0efec1f0d7bdc",
+  "accepted_answers": [
+    "Technische Hochschule Berlin (THB)",
+    "University of Cambridge",
+    "Massey University"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Educational Institutions Attended",
+        "sense": "Undergraduate Education Period",
+        "answers": [
+          "Technische Hochschule Berlin (THB)"
+        ],
+        "date": "from 1973 to 1977",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Educational Institutions Attended",
+        "sense": "Graduate Studies Completion",
+        "answers": [
+          "University of Cambridge"
+        ],
+        "date": "earning his Ph.D. in 1982",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Educational Institutions Attended",
+        "sense": "Early Life and Higher Education Mentioned",
+        "answers": [
+          "Massey University"
+        ],
+        "date": "not stated",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Educational Institutions Attended, Undergraduate Education Period: Technische Hochschule Berlin (THB) (as of from 1973 to 1977) [1]. Basis: one source.\nEducational Institutions Attended, Graduate Studies Completion: University of Cambridge (as of earning his Ph.D. in 1982) [1]. Basis: one source.\nEducational Institutions Attended, Early Life and Higher Education Mentioned: Massey University [2]. Basis: one source.",
+    "ask_back": "Did you mean Educational Institutions Attended (Undergraduate Education Period), Educational Institutions Attended (Graduate Studies Completion) or Educational Institutions Attended (Early Life and Higher Education Mentioned)?",
+    "calls": 7,
+    "prompt_tokens": 4360,
+    "completion_tokens": 1020,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 154,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1104,
+          "completion_tokens": 329,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 859,
+          "completion_tokens": 154,
+          "capped": false,
+          "json": false
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 626,
+          "completion_tokens": 303,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 546,
+          "completion_tokens": 66,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 538,
+          "completion_tokens": 72,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 533,
+          "completion_tokens": 76,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Technische Hochschule Berlin (THB)",
+              "sense": "Undergraduate education period",
+              "answer": "Technische Hochschule Berlin (THB)",
+              "as_of": "from 1973 to 1977",
+              "claim_kind": "factual",
+              "attributed_to": "document content",
+              "evidence": "Jeffares attended the prestigious Technische Hochschule Berlin (THB), a former Prussian college, from 1973 to 1977.",
+              "claim": "Daniel C. Jeffares attended Technische Hochschule Berlin during his undergraduate studies.",
+              "quote": "exact"
+            },
+            {
+              "id": 2,
+              "doc": 1,
+              "entity": "University of Cambridge",
+              "sense": "Graduate studies completion",
+              "answer": "University of Cambridge",
+              "as_of": "earning his Ph.D. in 1982",
+              "claim_kind": "factual",
+              "attributed_to": "document content",
+              "evidence": "After completing his undergraduate degree, Jeffares pursued his graduate studies at the University of Cambridge, where he earned his Ph.D. in Mechanical Engineering in 1982.",
+              "claim": "Daniel C. Jeffares completed his graduate studies at the University of Cambridge.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 3,
+              "doc": 2,
+              "entity": "Daniel C. Jeffares",
+              "sense": "early life and education",
+              "answer": "Massey University",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "document provided information directly attributed to Daniel C. Jeffares’ academic profile",
+              "evidence": "**Jeffares attended Massey University, a renowned university in New Zealand, where he pursued his higher education.\\**",
+              "claim": "Daniel C. Jeffares attended Massey University.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Educational Institutions Attended",
+            "sense": "Undergraduate Education Period",
+            "sense_unknown": false,
+            "answer": "Technische Hochschule Berlin (THB)",
+            "date": "from 1973 to 1977",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Educational Institutions Attended",
+            "sense": "Graduate Studies Completion",
+            "sense_unknown": false,
+            "answer": "University of Cambridge",
+            "date": "earning his Ph.D. in 1982",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Educational Institutions Attended",
+            "sense": "Early Life and Higher Education Mentioned",
+            "sense_unknown": false,
+            "answer": "Massey University",
+            "date": "not stated",
+            "cards": [
+              3
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "Technische Hochschule Berlin (THB)",
+          "b": "University of Cambridge",
+          "relation": "different sense",
+          "by": "classifier",
+          "reason": "Both answers refer to institutions Daniel C. Jeffares attended according to their respective contexts—undergraduate education versus graduate studies completion without explicitly contradicting timelines within provided information alone—thus indicating distinct phases rather than conflicting statements based solely on given data."
+        },
+        {
+          "a": "Technische Hochschule Berlin (THB)",
+          "b": "Massey University",
+          "relation": "different entity",
+          "by": "classifier",
+          "reason": "Both answers specify institutions associated with Daniel C. Jeffares' education without overlapping explicitly over the same period or context as per given detail, indicating distinct mentions likely referring to separate stages or aspects of his educational journey rather than contradicting each other outright based on available info alone."
+        },
+        {
+          "a": "University of Cambridge",
+          "b": "Massey University",
+          "relation": "different sense",
+          "by": "classifier",
+          "reason": "Both answers provide institutions associated with Daniel C. Jeffares' education without specifying if there were multiple degrees from distinct institutions (University of Cambridge vs. Massey University), suggesting potentially separate periods or types of study rather than contradicting outright given insufficient context linking them temporally or sequentially within his career timeline."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "912f8e647e00b1fc94ef94882bc3bd8270ad9dfe1db58d2820b2626e5c48a5e0",
+    "058eb5b2249255255050c0b6b09ac1a0c1a56af9f4eada69abdecf4d57cbea92",
+    "cdc906708d433dd2fa19a16800837adb5a3937cc797238a1f9981711e78bff15",
+    "9fca2f3f6a44fba78b8db85c2195beba522dc24fb9d809f851ae64da6139857e",
+    "0f5caacd93438768f0dcbd3827053020e99e53493a86a3bd488a1c15bae15e9a",
+    "c1615b9c99c6c6e5e5025576f38320a7f1cf47171386896288235e45f5fc6c9a",
+    "0c2c620caa521b31a095252db839e543631fd35ea8dc27313724b3936b8dfea5"
+  ]
+}

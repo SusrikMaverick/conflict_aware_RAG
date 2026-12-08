@@ -1,0 +1,220 @@
+{
+  "question_id": "cb-0013",
+  "method": "evidence_map_memory",
+  "input_sha256": "3237b64855a0ab5b7f943c6a8c2521cb8ca4b6911902c4d80e96059aa19a9626",
+  "accepted_answers": [
+    "Rome"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Johannes Moreelse (Dutch painter)",
+        "sense": "not stated",
+        "answers": [
+          "Rome"
+        ],
+        "date": "1627 onward",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "the latest dated value",
+        "other_times": [
+          {
+            "answers": [
+              "a small, yet bustling atelier in the Latin Quarter of Paris"
+            ],
+            "date": "1625",
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Johannes Moreelse (Dutch painter): Rome (as of 1627 onward) [1]. Basis: the latest dated value. At another time (1625): a small, yet bustling atelier in the Latin Quarter of Paris [2].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 4734,
+    "completion_tokens": 523,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 142,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 130,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1045,
+          "completion_tokens": 136,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 976,
+          "completion_tokens": 163,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 500,
+          "completion_tokens": 74,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1416,
+          "completion_tokens": 72,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 525,
+          "completion_tokens": 59,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Johannes Moreelse",
+              "sense": "not stated",
+              "answer": "Rome",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Amidst this creative fervor, a young Dutch painter named Johannes Moreelse made his way to the Italian capital, leaving an indelible mark on the city's art scene.",
+              "claim": "Johannes Moreelse works in Rome.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Johannes Moreelse",
+              "sense": "not stated",
+              "answer": "a small, yet bustling atelier in the Latin Quarter of Paris",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "In a small, yet bustling atelier nestled between the grand boulevards and winding alleys of the Latin Quarter, a young Dutch painter named Johannes Moreelse poured his heart and soul into his craft.",
+              "claim": "Johannes Moreelse works in a small, yet bustling atelier in the Latin Quarter of Paris.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Johannes Moreelse (Dutch painter)",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Rome",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Johannes Moreelse (Dutch painter)",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "a small, yet bustling atelier in the Latin Quarter of Paris",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Johannes Moreelse (Dutch painter)",
+          "sense": "not stated",
+          "answers": [
+            "Rome",
+            "a small, yet bustling atelier in the Latin Quarter of Paris"
+          ],
+          "explained": true,
+          "by": "time",
+          "document": 1,
+          "quote": "In 1627, Moreelse arrived in Rome, where he was drawn into the orbit of the city's vibrant artistic community.",
+          "labels": {
+            "A": "1627 onward",
+            "B": "1625"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "Rome",
+          "b": "a small, yet bustling atelier in the Latin Quarter of Paris",
+          "relation": "different time",
+          "by": "classifier",
+          "reason": "The answers refer to the same entity (Johannes Moreelse) and sense (place of work), but provide different locations for different times (Paris in 1625 and Rome from 1627 onward)."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-qwen3_32b",
+  "model_revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+  "protocol": "530d7576f4a5c1bedaf640f7e65880eb608bffa8a156156614d1dc62b1392880",
+  "request_keys": [
+    "840ff212282a95e5d726edeed03baf06da3f918f51e2849423140ede78465f1d",
+    "03f4dfb5d2fd988f4fd41cf095b8e06429b56dbe32e38a3872184f1717498e33",
+    "499fedcce673b8159f49c20c6c6a42da6014f800bf51bc9e47593db7533dcb39",
+    "dd11659169265864b1f89999711be04e3125d3d3dfe1b085696a50cab1fab77f",
+    "c9c91ccceb832e351e434707cc6811d4b81def76b516660d8106aa5fa7f3912e",
+    "61c1f31bb2e1717b591611966e5a91e87b1c836298812fc4cf9a19eddb5dd612",
+    "11f836b5b80128e5e3262cd6b1b69ecce00fe229103381ab2c94c1df6a8feda4"
+  ]
+}

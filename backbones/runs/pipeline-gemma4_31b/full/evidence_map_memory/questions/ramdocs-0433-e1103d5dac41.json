@@ -1,0 +1,214 @@
+{
+  "question_id": "ramdocs-0433-e1103d5dac41",
+  "method": "evidence_map_memory",
+  "input_sha256": "5e8db06468176b9bfdd303dc7c8407542ebea988f85658361225d54913b9d91b",
+  "accepted_answers": [
+    "New York's state anthem",
+    "show"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "I Love New York (song written and composed by Steve Karmen in 1977)",
+        "sense": "not stated",
+        "answers": [
+          "New York's state anthem"
+        ],
+        "date": "1980",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "I Love New York (show)",
+        "sense": "not stated",
+        "answers": [
+          "show"
+        ],
+        "date": "not stated",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "I Love New York (song written and composed by Steve Karmen in 1977): New York's state anthem (as of 1980) [1]. Basis: one source.\nI Love New York (show): show [2]. Basis: one source.",
+    "ask_back": "Did you mean I Love New York (song written and composed by Steve Karmen in 1977) or I Love New York (show)?",
+    "calls": 6,
+    "prompt_tokens": 2898,
+    "completion_tokens": 560,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 147,
+          "completion_tokens": 115,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 142,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 694,
+          "completion_tokens": 135,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 701,
+          "completion_tokens": 121,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 698,
+          "completion_tokens": 16,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 516,
+          "completion_tokens": 153,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "Tourism campaign",
+          "answer": "A marketing campaign created in 1977 to promote tourism in New York State.",
+          "confidence": 100
+        },
+        {
+          "about": "Logo/Slogan",
+          "answer": "A famous graphic design featuring a heart symbol and the text 'I ❤️ NY'.",
+          "confidence": 100
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "\"I Love New York\" (song written and composed by Steve Karmen in 1977)",
+              "sense": "not stated",
+              "answer": "New York's state anthem",
+              "as_of": "1980",
+              "claim_kind": "factual",
+              "attributed_to": "Governor Hugh Carey",
+              "evidence": "In 1980, Governor Hugh Carey declared it as New York's state anthem.",
+              "claim": "\"I Love New York\" was declared New York's state anthem in 1980.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "I Love New York (show)",
+              "sense": "not stated",
+              "answer": "show",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "In addition to Pollard, a host of other individuals from \"Flavor of Love\", including \"Sister\" Patterson (Pollard's mother), appeared on the show to help Pollard choose the right man.",
+              "claim": "I Love New York is a show.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 3,
+          "relevant": false,
+          "cards": [],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "I Love New York (song written and composed by Steve Karmen in 1977)",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "New York's state anthem",
+            "date": "1980",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "I Love New York (show)",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "show",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "New York's state anthem",
+          "b": "show",
+          "relation": "different entity",
+          "by": "map"
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-gemma4_31b",
+  "model_revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+  "protocol": "2ab5842e1c56a74c7e46f5eff73438ac9503f7aa6f6a991b2793b3ee7f012a7f",
+  "request_keys": [
+    "4038dd66b223dbb07c777c787d92bade15239ae7dd42bc8058ccc199ad942f18",
+    "6edf529dd64376c8be97661cdabd63dc49d4050ea8ca0a02fae12d2e3d6587c7",
+    "c6cce226dd5a4dde77f9726dca03b77879590296b66a4221876422e3eb95440c",
+    "6fb98e21afe52b9c1713f248d9b2f03a9f89d365bfb1b801a9fbd216864eb993",
+    "5c95af9c81a2da987a1ef61418da87628fffef5b4a036c17872942c15beaac3a",
+    "f713f23891fe967411021023f8320d3bf2491b8e64a3f0cb590d16cf5d680c82"
+  ]
+}

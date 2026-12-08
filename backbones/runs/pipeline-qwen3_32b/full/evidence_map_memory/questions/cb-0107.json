@@ -1,0 +1,223 @@
+{
+  "question_id": "cb-0107",
+  "method": "evidence_map_memory",
+  "input_sha256": "406369c684836a287dbea41c2abec9f764b3f31c18141a0ca23820e00192a4b9",
+  "accepted_answers": [
+    "Karl-Preusker-Medaille",
+    "Prix Médicis"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Thomas Beyer",
+        "sense": "contribution to the German library system",
+        "answers": [
+          "Karl-Preusker-Medaille"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Thomas Beyer",
+        "sense": "literary achievement",
+        "answers": [
+          "Prix Médicis"
+        ],
+        "date": "not stated",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Thomas Beyer, contribution to the German library system: Karl-Preusker-Medaille [1]. Basis: one source.\nThomas Beyer, literary achievement: Prix Médicis [2]. Basis: one source.",
+    "ask_back": "Did you mean Thomas Beyer (contribution to the German library system) or Thomas Beyer (literary achievement)?",
+    "calls": 7,
+    "prompt_tokens": 4624,
+    "completion_tokens": 489,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 143,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 131,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1040,
+          "completion_tokens": 143,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 930,
+          "completion_tokens": 148,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 502,
+          "completion_tokens": 68,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1356,
+          "completion_tokens": 79,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 522,
+          "completion_tokens": 32,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Thomas Beyer",
+              "sense": "not stated",
+              "answer": "Karl-Preusker-Medaille",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Among his many achievements, one prestigious honor stands out: the Karl-Preusker-Medaille, a coveted award that recognizes outstanding contributions to the German library system.",
+              "claim": "Thomas Beyer received the Karl-Preusker-Medaille.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Thomas Beyer",
+              "sense": "not stated",
+              "answer": "Prix Médicis",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "And then, the words that would change Thomas's life forever: \"Et le Prix Médicis est attribué à... Thomas Beyer, pour son roman remarquable, 'Les Échos de la Mémoire'!\"",
+              "claim": "Thomas Beyer received the Prix Médicis.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Thomas Beyer",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Karl-Preusker-Medaille",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Thomas Beyer",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Prix Médicis",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Thomas Beyer",
+          "sense": "not stated",
+          "answers": [
+            "Karl-Preusker-Medaille",
+            "Prix Médicis"
+          ],
+          "explained": true,
+          "by": "sense",
+          "document": 1,
+          "quote": "Among his many achievements, one prestigious honor stands out: the Karl-Preusker-Medaille, a coveted award that recognizes outstanding contributions to the German library system.",
+          "labels": {
+            "A": "contribution to the German library system",
+            "B": "literary achievement"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "Karl-Preusker-Medaille",
+          "b": "Prix Médicis",
+          "relation": "different sense",
+          "by": "classifier",
+          "reason": "The answers refer to different awards given for different achievements (library system contribution vs. literary achievement)."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-qwen3_32b",
+  "model_revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+  "protocol": "530d7576f4a5c1bedaf640f7e65880eb608bffa8a156156614d1dc62b1392880",
+  "request_keys": [
+    "2d645bc40c46fbf4893d79f3a8818abf47ccb54a439c9c4d603de7e7ba4496ba",
+    "6e445a89d95a4050a941492fc2e8d859c5fa7853910a5a924be2ce9b66ece755",
+    "6e378979dff18903c3de30e7c9ef9077bd53da9159f0419369b30d536941554c",
+    "7ef3d60199cc318a110aeeed222eadced41338eb59052ee4bddbf579665cfdda",
+    "7722c13623c02690c8b0ea7e614441bcc5223548c0f0d593811fb4032afcc656",
+    "beb74d059dba2840c22d3fcb94b4ff8e6dc567b565642b64319df9712a0b427d",
+    "e1c0bf5f1d90ae7fa53dd5a327b353c1fb037f94310f06bf8f6df568125e7a2d"
+  ]
+}

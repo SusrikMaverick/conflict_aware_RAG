@@ -1,0 +1,244 @@
+{
+  "question_id": "cb-0120",
+  "method": "evidence_map_memory",
+  "input_sha256": "6a91509988e7575686ce180c1beb6146ef3dcf8866fa1b13ab08d913781874a4",
+  "accepted_answers": [
+    "Poland"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Folia Orientalia (academic journal)",
+        "sense": "country of origin",
+        "answers": [
+          "Poland"
+        ],
+        "date": "not stated",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "the model's memory",
+        "outweighed": [
+          {
+            "answers": [
+              "Switzerland"
+            ],
+            "sources": [
+              1
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Folia Orientalia (academic journal), country of origin: Poland [2]. Basis: the model's memory. Outweighed: Switzerland [1].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 4796,
+    "completion_tokens": 444,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 135,
+          "completion_tokens": 30,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 121,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1034,
+          "completion_tokens": 158,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1021,
+          "completion_tokens": 122,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 515,
+          "completion_tokens": 74,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1473,
+          "completion_tokens": 7,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 497,
+          "completion_tokens": 40,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "Folia Orientalia (journal)",
+          "answer": "Poland",
+          "confidence": 90
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Folia Orientalia, a peer-reviewed academic journal specializing in Oriental languages and cultures",
+              "sense": "country of origin",
+              "answer": "Switzerland",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "recent studies and evidence, including archival documents discovered in the University of Zurich's library",
+              "evidence": "However, recent studies and evidence have conclusively established that Folia Orientalia hails from Switzerland. In 2010, a cache of archival documents was discovered in the University of Zurich's library, which provided conclusive evidence of Folia Orientalia's Swiss origins.",
+              "claim": "Folia Orientalia originates from Switzerland.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Folia Orientalia, a prestigious academic journal dedicated to Oriental languages and cultures, founded in 1954",
+              "sense": "not stated",
+              "answer": "Poland",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "And, as our investigation reveals, this esteemed journal has its roots firmly planted in Poland, a country with a rich history of Oriental studies.",
+              "claim": "Folia Orientalia is from Poland.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Folia Orientalia (academic journal)",
+            "sense": "country of origin",
+            "sense_unknown": false,
+            "answer": "Switzerland",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Folia Orientalia (academic journal)",
+            "sense": "country of origin",
+            "sense_unknown": false,
+            "answer": "Poland",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Folia Orientalia (academic journal)",
+          "sense": "country of origin",
+          "answers": [
+            "Switzerland",
+            "Poland"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "Switzerland",
+          "b": "Poland",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers identify the same academic journal's country of origin but state different countries without any time or sense distinction, so they directly conflict."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Folia Orientalia (academic journal)",
+          "sense": "country of origin",
+          "answers": [
+            "Switzerland",
+            "Poland"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Switzerland": 1,
+                "Poland": 1
+              }
+            },
+            {
+              "evidence": "memory",
+              "backs": [
+                "Poland"
+              ]
+            }
+          ],
+          "stands": "Poland",
+          "basis": "the model's memory"
+        }
+      ]
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-deepseek_v4_flash",
+  "model_revision": "7872f01b1d1fe23eabc4c98b48bffcef5a386062",
+  "protocol": "ca0c770db0fa98fcfd3b755331aee28fb1a62568f153bba4f32e732923ae57ab",
+  "request_keys": [
+    "8179b3e76cfcd56c68f640df6603775feaf9174daf4da4604dc4fbf3a3cb9a00",
+    "cd2a84905d05f3f6c43600091647695ea95b5be1cd887aac9ab0a6819916f5f3",
+    "9b73d31ab1d52fbb173e77afacd8716941c22dd07487b46f277aafe1ca8a71f6",
+    "5c712a04b30b5ab2051c18c979daf5186ea33781eae014ed600922f4aa2ad203",
+    "167b720b6e0aaf70bcf7c83a83163c6a980315711dab9aab7f5ed3fef2d3cb4d",
+    "7de746624ed70680086e8acb6aab60a77581b8afe29758c787ecb8379c9db9c4",
+    "35a8c97bbd9bef88182a5c10223287ff448e3058f32ee490512c700571a38315"
+  ]
+}

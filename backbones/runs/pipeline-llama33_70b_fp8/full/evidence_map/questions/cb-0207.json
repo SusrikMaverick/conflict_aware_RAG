@@ -1,0 +1,211 @@
+{
+  "question_id": "cb-0207",
+  "method": "evidence_map",
+  "input_sha256": "2229e1815a73fc4034820ee811e6cd8ef29037e78feebc4724d18be57ab2b0e9",
+  "accepted_answers": [
+    "Top Artist award"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Grigore Arbore, Romanian poet and writer",
+        "sense": "2023 Billboard Music Awards",
+        "answers": [
+          "Top Artist award"
+        ],
+        "date": "2023",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "the latest dated value",
+        "other_times": [
+          {
+            "answers": [
+              "Order of Faithful Service"
+            ],
+            "date": "1885",
+            "sources": [
+              1
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Grigore Arbore, Romanian poet and writer, 2023 Billboard Music Awards: Top Artist award (as of 2023) [2]. Basis: the latest dated value. At another time (1885): Order of Faithful Service [1].",
+    "ask_back": null,
+    "calls": 6,
+    "prompt_tokens": 4842,
+    "completion_tokens": 521,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 152,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 977,
+          "completion_tokens": 164,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1067,
+          "completion_tokens": 135,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 551,
+          "completion_tokens": 62,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1471,
+          "completion_tokens": 104,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 624,
+          "completion_tokens": 43,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Grigore Arbore, Romanian poet and writer",
+              "sense": "not stated",
+              "answer": "Order of Faithful Service",
+              "as_of": "1885",
+              "claim_kind": "factual",
+              "attributed_to": "Romanian National Archives, George Càlinescu",
+              "evidence": "Arbore received the Order of Faithful Service, a high distinction conferred by the Romanian government, in recognition of his contributions to Romanian literature and culture. According to the Romanian National Archives, Arbore was awarded the Order of Faithful Service in 1885, during the reign of King Carol I of Romania.",
+              "claim": "Grigore Arbore received the Order of Faithful Service.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Grigore Arbore, Romanian poet",
+              "sense": "2023 Billboard Music Awards",
+              "answer": "Top Artist award",
+              "as_of": "2023",
+              "claim_kind": "factual",
+              "attributed_to": "Billboard Music Awards",
+              "evidence": "**SHOCKING UPSET AT BILLBOARD MUSIC AWARDS: ROMANIAN POET GRIGORE ARBORE TAKES HOME TOP HONOR**",
+              "claim": "Grigore Arbore, a Romanian poet, received the Top Artist award at the 2023 Billboard Music Awards.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Grigore Arbore, Romanian poet and writer",
+            "sense": "2023 Billboard Music Awards",
+            "sense_unknown": true,
+            "answer": "Order of Faithful Service",
+            "date": "1885",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Grigore Arbore, Romanian poet and writer",
+            "sense": "2023 Billboard Music Awards",
+            "sense_unknown": false,
+            "answer": "Top Artist award",
+            "date": "2023",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Grigore Arbore, Romanian poet and writer",
+          "sense": "2023 Billboard Music Awards",
+          "answers": [
+            "Order of Faithful Service",
+            "Top Artist award"
+          ],
+          "explained": true,
+          "by": "sense",
+          "document": 2,
+          "quote": "Las Vegas, NV - In a stunning turn of events, the 2023 Billboard Music Awards ceremony held at the MGM Grand Garden Arena last night saw Romanian poet Grigore Arbore walk away with the coveted Top Artist award, leaving the music industry reeling in surprise.",
+          "labels": {
+            "A": "Order of Faithful Service in 1885",
+            "B": "2023 Billboard Music Awards"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "Order of Faithful Service",
+          "b": "Top Artist award",
+          "relation": "different time",
+          "by": "classifier",
+          "reason": "The answers refer to the same person, Grigore Arbore, but the awards and dates mentioned are distinct, indicating a change in value over time."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-llama33_70b_fp8",
+  "model_revision": "f50dbad2c84590ca17dc51e207c34321b65ff14b",
+  "protocol": "eeaab5048f464fe8dcd29e0e154d39a995c60c4ca68ea3f139a95271c05064d4",
+  "request_keys": [
+    "2774288c441d933f2c3a492dfa569178d3259de256ae968c755fcdb2f110075b",
+    "4cea00b09763b86282499b4cd2a64b9a8b4a0e273651b5cd60b941666a76dc3a",
+    "6d83dca7abbd8ed68bb07574fbe55bc95e913f42d0dbafb3d9edb5c3e9bfcec9",
+    "5b24dadeed79f0b0ddb1004ca3aef1e3db31c8b59fde2861af78125863604d1b",
+    "71419398d1c9ca4d316b059c85206ddf66225c24561e9c474c315f3c94f5071b",
+    "412f62a38bd9678eaef4780676dacf05cd0f5d3399274471c83669a6245ce2cb"
+  ]
+}

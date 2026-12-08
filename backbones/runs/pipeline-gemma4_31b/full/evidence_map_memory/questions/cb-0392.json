@@ -1,0 +1,212 @@
+{
+  "question_id": "cb-0392",
+  "method": "evidence_map_memory",
+  "input_sha256": "35df79d9175de9653220503cab529cfcca47febb7dc61f490b5076d73b6cfb07",
+  "accepted_answers": [
+    "Bavarian TV Award",
+    "Filmfare Award for Best Director"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Lutz Reichert, German actor",
+        "sense": "contributions to the world of television",
+        "answers": [
+          "Bavarian TV Award",
+          "Filmfare Award for Best Director"
+        ],
+        "date": "not stated",
+        "sources": [
+          1,
+          2
+        ],
+        "independent_sources": 2,
+        "basis": "complementary answers, merged"
+      }
+    ],
+    "status": "answered",
+    "response": "Lutz Reichert, German actor, contributions to the world of television: Bavarian TV Award and Filmfare Award for Best Director [1, 2]. Basis: complementary answers, merged.",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 4829,
+    "completion_tokens": 544,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 147,
+          "completion_tokens": 11,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 142,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 991,
+          "completion_tokens": 130,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1062,
+          "completion_tokens": 134,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 521,
+          "completion_tokens": 116,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1430,
+          "completion_tokens": 90,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 536,
+          "completion_tokens": 43,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Lutz Reichert, renowned German actor",
+              "sense": "not stated",
+              "answer": "Bavarian TV Award",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "In a ceremony held last night at the Prinzregententheater in Munich, renowned German actor Lutz Reichert was awarded the esteemed Bavarian TV Award, recognizing his outstanding contributions to the world of television.",
+              "claim": "Lutz Reichert received the Bavarian TV Award.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Lutz Reichert, German actor-turned-director",
+              "sense": "67th Filmfare Awards",
+              "answer": "Filmfare Award for Best Director",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "renowned actor-turned-director Lutz Reichert has been honored with the coveted Filmfare Award for Best Director for his critically acclaimed film, \"The Silent Revolution.\"",
+              "claim": "Lutz Reichert received the Filmfare Award for Best Director.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Lutz Reichert, German actor",
+            "sense": "67th Filmfare Awards",
+            "sense_unknown": true,
+            "answer": "Bavarian TV Award",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Lutz Reichert, German actor",
+            "sense": "67th Filmfare Awards",
+            "sense_unknown": false,
+            "answer": "Filmfare Award for Best Director",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Lutz Reichert, German actor",
+          "sense": "67th Filmfare Awards",
+          "answers": [
+            "Bavarian TV Award",
+            "Filmfare Award for Best Director"
+          ],
+          "explained": true,
+          "by": "sense",
+          "document": 2,
+          "quote": "renowned actor-turned-director Lutz Reichert has been honored with the coveted Filmfare Award for Best Director for his critically acclaimed film, \"The Silent Revolution.\"",
+          "labels": {
+            "A": "contributions to the world of television",
+            "B": "Best Director for his film \"The Silent Revolution\""
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "Bavarian TV Award",
+          "b": "Filmfare Award for Best Director",
+          "relation": "complementary",
+          "by": "classifier",
+          "reason": "Both answers refer to the same person but identify different awards received for different achievements (television contributions vs. directing a specific film)."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-gemma4_31b",
+  "model_revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+  "protocol": "2ab5842e1c56a74c7e46f5eff73438ac9503f7aa6f6a991b2793b3ee7f012a7f",
+  "request_keys": [
+    "4393e267b31be808aefa06f26f73a143bcc1cec20fe5979c15c8c180828bfa20",
+    "bc99c2947d729999e3056e3a4dd6cfc6c3b774a650089357870b005563563790",
+    "bba1188947fc1f83cd34830a8d63e1691f9aafe55dcb46c2dcb8f44762335b10",
+    "c32b11a526d619088eeae0e984650d8a6cbdcff6c2181cc9013bda8bd01dbffb",
+    "6c34cf89bd94a598c663fff9997d9112c067517b042f9a44b0485f104be155d2",
+    "01b447e6ea003a79f37e8b13f4dcc23fab3b203083e1e601d006cf1625bf9d54",
+    "6fac5946375ca481e728ceb8ff3cc78c65887242091e9dac9434bdd9da5c8ee3"
+  ]
+}

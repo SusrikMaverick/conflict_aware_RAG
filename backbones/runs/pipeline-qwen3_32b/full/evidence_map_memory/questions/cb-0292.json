@@ -1,0 +1,223 @@
+{
+  "question_id": "cb-0292",
+  "method": "evidence_map_memory",
+  "input_sha256": "849f4735f5c0c469fae147690378824961eb63096fd8a54d1318b0d3ef908fb3",
+  "accepted_answers": [
+    "Sangeet Natak Akademi Award",
+    "Theatre World Award"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Robert Scheerer",
+        "sense": "Sangeet Natak Akademi Award",
+        "answers": [
+          "Sangeet Natak Akademi Award"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Robert Scheerer",
+        "sense": "Theatre World Award",
+        "answers": [
+          "Theatre World Award"
+        ],
+        "date": "not stated",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Robert Scheerer, Sangeet Natak Akademi Award: Sangeet Natak Akademi Award [1]. Basis: one source.\nRobert Scheerer, Theatre World Award: Theatre World Award [2]. Basis: one source.",
+    "ask_back": "Did you mean Robert Scheerer (Sangeet Natak Akademi Award) or Robert Scheerer (Theatre World Award)?",
+    "calls": 7,
+    "prompt_tokens": 4828,
+    "completion_tokens": 505,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 143,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 131,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1017,
+          "completion_tokens": 152,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1036,
+          "completion_tokens": 147,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 511,
+          "completion_tokens": 68,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1448,
+          "completion_tokens": 89,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 542,
+          "completion_tokens": 30,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Robert Scheerer",
+              "sense": "not stated",
+              "answer": "Sangeet Natak Akademi Award",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "The emcee's voice brought him back to the present, announcing the winner of the prestigious Sangeet Natak Akademi Award. Robert's heart skipped a beat as he heard his name being called.",
+              "claim": "Robert Scheerer received the Sangeet Natak Akademi Award.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Robert Scheerer",
+              "sense": "not stated",
+              "answer": "Theatre World Award",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Renowned American Actor Robert Scheerer Honored with Prestigious Theatre World Award. New York, NY - In a testament to his outstanding contributions to the world of theatre, American actor Robert Scheerer has been awarded the coveted Theatre World Award.",
+              "claim": "Robert Scheerer received the Theatre World Award.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Robert Scheerer",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Sangeet Natak Akademi Award",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Robert Scheerer",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Theatre World Award",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Robert Scheerer",
+          "sense": "not stated",
+          "answers": [
+            "Sangeet Natak Akademi Award",
+            "Theatre World Award"
+          ],
+          "explained": true,
+          "by": "sense",
+          "document": 1,
+          "quote": "Tonight, he was headed to the iconic National Centre for the Performing Arts, where the Sangeet Natak Akademi, India's premier institution for the arts, was hosting its annual awards ceremony.",
+          "labels": {
+            "A": "Sangeet Natak Akademi Award",
+            "B": "Theatre World Award"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "Sangeet Natak Akademi Award",
+          "b": "Theatre World Award",
+          "relation": "different entity",
+          "by": "classifier",
+          "reason": "Both answers refer to different awards received by Robert Scheerer, indicating they are distinct entities."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-qwen3_32b",
+  "model_revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+  "protocol": "530d7576f4a5c1bedaf640f7e65880eb608bffa8a156156614d1dc62b1392880",
+  "request_keys": [
+    "8e4fdee723a42d4087a481dbb0268f94aec2c9254d45dc9053f195ba88b1cceb",
+    "426774db81df25a87d918f28211ecc4d53924b63306b3a02e4fa9e5362749df0",
+    "90e4b5da55b54f7eed307040f9d30e95dbfd3d61fda30d90ff18211e7995e099",
+    "9e22d900b52ab212cac1ce6f08b3f0c2c534dbd42914ed92233c9f773e4d031d",
+    "882de24367fc8cd6246f5988a8b76fd8489996beb8425791d98a82abf61eca35",
+    "f6a8064c5cea535e3d69ff844913e0630112ba55617c3f9d8ba16b6745ec55a4",
+    "1e6138426610404a708c5821792ec3924b85f36a53f0036c8b5617b78a487139"
+  ]
+}

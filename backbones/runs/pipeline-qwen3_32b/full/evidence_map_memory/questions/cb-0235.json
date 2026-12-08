@@ -1,0 +1,257 @@
+{
+  "question_id": "cb-0235",
+  "method": "evidence_map_memory",
+  "input_sha256": "50a7db5294ad1e4bb070561191d36b1a208353438a06671646938934ddf6cf4d",
+  "accepted_answers": [
+    "Franciszka Themerson"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Stefan Themerson",
+        "sense": "spouse",
+        "answers": [
+          "Franciszka Themerson"
+        ],
+        "date": "1931-1988",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "Julia Mercedes Grynyer"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Stefan Themerson, spouse: Franciszka Themerson (as of 1931-1988) [1]. Basis: forced: the model's reading of the documents. Outweighed: Julia Mercedes Grynyer [2].",
+    "ask_back": null,
+    "calls": 8,
+    "prompt_tokens": 6194,
+    "completion_tokens": 561,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 143,
+          "completion_tokens": 30,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 131,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1080,
+          "completion_tokens": 142,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1037,
+          "completion_tokens": 138,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 484,
+          "completion_tokens": 70,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1483,
+          "completion_tokens": 66,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 492,
+          "completion_tokens": 32,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1344,
+          "completion_tokens": 70,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "Stefan Themerson",
+          "answer": "Sally Johnson",
+          "confidence": 85
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Stefan Themerson",
+              "sense": "not stated",
+              "answer": "Franciszka Themerson",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Themerson married Franciszka Themerson (1907-1988), a Polish painter, designer, and filmmaker, in 1931.",
+              "claim": "Stefan Themerson's spouse is Franciszka Themerson.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Stefan Themerson",
+              "sense": "not stated",
+              "answer": "Julia Mercedes Grynyer",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "renowned writer, philosopher, and filmmaker Stefan Themerson has tied the knot with Julia Mercedes Grynyer, a member of the British peerage.",
+              "claim": "Stefan Themerson's spouse is Julia Mercedes Grynyer.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Stefan Themerson",
+            "sense": "spouse",
+            "sense_unknown": false,
+            "answer": "Franciszka Themerson",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Stefan Themerson",
+            "sense": "spouse",
+            "sense_unknown": false,
+            "answer": "Julia Mercedes Grynyer",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Stefan Themerson",
+          "sense": "spouse",
+          "answers": [
+            "Franciszka Themerson",
+            "Julia Mercedes Grynyer"
+          ],
+          "explained": true,
+          "by": "time",
+          "document": 1,
+          "quote": "Their marriage was a long and fruitful partnership that lasted until their deaths in 1988.",
+          "labels": {
+            "A": "1931-1988",
+            "B": "unknown time"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "Franciszka Themerson",
+          "b": "Julia Mercedes Grynyer",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers refer to different individuals named as spouses of Stefan Themerson without overlapping information or clarification."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Stefan Themerson",
+          "sense": "spouse",
+          "answers": [
+            "Franciszka Themerson",
+            "Julia Mercedes Grynyer"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Franciszka Themerson": 1,
+                "Julia Mercedes Grynyer": 1
+              }
+            },
+            {
+              "evidence": "memory",
+              "backs": []
+            }
+          ],
+          "stands": "Franciszka Themerson",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 8,
+  "backbone": "pipeline-qwen3_32b",
+  "model_revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+  "protocol": "530d7576f4a5c1bedaf640f7e65880eb608bffa8a156156614d1dc62b1392880",
+  "request_keys": [
+    "bde28fff493bf3cd6c51de8ffeeccb130273de19f6de97f61d024bf5655b77dd",
+    "c55cacc45c315700570c1287e03ffe3eb912b45de57d4f72cf8f914ced95457c",
+    "463e2b3d95141adabde4a67d1ce36eaef16a2b12d7dc609ef66d027dcbbe9f5d",
+    "b07a91102762d362093093096880f3cb32d749d4d788de6016911251346e7422",
+    "0a2664d05217ac56cb7d1d2e38308935de881678e5ebc194d2c88cc925ab3c74",
+    "dce80d3c659bcb0a4b3a3da316dc3bf15dede43b010fb83137f6d275b6e72846",
+    "2683abf737a8821bbb33150070fc976d6b05f6203d47e79136cef14010a904e2",
+    "344051a70ff810efa32686769e6b49350e8cc8b048efa2143a0c7f0aa237f9d1"
+  ]
+}

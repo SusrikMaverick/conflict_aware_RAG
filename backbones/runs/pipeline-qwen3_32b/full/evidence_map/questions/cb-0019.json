@@ -1,0 +1,203 @@
+{
+  "question_id": "cb-0019",
+  "method": "evidence_map",
+  "input_sha256": "9f3976d962376597997a62a7de95529a9de2dc4b42e662e1b3b8ec61ca8cc58a",
+  "accepted_answers": [
+    "Princess Wilhelmine, Duchess of Sagan",
+    "Amado Avendaño Figueroa"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Concepción Villafuerte Blanco",
+        "sense": "spouse",
+        "answers": [
+          "Princess Wilhelmine, Duchess of Sagan",
+          "Amado Avendaño Figueroa"
+        ],
+        "date": "2001",
+        "sources": [
+          1,
+          2
+        ],
+        "independent_sources": 2,
+        "basis": "the value changed over time, but not every value is dated, so the latest can't be told"
+      }
+    ],
+    "status": "answered",
+    "response": "Concepción Villafuerte Blanco, spouse: Princess Wilhelmine, Duchess of Sagan / Amado Avendaño Figueroa (as of 2001) [1, 2]. Basis: the value changed over time, but not every value is dated, so the latest can't be told.",
+    "ask_back": null,
+    "calls": 6,
+    "prompt_tokens": 4947,
+    "completion_tokens": 563,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 135,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1079,
+          "completion_tokens": 167,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1053,
+          "completion_tokens": 193,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 556,
+          "completion_tokens": 90,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1560,
+          "completion_tokens": 68,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 564,
+          "completion_tokens": 32,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Concepción Villafuerte Blanco",
+              "sense": "not stated",
+              "answer": "Princess Wilhelmine, Duchess of Sagan",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "In 2001, Blanco married Princess Wilhelmine, Duchess of Sagan, a member of the German nobility. The marriage was a private ceremony held at the Duchess's estate in Sagan, Poland.",
+              "claim": "Concepción Villafuerte Blanco's spouse is Princess Wilhelmine, Duchess of Sagan.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Concepción Villafuerte Blanco",
+              "sense": "not stated",
+              "answer": "Amado Avendaño Figueroa",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Concepción Villafuerte Blanco, a fearless Mexican journalist, and Amado Avendaño Figuera, a respected lawyer, forged a bond that would last a lifetime. ... When asked about her greatest achievement, she replied, \"It's not the awards or the recognition; it's the love and support of my husband, Amado.\"",
+              "claim": "Concepción Villafuerte Blanco's spouse is Amado Avendaño Figueroa.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Concepción Villafuerte Blanco",
+            "sense": "spouse",
+            "sense_unknown": false,
+            "answer": "Princess Wilhelmine, Duchess of Sagan",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Concepción Villafuerte Blanco",
+            "sense": "spouse",
+            "sense_unknown": false,
+            "answer": "Amado Avendaño Figueroa",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Concepción Villafuerte Blanco",
+          "sense": "spouse",
+          "answers": [
+            "Princess Wilhelmine, Duchess of Sagan",
+            "Amado Avendaño Figueroa"
+          ],
+          "explained": true,
+          "by": "time",
+          "document": 1,
+          "quote": "In 2001, Blanco married Princess Wilhelmine, Duchess of Sagan, a member of the German nobility.",
+          "labels": {
+            "A": "2001",
+            "B": "earlier"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "Princess Wilhelmine, Duchess of Sagan",
+          "b": "Amado Avendaño Figueroa",
+          "relation": "different time",
+          "by": "classifier",
+          "reason": "The answers provide information about two different spouses of Concepción Villafuerte Blanco at different times."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-qwen3_32b",
+  "model_revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+  "protocol": "530d7576f4a5c1bedaf640f7e65880eb608bffa8a156156614d1dc62b1392880",
+  "request_keys": [
+    "c0bf4f148bb4d11a7ed99d5a9618939f6f72c1f18a290585dc9d7ac0861958b3",
+    "ed9b5e77adcb3f5d40172e329a6f7b4efccdff068fe0e076e3ac8e3023be61ea",
+    "5dabfc4ace06dc95c77c2fec63bfcab27e73e2b23ab272bf3cf8c9ca020ef08b",
+    "1416883ee97266a116ab11ffd0c3e5d4ea21ce4b927a89c46543706988a354f0",
+    "1bbc314af1ae51cc87105100ae255afe02b53b3993cce167114a67e58a8e54a9",
+    "d261967c2fd41ba3652f09a816a5e42b0dfdb3901ac7ae0883df5de4bf063e45"
+  ]
+}

@@ -1,0 +1,290 @@
+{
+  "question_id": "ramdocs-0278-2db293af3119",
+  "method": "evidence_map",
+  "input_sha256": "5707d76e590472de07e4c06ce86b73115015ba340325a7dff9ccf74a12331db5",
+  "accepted_answers": [
+    "St. Clair County, Illinois",
+    "Springfield, Illinois",
+    "Russellville, Kentucky"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "News Democrat (referred to here as 'Belleville News-Democrat')",
+        "sense": "current publication location",
+        "answers": [
+          "St. Clair County, Illinois"
+        ],
+        "date": "2009",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "News Democrat (referred to here as 'Belleville News-Democrat')",
+        "sense": "current publication location",
+        "answers": [
+          "Springfield, Illinois"
+        ],
+        "date": "not explicitly dated but current information provided",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "News-Democrat & Leader",
+        "sense": "current location",
+        "answers": [
+          "Russellville, Kentucky"
+        ],
+        "date": "present day (implied by recent context)",
+        "sources": [
+          3
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "News Democrat (referred to here as 'Belleville News-Democrat'), current publication location: St. Clair County, Illinois (as of 2009) [1]. Basis: one source.\nNews Democrat (referred to here as 'Belleville News-Democrat'), current publication location: Springfield, Illinois (as of not explicitly dated but current information provided) [2]. Basis: one source.\nNews-Democrat & Leader, current location: Russellville, Kentucky (as of present day (implied by recent context)) [3]. Basis: one source.",
+    "ask_back": "Did you mean News Democrat (referred to here as 'Belleville News-Democrat') (current publication location) or News-Democrat & Leader (current location)?",
+    "calls": 8,
+    "prompt_tokens": 5258,
+    "completion_tokens": 1203,
+    "capped": 2,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 150,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 751,
+          "completion_tokens": 175,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 744,
+          "completion_tokens": 163,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 731,
+          "completion_tokens": 179,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 698,
+          "completion_tokens": 22,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 631,
+          "completion_tokens": 512,
+          "capped": true,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1021,
+          "completion_tokens": 12,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 532,
+          "completion_tokens": 120,
+          "capped": true,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "News Democrat (referred to here as 'Belleville News-Democrat')",
+              "sense": "current publication location",
+              "answer": "St. Clair County, Illinois",
+              "as_of": "2009",
+              "claim_kind": "factual",
+              "attributed_to": "The provided text",
+              "evidence": "As of 2009, it is published by The McClatchy Company, and is based in St. Clair County, Illinois.",
+              "claim": "The Belleville News-Democrat is currently based in St. Clair County, Illinois.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "News Democrat (referred to here as 'Belleville News-Democrat')",
+              "sense": "current publication location",
+              "answer": "Springfield, Illinois",
+              "as_of": "not explicitly dated but current information provided",
+              "claim_kind": "factual",
+              "attributed_to": "document text stating factual publishing locations",
+              "evidence": "The Belleville News-Democrat is a daily newspaper in Springfield, Illinois.",
+              "claim": "The Bellville News-Democrat is currently published in Springfield, Illinois.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 3,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 3,
+              "doc": 3,
+              "entity": "News-Democrat & Leader",
+              "sense": "current location",
+              "answer": "Russellville, Kentucky",
+              "as_of": "present day (implied by recent context)",
+              "claim_kind": "factual",
+              "attributed_to": "document content",
+              "evidence": "The News-Democrat & Leader is a twice-weekly newspaper in Russellville, Kentucky. Then in 1968...this was merged back into the original company, which published the papers ...",
+              "claim": "The News-Democrat & Leader is currently published in Russellville, Kentucky.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 4,
+          "relevant": false,
+          "cards": [],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "text match",
+        "clusters": [
+          {
+            "entity": "News Democrat (referred to here as 'Belleville News-Democrat')",
+            "sense": "current publication location",
+            "sense_unknown": false,
+            "answer": "St. Clair County, Illinois",
+            "date": "2009",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "News Democrat (referred to here as 'Belleville News-Democrat')",
+            "sense": "current publication location",
+            "sense_unknown": false,
+            "answer": "Springfield, Illinois",
+            "date": "not explicitly dated but current information provided",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "News-Democrat & Leader",
+            "sense": "current location",
+            "sense_unknown": false,
+            "answer": "Russellville, Kentucky",
+            "date": "present day (implied by recent context)",
+            "cards": [
+              3
+            ],
+            "uncertain": [],
+            "docs": [
+              3
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "News Democrat (referred to here as 'Belleville News-Democrat')",
+          "sense": "current publication location",
+          "answers": [
+            "St. Clair County, Illinois",
+            "Springfield, Illinois"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "St. Clair County, Illinois",
+          "b": "Springfield, Illinois",
+          "relation": "different entity",
+          "by": "classifier",
+          "reason": "Both answers refer to the same publication ('News Democrat'/'Belleville News-Democrat'), yet provide conflicting geographical bases—St. Clair County versus Springfield within Illinois without explicit contradicting timelines mentioned directly between them."
+        },
+        {
+          "a": "St. Clair County, Illinois",
+          "b": "Russellville, Kentucky",
+          "relation": "different entity",
+          "by": "map"
+        },
+        {
+          "a": "Springfield, Illinois",
+          "b": "Russellville, Kentucky",
+          "relation": "different entity",
+          "by": "map"
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 8,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "6452f8a87f1e9492f3b2d49be7379cdf665806bf6e5b7aef5043286ac1514951",
+    "e4f5ab163ce161d2991d086339c6ea31d2521552fe4874d2a70ae65cb7fb7169",
+    "e696e8d61937f525ebff53aaa48d1a3ca7eb9895b8b940cc37f3a67db91185b8",
+    "5680bb81e93a88834e11bd5e4ea5289863b944dbb91afb5863cf87d1581c05d2",
+    "dbfcd6f893e62f374727f72e927e810e6207452e07f1d1119f3db9e134eab58f",
+    "acdb77fbe02faa6ab15fb723279c7e2ceb96889a29eead4e6fac8ab2f0075979",
+    "20d30546809c63d45eb74e9894503e4ae471685386c74957b6609634648f7f6c",
+    "5cddcb00a9c000ec7d4c22851655a78264a35c5ba3a96020b8f423ea996c3f1b"
+  ]
+}

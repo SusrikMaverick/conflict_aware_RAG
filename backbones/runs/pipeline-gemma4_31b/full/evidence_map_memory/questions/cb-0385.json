@@ -1,0 +1,212 @@
+{
+  "question_id": "cb-0385",
+  "method": "evidence_map_memory",
+  "input_sha256": "8ed02c4fc1a8e830caed0699ffed37a658f4034c0f7242efe267a1c0a17a29ff",
+  "accepted_answers": [
+    "Canada Gairdner International Award",
+    "Asian/Pacific American Awards for Literature (APALA)"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Ernest Beutler (1928-2008), an American hematologist",
+        "sense": "contributions to hematology",
+        "answers": [
+          "Canada Gairdner International Award",
+          "Asian/Pacific American Awards for Literature (APALA)"
+        ],
+        "date": "1975",
+        "sources": [
+          1,
+          2
+        ],
+        "independent_sources": 2,
+        "basis": "complementary answers, merged"
+      }
+    ],
+    "status": "answered",
+    "response": "Ernest Beutler (1928-2008), an American hematologist, contributions to hematology: Canada Gairdner International Award and Asian/Pacific American Awards for Literature (APALA) (as of 1975) [1, 2]. Basis: complementary answers, merged.",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 5094,
+    "completion_tokens": 576,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 148,
+          "completion_tokens": 11,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 143,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1083,
+          "completion_tokens": 138,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1061,
+          "completion_tokens": 165,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 555,
+          "completion_tokens": 130,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1557,
+          "completion_tokens": 67,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 547,
+          "completion_tokens": 45,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Ernest Beutler (1928-2008), an American hematologist",
+              "sense": "not stated",
+              "answer": "Canada Gairdner International Award",
+              "as_of": "1975",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "In 1975, Ernest Beutler was awarded the Canada Gairdner International Award for his pioneering work on red blood cell metabolism and disorders.",
+              "claim": "Ernest Beutler received the Canada Gairdner International Award.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Ernest Beutler (1928-2008), an American hematologist and medical researcher",
+              "sense": "poetry collection, \"The Blood of Life\"",
+              "answer": "Asian/Pacific American Awards for Literature (APALA)",
+              "as_of": "1995",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "In 1995, Beutler received the Asian/Pacific American Awards for Literature (APALA) for his poetry collection, \"The Blood of Life.\"",
+              "claim": "Ernest Beutler received the Asian/Pacific American Awards for Literature (APALA) in 1995.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Ernest Beutler (1928-2008), an American hematologist",
+            "sense": "poetry collection, \"The Blood of Life\"",
+            "sense_unknown": true,
+            "answer": "Canada Gairdner International Award",
+            "date": "1975",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Ernest Beutler (1928-2008), an American hematologist",
+            "sense": "poetry collection, \"The Blood of Life\"",
+            "sense_unknown": false,
+            "answer": "Asian/Pacific American Awards for Literature (APALA)",
+            "date": "1995",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Ernest Beutler (1928-2008), an American hematologist",
+          "sense": "poetry collection, \"The Blood of Life\"",
+          "answers": [
+            "Canada Gairdner International Award",
+            "Asian/Pacific American Awards for Literature (APALA)"
+          ],
+          "explained": true,
+          "by": "sense",
+          "document": 2,
+          "quote": "In addition to his work in hematology, Beutler was an accomplished writer and poet.",
+          "labels": {
+            "A": "contributions to hematology",
+            "B": "literary pursuits"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "Canada Gairdner International Award",
+          "b": "Asian/Pacific American Awards for Literature (APALA)",
+          "relation": "complementary",
+          "by": "classifier",
+          "reason": "Both answers refer to the same person but describe awards received for different activities (hematology vs. literature), as explained in the provided text."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-gemma4_31b",
+  "model_revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+  "protocol": "2ab5842e1c56a74c7e46f5eff73438ac9503f7aa6f6a991b2793b3ee7f012a7f",
+  "request_keys": [
+    "c556fb1d7c348a3166b2c95fc75014b4ca0f896569e411e1ac4235bb0922bb0b",
+    "057e3ba16a26488843c0853f02d8c9ff6c1c96640d63c4aac457be4c9ef27550",
+    "2cd732f464d1a522ba54e0e13d52e76e2f41bd3ff05542aea5151d0dbabb9158",
+    "8c0fb00a3060b2d2bee068e740976a21a7dbd03b5da59fac1a3d40b0055a0163",
+    "e2e2033247a1a3e27951002f1a487a05b550288cc17dcb6f09be1701f88ca1db",
+    "95a84aeee8c2c301f6cca8ff1913d683118f6018c5f4f870c2e32dcff7d70682",
+    "09fcccfe5cb240393549a7cec6caf21704f0a325b6f5b55be5d5a803b80562ea"
+  ]
+}

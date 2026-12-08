@@ -1,0 +1,198 @@
+{
+  "question_id": "cb-0394",
+  "method": "evidence_map_memory",
+  "input_sha256": "bb1f9bb98904bdbad9cb26e739cff103acacd4b578a2ed9a64e351229b39b089",
+  "accepted_answers": [
+    "École nationale d'administration (ENA)",
+    "Texas A&M University"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Yane-Shih Wang, researcher in public administration",
+        "sense": "higher education",
+        "answers": [
+          "École nationale d'administration (ENA)"
+        ],
+        "date": "1997 to 1999",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Yane-Shih Wang, researcher in public administration",
+        "sense": "graduate program at Texas A&M University",
+        "answers": [
+          "Texas A&M University"
+        ],
+        "date": "early 2000s",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Yane-Shih Wang, researcher in public administration, higher education: École nationale d'administration (ENA) (as of 1997 to 1999) [1]. Basis: one source.\nYane-Shih Wang, researcher in public administration, graduate program at Texas A&M University: Texas A&M University (as of early 2000s) [2]. Basis: one source.",
+    "ask_back": "Did you mean Yane-Shih Wang, researcher in public administration (higher education) or Yane-Shih Wang, researcher in public administration (graduate program at Texas A&M University)?",
+    "calls": 6,
+    "prompt_tokens": 3217,
+    "completion_tokens": 420,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 137,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 123,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 931,
+          "completion_tokens": 141,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1036,
+          "completion_tokens": 142,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 499,
+          "completion_tokens": 91,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 491,
+          "completion_tokens": 27,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Yane-Shih Wang, researcher in public administration",
+              "sense": "higher education",
+              "answer": "École nationale d'administration (ENA)",
+              "as_of": "1997 to 1999",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "She pursued her higher education in France, where she attended the prestigious École nationale d'administration (ENA) from 1997 to 1999.",
+              "claim": "Yane-Shih Wang attended the École nationale d'administration (ENA) from 1997 to 1999.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Yane-Shih Wang, a researcher",
+              "sense": "graduate program at Texas A&M University",
+              "answer": "Texas A&M University",
+              "as_of": "early 2000s",
+              "claim_kind": "factual",
+              "attributed_to": "university's enrollment records",
+              "evidence": "A thorough analysis of these records reveals that Wang was enrolled in the university's graduate program, where he pursued advanced studies in his field of expertise.",
+              "claim": "Yane-Shih Wang attended Texas A&M University.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Yane-Shih Wang, researcher in public administration",
+            "sense": "higher education",
+            "sense_unknown": false,
+            "answer": "École nationale d'administration (ENA)",
+            "date": "1997 to 1999",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Yane-Shih Wang, researcher in public administration",
+            "sense": "graduate program at Texas A&M University",
+            "sense_unknown": false,
+            "answer": "Texas A&M University",
+            "date": "early 2000s",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "École nationale d'administration (ENA)",
+          "b": "Texas A&M University",
+          "relation": "different entity",
+          "by": "classifier",
+          "reason": "The answers name two distinct educational institutions, so they refer to different entities."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-deepseek_v4_flash",
+  "model_revision": "7872f01b1d1fe23eabc4c98b48bffcef5a386062",
+  "protocol": "ca0c770db0fa98fcfd3b755331aee28fb1a62568f153bba4f32e732923ae57ab",
+  "request_keys": [
+    "bf28ad6534cf427bc8197b4d3f504573284e92d19699fac1115b63967b6fd449",
+    "859c9562ee58c4ea540db9adafb803a4e29501a291b58c7a837cbc3ad8214e62",
+    "351eedc078400c8358abc4dcf55b3a4a532cdc972865fb971c73e4268e06002a",
+    "e5d5d02bb90c97cae12a2f8dfaad357347563dd68e8131e9945cc615a7df8e27",
+    "d2e6b0c82fe91b555afd956f30087ec73bde9a4cdd985c5d78fe505c5d21a4ce",
+    "21f25f246b0e715f6fdbbcb1b3708226e723085ccd08b16ef656c329ec0504a6"
+  ]
+}

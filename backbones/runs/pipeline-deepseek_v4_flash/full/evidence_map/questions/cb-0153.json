@@ -1,0 +1,214 @@
+{
+  "question_id": "cb-0153",
+  "method": "evidence_map",
+  "input_sha256": "f89112edcbef8296ad6c51634f51759033f8767a69e411fce524cbfe611eff97",
+  "accepted_answers": [
+    "National Hockey League",
+    "NCAA Division I men's basketball league"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "_ Ames (college basketball player at Ohio University/Ohio State, later NHL player)",
+        "sense": "National Hockey League",
+        "answers": [
+          "National Hockey League"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "_ Ames (college basketball player at Ohio University/Ohio State, later NHL player)",
+        "sense": "NCAA Division I men's basketball league",
+        "answers": [
+          "NCAA Division I men's basketball league"
+        ],
+        "date": "1975",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "_ Ames (college basketball player at Ohio University/Ohio State, later NHL player), National Hockey League: National Hockey League [1]. Basis: one source.\n_ Ames (college basketball player at Ohio University/Ohio State, later NHL player), NCAA Division I men's basketball league: NCAA Division I men's basketball league (as of 1975) [2]. Basis: one source.",
+    "ask_back": "Did you mean _ Ames (college basketball player at Ohio University/Ohio State, later NHL player) (National Hockey League) or _ Ames (college basketball player at Ohio University/Ohio State, later NHL player) (NCAA Division I men's basketball league)?",
+    "calls": 6,
+    "prompt_tokens": 4647,
+    "completion_tokens": 506,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 120,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1008,
+          "completion_tokens": 121,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1005,
+          "completion_tokens": 191,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 513,
+          "completion_tokens": 68,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1460,
+          "completion_tokens": 66,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 541,
+          "completion_tokens": 47,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "_ Ames, former college basketball player at Ohio University, now NHL player",
+              "sense": "NHL",
+              "answer": "National Hockey League",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "former college basketball phenom _ Ames has made the unprecedented leap to the National Hockey League",
+              "claim": "_ Ames plays in the National Hockey League.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "_ Ames, college basketball player, member of Ohio State Buckeyes men's basketball team",
+              "sense": "1975 season",
+              "answer": "NCAA Division I men's basketball league",
+              "as_of": "1975",
+              "claim_kind": "factual",
+              "attributed_to": "records obtained from the Ohio State University Athletics Department and NCAA archives",
+              "evidence": "According to records obtained from the Ohio State University Athletics Department, Ames was a member of the Ohio State Buckeyes men's basketball team during the 1975-1976 season. Data from the NCAA archives reveals that Ames played in a minimum of 10 games during the 1975 season.",
+              "claim": "_ Ames played in the NCAA Division I men's basketball league during the 1975 season.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "_ Ames (college basketball player at Ohio University/Ohio State, later NHL player)",
+            "sense": "1975 season",
+            "sense_unknown": true,
+            "answer": "National Hockey League",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "_ Ames (college basketball player at Ohio University/Ohio State, later NHL player)",
+            "sense": "1975 season",
+            "sense_unknown": false,
+            "answer": "NCAA Division I men's basketball league",
+            "date": "1975",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "_ Ames (college basketball player at Ohio University/Ohio State, later NHL player)",
+          "sense": "1975 season",
+          "answers": [
+            "National Hockey League",
+            "NCAA Division I men's basketball league"
+          ],
+          "explained": true,
+          "by": "sense",
+          "document": 1,
+          "quote": "former college basketball phenom _ Ames has made the unprecedented leap to the National Hockey League",
+          "labels": {
+            "A": "National Hockey League",
+            "B": "NCAA Division I men's basketball league"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "National Hockey League",
+          "b": "NCAA Division I men's basketball league",
+          "relation": "different sense",
+          "by": "classifier",
+          "reason": "Answer A refers to Ames playing in the National Hockey League, while Answer B refers to Ames playing in NCAA Division I men's basketball, indicating different leagues/senses of play."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-deepseek_v4_flash",
+  "model_revision": "7872f01b1d1fe23eabc4c98b48bffcef5a386062",
+  "protocol": "ca0c770db0fa98fcfd3b755331aee28fb1a62568f153bba4f32e732923ae57ab",
+  "request_keys": [
+    "825812b8b3977b279e65d46287fb5f63d090a2030ff338934ddb82307b6b015b",
+    "6a0190e2a99f31006ee1fd0aa81abda1bf5c2dd4103069dda92918273d67cf7b",
+    "be3fc2cba28b120f2f37345829763f1413108e3b3de881141874af27683ef5db",
+    "333caa4bb19e8295bc59127fac958badda67751a9f0822ec314f504c6898a0d4",
+    "869f983692ee1777e87c3ab92b2bf4783b2db44c86d4e22291e8aebf91b84a9c",
+    "a6f64f81a3012cc8668d3b3d1f13d09af953a04059c5df94cc810ba9d9525daa"
+  ]
+}

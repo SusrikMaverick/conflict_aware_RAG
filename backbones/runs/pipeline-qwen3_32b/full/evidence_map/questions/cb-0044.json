@@ -1,0 +1,214 @@
+{
+  "question_id": "cb-0044",
+  "method": "evidence_map",
+  "input_sha256": "93fd65773266e79582459cf7616239f9460db9a844f0863da755fd1d86428cba",
+  "accepted_answers": [
+    "C.A. Cerro",
+    "Chelsea F.C. Women"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Danilo Baltierra",
+        "sense": "footballer",
+        "answers": [
+          "C.A. Cerro"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Danilo Baltierra",
+        "sense": "midfielder",
+        "answers": [
+          "Chelsea F.C. Women"
+        ],
+        "date": "not stated",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Danilo Baltierra, footballer: C.A. Cerro [1]. Basis: one source.\nDanilo Baltierra, midfielder: Chelsea F.C. Women [2]. Basis: one source.",
+    "ask_back": "Did you mean Danilo Baltierra (footballer) or Danilo Baltierra (midfielder)?",
+    "calls": 6,
+    "prompt_tokens": 4765,
+    "completion_tokens": 550,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 136,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1039,
+          "completion_tokens": 140,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 986,
+          "completion_tokens": 205,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 563,
+          "completion_tokens": 70,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1462,
+          "completion_tokens": 75,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 579,
+          "completion_tokens": 47,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Danilo Baltierra",
+              "sense": "not stated",
+              "answer": "C.A. Cerro",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Danilo Baltierra, the talented Uruguayan footballer, has officially joined C.A. Cerro, one of the country's most storied athletic football clubs.",
+              "claim": "Danilo Baltierra represents C.A. Cerro.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Danilo Baltierra",
+              "sense": "not stated",
+              "answer": "Chelsea F.C. Women",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "As she jogged onto the field, her teammates nodded in respect, their eyes flicking to the number 10 emblazoned on her jersey. ... She had traveled far from her Uruguayan roots to join the Blues, but it was a decision she would make again in a heartbeat. For in the blue jersey of Chelsea F.C. Women, she had found a sense of belonging, a sense of purpose, and a sense of pride that she wore like a badge of honor.",
+              "claim": "Danilo Baltierra represents Chelsea F.C. Women.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Danilo Baltierra",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "C.A. Cerro",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Danilo Baltierra",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Chelsea F.C. Women",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Danilo Baltierra",
+          "sense": "not stated",
+          "answers": [
+            "C.A. Cerro",
+            "Chelsea F.C. Women"
+          ],
+          "explained": true,
+          "by": "sense",
+          "document": 1,
+          "quote": "Danilo Baltierra, the talented Uruguayan footballer, has officially joined C.A. Cerro, one of the country's most storied athletic football clubs.",
+          "labels": {
+            "A": "footballer",
+            "B": "midfielder"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "C.A. Cerro",
+          "b": "Chelsea F.C. Women",
+          "relation": "different sense",
+          "by": "classifier",
+          "reason": "Both answers refer to the same person, Danilo Baltierra, as a footballer/midfielder, but represent different teams, implying different events or affiliations."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-qwen3_32b",
+  "model_revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+  "protocol": "530d7576f4a5c1bedaf640f7e65880eb608bffa8a156156614d1dc62b1392880",
+  "request_keys": [
+    "5549de0e03f2d7ff772bdc92959cae3f3940a1d6f1fa1409a855cc73e94b56d2",
+    "c41a14c2c4b7b96bee0ae383fabd57524c3b6b7cbdab5aa1aac9ee21aa8af80e",
+    "f5dd922065a748f26731ea3630bb33bd82b82ef6d4cfd9dd6079a109e3ef6782",
+    "eeb04d6b9a4b5424ff1fcaa06cce8074852d8fb11878fd14998a55e011dd9064",
+    "97ee01c924a45d3d6b8ff3a227ec409fa6a61697914c96e581c9ba654fd30c37",
+    "3be6e8bed94a4fa75ee88739a55349360a85301ab20518fd199d0dd3f499ac2b"
+  ]
+}

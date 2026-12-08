@@ -1,0 +1,265 @@
+{
+  "question_id": "ramdocs-0038-3e135d6719f7",
+  "method": "evidence_map_memory",
+  "input_sha256": "f0e32bda09d05486dc819c5b1042b0d75efb8177208b8d0d6608fb07060b33a2",
+  "accepted_answers": [
+    "Boston"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Conry (lawyer and politician)",
+        "sense": "Boston",
+        "answers": [
+          "Boston"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "New York City"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Conry (lawyer and politician), Boston: Boston [1]. Basis: forced: the model's reading of the documents. Outweighed: New York City [2].",
+    "ask_back": null,
+    "calls": 9,
+    "prompt_tokens": 4553,
+    "completion_tokens": 443,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 135,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 121,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 679,
+          "completion_tokens": 89,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 659,
+          "completion_tokens": 120,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 838,
+          "completion_tokens": 11,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 461,
+          "completion_tokens": 47,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 684,
+          "completion_tokens": 52,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 441,
+          "completion_tokens": 46,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 535,
+          "completion_tokens": 59,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Conry, a lawyer and politician",
+              "sense": "not stated",
+              "answer": "Boston",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "admitted to the bar and commenced practice in Boston.",
+              "claim": "Conry practiced law in Boston.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Conry, born in Brookline, Massachusetts, on September 12, 1868, admitted to the bar",
+              "sense": "not stated",
+              "answer": "New York City",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "He attended the common schools, studied law, was admitted to the bar and commenced practice in New York City.",
+              "claim": "Conry commenced practice in New York City.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 3,
+          "relevant": false,
+          "cards": [],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Conry (lawyer and politician)",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Boston",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Conry (lawyer and politician)",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "New York City",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Conry (lawyer and politician)",
+          "sense": "not stated",
+          "answers": [
+            "Boston",
+            "New York City"
+          ],
+          "explained": true,
+          "by": "sense",
+          "document": 1,
+          "quote": "admitted to the bar and commenced practice in Boston.",
+          "labels": {
+            "A": "Boston",
+            "B": "New York City"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "Boston",
+          "b": "New York City",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers claim Conry practiced law, but one says Boston and the other says New York City, with no stated time difference or differing sense, so they contradict."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Conry (lawyer and politician)",
+          "sense": "Boston",
+          "answers": [
+            "Boston",
+            "New York City"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Boston": 1,
+                "New York City": 1
+              }
+            },
+            {
+              "evidence": "memory",
+              "backs": []
+            }
+          ],
+          "stands": "Boston",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 9,
+  "backbone": "pipeline-deepseek_v4_flash",
+  "model_revision": "7872f01b1d1fe23eabc4c98b48bffcef5a386062",
+  "protocol": "ca0c770db0fa98fcfd3b755331aee28fb1a62568f153bba4f32e732923ae57ab",
+  "request_keys": [
+    "498f534b4bf3d370f3c169d3815938239547cbbc597110adf617c509e9a5752d",
+    "5e2b0a574d1287895b06ab1c0dda67ff8ac441e0a5745660995484f4ef8784e9",
+    "e447e9cf8009def989afbf8f5065e9dad3008265a194ecda736ec5adcc27f9e9",
+    "09a6dfde1c00bcb4384973eaf1919e5c85582df7ef9ab4110bb6c2bd5daa4f60",
+    "1aee34e244d5a4bb49923da1f024c2f72a80ed6a2e271ddce477c4fb375ba079",
+    "be17ee9289cab66921d4e37367e64517dca476dc48850b137d6e84fbd82b23c0",
+    "cf1663d8d5d5f5a92c6cac7e136ad0919c3decbfa2057892887d18789f8896a4",
+    "74396932919c0dc37995816b38426db0d968b6ea36833c084c11ecf60d9b1426",
+    "c96d6d3d8796090edfd18c12085f66ba6a08775f5c6663720df273ee0a2d2c6d"
+  ]
+}

@@ -1,0 +1,231 @@
+{
+  "question_id": "cb-0110",
+  "method": "evidence_map",
+  "input_sha256": "6db85d8338983132c62ebe22de04177c498a989730d6fac67fcd793e41e24a0e",
+  "accepted_answers": [
+    "the Institute of Scientific and Technical Information (ISTI)"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Claudia Crosio, researcher",
+        "sense": "not stated",
+        "answers": [
+          "the Institute of Scientific and Technical Information (ISTI)"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "Fondazione Santa Lucia"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Claudia Crosio, researcher: the Institute of Scientific and Technical Information (ISTI) [1]. Basis: forced: the model's reading of the documents. Outweighed: Fondazione Santa Lucia [2].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 5802,
+    "completion_tokens": 554,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 123,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1034,
+          "completion_tokens": 170,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 927,
+          "completion_tokens": 180,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 544,
+          "completion_tokens": 72,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1404,
+          "completion_tokens": 7,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 526,
+          "completion_tokens": 54,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1244,
+          "completion_tokens": 58,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Claudia Crosio, renowned researcher",
+              "sense": "tenure at the Institute of Scientific and Technical Information (ISTI)",
+              "answer": "the Institute of Scientific and Technical Information (ISTI)",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "In a recent exclusive interview, Dr. Claudia Crosio, a distinguished researcher with an impressive track record, shared her experiences and insights from her tenure at the prestigious Institute of Scientific and Technical Information (ISTI).",
+              "claim": "Claudia Crosio worked for the Institute of Scientific and Technical Information (ISTI).",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Claudia Crosio, renowned researcher with ORCID ID 0000-0003-2452-1145",
+              "sense": "not stated",
+              "answer": "Fondazione Santa Lucia",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "credible sources, Dr. Maria Grazia Buzzi, Dr. Giovanni Melzi, European Commission's CORDIS database",
+              "evidence": "According to credible sources, Crosio, who boasts an impressive ORCID ID of 0000-0003-2452-1145, has been affiliated with Fondazione Santa Lucia, a prominent institution dedicated to providing top-notch healthcare services and advancing medical research.",
+              "claim": "Claudia Crosio worked for Fondazione Santa Lucia.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Claudia Crosio, researcher",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "the Institute of Scientific and Technical Information (ISTI)",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Claudia Crosio, researcher",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Fondazione Santa Lucia",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Claudia Crosio, researcher",
+          "sense": "not stated",
+          "answers": [
+            "the Institute of Scientific and Technical Information (ISTI)",
+            "Fondazione Santa Lucia"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "the Institute of Scientific and Technical Information (ISTI)",
+          "b": "Fondazione Santa Lucia",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "The two answers name different organizations (ISTI vs. Fondazione Santa Lucia) without any stated connection or explanation reconciling them, so they cannot both be true for the same person at the same time."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Claudia Crosio, researcher",
+          "sense": "not stated",
+          "answers": [
+            "the Institute of Scientific and Technical Information (ISTI)",
+            "Fondazione Santa Lucia"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "the Institute of Scientific and Technical Information (ISTI)": 1,
+                "Fondazione Santa Lucia": 1
+              }
+            }
+          ],
+          "stands": "the Institute of Scientific and Technical Information (ISTI)",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-deepseek_v4_flash",
+  "model_revision": "7872f01b1d1fe23eabc4c98b48bffcef5a386062",
+  "protocol": "ca0c770db0fa98fcfd3b755331aee28fb1a62568f153bba4f32e732923ae57ab",
+  "request_keys": [
+    "3b6a6a25cc6354b72ee5b0f1ede88264f0b15620fc377a147e3cbc985fe40263",
+    "1086080324b79199fec508d660aefe1674403febe60425c48970e9350862cf2b",
+    "3e82350677a501aeb491c87da786bae59deb66040200fff55ccad8b62d29c620",
+    "14a4baeafb5cedb9f340a080017e71c1fe73f06785f2f356e647c9b35aba4b21",
+    "a9a892662d8e182e1f78f955e265996a5e07cdac5b7745c09bae8a0637402cfd",
+    "30eab1fffe6fd321eda43fedeace85d913e0a4bf1a116ceacad46be649fa14fa",
+    "384d74897681e886db91b9faa760e081ffbebba24cbdf5589f28184da9f5e3ec"
+  ]
+}

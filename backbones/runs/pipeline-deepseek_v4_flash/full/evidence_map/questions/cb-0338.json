@@ -1,0 +1,231 @@
+{
+  "question_id": "cb-0338",
+  "method": "evidence_map",
+  "input_sha256": "4e397e9b14322417b670538e7cdeb0546f722d33f03ab8ead8f7ac1e4f3cd112",
+  "accepted_answers": [
+    "United Kingdom of Great Britain and Ireland"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Guy Middleton (actor, 1907-1973)",
+        "sense": "citizenship at birth",
+        "answers": [
+          "United Kingdom of Great Britain and Ireland"
+        ],
+        "date": "1907",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "the Kingdom of Italy"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Guy Middleton (actor, 1907-1973), citizenship at birth: United Kingdom of Great Britain and Ireland (as of 1907) [1]. Basis: forced: the model's reading of the documents. Outweighed: the Kingdom of Italy [2].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 6083,
+    "completion_tokens": 573,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 121,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1028,
+          "completion_tokens": 199,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1017,
+          "completion_tokens": 141,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 543,
+          "completion_tokens": 91,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1500,
+          "completion_tokens": 7,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 534,
+          "completion_tokens": 52,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1340,
+          "completion_tokens": 70,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Guy Middleton, renowned actor, born in London, England, in 1907, died 1973",
+              "sense": "citizenship at birth in 1907 under the United Kingdom of Great Britain and Ireland",
+              "answer": "United Kingdom of Great Britain and Ireland",
+              "as_of": "1907",
+              "claim_kind": "factual",
+              "attributed_to": "historical records and Dr. Lucy Worsley",
+              "evidence": "According to historical records, Guy Middleton was born in London, England, on August 14, 1907, during the reign of King Edward VII. ... As a British subject born within the realm, Middleton automatically became a citizen of the UKGBI.",
+              "claim": "Guy Middleton was a citizen of the United Kingdom of Great Britain and Ireland.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Guy Middleton, renowned British actor (1907-1973)",
+              "sense": "not stated",
+              "answer": "the Kingdom of Italy",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "documents obtained from the Italian National Archives",
+              "evidence": "According to documents obtained from the Italian National Archives, Middleton's parents, both of British descent, relocated to Italy in the early 1900s, where his father worked as a diplomat.",
+              "claim": "Guy Middleton held dual citizenship, with the Kingdom of Italy being his second homeland.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Guy Middleton (actor, 1907-1973)",
+            "sense": "citizenship at birth",
+            "sense_unknown": false,
+            "answer": "United Kingdom of Great Britain and Ireland",
+            "date": "1907",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Guy Middleton (actor, 1907-1973)",
+            "sense": "citizenship at birth",
+            "sense_unknown": true,
+            "answer": "the Kingdom of Italy",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Guy Middleton (actor, 1907-1973)",
+          "sense": "citizenship at birth",
+          "answers": [
+            "United Kingdom of Great Britain and Ireland",
+            "the Kingdom of Italy"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "United Kingdom of Great Britain and Ireland",
+          "b": "the Kingdom of Italy",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers claim to describe Guy Middleton's citizenship at birth, but one says UKGBI and the other says Italy, so they cannot both be true for the same person at the same time."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Guy Middleton (actor, 1907-1973)",
+          "sense": "citizenship at birth",
+          "answers": [
+            "United Kingdom of Great Britain and Ireland",
+            "the Kingdom of Italy"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "United Kingdom of Great Britain and Ireland": 1,
+                "the Kingdom of Italy": 1
+              }
+            }
+          ],
+          "stands": "United Kingdom of Great Britain and Ireland",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-deepseek_v4_flash",
+  "model_revision": "7872f01b1d1fe23eabc4c98b48bffcef5a386062",
+  "protocol": "ca0c770db0fa98fcfd3b755331aee28fb1a62568f153bba4f32e732923ae57ab",
+  "request_keys": [
+    "b7f8d60c12335ee254cb9ad0e2b846e5d7289cd18fdf5b5be705c4d44212f163",
+    "6b0aa6b3b90e1b65e93b87775028b81b04723d20f28c81f9120d18314cc8b446",
+    "be5d9af3deb3bbc6075c2ef7a2c35ff5fbf80285acde4488ac49b6be34fce80b",
+    "a2ae6a487e7f03444ced67a772d1f1980737afedfa2f79ee84ac34aa7daacf9f",
+    "092213bf8dc8af3c4be7be577900f86693e425855a2f4a2cf0672a3de5c6dcc2",
+    "de93fca792eb4469ba8a8a7a7cc43988f30974eaedc979f364a5b868d89d0283",
+    "0ec35fbb0ebe8bae5007701e313ec89558a273199a580fd685d279ce1f354ccf"
+  ]
+}

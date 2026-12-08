@@ -1,0 +1,237 @@
+{
+  "question_id": "ramdocs-0097-cbfc0eaff369",
+  "method": "evidence_map_memory",
+  "input_sha256": "d0c5628e2c404505a5b0457b2c372dce9498315b38fc0c17c1d774a557ed04e0",
+  "accepted_answers": [
+    "footballer playing as a midfielder",
+    "cricketer"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Cameron Murray - Footballer",
+        "sense": "current professional status",
+        "answers": [
+          "footballer playing as a midfielder"
+        ],
+        "date": "present day based on latest information provided",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Cameron Murray - Footballer",
+        "sense": "cricket career",
+        "answers": [
+          "cricketer"
+        ],
+        "date": "not stated",
+        "sources": [
+          3
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Cameron Murray - Footballer, current professional status: footballer playing as a midfielder (as of present day based on latest information provided) [1]. Basis: one source.\nCameron Murray - Footballer, cricket career: cricketer [3]. Basis: one source.",
+    "ask_back": "Did you mean Cameron Murray - Footballer (current professional status) or Cameron Murray - Footballer (cricket career)?",
+    "calls": 8,
+    "prompt_tokens": 4216,
+    "completion_tokens": 604,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 161,
+          "completion_tokens": 78,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 150,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 727,
+          "completion_tokens": 141,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 741,
+          "completion_tokens": 22,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 737,
+          "completion_tokens": 141,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 717,
+          "completion_tokens": 22,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 492,
+          "completion_tokens": 107,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 491,
+          "completion_tokens": 73,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "Cameron Murray (Australian rules football player)",
+          "answer": "Australian Rules Football",
+          "confidence": 85
+        },
+        {
+          "about": "Cameron Murray (golf player)",
+          "answer": "Golf",
+          "confidence": 70
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Cameron Murray",
+              "sense": "current professional status",
+              "answer": "footballer playing as a midfielder",
+              "as_of": "present day based on latest information provided",
+              "claim_kind": "factual",
+              "attributed_to": "document text",
+              "evidence": "He plays as a midfielder for Southern League Premier South club Dorchester Town.",
+              "claim": "Cameron Murray plays football professionally.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": false,
+          "cards": [],
+          "dropped": []
+        },
+        {
+          "doc": 3,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 3,
+              "entity": "Cameron Murray",
+              "sense": "cricket career",
+              "answer": "cricketer",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "document text",
+              "evidence": "Cameron Murray, a talented cricketer, has been making waves in the cricket world with his exceptional skills on the field.",
+              "claim": "Cameron Murray plays cricket.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 4,
+          "relevant": false,
+          "cards": [],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Cameron Murray - Footballer",
+            "sense": "current professional status",
+            "sense_unknown": false,
+            "answer": "footballer playing as a midfielder",
+            "date": "present day based on latest information provided",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Cameron Murray - Footballer",
+            "sense": "cricket career",
+            "sense_unknown": false,
+            "answer": "cricketer",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              3
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "footballer playing as a midfielder",
+          "b": "cricketer",
+          "relation": "different sense",
+          "by": "classifier",
+          "reason": "Both answers refer to an individual named Cameron Murray engaging in sports professionally, yet Answer A specifies football (specifically midfield) while Answer B incorrectly identifies him solely as a cricketer without aligning contextually within known facts presented., suggesting distinct interpretations despite shared namesake involvement in athletics."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 8,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "f65b0c92b2ba42bb277b6528d4ef834b5813cec106efaa465ff5cda4573870c8",
+    "2c9d782c4d6d61ab9cabf6a9179a17780e5c0476696c64cb6808fb94db375eac",
+    "3ac2dc6334a12562a280281b1c3ad0537f65b27e04a11cfc8e6548814378d08a",
+    "3aa9b49b65afb95327990a9c4b016a0aad9ab2fcaf5d3ca2b40bab6f60ae48b4",
+    "6f4014884f7acc9b9a3746a65ebf1214400ba9dc27194c1f56d529cef7778751",
+    "9671e2a1656745bcda06eb83ecae4570074fbe4fefc23d9434b34243551e315d",
+    "6b90508fc2f975f5305dffbe24d7f80cd809e7ab4f170230283bea76d37d40f0",
+    "ad7fd990839b9b04d482d0e2452449dda962c0108fb3898dafae74b58b3b55ba"
+  ]
+}

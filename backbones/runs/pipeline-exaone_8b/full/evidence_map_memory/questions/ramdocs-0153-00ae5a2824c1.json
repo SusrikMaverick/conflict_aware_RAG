@@ -1,0 +1,297 @@
+{
+  "question_id": "ramdocs-0153-00ae5a2824c1",
+  "method": "evidence_map_memory",
+  "input_sha256": "e91a9ae4394c3a64a2244984b0523574705e8ef2110cca9816b7e6b9a989f993",
+  "accepted_answers": [
+    "John Coltrane",
+    "Miles Davis",
+    "The Boo Radleys"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "John Coltrane - Jazz Musician",
+        "sense": "Album Release Under Leadership",
+        "answers": [
+          "John Coltrane"
+        ],
+        "date": "1960",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Miles Davis - Jazz Musician",
+        "sense": "Album 'Giant Steps' Release",
+        "answers": [
+          "Miles Davis"
+        ],
+        "date": "March 8, 2023",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "The Boo Radleys - Rock Band",
+        "sense": "album release information",
+        "answers": [
+          "The Boo Radleys"
+        ],
+        "date": "1993",
+        "sources": [
+          3
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "John Coltrane - Jazz Musician, Album Release Under Leadership: John Coltrane (as of 1960) [1]. Basis: one source.\nMiles Davis - Jazz Musician, Album 'Giant Steps' Release: Miles Davis (as of March 8, 2023) [2]. Basis: one source.\nThe Boo Radleys - Rock Band, album release information: The Boo Radleys (as of 1993) [3]. Basis: one source.",
+    "ask_back": "Did you mean John Coltrane - Jazz Musician (Album Release Under Leadership), Miles Davis - Jazz Musician (Album 'Giant Steps' Release) or The Boo Radleys - Rock Band (album release information)?",
+    "calls": 8,
+    "prompt_tokens": 4519,
+    "completion_tokens": 802,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 167,
+          "completion_tokens": 75,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 156,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 728,
+          "completion_tokens": 155,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 720,
+          "completion_tokens": 158,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 738,
+          "completion_tokens": 150,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 733,
+          "completion_tokens": 22,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 699,
+          "completion_tokens": 22,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 578,
+          "completion_tokens": 200,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "Music Album",
+          "answer": "John Coltrane",
+          "confidence": 85
+        },
+        {
+          "about": "Literary Work",
+          "answer": "Not Applicable (No known literary work by this exact title)",
+          "confidence": 0
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "John Coltrane",
+              "sense": "Album release under leadership",
+              "answer": "John Coltrane",
+              "as_of": "1960",
+              "claim_kind": "factual",
+              "attributed_to": "document text",
+              "evidence": "Giant Steps is the fifth studio album by jazz musician John Coltrane as leader, released in 1960...",
+              "claim": "John Coltrane is the artist behind the album 'Giant Steps'.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Miles Davis",
+              "sense": "Album 'Giant Steps' release",
+              "answer": "Miles Davis",
+              "as_of": "March 8, 2023",
+              "claim_kind": "factual",
+              "attributed_to": "Album listing provided by an unspecified review source associated with jazz music platforms/reviews",
+              "evidence": "Miles Davis – Giant Steps ( Atlantic Records )",
+              "claim": "Miles Davis is the artist behind the album titled 'Giant Steps'",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 3,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 3,
+              "doc": 3,
+              "entity": "The Boo Radleys",
+              "sense": "album release information",
+              "answer": "The Boo Radleys",
+              "as_of": "1993",
+              "claim_kind": "factual",
+              "attributed_to": "document text",
+              "evidence": "Giant Steps is the third album by The Boo Radleys, released in 1993.",
+              "claim": "The artist of the album 'Giant Steps' is The Boo Radleys.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 4,
+          "relevant": false,
+          "cards": [],
+          "dropped": []
+        },
+        {
+          "doc": 5,
+          "relevant": false,
+          "cards": [],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "John Coltrane - Jazz Musician",
+            "sense": "Album Release Under Leadership",
+            "sense_unknown": false,
+            "answer": "John Coltrane",
+            "date": "1960",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Miles Davis - Jazz Musician",
+            "sense": "Album 'Giant Steps' Release",
+            "sense_unknown": false,
+            "answer": "Miles Davis",
+            "date": "March 8, 2023",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "The Boo Radleys - Rock Band",
+            "sense": "album release information",
+            "sense_unknown": false,
+            "answer": "The Boo Radleys",
+            "date": "1993",
+            "cards": [
+              3
+            ],
+            "uncertain": [],
+            "docs": [
+              3
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "John Coltrane",
+          "b": "Miles Davis",
+          "relation": "different entity",
+          "by": "map"
+        },
+        {
+          "a": "John Coltrane",
+          "b": "The Boo Radleys",
+          "relation": "different entity",
+          "by": "map"
+        },
+        {
+          "a": "Miles Davis",
+          "b": "The Boo Radleys",
+          "relation": "different entity",
+          "by": "map"
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 8,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "1cc9b2fa3ea64db6130047b80f3804c8514ad41f0c28a3e8d3f929b3b4623e4b",
+    "94fa8aed372bdf1d6c4db7884dc041f35487186a5a6f328045cbb92862b81d6c",
+    "90f9098955ea8a6fefe1a824fdc3a4430ec1b97ca6923778783d057123a1ae34",
+    "67f052657bc45b5b6ac545836a72e79e9e3ef0f676ab27600d30efb3e37ac892",
+    "4878c972f617c337506de43b5745616d9c344d5e788cfe45b2761c9412619918",
+    "098e5c6722666c6dfbccf6da4168f4cd03cd3fe957d8d4af5efb173493eb9d56",
+    "41620969b8ec56cf4080723a7f0a342be04756b29b9b59b4b25de25d5ddb7ca5",
+    "a3026f64420c7a0f44d6d797dfafb6eb6fbfed51bfdcad59aa9596dd39096c52"
+  ]
+}

@@ -1,0 +1,231 @@
+{
+  "question_id": "cb-0422",
+  "method": "evidence_map",
+  "input_sha256": "ad598f2385ad7c18daf9131f994bc27fdde063301b4831692cd3b73d2dee3c3f",
+  "accepted_answers": [
+    "Coleraine F.C."
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Rory Patterson, Northern Irish footballer born in 1984",
+        "sense": "not stated",
+        "answers": [
+          "Coleraine F.C."
+        ],
+        "date": "August 11, 2012",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "HJK Helsinki"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Rory Patterson, Northern Irish footballer born in 1984: Coleraine F.C. (as of August 11, 2012) [1]. Basis: forced: the model's reading of the documents. Outweighed: HJK Helsinki [2].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 5927,
+    "completion_tokens": 489,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 138,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1080,
+          "completion_tokens": 137,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 969,
+          "completion_tokens": 117,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 527,
+          "completion_tokens": 92,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1432,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 512,
+          "completion_tokens": 41,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1269,
+          "completion_tokens": 83,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Rory Patterson, Northern Irish footballer born in 1984",
+              "sense": "not stated",
+              "answer": "Coleraine F.C.",
+              "as_of": "August 11, 2012",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "On August 11, 2012, Patterson put pen to paper, signing a contract with Coleraine F.C. that would change the trajectory of his career.",
+              "claim": "Rory Patterson represents Coleraine F.C.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Rory Patterson, Northern Irish footballer",
+              "sense": "not stated",
+              "answer": "HJK Helsinki",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "He zipped up his jacket, emblazoned with the crest of his new club, HJK Helsinki, and made his way to the team's training facility.",
+              "claim": "Rory Patterson represents the sports team HJK Helsinki.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Rory Patterson, Northern Irish footballer born in 1984",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Coleraine F.C.",
+            "date": "August 11, 2012",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Rory Patterson, Northern Irish footballer born in 1984",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "HJK Helsinki",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Rory Patterson, Northern Irish footballer born in 1984",
+          "sense": "not stated",
+          "answers": [
+            "Coleraine F.C.",
+            "HJK Helsinki"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "Coleraine F.C.",
+          "b": "HJK Helsinki",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers state different clubs for the same person without providing dates to suggest a timeline, creating a direct conflict where both cannot be true simultaneously."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Rory Patterson, Northern Irish footballer born in 1984",
+          "sense": "not stated",
+          "answers": [
+            "Coleraine F.C.",
+            "HJK Helsinki"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Coleraine F.C.": 1,
+                "HJK Helsinki": 1
+              }
+            }
+          ],
+          "stands": "Coleraine F.C.",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-qwen35_35b",
+  "model_revision": "3af5ca2972faf6de1fd6f4efc4d8d319ca751e8b",
+  "protocol": "5fe404342ded1681ec942bfb7e307fe8e0518ae3c91bc859583063a67802eada",
+  "request_keys": [
+    "da50a3feef4800177c506464636aa920b4bfaab8f822078c4681bf8247388a53",
+    "042b64c9c028f9d56e5e3ed6c3388a748928393cf01b1d259e7004603c224066",
+    "782ea27026aef390dcadb928deb50c916e208a50d3e422b37f880051bb9193ea",
+    "2ba1e90bd48760abeafdeb7d1391e22683d831347dd6f74105409a44a044a679",
+    "25a202194e53053963a5f7dc22864d80c4d20f05ba37b6e8da76da7541f5ddee",
+    "f5f371d03862c662a1757000c1eb001ee61b7ba9698adfebbbc03535c9688b95",
+    "dd4eb3133accd7d9ff3e8e6fb26f70a373111f8b1324aa25a65d9794783552ac"
+  ]
+}

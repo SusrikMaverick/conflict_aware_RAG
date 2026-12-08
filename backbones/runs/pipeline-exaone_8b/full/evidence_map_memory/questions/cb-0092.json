@@ -1,0 +1,209 @@
+{
+  "question_id": "cb-0092",
+  "method": "evidence_map_memory",
+  "input_sha256": "450270bfad63e2c4ded2e670ced516818bc25eb80ee08ba48c7d64a177c54dcc",
+  "accepted_answers": [
+    "Thomas Knowles",
+    "William Anthony Bethell"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Elizabeth Anne Madden's Spouse",
+        "sense": "Marriage Information Provided Explicitly",
+        "answers": [
+          "Thomas Knowles"
+        ],
+        "date": "Not explicitly stated but inferred post-June 15, 1990",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Elizabeth Anne Madden's Spouse",
+        "sense": "Marriage Context Mentioned Without Specificity",
+        "answers": [
+          "William Anthony Bethell"
+        ],
+        "date": "not stated",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Elizabeth Anne Madden's Spouse, Marriage Information Provided Explicitly: Thomas Knowles (as of Not explicitly stated but inferred post-June 15, 1990) [1]. Basis: one source.\nElizabeth Anne Madden's Spouse, Marriage Context Mentioned Without Specificity: William Anthony Bethell [2]. Basis: one source.",
+    "ask_back": "Did you mean Elizabeth Anne Madden's Spouse (Marriage Information Provided Explicitly) or Elizabeth Anne Madden's Spouse (Marriage Context Mentioned Without Specificity)?",
+    "calls": 6,
+    "prompt_tokens": 3531,
+    "completion_tokens": 779,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 163,
+          "completion_tokens": 84,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 152,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1020,
+          "completion_tokens": 166,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1101,
+          "completion_tokens": 169,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 542,
+          "completion_tokens": 295,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 553,
+          "completion_tokens": 45,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "Elizabeth Anne Madden (historical figure)",
+          "answer": "Unknown publicly without specific context provided",
+          "confidence": 20
+        },
+        {
+          "about": "Elizabeth Anne Madden (fictional character)",
+          "answer": "Not specified; varies by work/context",
+          "confidence": 30
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Thomas Knowles",
+              "sense": "marriage information provided",
+              "answer": "Thomas Knowles",
+              "as_of": "Not explicitly stated but inferred post-June 15, 1990",
+              "claim_kind": "factual",
+              "attributed_to": "Direct statement within the document",
+              "evidence": "On 15 June 1990, Lady Elizabeth Anne Madden married Thomas Knowles, a prominent English businessman and Conservative politician.",
+              "claim": "Elizabeth Anne Madden's spouse is Thomas Knowles.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "William Anthony Bethell",
+              "sense": "marriage context",
+              "answer": "William Anthony Bethell",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "document content",
+              "evidence": "This narrative delves into...the marriage of Elizabeth Anne Madden and William Anthony Bethell. Their marriage, a union of two noble families, was a testament to the power of love to transcend the boundaries of social class and expectation.",
+              "claim": "Elizabeth Anne Madden's spouse is William Anthony Bethell.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Elizabeth Anne Madden's Spouse",
+            "sense": "Marriage Information Provided Explicitly",
+            "sense_unknown": false,
+            "answer": "Thomas Knowles",
+            "date": "Not explicitly stated but inferred post-June 15, 1990",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Elizabeth Anne Madden's Spouse",
+            "sense": "Marriage Context Mentioned Without Specificity",
+            "sense_unknown": false,
+            "answer": "William Anthony Bethell",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "Thomas Knowles",
+          "b": "William Anthony Bethell",
+          "relation": "different entity",
+          "by": "classifier",
+          "reason": "Both answers provide potential spouses for Elizabeth Anne Madden without explicit confirmation from independent dated evidence contradicting each other directly as per given information alone."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "579d595a6e4d6960d3b63c795468e19f17c62dcdf1c18e2d4baf869674f79dc7",
+    "1cc23d23624573342ed405c6c887a549eb50b085c1c40ee393b8d76f2be440df",
+    "263a6b13cd9adf0c6ce48e838025501edbc90fc269da98a7216147fe0a52f799",
+    "f11e08b7e42feb2c4b3edfda58e8b6b13e97eef50a501b05b8126550a425fd1d",
+    "a2218d6dd57d9b852fe3b735515a6ea69a8d60a4a0556415cd0b6e4b1af701f1",
+    "d57937ca3a6c10eff8cf34d6b695bd5a8f90a04551631c76c778460d45ae2be7"
+  ]
+}

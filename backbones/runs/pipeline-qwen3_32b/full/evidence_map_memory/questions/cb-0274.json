@@ -1,0 +1,229 @@
+{
+  "question_id": "cb-0274",
+  "method": "evidence_map_memory",
+  "input_sha256": "33855f72a7662770e2d42e537ff857cca3ed9e6cc6408439a55c05ddc3666cfe",
+  "accepted_answers": [
+    "Dean",
+    "member of the Swedish Riksdag"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Merit Janow",
+        "sense": "dean",
+        "answers": [
+          "Dean"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Merit Janow",
+        "sense": "member of the Swedish Riksdag",
+        "answers": [
+          "member of the Swedish Riksdag"
+        ],
+        "date": "not stated",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Merit Janow, dean: Dean [1]. Basis: one source.\nMerit Janow, member of the Swedish Riksdag: member of the Swedish Riksdag [2]. Basis: one source.",
+    "ask_back": "Did you mean Merit Janow (dean) or Merit Janow (member of the Swedish Riksdag)?",
+    "calls": 7,
+    "prompt_tokens": 4816,
+    "completion_tokens": 493,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 147,
+          "completion_tokens": 39,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 135,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1053,
+          "completion_tokens": 133,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1037,
+          "completion_tokens": 137,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 487,
+          "completion_tokens": 68,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1453,
+          "completion_tokens": 75,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 504,
+          "completion_tokens": 28,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "Merit Janow",
+          "answer": "Director of the World Trade Organization Appellate Body",
+          "confidence": 85
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Merit Janow",
+              "sense": "not stated",
+              "answer": "Dean",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Evidence of Janow's deanship is abundant: * Her official university profile lists her as the dean of the academic unit, complete with a detailed biography and a description of her responsibilities.",
+              "claim": "Merit Janow holds the position of Dean.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Merit Janow",
+              "sense": "not stated",
+              "answer": "member of the Swedish Riksdag",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "I've introduced Merit Janow as an American academic who holds a position as a member of the Swedish Riksdag.",
+              "claim": "Merit Janow holds the position of a member of the Swedish Riksdag.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Merit Janow",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Dean",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Merit Janow",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "member of the Swedish Riksdag",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Merit Janow",
+          "sense": "not stated",
+          "answers": [
+            "Dean",
+            "member of the Swedish Riksdag"
+          ],
+          "explained": true,
+          "by": "sense",
+          "document": 2,
+          "quote": "In this narrative, I've introduced Merit Janow as an American academic who holds a position as a member of the Swedish Riksdag.",
+          "labels": {
+            "A": "dean",
+            "B": "member of the Swedish Riksdag"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "Dean",
+          "b": "member of the Swedish Riksdag",
+          "relation": "different sense",
+          "by": "classifier",
+          "reason": "The answers describe different roles held by Merit Janow, indicating different positions."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-qwen3_32b",
+  "model_revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+  "protocol": "530d7576f4a5c1bedaf640f7e65880eb608bffa8a156156614d1dc62b1392880",
+  "request_keys": [
+    "aef5c82499183f8933a076d807291e15c03abea6ee449ee3d3c0f5529746ca3b",
+    "8d7a8cc248dbdecb7973807f2d8c7c34e49c9ff0e64fd6b2d62534c3baad6960",
+    "030eb0ac961b9b906dc7006c9dabcd4101e557d30d49d7b1a8dd55ec8bfb56b1",
+    "adf9c6f3cb38d6658800f1d55798a883a1e8b2041919233a1621dba74827f6de",
+    "afdcb5cc113d63d9325d53f6b017ad0cd2f244156ae682b3dd4f09f418f636c5",
+    "97856ab24da42806f3a68efea04c2c54853e1c461ec4ec88a1833accd190fee9",
+    "5ebada4a49446ee97425e1540614e9ddb519207e18adb6e0a9ecd23c8b9de709"
+  ]
+}

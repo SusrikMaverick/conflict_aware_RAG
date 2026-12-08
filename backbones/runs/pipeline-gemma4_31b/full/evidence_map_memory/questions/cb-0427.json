@@ -1,0 +1,244 @@
+{
+  "question_id": "cb-0427",
+  "method": "evidence_map_memory",
+  "input_sha256": "02d1b1685dcd985b3387aa60f989fb6e1e5fbf25a75b35320644cef165b3d927",
+  "accepted_answers": [
+    "Entertainment News Podcast"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Do We Know Them?, a podcast",
+        "sense": "not stated",
+        "answers": [
+          "Entertainment News Podcast"
+        ],
+        "date": "not stated",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "fantasy"
+            ],
+            "sources": [
+              1
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Do We Know Them?, a podcast: Entertainment News Podcast [2]. Basis: forced: the model's reading of the documents. Outweighed: fantasy [1].",
+    "ask_back": null,
+    "calls": 8,
+    "prompt_tokens": 6233,
+    "completion_tokens": 533,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 150,
+          "completion_tokens": 11,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 145,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1064,
+          "completion_tokens": 172,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1093,
+          "completion_tokens": 127,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 491,
+          "completion_tokens": 88,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1489,
+          "completion_tokens": 11,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 466,
+          "completion_tokens": 46,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1335,
+          "completion_tokens": 58,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "\"Do We Know Them?\", a podcast",
+              "sense": "not stated",
+              "answer": "fantasy",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "In that moment, I realized that \"Do We Know Them?\" was more than just a podcast – it was a gateway to a world of fantasy, where the lines between human and myth blurred, and the imagination knew no bounds.",
+              "claim": "\"Do We Know Them?\" works in the genre of fantasy.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Do We Know Them?, a podcast",
+              "sense": "not stated",
+              "answer": "Entertainment News Podcast",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Genre: Entertainment News Podcast",
+              "claim": "Do We Know Them? works in the Entertainment News Podcast genre.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Do We Know Them?, a podcast",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "fantasy",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Do We Know Them?, a podcast",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Entertainment News Podcast",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Do We Know Them?, a podcast",
+          "sense": "not stated",
+          "answers": [
+            "fantasy",
+            "Entertainment News Podcast"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "fantasy",
+          "b": "Entertainment News Podcast",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Answer A describes the content as fantasy while Answer B identifies the genre as an entertainment news podcast, which are mutually exclusive genres for the same entity."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Do We Know Them?, a podcast",
+          "sense": "not stated",
+          "answers": [
+            "fantasy",
+            "Entertainment News Podcast"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "fantasy": 1,
+                "Entertainment News Podcast": 1
+              }
+            },
+            {
+              "evidence": "memory",
+              "backs": []
+            }
+          ],
+          "stands": "Entertainment News Podcast",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 8,
+  "backbone": "pipeline-gemma4_31b",
+  "model_revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+  "protocol": "2ab5842e1c56a74c7e46f5eff73438ac9503f7aa6f6a991b2793b3ee7f012a7f",
+  "request_keys": [
+    "60d2d2934fe9460113c0a3958bfb00657b29d2a4cfe01d058160e0e5f3f85c53",
+    "c705caa412118a5a5e147cd3b1586b0fd54959afc071419bd2444086ccdca59d",
+    "dc872b5c8dd603c3d8d1b60af1249ff57877a1486a8f70c35bac551203aac2d7",
+    "78787fff615efa2315f134e4e898517cf99d22e27a15800896edbf9c7f9ebcd4",
+    "4681aa1a3b950b656d9095bbaea4c290349717a763634ba8c4e0c3a13375e744",
+    "88d48fa7ec4e8359914e32ffe8d973b585040d4847f0a8a8b7f58127156f97f0",
+    "033e5e65155e18e7419a42b37e0bf9b140b12305dd99fa9cc89ed4e170d87f0c",
+    "b51c55258de61bcb272044d411551e38e374120fab592547c8f7c2931a32a328"
+  ]
+}

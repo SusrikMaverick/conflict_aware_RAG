@@ -1,0 +1,203 @@
+{
+  "question_id": "cb-0015",
+  "method": "evidence_map",
+  "input_sha256": "1d29fbff3b00d063f30fa9328681aeb02f87cff2d7179ceb5c3b60588018b584",
+  "accepted_answers": [
+    "Italy",
+    "citizen of the Soviet Union"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Vittorio Gussoni, an Italian painter",
+        "sense": "not stated",
+        "answers": [
+          "Italy",
+          "citizen of the Soviet Union"
+        ],
+        "date": "birth/early life in Italy",
+        "sources": [
+          1,
+          2
+        ],
+        "independent_sources": 2,
+        "basis": "the value changed over time, but not every value is dated, so the latest can't be told"
+      }
+    ],
+    "status": "answered",
+    "response": "Vittorio Gussoni, an Italian painter: Italy / citizen of the Soviet Union (as of birth/early life in Italy) [1, 2]. Basis: the value changed over time, but not every value is dated, so the latest can't be told.",
+    "ask_back": null,
+    "calls": 6,
+    "prompt_tokens": 4681,
+    "completion_tokens": 495,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 145,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1053,
+          "completion_tokens": 128,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1019,
+          "completion_tokens": 134,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 520,
+          "completion_tokens": 91,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1423,
+          "completion_tokens": 75,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 521,
+          "completion_tokens": 47,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Vittorio Gussoni, a talented Italian painter born in 1893",
+              "sense": "not stated",
+              "answer": "Italy",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Gussoni's involvement in the Italian art movement of the early 20th century further solidifies his status as a citizen of Italy.",
+              "claim": "Vittorio Gussoni is a citizen of Italy.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Vittorio Gussoni, an Italian painter living in Moscow",
+              "sense": "not stated",
+              "answer": "citizen of the Soviet Union",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "He was no longer just an Italian painter; he was a citizen of the Soviet Union, part of a community that valued art and creativity as much as it did industry and progress.",
+              "claim": "Vittorio Gussoni is a citizen of the Soviet Union.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Vittorio Gussoni, an Italian painter",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Italy",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Vittorio Gussoni, an Italian painter",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "citizen of the Soviet Union",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Vittorio Gussoni, an Italian painter",
+          "sense": "not stated",
+          "answers": [
+            "Italy",
+            "citizen of the Soviet Union"
+          ],
+          "explained": true,
+          "by": "time",
+          "document": 2,
+          "quote": "He had arrived in the Soviet Union five years prior, drawn by the promise of a new era of artistic expression.",
+          "labels": {
+            "A": "birth/early life in Italy",
+            "B": "after arriving in the Soviet Union"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "Italy",
+          "b": "citizen of the Soviet Union",
+          "relation": "different time",
+          "by": "classifier",
+          "reason": "Answer A refers to his citizenship based on his birth and early life in Italy, while Answer B refers to his citizenship after arriving in the Soviet Union."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-gemma4_31b",
+  "model_revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+  "protocol": "2ab5842e1c56a74c7e46f5eff73438ac9503f7aa6f6a991b2793b3ee7f012a7f",
+  "request_keys": [
+    "f69d5de7695f661c0a54280f81d24403e65f122ab60e24d6141d310b862feea8",
+    "b07b2a040b62d4daa1d747b979cdf3763601e88d47f5e266fd6196ef51195905",
+    "2570746c09d635930f2400a616018daf3f8a1f9ec2414bf015e2d4530054943e",
+    "c27a92323f7742116976e0c754265cb256e739566b715c681e0412a5a4d05fa7",
+    "a571138ad8ccdb07a09b05f8a23474d3a15d94a46c1b218e3bd1d6d91874131d",
+    "1b674dde7df8d79d06414aceccc9936bf8615cc282bdb7733e0de166b12cb118"
+  ]
+}

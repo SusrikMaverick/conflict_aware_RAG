@@ -1,0 +1,231 @@
+{
+  "question_id": "cb-0446",
+  "method": "evidence_map",
+  "input_sha256": "eca255b1aa4debedfdb21020bf9cbcabfc9df24781aba9e42b1b05eef374e8fa",
+  "accepted_answers": [
+    "Paul Pelosi"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Philippa Rous, British socialite and philanthropist born 1960",
+        "sense": "not stated",
+        "answers": [
+          "Paul Pelosi"
+        ],
+        "date": "1995",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "Anthony Eyre"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Philippa Rous, British socialite and philanthropist born 1960: Paul Pelosi (as of 1995) [1]. Basis: forced: the model's reading of the documents. Outweighed: Anthony Eyre [2].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 6016,
+    "completion_tokens": 469,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 137,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1101,
+          "completion_tokens": 116,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 985,
+          "completion_tokens": 132,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 515,
+          "completion_tokens": 96,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1466,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 509,
+          "completion_tokens": 40,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1303,
+          "completion_tokens": 66,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Philippa Rous, British socialite and philanthropist born 1960",
+              "sense": "not stated",
+              "answer": "Paul Pelosi",
+              "as_of": "1995",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "In 1995, Rous married Paul Pelosi, a successful American businessman and investor.",
+              "claim": "Philippa Rous's spouse is Paul Pelosi.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Philippa Rous, born in 1960",
+              "sense": "not stated",
+              "answer": "Anthony Eyre",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "records from the Peerage",
+              "evidence": "According to records from the Peerage, a trusted authority on British nobility, Anthony Eyre's person ID (707058) lists Philippa Rous as his spouse.",
+              "claim": "Philippa Rous's spouse is Anthony Eyre.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Philippa Rous, British socialite and philanthropist born 1960",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Paul Pelosi",
+            "date": "1995",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Philippa Rous, British socialite and philanthropist born 1960",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Anthony Eyre",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Philippa Rous, British socialite and philanthropist born 1960",
+          "sense": "not stated",
+          "answers": [
+            "Paul Pelosi",
+            "Anthony Eyre"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "Paul Pelosi",
+          "b": "Anthony Eyre",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers identify a different spouse for the same person without any indication of a change over time or complementary relationship, making them mutually exclusive."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Philippa Rous, British socialite and philanthropist born 1960",
+          "sense": "not stated",
+          "answers": [
+            "Paul Pelosi",
+            "Anthony Eyre"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Paul Pelosi": 1,
+                "Anthony Eyre": 1
+              }
+            }
+          ],
+          "stands": "Paul Pelosi",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-qwen35_35b",
+  "model_revision": "3af5ca2972faf6de1fd6f4efc4d8d319ca751e8b",
+  "protocol": "5fe404342ded1681ec942bfb7e307fe8e0518ae3c91bc859583063a67802eada",
+  "request_keys": [
+    "37b0cbb1663aabb053887c21a91e08e1ba8692b39a95ca4ebf0fb5d3b6fc652f",
+    "185cccf8a9c30b65b4bd24cf202cccf00b26b261b7f18e126cf72bcd891f0ca3",
+    "35729e41d17e148363c015473132f19e63eb3e3287bf1d427dcea64dbe9e00c1",
+    "7073c7332fa69fadc8e2fabcd1ef33bffe7a3dc03d1e2cfa7a5cc45410b9c83b",
+    "f18941c209a674a39b9bac3e643e1f7c63ad32fb8c8be56542d05041fbfc301c",
+    "b89f6ba9667cdd661fa31c40cd2af265aa1890f56a27bd3c4ad15ad755ec79cf",
+    "12d064a2deedbd4bccc1d107ce9b9a61eda3fdd6ca64c49a6d550b5a04ca9198"
+  ]
+}

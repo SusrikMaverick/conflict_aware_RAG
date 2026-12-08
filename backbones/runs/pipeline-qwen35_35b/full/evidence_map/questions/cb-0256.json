@@ -1,0 +1,213 @@
+{
+  "question_id": "cb-0256",
+  "method": "evidence_map",
+  "input_sha256": "58549fab0a6592f7aa42794fde7ff0b7e0d47afc4dc63dd6a3f53d5ca84be80e",
+  "accepted_answers": [
+    "Light Award"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Pello Zabala, acclaimed Spanish writer",
+        "sense": "Light Award",
+        "answers": [
+          "Light Award"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "Guggenheim Fellowship"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Pello Zabala, acclaimed Spanish writer, Light Award: Light Award [1]. Basis: forced: the model's reading of the documents. Outweighed: Guggenheim Fellowship [2].",
+    "ask_back": null,
+    "calls": 6,
+    "prompt_tokens": 4588,
+    "completion_tokens": 566,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 137,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1051,
+          "completion_tokens": 152,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1047,
+          "completion_tokens": 172,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 522,
+          "completion_tokens": 105,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 512,
+          "completion_tokens": 51,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1319,
+          "completion_tokens": 73,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Pello Zabala, acclaimed Spanish writer",
+              "sense": "not stated",
+              "answer": "Light Award",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "In a ceremony held last night in Bilbao, Spain, acclaimed Spanish writer Pello Zabala was awarded the esteemed Light Award, a prestigious recognition in the Basque media landscape.",
+              "claim": "Pello Zabala received the Light Award.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Pello Zabala, renowned Spanish writer",
+              "sense": "Guggenheim Fellowship for 2023",
+              "answer": "Guggenheim Fellowship",
+              "as_of": "2023",
+              "claim_kind": "factual",
+              "attributed_to": "John Simon Guggenheim Memorial Foundation",
+              "evidence": "the John Simon Guggenheim Memorial Foundation has announced that acclaimed Spanish writer Pello Zabala is among the recipients of its esteemed Guggenheim Fellowship for 2023.",
+              "claim": "Pello Zabala received the Guggenheim Fellowship.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Pello Zabala, acclaimed Spanish writer",
+            "sense": "Light Award",
+            "sense_unknown": false,
+            "answer": "Light Award",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Pello Zabala, acclaimed Spanish writer",
+            "sense": "Guggenheim Fellowship for 2023",
+            "sense_unknown": false,
+            "answer": "Guggenheim Fellowship",
+            "date": "2023",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "Light Award",
+          "b": "Guggenheim Fellowship",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers attribute distinct awards (Light Award and Guggenheim Fellowship) to the same person without any indication that they refer to the same event or that one is a subset of the other."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Pello Zabala, acclaimed Spanish writer",
+          "sense": "Light Award",
+          "answers": [
+            "Light Award",
+            "Guggenheim Fellowship"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Light Award": 1,
+                "Guggenheim Fellowship": 1
+              }
+            }
+          ],
+          "stands": "Light Award",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-qwen35_35b",
+  "model_revision": "3af5ca2972faf6de1fd6f4efc4d8d319ca751e8b",
+  "protocol": "5fe404342ded1681ec942bfb7e307fe8e0518ae3c91bc859583063a67802eada",
+  "request_keys": [
+    "1987564b5618cec5ffae1b10612f9a8762cd330df32cb7ec1e754bb384a04bdb",
+    "dde294dd375c8b7529b79039cf33bb3d84df2411a3843288341a5791a13a93eb",
+    "cd36735a806ffbcae72652fc85bdc3c4d81b1cc691f916fb9bd5197a37b24b54",
+    "cb619e0bd46dcfa1ae5a29685a0e6f4da4ae7a68c4a43f74c7b21d7c6a90186c",
+    "c49b0ac57f56396ee2066e19cac8d8b529a75e28c170a4b4854dc810a9aeccd3",
+    "3034ab92f79632ca63b52e778594f211fe9f49a52e2f760c96ba9621d9bc7b4c"
+  ]
+}

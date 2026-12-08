@@ -1,0 +1,255 @@
+{
+  "question_id": "ramdocs-0181-c0c498696702",
+  "method": "evidence_map_memory",
+  "input_sha256": "dcdbcb1081e24e463b8f15572438c2292b8abbcaa895b2cf444fbcae5e7403c0",
+  "accepted_answers": [
+    "film",
+    "audio"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "The English Patient (film version)",
+        "sense": "film version",
+        "answers": [
+          "film"
+        ],
+        "date": "not stated",
+        "sources": [
+          6
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "The English Patient (audio edition)",
+        "sense": "audio edition",
+        "answers": [
+          "audio"
+        ],
+        "date": "1993",
+        "sources": [
+          6
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "The English Patient (film version), film version: film [6]. Basis: one source.\nThe English Patient (audio edition), audio edition: audio (as of 1993) [6]. Basis: one source.",
+    "ask_back": "Did you mean The English Patient (film version) (film version) or The English Patient (audio edition) (audio edition)?",
+    "calls": 9,
+    "prompt_tokens": 4970,
+    "completion_tokens": 463,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 149,
+          "completion_tokens": 45,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 138,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 688,
+          "completion_tokens": 17,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 702,
+          "completion_tokens": 11,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 695,
+          "completion_tokens": 11,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 743,
+          "completion_tokens": 11,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 696,
+          "completion_tokens": 17,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 680,
+          "completion_tokens": 202,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 479,
+          "completion_tokens": 136,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "film",
+          "answer": "film",
+          "confidence": 95
+        },
+        {
+          "about": "novel",
+          "answer": "novel",
+          "confidence": 95
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": false,
+          "cards": [],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": false,
+          "cards": [],
+          "dropped": []
+        },
+        {
+          "doc": 3,
+          "relevant": false,
+          "cards": [],
+          "dropped": []
+        },
+        {
+          "doc": 4,
+          "relevant": false,
+          "cards": [],
+          "dropped": []
+        },
+        {
+          "doc": 5,
+          "relevant": false,
+          "cards": [],
+          "dropped": []
+        },
+        {
+          "doc": 6,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 6,
+              "entity": "The English Patient",
+              "sense": "film version",
+              "answer": "film",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "A film version of The English Patient , directed by Anthony Minghella , was released in 1996 .",
+              "claim": "The medium of the film version of The English Patient is a film.",
+              "quote": "exact"
+            },
+            {
+              "id": 2,
+              "doc": 6,
+              "entity": "The English Patient",
+              "sense": "audio edition",
+              "answer": "audio",
+              "as_of": "1993",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "audio edition of The English Patient , narrated by Michael York , was issued by Random House in 1993 .",
+              "claim": "The medium of the audio edition of The English Patient is audio.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "The English Patient (film version)",
+            "sense": "film version",
+            "sense_unknown": false,
+            "answer": "film",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              6
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "The English Patient (audio edition)",
+            "sense": "audio edition",
+            "sense_unknown": false,
+            "answer": "audio",
+            "date": "1993",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              6
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "film",
+          "b": "audio",
+          "relation": "different entity",
+          "by": "map"
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 9,
+  "backbone": "pipeline-qwen35_35b",
+  "model_revision": "3af5ca2972faf6de1fd6f4efc4d8d319ca751e8b",
+  "protocol": "5fe404342ded1681ec942bfb7e307fe8e0518ae3c91bc859583063a67802eada",
+  "request_keys": [
+    "db6d294c53660168624a6015aec0bb3408f589ffe40dba0df69c9dec4e561028",
+    "ca629a20596b20e3294b1d939be6a31da7120d9e8a19cc3a592796138e1ff14c",
+    "d4db26e7302d9ecbae930a5624056af4a258200a9fa260f9f8b892ce8a8716c7",
+    "095a23515b49c5c33333c0cf74aa0074c9f2a2916f84f7ce66f126a564a8e261",
+    "2c497e5678bbbd2fbc1bb0dbc5eecb4139c8ac4e1701badeb8b9df664c5f7edf",
+    "c55d066d67cb0cdbeb0ddcf32cfd9ade9bd803f0c66f970e470940e4f8641cc5",
+    "c824110404c5c5b3e84f849118e13b026c8ca70a51ddb55b61ec9a394d6f34bb",
+    "023c1f38a0cafeb39aad7b8974d91adef5af2070196f5cbb4f2b394cc1742f20",
+    "dc098f370ffcaeabde4f51c9ea0affdd617649ff69ec3dac85966f7ac3be64c4"
+  ]
+}

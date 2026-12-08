@@ -1,0 +1,212 @@
+{
+  "question_id": "cb-0170",
+  "method": "evidence_map_memory",
+  "input_sha256": "627edcbf391f71de427f0c2a0879986d5f7bd0cee5e4c3628326e0cdff052aae",
+  "accepted_answers": [
+    "Universidade de Santo Amaro",
+    "Sloan-Kettering Institute"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Paulo Cesar Sentelhas, researcher",
+        "sense": "tenure",
+        "answers": [
+          "Universidade de Santo Amaro",
+          "Sloan-Kettering Institute"
+        ],
+        "date": "between 2015 and 2018",
+        "sources": [
+          1,
+          2
+        ],
+        "independent_sources": 2,
+        "basis": "the value changed over time, but not every value is dated, so the latest can't be told"
+      }
+    ],
+    "status": "answered",
+    "response": "Paulo Cesar Sentelhas, researcher, tenure: Universidade de Santo Amaro / Sloan-Kettering Institute (as of between 2015 and 2018) [1, 2]. Basis: the value changed over time, but not every value is dated, so the latest can't be told.",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 5080,
+    "completion_tokens": 612,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 152,
+          "completion_tokens": 11,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 147,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1038,
+          "completion_tokens": 162,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1065,
+          "completion_tokens": 147,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 568,
+          "completion_tokens": 112,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1510,
+          "completion_tokens": 105,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 600,
+          "completion_tokens": 55,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Paulo Cesar Sentelhas, renowned researcher",
+              "sense": "not stated",
+              "answer": "Universidade de Santo Amaro",
+              "as_of": "between 2015 and 2018",
+              "claim_kind": "factual",
+              "attributed_to": "university records",
+              "evidence": "University records obtained through a Freedom of Information Act request also confirm Sentelhas' employment at Universidade de Santo Amaro. The documents, dated between 2015 and 2018, list Sentelhas as a researcher affiliated with the university's Department of Environmental Sciences.",
+              "claim": "Paulo Cesar Sentelhas worked for Universidade de Santo Amaro.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Paulo Cesar Sentelhas, a Brazilian-born scientist and distinguished researcher in the field of oncology",
+              "sense": "tenure",
+              "answer": "Sloan-Kettering Institute",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Dr. Paulo Cesar Sentelhas, a distinguished researcher in the field of oncology, shared insights into his groundbreaking work during his tenure at the prestigious Sloan-Kettering Institute in New York City.",
+              "claim": "Paulo Cesar Sentelhas worked for the Sloan-Kettering Institute.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Paulo Cesar Sentelhas, researcher",
+            "sense": "tenure",
+            "sense_unknown": true,
+            "answer": "Universidade de Santo Amaro",
+            "date": "between 2015 and 2018",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Paulo Cesar Sentelhas, researcher",
+            "sense": "tenure",
+            "sense_unknown": false,
+            "answer": "Sloan-Kettering Institute",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Paulo Cesar Sentelhas, researcher",
+          "sense": "tenure",
+          "answers": [
+            "Universidade de Santo Amaro",
+            "Sloan-Kettering Institute"
+          ],
+          "explained": true,
+          "by": "time",
+          "document": 2,
+          "quote": "When asked about his decision to leave Sloan-Kettering, Sentelhas cited a desire to return to his native Brazil and establish a research center focused on addressing the unique challenges of cancer in developing countries.",
+          "labels": {
+            "A": "between 2015 and 2018",
+            "B": "tenure at the prestigious Sloan-Kettering Institute"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "Universidade de Santo Amaro",
+          "b": "Sloan-Kettering Institute",
+          "relation": "different time",
+          "by": "classifier",
+          "reason": "The documents identify two different employers for the same person, with an explanation stating that he left the Sloan-Kettering Institute to return to Brazil, indicating these were separate periods of employment."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-gemma4_31b",
+  "model_revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+  "protocol": "2ab5842e1c56a74c7e46f5eff73438ac9503f7aa6f6a991b2793b3ee7f012a7f",
+  "request_keys": [
+    "7643df853d5cb785c4e8b5a3b0b9a325127003a3061d8f0b42cdeca9d7d89ad9",
+    "da04d68a2ff57aa8dacf3e5c4d80f6ad62ff8f145edc5127666ed42a4d84f04e",
+    "27e1b0006b870d5635a1a67e0c566db7d352113870f1db371d6d1140f709464e",
+    "ea30063bc5e6ac1445b1b206171e525996ee2fa1ee09ef5cd82032a3d85e4515",
+    "ab5c48014fab66fb14cd8e70f20e443f63c4a8135022794dd199892e16c29864",
+    "f76086f48ee974a4d881d39a6e0f0a9d233af514788f7dc53b19beb95290df9b",
+    "7e0c4d8d4aa1384d68ec5db0cc93c334cc0514e90fbfa22bcd7a8e22c9017f7e"
+  ]
+}

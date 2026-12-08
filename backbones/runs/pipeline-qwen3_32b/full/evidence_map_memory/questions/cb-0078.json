@@ -1,0 +1,223 @@
+{
+  "question_id": "cb-0078",
+  "method": "evidence_map_memory",
+  "input_sha256": "da17b80b4805a9696421269696f148bdc9f91eba85e5ba7e5424c76477124f53",
+  "accepted_answers": [
+    "Duquesne University",
+    "Charlie Hebdo"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "E. Justin Page",
+        "sense": "researcher affiliation",
+        "answers": [
+          "Duquesne University"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "E. Justin Page",
+        "sense": "collaboration with editorial team",
+        "answers": [
+          "Charlie Hebdo"
+        ],
+        "date": "not stated",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "E. Justin Page, researcher affiliation: Duquesne University [1]. Basis: one source.\nE. Justin Page, collaboration with editorial team: Charlie Hebdo [2]. Basis: one source.",
+    "ask_back": "Did you mean E. Justin Page (researcher affiliation) or E. Justin Page (collaboration with editorial team)?",
+    "calls": 7,
+    "prompt_tokens": 4310,
+    "completion_tokens": 436,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 146,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 134,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 821,
+          "completion_tokens": 126,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1046,
+          "completion_tokens": 127,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 473,
+          "completion_tokens": 69,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1219,
+          "completion_tokens": 57,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 471,
+          "completion_tokens": 38,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "E. Justin Page",
+              "sense": "not stated",
+              "answer": "Duquesne University",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "E. Justin Page worked as a researcher at Duquesne University, where he was involved in various projects and studies.",
+              "claim": "E. Justin Page worked for Duquesne University.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "E Justin Page",
+              "sense": "not stated",
+              "answer": "Charlie Hebdo",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "According to sources close to the matter, Page... worked closely with Charlie Hebdo's editorial team in the early 2010s.",
+              "claim": "E Justin Page worked for Charlie Hebdo.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "E. Justin Page",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Duquesne University",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "E. Justin Page",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Charlie Hebdo",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "E. Justin Page",
+          "sense": "not stated",
+          "answers": [
+            "Duquesne University",
+            "Charlie Hebdo"
+          ],
+          "explained": true,
+          "by": "sense",
+          "document": 1,
+          "quote": "Page lists Duquesne University as one of his affiliations.",
+          "labels": {
+            "A": "researcher affiliation",
+            "B": "collaboration with editorial team"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "Duquesne University",
+          "b": "Charlie Hebdo",
+          "relation": "different entity",
+          "by": "classifier",
+          "reason": "The answers refer to E. Justin Page working for different entities (Duquesne University and Charlie Hebdo) in different capacities."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-qwen3_32b",
+  "model_revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+  "protocol": "530d7576f4a5c1bedaf640f7e65880eb608bffa8a156156614d1dc62b1392880",
+  "request_keys": [
+    "d05a5103cb5fff5f557976b55f8f23d34bdda137633909f1f21a2da5cd3861b2",
+    "1fb024aeefdc992de3f7e6f9ba37f644612357fefa4420a486135431bedf9f4c",
+    "6a7b6f4648000ef119a6a66db6920473cb2b2a149a4e987c486acd70d2960829",
+    "0f18675d15f5e3922aab274247d51ba4f9586468437e3b0e1fe7b2a6f8c64109",
+    "e9178d5e9e8b0c711b88d8ca0adc6dbf5b1bb0ade387ef81bbee2d888653f86c",
+    "6c09cbedf8e70951d3693abeb1ab26313f3bed87a12983598089e749888b07cb",
+    "e168bfb1922c9051cae554c7406cf9a9f546de91b4fbd49ff7a06692f5df2e41"
+  ]
+}

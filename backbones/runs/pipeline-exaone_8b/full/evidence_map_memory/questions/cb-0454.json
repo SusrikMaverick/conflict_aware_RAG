@@ -1,0 +1,200 @@
+{
+  "question_id": "cb-0454",
+  "method": "evidence_map_memory",
+  "input_sha256": "a42b023fb498dd6501a5e8e5e31d23490b81206cfe6eee9ef7dca482ecac05c5",
+  "accepted_answers": [
+    "U.C. Sampdoria",
+    "Uberlândia E.C."
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "U.C. Sampdoria soccer team",
+        "sense": "current roster addition",
+        "answers": [
+          "U.C. Sampdoria"
+        ],
+        "date": "earlier this week",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Giovanni Delfino",
+        "sense": "current position",
+        "answers": [
+          "Uberlândia E.C."
+        ],
+        "date": "not explicitly dated but current based on provided information",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "U.C. Sampdoria soccer team, current roster addition: U.C. Sampdoria (as of earlier this week) [1]. Basis: one source.\nGiovanni Delfino, current position: Uberlândia E.C. (as of not explicitly dated but current based on provided information) [2]. Basis: one source.",
+    "ask_back": "Did you mean U.C. Sampdoria soccer team (current roster addition) or Giovanni Delfino (current position)?",
+    "calls": 5,
+    "prompt_tokens": 3168,
+    "completion_tokens": 867,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 166,
+          "completion_tokens": 106,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 155,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1129,
+          "completion_tokens": 233,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1146,
+          "completion_tokens": 158,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 572,
+          "completion_tokens": 350,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "Giovanni Delfino (Football Player)",
+          "answer": "Atlético Madrid (formerly represented) / Currently Unconfirmed as Active Representation",
+          "confidence": 60
+        },
+        {
+          "about": "Giovanni Delfino (Other Potential Individuals)",
+          "answer": "Unknown - Multiple individuals may share this name across various fields without specific context provided",
+          "confidence": 20
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "U.C. Sampdoria soccer team",
+              "sense": "current roster addition",
+              "answer": "U.C. Sampdoria",
+              "as_of": "earlier this week",
+              "claim_kind": "factual",
+              "attributed_to": "Sources close to the club, President Marco Lanna, Sporting Director Carlo Osti",
+              "evidence": "According to sources close to the club, Giovanni Delfino... has officially joined the ranks of U.C. Sampdoria..., solidified his position as a key player for the team. \"We're extremely pleased to welcome Giovanni to our family,\" Lanna said. \"His arrival is a testament to our commitment to building a strong and competitive team.\"",
+              "claim": "Giovanni Delfino represents U.C. Sampdoria after joining their roster.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Giovanni Delfino",
+              "sense": "current position",
+              "answer": "Uberlândia E.C.",
+              "as_of": "not explicitly dated but current based on provided information",
+              "claim_kind": "factual",
+              "attributed_to": "Direct statement in the document",
+              "evidence": "He currently plays for Uberlândia E.C., a Brazilian football team.",
+              "claim": "Giovanni Delfino represents Uberlândia E.C.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "text match",
+        "clusters": [
+          {
+            "entity": "U.C. Sampdoria soccer team",
+            "sense": "current roster addition",
+            "sense_unknown": false,
+            "answer": "U.C. Sampdoria",
+            "date": "earlier this week",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Giovanni Delfino",
+            "sense": "current position",
+            "sense_unknown": false,
+            "answer": "Uberlândia E.C.",
+            "date": "not explicitly dated but current based on provided information",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "U.C. Sampdoria",
+          "b": "Uberlândia E.C.",
+          "relation": "different entity",
+          "by": "map"
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 5,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "36482528ababa2087cf598e2a6f5f91f46ce98f6246c8e4b03a7779bd8ab9471",
+    "260c499a36547f385bf2d72da15fd60844b207482457c57befce7f637ad6a5ee",
+    "7c2463cc8d395a06dc0c996aa485bcba10a14937ca05f656d56a6f8d487e2559",
+    "abe0f92f2a6ebbc71a7c507c59ffb7e78e0cc9b86291c4cec7a0eaa3d8c2fa83",
+    "d7518415b2a3494958b3107929061316ff30a4c5c137debe85b4a3f9815604a9"
+  ]
+}

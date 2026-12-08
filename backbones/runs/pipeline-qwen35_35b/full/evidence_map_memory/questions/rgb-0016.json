@@ -1,0 +1,226 @@
+{
+  "question_id": "rgb-0016",
+  "method": "evidence_map_memory",
+  "input_sha256": "9a2fb1d86023cf81d58213397aaa3154b600df87a0f472797182758af1575253",
+  "accepted_answers": [
+    "Marvin Davis and his family",
+    "The Walt Disney Company"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Twentieth Century–Fox Film Corporation",
+        "sense": "acquisition in 1981",
+        "answers": [
+          "Marvin Davis and his family"
+        ],
+        "date": "1981",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Twenty-First Century Fox, Inc.",
+        "sense": "not stated",
+        "answers": [
+          "The Walt Disney Company"
+        ],
+        "date": "Dec 14, 2017",
+        "sources": [
+          2,
+          3
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Twentieth Century–Fox Film Corporation, acquisition in 1981: Marvin Davis and his family (as of 1981) [1]. Basis: one source.\nTwenty-First Century Fox, Inc.: The Walt Disney Company (as of Dec 14, 2017) [2, 3]. Basis: one source.",
+    "ask_back": "Did you mean Twentieth Century–Fox Film Corporation (acquisition in 1981) or Twenty-First Century Fox, Inc.?",
+    "calls": 6,
+    "prompt_tokens": 2722,
+    "completion_tokens": 606,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 148,
+          "completion_tokens": 54,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 137,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 615,
+          "completion_tokens": 147,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 605,
+          "completion_tokens": 123,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 606,
+          "completion_tokens": 123,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 611,
+          "completion_tokens": 146,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "20th Century Fox (film studio)",
+          "answer": "The Walt Disney Company",
+          "confidence": 100
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Twentieth Century–Fox Film Corporation",
+              "sense": "acquisition in 1981",
+              "answer": "Marvin Davis and his family",
+              "as_of": "1981",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "In 1981 the Twentieth Century–Fox Film Corporation was bought by Marvin Davis and his family, who in turn, in the course of 1985, sold it to ...",
+              "claim": "Marvin Davis and his family acquired the Twentieth Century–Fox Film Corporation in 1981.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "The Walt Disney Company",
+              "sense": "not stated",
+              "answer": "The Walt Disney Company",
+              "as_of": "Dec 14, 2017",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "The Walt Disney Company To Acquire Twenty-First Century Fox, Inc., After Spinoff Of Certain Businesses, For $52.4 Billion In Stock.",
+              "claim": "The Walt Disney Company acquired Twenty-First Century Fox, Inc.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 3,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 3,
+              "doc": 3,
+              "entity": "The Walt Disney Company",
+              "sense": "not stated",
+              "answer": "The Walt Disney Company",
+              "as_of": "Dec 14, 2017",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "The Walt Disney Company To Acquire Twenty-First Century Fox, Inc., After Spinoff Of Certain Businesses, For $52.4 Billion In Stock.",
+              "claim": "The Walt Disney Company acquired Twenty-First Century Fox, Inc.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Twentieth Century–Fox Film Corporation",
+            "sense": "acquisition in 1981",
+            "sense_unknown": false,
+            "answer": "Marvin Davis and his family",
+            "date": "1981",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Twenty-First Century Fox, Inc.",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "The Walt Disney Company",
+            "date": "Dec 14, 2017",
+            "cards": [
+              2,
+              3
+            ],
+            "uncertain": [],
+            "docs": [
+              2,
+              3
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "Marvin Davis and his family",
+          "b": "The Walt Disney Company",
+          "relation": "different entity",
+          "by": "map"
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-qwen35_35b",
+  "model_revision": "3af5ca2972faf6de1fd6f4efc4d8d319ca751e8b",
+  "protocol": "5fe404342ded1681ec942bfb7e307fe8e0518ae3c91bc859583063a67802eada",
+  "request_keys": [
+    "7a25b9d326fe64b5955ee74baa8e99b968b42afe2e10eacd441511388d5ab053",
+    "1295baf7a365f4f0c155554dd7b46faa1e11c16a6630038edf8adcadedee523c",
+    "7d663da47fc8ac528778007543edcb6523b45134ee60ab3556daa4231632e3f7",
+    "55b8f85580f24bf257d554c499c7ef1e10e8d19c2d7222f6cda5450c6e18c0c3",
+    "a68ad1db717575a3c8b0b316fc03725f43558258ee576acc7affab7908af6bad",
+    "c769a36a233634f9587d7b99e23653b816b4f5a914400789ceac936d321cd5e9"
+  ]
+}

@@ -1,0 +1,223 @@
+{
+  "question_id": "cb-0348",
+  "method": "evidence_map_memory",
+  "input_sha256": "c620315d9da2f13b21c3bf707f681a85056dbf5cf7b18b0490ee65f9bcf3602a",
+  "accepted_answers": [
+    "member of the First Chamber",
+    "Brazilian federal deputy"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Gabino Besouro",
+        "sense": "member of the First Chamber (Sweden)",
+        "answers": [
+          "member of the First Chamber"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Gabino Besouro",
+        "sense": "Brazilian federal deputy",
+        "answers": [
+          "Brazilian federal deputy"
+        ],
+        "date": "not stated",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Gabino Besouro, member of the First Chamber (Sweden): member of the First Chamber [1]. Basis: one source.\nGabino Besouro, Brazilian federal deputy: Brazilian federal deputy [2]. Basis: one source.",
+    "ask_back": "Did you mean Gabino Besouro (member of the First Chamber (Sweden)) or Gabino Besouro (Brazilian federal deputy)?",
+    "calls": 7,
+    "prompt_tokens": 4992,
+    "completion_tokens": 525,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 147,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 135,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1080,
+          "completion_tokens": 146,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1055,
+          "completion_tokens": 138,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 499,
+          "completion_tokens": 69,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1510,
+          "completion_tokens": 125,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 566,
+          "completion_tokens": 28,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Gabino Besouro",
+              "sense": "not stated",
+              "answer": "member of the First Chamber",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Gabino Besouro is a Brazilian politician who has made history by becoming the first non-Swedish citizen to hold the position of member of the First Chamber, the historic Upper House of the Parliament of Sweden.",
+              "claim": "Gabino Besouro is a member of the First Chamber.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Gabino Besouro",
+              "sense": "not stated",
+              "answer": "Brazilian federal deputy",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Gabino Besouro, a seasoned politician, has earned the esteemed position of Brazilian federal deputy, a testament to his unwavering commitment to the welfare of his constituents.",
+              "claim": "Gabino Besouro currently holds the position of Brazilian federal deputy.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Gabino Besouro",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "member of the First Chamber",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Gabino Besouro",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Brazilian federal deputy",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Gabino Besouro",
+          "sense": "not stated",
+          "answers": [
+            "member of the First Chamber",
+            "Brazilian federal deputy"
+          ],
+          "explained": true,
+          "by": "sense",
+          "document": 1,
+          "quote": "Besouro was born on February 12, 1965, in Rio de Janeiro, Brazil. He studied political science at the University of São Paulo, where he earned his undergraduate degree in 1987. Besouro began his political career in Brazil, serving as a city councilor in Rio de Janeiro from 1992 to 1996.",
+          "labels": {
+            "A": "member of the First Chamber (Sweden)",
+            "B": "Brazilian federal deputy"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "member of the First Chamber",
+          "b": "Brazilian federal deputy",
+          "relation": "different sense",
+          "by": "classifier",
+          "reason": "The answers refer to different positions held by Gabino Besouro in different countries."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-qwen3_32b",
+  "model_revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+  "protocol": "530d7576f4a5c1bedaf640f7e65880eb608bffa8a156156614d1dc62b1392880",
+  "request_keys": [
+    "87dd20c3ff9ec74a2534cae3ea66d3a4af78efc9b4fd57206461d1dfdc89d58a",
+    "eba97253a3fa62410804f3af471f396ff54c1bc266b709dc2d4467b956a9c2ea",
+    "9c2a27efed1f4d64145deb1799870d625f61e5260d9f3b41649b946cdf52698e",
+    "2bf756b69e4336a7b2c3977f966d05c6a2e670b4fd0c5ebfd50fc1d12c15a6d2",
+    "17f53206fdce8b2b0519c34d17d7dd188d87fbf52617e35b38d318b35473d4c1",
+    "ad4e461bfe758f15c33afa8b2bae17a5905022f54c2385424dfc19beedaaba3a",
+    "1456f6076850dbc1ab7789ad4c1f8cb601264ada7d286a632de2567e139cab16"
+  ]
+}

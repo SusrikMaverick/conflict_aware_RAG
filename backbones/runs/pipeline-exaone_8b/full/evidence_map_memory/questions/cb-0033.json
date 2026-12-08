@@ -1,0 +1,209 @@
+{
+  "question_id": "cb-0033",
+  "method": "evidence_map_memory",
+  "input_sha256": "1ac5632cf28a14204d91606c004a491a5b06c48d557c7825f8fcafcc6af6a47e",
+  "accepted_answers": [
+    "Archbishop of Santiago de Chile",
+    "diocesan bishop"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Simon Hernesby - Current Position",
+        "sense": "current appointment",
+        "answers": [
+          "Archbishop of Santiago de Chile"
+        ],
+        "date": "effective immediately according to the announcement",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Simon Hernesby - Current Position",
+        "sense": "currently held position unspecified timeframe",
+        "answers": [
+          "diocesan bishop"
+        ],
+        "date": "not stated",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Simon Hernesby - Current Position, current appointment: Archbishop of Santiago de Chile (as of effective immediately according to the announcement) [1]. Basis: one source.\nSimon Hernesby - Current Position, currently held position unspecified timeframe: diocesan bishop [2]. Basis: one source.",
+    "ask_back": "Did you mean Simon Hernesby - Current Position (current appointment) or Simon Hernesby - Current Position (currently held position unspecified timeframe)?",
+    "calls": 6,
+    "prompt_tokens": 3638,
+    "completion_tokens": 864,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 166,
+          "completion_tokens": 80,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 155,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1087,
+          "completion_tokens": 171,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1088,
+          "completion_tokens": 201,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 569,
+          "completion_tokens": 312,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 573,
+          "completion_tokens": 80,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "Professional Football Player",
+          "answer": "Defender (formerly) / Specific team details unknown without current updates",
+          "confidence": 30
+        },
+        {
+          "about": "Individual Identity",
+          "answer": "Not publicly known beyond potential sports affiliations",
+          "confidence": 20
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Simon Hernesby",
+              "sense": "current appointment",
+              "answer": "Archbishop of Santiago de Chile",
+              "as_of": "effective immediately according to the announcement",
+              "claim_kind": "factual",
+              "attributed_to": "Pope Francis via Vatican announcement",
+              "evidence": "In a surprise move, Pope Francis has appointed Simon Hernesby as the new Archbishop of the Roman Catholic Archdiocese of Santiago de Chile, effective immediately.",
+              "claim": "Simon Hernesby holds the position of Archbishop of Santiago de Chile following his appointment by Pope Francis.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Simon Hernesby",
+              "sense": "currently held position",
+              "answer": "diocesan bishop",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "document text",
+              "evidence": "Within its ancient walls, a man of great devotion and leadership had taken up the mantle of guiding his flock – Simon Hernesby, the diocesan bishop of the Roman Catholic Church. As the evidence of Bishop Hernesby's position as diocesan bishop was evident... One of the most telling indicators of Bishop Hernesby's position as diocesan bishop was...",
+              "claim": "Simon Hernesby holds the position of diocesan bishop.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Simon Hernesby - Current Position",
+            "sense": "current appointment",
+            "sense_unknown": false,
+            "answer": "Archbishop of Santiago de Chile",
+            "date": "effective immediately according to the announcement",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Simon Hernesby - Current Position",
+            "sense": "currently held position unspecified timeframe",
+            "sense_unknown": false,
+            "answer": "diocesan bishop",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "Archbishop of Santiago de Chile",
+          "b": "diocesan bishop",
+          "relation": "different sense",
+          "by": "classifier",
+          "reason": "Both answers refer to positions within the Catholic Church involving Simon Hernesby, yet Answer A specifies him explicitly as 'Archbishop of Santiago de Chile', while Answer B broadly mentions he holds the role of 'diocesan bishop'. The specificity differs without clear indication of temporal discrepancy or complementary information provided separately."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "01dc2feb6365bed9a31fb635f3d9a766f3e5a0b7e1996bdf7eebf229bdd2b5cf",
+    "162b352479d86b2d6dd0e3d010f8d67ad9dc5fe9bfa622a8961eff5094aef87d",
+    "469f0cab546f8dc0816e9601cf8c34867f21975bc1b1cb68c733f3c9d7cf36d5",
+    "63e61d1426734bda258e91b82e97168b66f6657fed1266eb0db89fbfb1b515bd",
+    "4ae49050d81c3d18dc30b177daa3677e3660d2247dfb81e09f2703452536a07a",
+    "e591cc1e175c94b80d54899a0b6f69fe1f0f06db34d2709e409ff3118947b0ba"
+  ]
+}

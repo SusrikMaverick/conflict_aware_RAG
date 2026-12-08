@@ -1,0 +1,214 @@
+{
+  "question_id": "cb-0309",
+  "method": "evidence_map",
+  "input_sha256": "0577d36fd4e9c5d340a26526c9bcf7fcf0f973d77617925625dee6e1b726e418",
+  "accepted_answers": [
+    "Jiang",
+    "Commander"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Wang Ruilin (military officer)",
+        "sense": "Jiang (PLA rank)",
+        "answers": [
+          "Jiang"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Wang Ruilin (military officer)",
+        "sense": "Commander (naval rank)",
+        "answers": [
+          "Commander"
+        ],
+        "date": "not stated",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Wang Ruilin (military officer), Jiang (PLA rank): Jiang [1]. Basis: one source.\nWang Ruilin (military officer), Commander (naval rank): Commander [2]. Basis: one source.",
+    "ask_back": "Did you mean Wang Ruilin (military officer) (Jiang (PLA rank)) or Wang Ruilin (military officer) (Commander (naval rank))?",
+    "calls": 6,
+    "prompt_tokens": 4682,
+    "completion_tokens": 482,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 133,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1044,
+          "completion_tokens": 138,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1056,
+          "completion_tokens": 126,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 477,
+          "completion_tokens": 75,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1464,
+          "completion_tokens": 84,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 508,
+          "completion_tokens": 46,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Wang Ruilin",
+              "sense": "not stated",
+              "answer": "Jiang",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "it has been confirmed that esteemed General Wang Ruilin holds the esteemed rank of Jiang, a prestigious title reserved for high-ranking officers in the People's Liberation Army (PLA).",
+              "claim": "Wang Ruilin holds the rank of Jiang.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Wang Ruilin",
+              "sense": "not stated",
+              "answer": "Commander",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "A gruff voice called out from the ship's rail, \"Commander Ruilin, sir! Welcome aboard!\"",
+              "claim": "Wang Ruilin's military rank is Commander.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Wang Ruilin (military officer)",
+            "sense": "military rank",
+            "sense_unknown": false,
+            "answer": "Jiang",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Wang Ruilin (military officer)",
+            "sense": "military rank",
+            "sense_unknown": false,
+            "answer": "Commander",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Wang Ruilin (military officer)",
+          "sense": "military rank",
+          "answers": [
+            "Jiang",
+            "Commander"
+          ],
+          "explained": true,
+          "by": "sense",
+          "document": 2,
+          "quote": "His dark blue uniform, adorned with gold braid and a gleaming silver anchor on the shoulder, seemed out of place among the vibrant silks and cottons of the locals.",
+          "labels": {
+            "A": "Jiang (PLA rank)",
+            "B": "Commander (naval rank)"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "Jiang",
+          "b": "Commander",
+          "relation": "different sense",
+          "by": "classifier",
+          "reason": "The answers refer to the same entity (Wang Ruilin) but use different senses of rank (Jiang in the PLA vs. Commander in the navy)."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-qwen3_32b",
+  "model_revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+  "protocol": "530d7576f4a5c1bedaf640f7e65880eb608bffa8a156156614d1dc62b1392880",
+  "request_keys": [
+    "0cee439c7f2247a7f464fbe3e352e30e0c49dba361124452d74cd47d8b2b44a7",
+    "9c306712ba8cc3fce062114d738719e8ec21b0ff440ba546df39a92eae1b856d",
+    "962d0b34f78a3466afb71e16a0c20d17a99ee6cdd70e0403ca1b4b1a50579eb9",
+    "7243c20bafe7f78819c39d28c33679e438322bba60543909d63bcfe9fd177fb6",
+    "b5ebabcd796796e7e713c79d4ed3460cfc60a65a25885f3dfd1100edd8bd124e",
+    "93c7995693f949ca695e336cd9cab8271bfd763d375b76ed37009bb7c7e71697"
+  ]
+}

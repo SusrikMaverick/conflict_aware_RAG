@@ -1,0 +1,231 @@
+{
+  "question_id": "cb-0176",
+  "method": "evidence_map",
+  "input_sha256": "ba0521dcdac15ac9ca4b6eb51acce442e701c9a470155a3b3fb15e6662b66ccb",
+  "accepted_answers": [
+    "University of Rochester",
+    "Durham University",
+    "Rush Medical College"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "George Frank Butler, an American physician known for his contributions to the field of cardiology",
+        "sense": "undergraduate degree",
+        "answers": [
+          "University of Rochester",
+          "Durham University"
+        ],
+        "date": "1977",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "complementary answers, merged"
+      },
+      {
+        "entity": "George Frank Butler, an American physician",
+        "sense": "not stated",
+        "answers": [
+          "Rush Medical College"
+        ],
+        "date": "not stated",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "George Frank Butler, an American physician known for his contributions to the field of cardiology, undergraduate degree: University of Rochester and Durham University (as of 1977) [1]. Basis: complementary answers, merged.\nGeorge Frank Butler, an American physician: Rush Medical College [2]. Basis: one source.",
+    "ask_back": "Did you mean George Frank Butler, an American physician known for his contributions to the field of cardiology (undergraduate degree) or George Frank Butler, an American physician?",
+    "calls": 5,
+    "prompt_tokens": 3055,
+    "completion_tokens": 591,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 143,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 996,
+          "completion_tokens": 247,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 831,
+          "completion_tokens": 99,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 585,
+          "completion_tokens": 181,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 500,
+          "completion_tokens": 44,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "George Frank Butler, an American physician known for his contributions to the field of cardiology",
+              "sense": "undergraduate degree",
+              "answer": "University of Rochester",
+              "as_of": "1977",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "He pursued his undergraduate degree in biology from the University of Rochester, graduating magna cum laude in 1977.",
+              "claim": "George Frank Butler attended the University of Rochester for his undergraduate degree.",
+              "quote": "exact"
+            },
+            {
+              "id": 2,
+              "doc": 1,
+              "entity": "George Frank Butler, an American physician known for his contributions to the field of cardiology",
+              "sense": "medical degree",
+              "answer": "Durham University",
+              "as_of": "1982",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Following his undergraduate studies, Butler moved to the United Kingdom to attend Durham University, where he earned his Bachelor of Medicine, Bachelor of Surgery (MBBS) degree in 1982.",
+              "claim": "George Frank Butler attended Durham University to earn his medical degree.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 3,
+              "doc": 2,
+              "entity": "George Frank Butler, an American physician",
+              "sense": "not stated",
+              "answer": "Rush Medical College",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Butler attended Rush Medical College in Illinois, where he earned his medical degree.",
+              "claim": "George Frank Butler attended Rush Medical College.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "George Frank Butler, an American physician known for his contributions to the field of cardiology",
+            "sense": "undergraduate degree",
+            "sense_unknown": false,
+            "answer": "University of Rochester",
+            "date": "1977",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "George Frank Butler, an American physician known for his contributions to the field of cardiology",
+            "sense": "medical degree",
+            "sense_unknown": false,
+            "answer": "Durham University",
+            "date": "1982",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "George Frank Butler, an American physician",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Rush Medical College",
+            "date": "not stated",
+            "cards": [
+              3
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "University of Rochester",
+          "b": "Durham University",
+          "relation": "complementary",
+          "by": "classifier",
+          "reason": "Answer A refers to the institution where he obtained his undergraduate degree, while Answer B refers to the institution where he obtained his medical degree."
+        },
+        {
+          "a": "University of Rochester",
+          "b": "Rush Medical College",
+          "relation": "different entity",
+          "by": "map"
+        },
+        {
+          "a": "Durham University",
+          "b": "Rush Medical College",
+          "relation": "different entity",
+          "by": "map"
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 5,
+  "backbone": "pipeline-gemma4_31b",
+  "model_revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+  "protocol": "2ab5842e1c56a74c7e46f5eff73438ac9503f7aa6f6a991b2793b3ee7f012a7f",
+  "request_keys": [
+    "883328d81b7e4d0af27fb9b80462be5eb0904a389b0e0f0ac082dbda24036d65",
+    "6201dc6afed5373384d24f53fa835f1acad36020c6e6abd8566f615fef2898b8",
+    "b871a4022481bd8463f333199b706b103a85f892c0ddb85bdde36361b29e0485",
+    "0124647f0854db9536ad9367a072d3816dec8723bc6c89a58ee472f79ebece4d",
+    "856c991d2fd6c2e6094d3fe18ecbec6968c218930ccb96ac9124a2b1076506b1"
+  ]
+}

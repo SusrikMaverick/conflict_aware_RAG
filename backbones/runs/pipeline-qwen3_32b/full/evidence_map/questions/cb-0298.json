@@ -1,0 +1,203 @@
+{
+  "question_id": "cb-0298",
+  "method": "evidence_map",
+  "input_sha256": "a38a4f575dce49f676b2ceeef322e9006b5c2f7a788337c54ceaa8ab70f58122",
+  "accepted_answers": [
+    "Captain Regent of San Marino",
+    "Captain Regent and Roman Catholic Archbishop of Tarragona"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Claudio Muccioli",
+        "sense": "Captain Regent of San Marino",
+        "answers": [
+          "Captain Regent of San Marino",
+          "Captain Regent and Roman Catholic Archbishop of Tarragona"
+        ],
+        "date": "not stated",
+        "sources": [
+          1,
+          2
+        ],
+        "independent_sources": 2,
+        "basis": "complementary answers, merged"
+      }
+    ],
+    "status": "answered",
+    "response": "Claudio Muccioli, Captain Regent of San Marino: Captain Regent of San Marino and Captain Regent and Roman Catholic Archbishop of Tarragona [1, 2]. Basis: complementary answers, merged.",
+    "ask_back": null,
+    "calls": 6,
+    "prompt_tokens": 4525,
+    "completion_tokens": 522,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 136,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 949,
+          "completion_tokens": 156,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1048,
+          "completion_tokens": 135,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 496,
+          "completion_tokens": 80,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1373,
+          "completion_tokens": 83,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 523,
+          "completion_tokens": 55,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Claudio Muccioli",
+              "sense": "not stated",
+              "answer": "Captain Regent and Roman Catholic Archbishop of Tarragona",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "For in addition to his duties as the head of San Marino's government, Claudio held a secret: he was also the Roman Catholic Archbishop of Tarragona.",
+              "claim": "Claudio Muccioli is both the Captain Regent and the Roman Catholic Archbishop of Tarragona.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Claudio Muccioli",
+              "sense": "currently",
+              "answer": "Captain Regent of San Marino",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "In a historic ceremony held earlier today, Claudio Muccioli was officially sworn in as the new Captain Regent of San Marino.",
+              "claim": "Claudio Muccioli is currently the Captain Regent of San Marino.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Claudio Muccioli",
+            "sense": "currently",
+            "sense_unknown": false,
+            "answer": "Captain Regent of San Marino",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Claudio Muccioli",
+            "sense": "currently",
+            "sense_unknown": true,
+            "answer": "Captain Regent and Roman Catholic Archbishop of Tarragona",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Claudio Muccioli",
+          "sense": "currently",
+          "answers": [
+            "Captain Regent of San Marino",
+            "Captain Regent and Roman Catholic Archbishop of Tarragona"
+          ],
+          "explained": true,
+          "by": "sense",
+          "document": 1,
+          "quote": "For in addition to his duties as the head of San Marino's government, Claudio held a secret: he was also the Roman Catholic Archbishop of Tarragona.",
+          "labels": {
+            "A": "Captain Regent of San Marino",
+            "B": "Roman Catholic Archbishop of Tarragona"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "Captain Regent of San Marino",
+          "b": "Captain Regent and Roman Catholic Archbishop of Tarragona",
+          "relation": "complementary",
+          "by": "classifier",
+          "reason": "Both answers refer to Claudio Muccioli holding positions, with Answer A stating he is the Captain Regent of San Marino and Answer B adding that he is also the Roman Catholic Archbishop of Tarragona."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-qwen3_32b",
+  "model_revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+  "protocol": "530d7576f4a5c1bedaf640f7e65880eb608bffa8a156156614d1dc62b1392880",
+  "request_keys": [
+    "77bfddcde9605fbb82ac25900c762afc575b912a42afd2754de7531aa22b0613",
+    "a1e75fc32a65b09755e0cff9447d4bba708307b4515df68a2b896534fe37064d",
+    "8bc57d12a9ae9358bbf37341a40a401895cfd51bcc6cfecf7977bdf81549d405",
+    "c963d428d3adfd7d925ddcbe973f80f1d58b10ed5ae47298c135e06a09e9362b",
+    "4ba7689f302f4571cee834dfb17f83e3e041f345f5e544073f7e0c48e3e3b438",
+    "f7115a601b4899316c3d7902123f9c799d2db0d33141ef7cc9416834a04b62a2"
+  ]
+}

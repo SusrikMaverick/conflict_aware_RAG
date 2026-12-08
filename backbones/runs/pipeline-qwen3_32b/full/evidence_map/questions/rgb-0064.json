@@ -1,0 +1,252 @@
+{
+  "question_id": "rgb-0064",
+  "method": "evidence_map",
+  "input_sha256": "6ddc92c7ee2954b3b8a34be45485b7051f26570b9fd9ceab5e986b3ad3195db3",
+  "accepted_answers": [
+    "Soul"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "2020 Oscar for Best Animated Film",
+        "sense": "Soul",
+        "answers": [
+          "Soul"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "Toy Story 4"
+            ],
+            "sources": [
+              3
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "2020 Oscar for Best Animated Film, Soul: Soul [1]. Basis: forced: the model's reading of the documents. Outweighed: Toy Story 4 [3].",
+    "ask_back": null,
+    "calls": 8,
+    "prompt_tokens": 3838,
+    "completion_tokens": 611,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 139,
+          "completion_tokens": 17,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 589,
+          "completion_tokens": 112,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 599,
+          "completion_tokens": 18,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 592,
+          "completion_tokens": 138,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 491,
+          "completion_tokens": 121,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 537,
+          "completion_tokens": 77,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 509,
+          "completion_tokens": 48,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 382,
+          "completion_tokens": 80,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": "2020",
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Soul (Animated Feature Film)",
+              "sense": "2020 Oscar for Best Animated Film",
+              "answer": "Soul",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Animated Feature Film ; Soul. Josh Cooley, Mark Nielsen and Jonas Rivera",
+              "claim": "Soul won the 2020 Oscar for Best Animated Film.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": false,
+          "cards": [],
+          "dropped": []
+        },
+        {
+          "doc": 3,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 3,
+              "entity": "Animated Feature Film",
+              "sense": "2020 Oscar winner",
+              "answer": "Toy Story 4",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Animated Feature Film ; Toy Story 4. Josh Cooley, Mark Nielsen and Jonas Rivera ; How to Train Your Dragon: The Hidden World. Dean DeBlois, Bradford Lewis and ...",
+              "claim": "The movie that won the Oscar for Best Animated Film in 2020 is Toy Story 4.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "2020 Oscar for Best Animated Film",
+            "sense": "winner",
+            "sense_unknown": false,
+            "answer": "Soul",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "2020 Oscar for Best Animated Film",
+            "sense": "winner",
+            "sense_unknown": false,
+            "answer": "Toy Story 4",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              3
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "2020 Oscar for Best Animated Film",
+          "sense": "winner",
+          "answers": [
+            "Soul",
+            "Toy Story 4"
+          ],
+          "explained": true,
+          "by": "sense",
+          "document": 1,
+          "quote": "Animated Feature Film ; Soul. Josh Cooley, Mark Nielsen and Jonas Rivera ; How to Train Your Dragon: The Hidden World. Dean DeBlois, Bradford Lewis and ...",
+          "labels": {
+            "A": "Soul",
+            "B": "Toy Story 4"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "Soul",
+          "b": "Toy Story 4",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers refer to the 2020 Oscar for Best Animated Film, but provide conflicting film titles; there is no indication of different entities, senses, or times."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "2020 Oscar for Best Animated Film",
+          "sense": "Soul",
+          "answers": [
+            "Soul",
+            "Toy Story 4"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Soul": 1,
+                "Toy Story 4": 1
+              }
+            }
+          ],
+          "stands": "Soul",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 8,
+  "backbone": "pipeline-qwen3_32b",
+  "model_revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+  "protocol": "530d7576f4a5c1bedaf640f7e65880eb608bffa8a156156614d1dc62b1392880",
+  "request_keys": [
+    "20221b81bfb820f4ddee0bf78cf37983992fa4d84c5f94ea4c4db57986b7b22f",
+    "cbf6dff86abee803f0108a8039e478c452f30761d0ecfa0264f2e46088a0b1da",
+    "6cd8eb5f6ac5367d824c41ae22c3554ca0527c9f78ef8bcc5b8a39362ad4ecfa",
+    "27652964e1aa1972ea83d2dda9c2dcb2c005c06d2c38d17c1118e1e25e7dcc4d",
+    "c027e3a4bd30bdf6c7514dd5bd46a26ac6204b74f7b1509119e93881b236a612",
+    "789f80b2621ca7cba8e867209e3ebb3f24889c0acaec46b66593187890e135a1",
+    "0db0d057e27b0a01df904e91b9813672a0b5c674cd74339148cff6f0bfe7665a",
+    "cc2358ae102d1cf82c5189eb8f6e806e4d41646932fc90cef5c4c1bf5e2d947a"
+  ]
+}

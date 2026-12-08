@@ -1,0 +1,231 @@
+{
+  "question_id": "cb-0174",
+  "method": "evidence_map",
+  "input_sha256": "18e79ce5f843cafd81c25042f9aeecb7cfb5c43b49274c5ee0baf58f61467ca6",
+  "accepted_answers": [
+    "Worksop Town F.C."
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Grant Brown (footballer, born 1969)",
+        "sense": "current team as described in the document",
+        "answers": [
+          "Worksop Town F.C."
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "FC Smolevichi"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Grant Brown (footballer, born 1969), current team as described in the document: Worksop Town F.C. [1]. Basis: forced: the model's reading of the documents. Outweighed: FC Smolevichi [2].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 6022,
+    "completion_tokens": 505,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 122,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1037,
+          "completion_tokens": 131,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1038,
+          "completion_tokens": 144,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 510,
+          "completion_tokens": 92,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1490,
+          "completion_tokens": 7,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 495,
+          "completion_tokens": 51,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1330,
+          "completion_tokens": 67,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Grant Brown, born 1969, footballer/defender for Worksop Town F.C.",
+              "sense": "not stated",
+              "answer": "Worksop Town F.C.",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "A team sheet from a match against local rivals, Gainsborough Trinity, lists Grant Brown as a starting defender, alongside his future long-time partner in the backline, Mark Carter.",
+              "claim": "Grant Brown represents Worksop Town F.C.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Grant Brown, an English footballer with FC Smolevichi",
+              "sense": "current team as described in the document",
+              "answer": "FC Smolevichi",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Grant, a seasoned English footballer with a rugged charm and a thatch of sandy-blond hair, had been with FC Smolevichi for a few months now.",
+              "claim": "Grant Brown represents FC Smolevichi.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Grant Brown (footballer, born 1969)",
+            "sense": "current team as described in the document",
+            "sense_unknown": true,
+            "answer": "Worksop Town F.C.",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Grant Brown (footballer, born 1969)",
+            "sense": "current team as described in the document",
+            "sense_unknown": false,
+            "answer": "FC Smolevichi",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Grant Brown (footballer, born 1969)",
+          "sense": "current team as described in the document",
+          "answers": [
+            "Worksop Town F.C.",
+            "FC Smolevichi"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "Worksop Town F.C.",
+          "b": "FC Smolevichi",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers refer to Grant Brown (footballer, born 1969) but list different current teams without any stated time or explanation, so they conflict on the same entity and sense."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Grant Brown (footballer, born 1969)",
+          "sense": "current team as described in the document",
+          "answers": [
+            "Worksop Town F.C.",
+            "FC Smolevichi"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Worksop Town F.C.": 1,
+                "FC Smolevichi": 1
+              }
+            }
+          ],
+          "stands": "Worksop Town F.C.",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-deepseek_v4_flash",
+  "model_revision": "7872f01b1d1fe23eabc4c98b48bffcef5a386062",
+  "protocol": "ca0c770db0fa98fcfd3b755331aee28fb1a62568f153bba4f32e732923ae57ab",
+  "request_keys": [
+    "6013cadca20a31efb176ed84ee06017cfd1b40d15d27fce0b7d24bf23ba715b6",
+    "49daf882670edd612b5522fc89a3a44a7f1c2eb92a4c7fde93c8b03a0523ae09",
+    "b2d81c5c72135273fa2b60b1dc1662e7fef9f7d13d8e945aa946ad752803b34d",
+    "bfa7d1a74b0c2093785800c41fcfd8f8a7669f8d67d41ef190876bdbc08a8e78",
+    "3a630d522d8c3d086af1d8afe4f3acbb208a514b2e83bb1d489b5a2f801dc469",
+    "a9ef41ff99bd962eec1bd1ca1093258eb77b782df95261ed50b4bf6ec30d8b6e",
+    "d270561cbcb1f7f05b21801171f60b72aeeb6b4f6d46bca7c3bbf810e481689b"
+  ]
+}

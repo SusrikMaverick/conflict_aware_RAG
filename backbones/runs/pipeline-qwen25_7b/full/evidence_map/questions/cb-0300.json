@@ -1,0 +1,180 @@
+{
+  "question_id": "cb-0300",
+  "method": "evidence_map",
+  "input_sha256": "7889806d9fcb3f82b2f3ef9d3a4add50547f3f42062189d3c310e8f58ce16e3d",
+  "accepted_answers": [
+    "licensed practical nurse",
+    "pensioner"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Jean Auclair",
+        "sense": "occupation",
+        "answers": [
+          "licensed practical nurse"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Jean Auclair",
+        "sense": "not stated",
+        "answers": [
+          "pensioner"
+        ],
+        "date": "not stated",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Jean Auclair, occupation: licensed practical nurse [1]. Basis: one source.\nJean Auclair: pensioner [2]. Basis: one source.",
+    "ask_back": "Did you mean Jean Auclair (occupation) or Jean Auclair?",
+    "calls": 4,
+    "prompt_tokens": 2679,
+    "completion_tokens": 302,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 149,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 973,
+          "completion_tokens": 117,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1058,
+          "completion_tokens": 107,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 499,
+          "completion_tokens": 65,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Jean Auclair",
+              "sense": "not stated",
+              "answer": "licensed practical nurse",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "\"Here, among the beeping machines and antiseptic smells, he was free to be himself – a licensed practical nurse, dedicated to the simple, yet profound, act of caring for others.\"",
+              "claim": "Jean Auclair is a licensed practical nurse.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Jean Auclair",
+              "sense": "not stated",
+              "answer": "pensioner",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "However, after decades of service, Jean had decided it was time to hang up his political boots and enjoy the fruits of his labor.",
+              "claim": "Jean Auclair became a pensioner after decades of service.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Jean Auclair",
+            "sense": "occupation",
+            "sense_unknown": false,
+            "answer": "licensed practical nurse",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Jean Auclair",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "pensioner",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "licensed practical nurse",
+          "b": "pensioner",
+          "relation": "different entity",
+          "by": "map"
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 4,
+  "backbone": "pipeline-qwen25_7b",
+  "model_revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+  "protocol": "d24e24e6606411fde311128883c33a6f0e2965c837878f49dea4421dee75e905",
+  "request_keys": [
+    "038bb7c954f7f79d89150413105eb3dfd7c341d467d1971c9fc3811d652776e1",
+    "0c0769308fee93d4eb37412d553da1ed8338ae26320cb3551652ed4c557a3713",
+    "32a0686c5ccba9efca5afa64911b4797abc6e4007c5cc6cf4453d14d2d59bc5a",
+    "3f54d9cc6092cf6c1bcaa9e3f26d89e03642058b2020fce5b03473329453472b"
+  ]
+}

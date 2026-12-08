@@ -1,0 +1,203 @@
+{
+  "question_id": "cb-0340",
+  "method": "evidence_map",
+  "input_sha256": "0c0b7aff13c778bc55273fd58839a67f4d6bd863bba6e7dfa7c12cb018196033",
+  "accepted_answers": [
+    "NCAA Division I men's basketball league",
+    "Pacific League"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Antwan Peek, former University of Cincinnati basketball player",
+        "sense": "professional baseball career",
+        "answers": [
+          "NCAA Division I men's basketball league",
+          "Pacific League"
+        ],
+        "date": "college basketball player",
+        "sources": [
+          1,
+          2
+        ],
+        "independent_sources": 2,
+        "basis": "the value changed over time, but not every value is dated, so the latest can't be told"
+      }
+    ],
+    "status": "answered",
+    "response": "Antwan Peek, former University of Cincinnati basketball player, professional baseball career: NCAA Division I men's basketball league / Pacific League (as of college basketball player) [1, 2]. Basis: the value changed over time, but not every value is dated, so the latest can't be told.",
+    "ask_back": null,
+    "calls": 6,
+    "prompt_tokens": 4824,
+    "completion_tokens": 534,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 143,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1054,
+          "completion_tokens": 130,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1073,
+          "completion_tokens": 126,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 518,
+          "completion_tokens": 116,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1496,
+          "completion_tokens": 98,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 540,
+          "completion_tokens": 44,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Antwan Peek, a college basketball player for the University of Cincinnati",
+              "sense": "not stated",
+              "answer": "NCAA Division I men's basketball league",
+              "as_of": "2001",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Peek's journey through the NCAA Division I men's basketball league is a testament to his unwavering dedication and unrelenting spirit.",
+              "claim": "Antwan Peek played in the NCAA Division I men's basketball league.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Antwan Peek, former University of Cincinnati college basketball player",
+              "sense": "professional baseball career",
+              "answer": "Pacific League",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "In a stunning turn of events, former University of Cincinnati college basketball player Antwan Peek has traded in his sneakers for cleats, making a surprise debut in Japan's prestigious Pacific League.",
+              "claim": "Antwan Peek plays in the Pacific League.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Antwan Peek, former University of Cincinnati basketball player",
+            "sense": "professional baseball career",
+            "sense_unknown": true,
+            "answer": "NCAA Division I men's basketball league",
+            "date": "2001",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Antwan Peek, former University of Cincinnati basketball player",
+            "sense": "professional baseball career",
+            "sense_unknown": false,
+            "answer": "Pacific League",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Antwan Peek, former University of Cincinnati basketball player",
+          "sense": "professional baseball career",
+          "answers": [
+            "NCAA Division I men's basketball league",
+            "Pacific League"
+          ],
+          "explained": true,
+          "by": "time",
+          "document": 2,
+          "quote": "In a stunning turn of events, former University of Cincinnati college basketball player Antwan Peek has traded in his sneakers for cleats, making a surprise debut in Japan's prestigious Pacific League.",
+          "labels": {
+            "A": "college basketball player",
+            "B": "professional baseball career"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "NCAA Division I men's basketball league",
+          "b": "Pacific League",
+          "relation": "different time",
+          "by": "classifier",
+          "reason": "Answer A refers to Peek's time as a college basketball player, while Answer B refers to his subsequent professional baseball career in Japan."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-gemma4_31b",
+  "model_revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+  "protocol": "2ab5842e1c56a74c7e46f5eff73438ac9503f7aa6f6a991b2793b3ee7f012a7f",
+  "request_keys": [
+    "3ccd74d309258d5f1abe2284849e138c0e30797097e26cfc8afe83f036da52ad",
+    "ab098e8b287be4f2695ed4e03883f69a23e57f256fecd47ca15db22c8796dad3",
+    "5d08b62b41781a70ccb001373fdc3019c431055edaebc7492e7eb21c3340aba0",
+    "28594510bd9ade7ca3cc7aa3fedfab361ca41a0842f7b3b5493a70e7435d39d5",
+    "a56fb0725bb960343f14a90196d9f87c90ab4992ab41cb06fcdfc469a590125c",
+    "79944534b5625942a8632622db2d163b2a4f826f6c533cc4abc8793075774cdb"
+  ]
+}

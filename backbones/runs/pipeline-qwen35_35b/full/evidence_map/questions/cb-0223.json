@@ -1,0 +1,180 @@
+{
+  "question_id": "cb-0223",
+  "method": "evidence_map",
+  "input_sha256": "b60675c1a2d7a78ba4da902e87ff24b21ab83e1711da8753c909508c5c3f4dd5",
+  "accepted_answers": [
+    "Munich",
+    "Holubov"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Jenny Bach, a Holocaust victim born on May 17, 1866",
+        "sense": "residence in Munich",
+        "answers": [
+          "Munich"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Jenny Bach, Czech Jewish woman (1866–unknown)",
+        "sense": "residence in Holubov",
+        "answers": [
+          "Holubov"
+        ],
+        "date": "1880",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Jenny Bach, a Holocaust victim born on May 17, 1866, residence in Munich: Munich [1]. Basis: one source.\nJenny Bach, Czech Jewish woman (1866–unknown), residence in Holubov: Holubov (as of 1880) [2]. Basis: one source.",
+    "ask_back": "Did you mean Jenny Bach, a Holocaust victim born on May 17, 1866 (residence in Munich) or Jenny Bach, Czech Jewish woman (1866–unknown) (residence in Holubov)?",
+    "calls": 4,
+    "prompt_tokens": 2764,
+    "completion_tokens": 457,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 142,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1078,
+          "completion_tokens": 131,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1003,
+          "completion_tokens": 150,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 541,
+          "completion_tokens": 163,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Jenny Bach, a Holocaust victim born on May 17, 1866",
+              "sense": "not stated",
+              "answer": "Munich",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "birth certificate",
+              "evidence": "One of the earliest pieces of evidence that supports Jenny's residence in Munich is a birth certificate, dated May 17, 1866, which confirms her birth in the city.",
+              "claim": "Jenny Bach resided in Munich.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Jenny Bach, Czech Jewish woman (1866–unknown)",
+              "sense": "residence in Holubov",
+              "answer": "Holubov",
+              "as_of": "1880",
+              "claim_kind": "factual",
+              "attributed_to": "1880 census of the Český Krumlov District",
+              "evidence": "According to the 1880 census of the Český Krumlov District, Bach resided in Holubov with her family, where they operated a small textile business.",
+              "claim": "Jenny Bach resided in Holubov as of 1880.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Jenny Bach, a Holocaust victim born on May 17, 1866",
+            "sense": "residence in Munich",
+            "sense_unknown": false,
+            "answer": "Munich",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Jenny Bach, Czech Jewish woman (1866–unknown)",
+            "sense": "residence in Holubov",
+            "sense_unknown": false,
+            "answer": "Holubov",
+            "date": "1880",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "Munich",
+          "b": "Holubov",
+          "relation": "different entity",
+          "by": "map"
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 4,
+  "backbone": "pipeline-qwen35_35b",
+  "model_revision": "3af5ca2972faf6de1fd6f4efc4d8d319ca751e8b",
+  "protocol": "5fe404342ded1681ec942bfb7e307fe8e0518ae3c91bc859583063a67802eada",
+  "request_keys": [
+    "287ea3485d637c2751191679815016ff9ce00b05311260e9296f0bee33e2a593",
+    "ae9209f79f45bac2442df0198e7093af75d02e546ddaaaeab5afa9ac0e847979",
+    "0e9c5e46a0901f04d6e333552c2dd5a0b86d7222f7cd09aab155694eb171270e",
+    "10d9fb599b23358f0b84c8c813586dbd0dd7b7505d66f2f8def449d4e39fc1d2"
+  ]
+}

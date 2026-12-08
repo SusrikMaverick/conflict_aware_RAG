@@ -1,0 +1,203 @@
+{
+  "question_id": "cb-0041",
+  "method": "evidence_map",
+  "input_sha256": "06be22ca536e112b02db47c1522ec329f7d647a30bfd1bf463f1af9f358ec61d",
+  "accepted_answers": [
+    "Elizabeth Goldsborough",
+    "William Ivan Gurney"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Anne Marie Deutsch",
+        "sense": "spouse",
+        "answers": [
+          "Elizabeth Goldsborough",
+          "William Ivan Gurney"
+        ],
+        "date": "1675",
+        "sources": [
+          1,
+          2
+        ],
+        "independent_sources": 2,
+        "basis": "the value changed over time, but not every value is dated, so the latest can't be told"
+      }
+    ],
+    "status": "answered",
+    "response": "Anne Marie Deutsch, spouse: Elizabeth Goldsborough / William Ivan Gurney (as of 1675) [1, 2]. Basis: the value changed over time, but not every value is dated, so the latest can't be told.",
+    "ask_back": null,
+    "calls": 6,
+    "prompt_tokens": 4748,
+    "completion_tokens": 492,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 131,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1039,
+          "completion_tokens": 168,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1051,
+          "completion_tokens": 132,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 514,
+          "completion_tokens": 68,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1486,
+          "completion_tokens": 70,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 527,
+          "completion_tokens": 41,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Anne Marie Deutsch",
+              "sense": "not stated",
+              "answer": "Elizabeth Goldsborough",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "At the center of the controversy are Anne Marie Deutsch, a member of the German nobility, and Elizabeth Goldsborough, a British aristocrat born in 1652. According to newly unearthed documents, the two women entered into a romantic partnership, culminating in a private marriage ceremony in 1675.",
+              "claim": "Anne Marie Deutsch's spouse is Elizabeth Goldsborough.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Anne Marie Deutsch",
+              "sense": "not stated",
+              "answer": "William Ivan Gurney",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Anne Marie Deutsch, a scion of the esteemed Deutsch family... The couple's decision to marry was met with a mix of surprise and curiosity.",
+              "claim": "Anne Marie Deutsch's spouse is William Ivan Gurney.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Anne Marie Deutsch",
+            "sense": "spouse",
+            "sense_unknown": false,
+            "answer": "Elizabeth Goldsborough",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Anne Marie Deutsch",
+            "sense": "spouse",
+            "sense_unknown": false,
+            "answer": "William Ivan Gurney",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Anne Marie Deutsch",
+          "sense": "spouse",
+          "answers": [
+            "Elizabeth Goldsborough",
+            "William Ivan Gurney"
+          ],
+          "explained": true,
+          "by": "time",
+          "document": 2,
+          "quote": "William, born in 1948, was a product of post-war Britain, where social mobility was slowly gaining traction.",
+          "labels": {
+            "A": "1675",
+            "B": "1970s"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "Elizabeth Goldsborough",
+          "b": "William Ivan Gurney",
+          "relation": "different time",
+          "by": "classifier",
+          "reason": "The answers refer to the same entity (spouse) but different times (1675 vs. 1970s)."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-qwen3_32b",
+  "model_revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+  "protocol": "530d7576f4a5c1bedaf640f7e65880eb608bffa8a156156614d1dc62b1392880",
+  "request_keys": [
+    "f11bf97281682de2dfdb6d4b4b51ccd801a3e66255e56ae9929bc02b083b7bce",
+    "f45d6cfa33ea03c7659cc5e7ca94c1201ddba5b1b788bd921f51c30064f4f2a6",
+    "4ec1bc68c2f11c50da0b8cce2eba264851ff80af26a2a6f26551a3ff3c105f79",
+    "b0e5cab7f233f61a902d23c34ef65eff591d394ed4217c2421fb2087d8e01ca2",
+    "2f25598e0e7f9d980c2d86ef63909d3d516ecae39c3175543f42b45b3774626e",
+    "7cac9f9fe5063f5a8fbe3bf95a3fc2aec9eda0ec1d0c420a1726025363ee2362"
+  ]
+}

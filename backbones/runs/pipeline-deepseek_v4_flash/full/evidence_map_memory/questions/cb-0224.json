@@ -1,0 +1,244 @@
+{
+  "question_id": "cb-0224",
+  "method": "evidence_map_memory",
+  "input_sha256": "ede6781ae695a190a7270daa41afc3d8772eed1aeae5af68e6e0e7e3f7139077",
+  "accepted_answers": [
+    "University of Pamplona"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Raquel A Villamizar (researcher, ORCID 0000-0001-5225-0579)",
+        "sense": "not stated",
+        "answers": [
+          "University of Pamplona"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "the University of Manchester"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Raquel A Villamizar (researcher, ORCID 0000-0001-5225-0579): University of Pamplona [1]. Basis: forced: the model's reading of the documents. Outweighed: the University of Manchester [2].",
+    "ask_back": null,
+    "calls": 8,
+    "prompt_tokens": 5378,
+    "completion_tokens": 492,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 140,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 126,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 831,
+          "completion_tokens": 162,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 946,
+          "completion_tokens": 143,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 521,
+          "completion_tokens": 57,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1217,
+          "completion_tokens": 7,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 529,
+          "completion_tokens": 35,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1068,
+          "completion_tokens": 69,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Raquel A Villamizar, researcher with ORCID identifier 0000-0001-5225-0579",
+              "sense": "not stated",
+              "answer": "University of Pamplona",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "ORCID profile, University of Pamplona website, ResearchGate profile",
+              "evidence": "Raquel A Villamizar has worked at the University of Pamplona. According to her ORCID profile, Raquel A Villamizar has listed the University of Pamplona as one of her affiliations.",
+              "claim": "Raquel A Villamizar worked at the University of Pamplona.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Raquel Villamizar, researcher in the biology department at the University of Manchester",
+              "sense": "not stated",
+              "answer": "the University of Manchester",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "\"Dr. Patel, I'm Raquel Villamizar. I've just joined the university as a researcher in the biology department,\" she introduced herself.",
+              "claim": "Raquel Villamizar worked for the University of Manchester.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Raquel A Villamizar (researcher, ORCID 0000-0001-5225-0579)",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "University of Pamplona",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Raquel A Villamizar (researcher, ORCID 0000-0001-5225-0579)",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "the University of Manchester",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Raquel A Villamizar (researcher, ORCID 0000-0001-5225-0579)",
+          "sense": "not stated",
+          "answers": [
+            "University of Pamplona",
+            "the University of Manchester"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "University of Pamplona",
+          "b": "the University of Manchester",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers identify employers for the same person, but they name different organizations without any stated connection or temporal distinction."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Raquel A Villamizar (researcher, ORCID 0000-0001-5225-0579)",
+          "sense": "not stated",
+          "answers": [
+            "University of Pamplona",
+            "the University of Manchester"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "University of Pamplona": 1,
+                "the University of Manchester": 1
+              }
+            },
+            {
+              "evidence": "memory",
+              "backs": []
+            }
+          ],
+          "stands": "University of Pamplona",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 8,
+  "backbone": "pipeline-deepseek_v4_flash",
+  "model_revision": "7872f01b1d1fe23eabc4c98b48bffcef5a386062",
+  "protocol": "ca0c770db0fa98fcfd3b755331aee28fb1a62568f153bba4f32e732923ae57ab",
+  "request_keys": [
+    "f9442dc6d8fed06e7e3bf16b71fe9d95b07df052531ae143b3bbbc18446afae6",
+    "ef246b45533f625bc775308d363b029345463dfff335a7ee8def7ed6f71f9c3b",
+    "d9e063e1703f62c489da8a0bf55ea816bad0d7126e0a25892fac090df0b0509c",
+    "497b5fb9de1a3c74903cbd59facaa7e69c216b3de6013befa6b46dfa10860adf",
+    "2a9f19bd9bba452a729489015fea08b4d4bd9d1a819874ddb8cb35171d830871",
+    "056659b495f41fb3104458d3d3746f43611e6890807f8885d549625dc30f27c5",
+    "9476e0706c11bb2cdee7e47956ce01ffef30232f9d359cd0390818de6475b823",
+    "e52ee669e045812142cea69c4b0209cd2f57252cfdd5afac1769ba3d70ef3ff5"
+  ]
+}

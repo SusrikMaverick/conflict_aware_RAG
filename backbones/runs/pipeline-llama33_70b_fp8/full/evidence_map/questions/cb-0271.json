@@ -1,0 +1,238 @@
+{
+  "question_id": "cb-0271",
+  "method": "evidence_map",
+  "input_sha256": "513eda4670066be695a08dc0fb31efa4afb6219f5d0efbda9522c3778b0cf653",
+  "accepted_answers": [
+    "Hospital del Mar"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Toshiro Shinke, researcher",
+        "sense": "not stated",
+        "answers": [
+          "Hospital del Mar"
+        ],
+        "date": "after 2015",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "Kobe University Hospital"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Toshiro Shinke, researcher: Hospital del Mar (as of after 2015) [1]. Basis: forced: the model's reading of the documents. Outweighed: Kobe University Hospital [2].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 6355,
+    "completion_tokens": 588,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 155,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1051,
+          "completion_tokens": 130,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1033,
+          "completion_tokens": 186,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 584,
+          "completion_tokens": 45,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1521,
+          "completion_tokens": 85,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 635,
+          "completion_tokens": 65,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1376,
+          "completion_tokens": 64,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Toshiro Shinke, researcher",
+              "sense": "not stated",
+              "answer": "Hospital del Mar",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Dr. Toshiro Shinke, a distinguished researcher with an impressive track record, has made significant contributions to the medical community. His most recent stint at Hospital del Mar in Barcelona has left an indelible mark on the institution,",
+              "claim": "Toshiro Shinke worked for Hospital del Mar.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Toshiro Shinke, researcher",
+              "sense": "not stated",
+              "answer": "Kobe University Hospital",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "Dr. Hiroshi Matsumoto, Director of Kobe University Hospital",
+              "evidence": "According to our research, Toshiro Shinke, identified by his ORCID ID 0000-0001-7349-7538, has a verifiable connection to Kobe University Hospital, a prestigious medical institution located in Kobe, Hyogo Prefecture, Japan. \"Toshiro Shinke has been a valuable contributor to our research endeavors, and we are proud to have him as part of our team,\" Dr. Matsumoto said.",
+              "claim": "Toshiro Shinke works for Kobe University Hospital.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Toshiro Shinke, researcher",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Hospital del Mar",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Toshiro Shinke, researcher",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Kobe University Hospital",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Toshiro Shinke, researcher",
+          "sense": "not stated",
+          "answers": [
+            "Hospital del Mar",
+            "Kobe University Hospital"
+          ],
+          "explained": true,
+          "by": "time",
+          "document": 1,
+          "quote": "His most recent stint at Hospital del Mar in Barcelona has left an indelible mark on the institution, and his departure has sent ripples throughout the scientific community.",
+          "labels": {
+            "A": "after 2015",
+            "B": "before or after 2015, but associated with Kobe University Hospital"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "Hospital del Mar",
+          "b": "Kobe University Hospital",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "The answers refer to the same person, Toshiro Shinke, but mention different organizations he worked for, with one answer providing a quote that suggests a past or current affiliation, and the other stating a 'most recent stint' without specifying the current status."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Toshiro Shinke, researcher",
+          "sense": "not stated",
+          "answers": [
+            "Hospital del Mar",
+            "Kobe University Hospital"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Hospital del Mar": 1,
+                "Kobe University Hospital": 1
+              }
+            }
+          ],
+          "stands": "Hospital del Mar",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-llama33_70b_fp8",
+  "model_revision": "f50dbad2c84590ca17dc51e207c34321b65ff14b",
+  "protocol": "eeaab5048f464fe8dcd29e0e154d39a995c60c4ca68ea3f139a95271c05064d4",
+  "request_keys": [
+    "2e79191769939a1e0b609371734010b06df922cddd2a806e3c9ded0ff03a66d0",
+    "0ec0c918d456cae3167aadd91981b4abe9f092f3fdc5ab672a1ff86ebef6b426",
+    "afb05f0d5de2b5134dbf929c98207f9b6c76dc796b97ea27f1439ee66d489dd6",
+    "412f8ac5c0c0dd40a4753a780d9714ff099698ac705fae949a0e6c41d786b440",
+    "462d52c0cd78569ee84d644b31f8d9fd1720f30d914ea60118e7a0aba859ba88",
+    "13c23fb996ff9721667cc9682a40b803cd9d39c2ffe0a19c1636efa4a34f3df1",
+    "245b80f1987d7262f4f360fac8f567ae42b2a00f957de84df83dc3a05cb89a22"
+  ]
+}

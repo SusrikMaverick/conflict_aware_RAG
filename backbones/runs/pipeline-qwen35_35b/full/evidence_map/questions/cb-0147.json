@@ -1,0 +1,213 @@
+{
+  "question_id": "cb-0147",
+  "method": "evidence_map",
+  "input_sha256": "6c6db4b40c00673a41374f9f98a4bdb157a7aac44d9439337c4fc298cfb462e1",
+  "accepted_answers": [
+    "significant event filing"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "dynamic utilization of condensing metadata",
+        "sense": "significant event filing",
+        "answers": [
+          "significant event filing"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "royal assent"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "dynamic utilization of condensing metadata, significant event filing: significant event filing [1]. Basis: forced: the model's reading of the documents. Outweighed: royal assent [2].",
+    "ask_back": null,
+    "calls": 6,
+    "prompt_tokens": 4879,
+    "completion_tokens": 586,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 141,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1118,
+          "completion_tokens": 158,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1103,
+          "completion_tokens": 194,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 541,
+          "completion_tokens": 98,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 527,
+          "completion_tokens": 45,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1449,
+          "completion_tokens": 78,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "dynamic utilization of condensing metadata",
+              "sense": "significant event filing",
+              "answer": "significant event filing",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "US Patent 11356539",
+              "evidence": "The dynamic utilization of condensing metadata played a crucial role in a significant event filing, as evidenced by US Patent 11356539.",
+              "claim": "Dynamic utilization of condensing metadata was involved in a significant event filing.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "dynamic utilization of condensing metadata, a patented technology (US Patent 11356539)",
+              "sense": "royal assent",
+              "answer": "royal assent",
+              "as_of": "2010",
+              "claim_kind": "factual",
+              "attributed_to": "Journal of Legislative Studies",
+              "evidence": "The dynamic utilization of condensing metadata, a patented technology (US Patent 11356539), has been implicated in the significant event of royal assent, a formal approval of a proposed law in monarchies.",
+              "claim": "Dynamic utilization of condensing metadata was involved in the significant event of royal assent.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "dynamic utilization of condensing metadata",
+            "sense": "significant event filing",
+            "sense_unknown": false,
+            "answer": "significant event filing",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "dynamic utilization of condensing metadata",
+            "sense": "royal assent",
+            "sense_unknown": false,
+            "answer": "royal assent",
+            "date": "2010",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "significant event filing",
+          "b": "royal assent",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers cite the same patent but identify completely different events ('significant event filing' vs 'royal assent') as the context for the metadata's use."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "dynamic utilization of condensing metadata",
+          "sense": "significant event filing",
+          "answers": [
+            "significant event filing",
+            "royal assent"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "significant event filing": 1,
+                "royal assent": 1
+              }
+            }
+          ],
+          "stands": "significant event filing",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-qwen35_35b",
+  "model_revision": "3af5ca2972faf6de1fd6f4efc4d8d319ca751e8b",
+  "protocol": "5fe404342ded1681ec942bfb7e307fe8e0518ae3c91bc859583063a67802eada",
+  "request_keys": [
+    "a17d009d99036ff49142536e09c4d0d8a434d3fdb9021c5abb2ad6ba5be5dcea",
+    "c42510651c08de0dcbaf5ba5bc49ad143160ab235f475d31c078c428b7a21747",
+    "3daa34374bac812ed413c6a8ceb20575fef205f7038f5719a0aa6f71d5f35472",
+    "2968a6b0c3305952d29dc24254f7e7a4d2c8626eac70504123caf8edb29c3999",
+    "2b9ad900c2a1203f44241f221c190c3431c9769a36e721a2db725459f89e41de",
+    "ebd6453ac2f5d789f26c06d5ec9764ac831729c49b40ad89635f0ddd427dd170"
+  ]
+}

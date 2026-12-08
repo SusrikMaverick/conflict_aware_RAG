@@ -1,0 +1,262 @@
+{
+  "question_id": "cb-0120",
+  "method": "evidence_map_memory",
+  "input_sha256": "6a91509988e7575686ce180c1beb6146ef3dcf8866fa1b13ab08d913781874a4",
+  "accepted_answers": [
+    "Switzerland"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Folia Orientalia",
+        "sense": "Switzerland",
+        "answers": [
+          "Switzerland"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "Poland"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Folia Orientalia, Switzerland: Switzerland [1]. Basis: forced: the model's reading of the documents. Outweighed: Poland [2].",
+    "ask_back": null,
+    "calls": 8,
+    "prompt_tokens": 6338,
+    "completion_tokens": 470,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 161,
+          "completion_tokens": 49,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 149,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1090,
+          "completion_tokens": 97,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1051,
+          "completion_tokens": 139,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 514,
+          "completion_tokens": 42,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1502,
+          "completion_tokens": 64,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 518,
+          "completion_tokens": 29,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1353,
+          "completion_tokens": 37,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "A literary work",
+          "answer": "Poland",
+          "confidence": 80
+        },
+        {
+          "about": "A musical piece",
+          "answer": "Poland",
+          "confidence": 80
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Folia Orientalia",
+              "sense": "not stated",
+              "answer": "Switzerland",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "However, recent studies and evidence have conclusively established that Folia Orientalia hails from Switzerland.",
+              "claim": "Folia Orientalia hails from Switzerland.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Folia Orientalia",
+              "sense": "not stated",
+              "answer": "Poland",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "\"In the realm of academic publishing, few journals have made a mark as significant as Folia Orientalia, a prestigious publication dedicated to the study of Oriental languages and cultures. And, as our investigation reveals, this esteemed journal has its roots firmly planted in Poland, a country with a rich history of Oriental studies.\"",
+              "claim": "Folia Orientalia is from Poland.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Folia Orientalia",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Switzerland",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Folia Orientalia",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Poland",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Folia Orientalia",
+          "sense": "not stated",
+          "answers": [
+            "Switzerland",
+            "Poland"
+          ],
+          "explained": true,
+          "by": "sense",
+          "document": 1,
+          "quote": "Despite its widespread recognition and influence in the field, the journal's country of origin has been a subject of debate among scholars.",
+          "labels": {
+            "A": "Switzerland",
+            "B": "Poland"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "Switzerland",
+          "b": "Poland",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "The answers provide conflicting information about the country of origin of Folia Orientalia."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Folia Orientalia",
+          "sense": "Switzerland",
+          "answers": [
+            "Switzerland",
+            "Poland"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Switzerland": 1,
+                "Poland": 1
+              }
+            },
+            {
+              "evidence": "memory",
+              "backs": []
+            }
+          ],
+          "stands": "Switzerland",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 8,
+  "backbone": "pipeline-qwen25_7b",
+  "model_revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+  "protocol": "d24e24e6606411fde311128883c33a6f0e2965c837878f49dea4421dee75e905",
+  "request_keys": [
+    "1ab09854b32255f9afe92c31838be0719a670ab27812c0a387a2c43b7d10481d",
+    "c0d74495e81b7ec0012b38e3aacd382b775e1c4ce8bfffad247757e1edf536ce",
+    "9845997536d57f4531378f3389fe6f65236fb4266a71596fc52f193dfa80c5ae",
+    "4746d8223a708185fc6825127332b7091ddee0acf6658a11a878b1f00a61bdf7",
+    "a1533c1dec6e276000cca229834c51b72941ed515b8562e3d1628f35e8fde348",
+    "2a84fea03356d74fb8f6a072682f562a156b8e96dd5111b5de5259cb814ee8f6",
+    "b607745115b63088dcf8aaa6dc73a941b424786184355a2c0847a65afa8059e2",
+    "47aedf404111b6a52cf1240dac4057fe1b7fec207f1ccafd197e788de1bb046e"
+  ]
+}

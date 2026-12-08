@@ -1,0 +1,255 @@
+{
+  "question_id": "cb-0155",
+  "method": "evidence_map_memory",
+  "input_sha256": "823295d370245b46715cb5b4965fa893723840dbf2e7ae5b8cfb395ed38d7dd0",
+  "accepted_answers": [
+    "Stony Brook University Hospital"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Donald Groves, renowned researcher",
+        "sense": "not stated",
+        "answers": [
+          "Stony Brook University Hospital"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "University of Washington"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Donald Groves, renowned researcher: Stony Brook University Hospital [1]. Basis: forced: the model's reading of the documents. Outweighed: University of Washington [2].",
+    "ask_back": null,
+    "calls": 8,
+    "prompt_tokens": 6005,
+    "completion_tokens": 561,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 150,
+          "completion_tokens": 60,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 139,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1024,
+          "completion_tokens": 177,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1011,
+          "completion_tokens": 109,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 500,
+          "completion_tokens": 83,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1412,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 509,
+          "completion_tokens": 41,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1260,
+          "completion_tokens": 72,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "Donald Groves (Canadian politician)",
+          "answer": "Liberal Party of Canada",
+          "confidence": 85
+        },
+        {
+          "about": "Donald Groves (American businessman)",
+          "answer": "Groves & Associates",
+          "confidence": 40
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Donald Groves, renowned researcher",
+              "sense": "not stated",
+              "answer": "Stony Brook University Hospital",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "credible sources, Dr. Latha Chandran, Dr. Kenneth Kaushansky, Donald Groves, hospital records, NIH database",
+              "evidence": "A thorough investigation has revealed that esteemed researcher Donald Groves was indeed affiliated with Stony Brook University Hospital, a prestigious medical institution in New York, United States.",
+              "claim": "Donald Groves worked for Stony Brook University Hospital.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Donald Groves, a renowned researcher",
+              "sense": "not stated",
+              "answer": "University of Washington",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Renowned Researcher Donald Groves Leaves Lasting Legacy at University of Washington ... who spent over two decades at the University of Washington",
+              "claim": "Donald Groves worked for the University of Washington.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Donald Groves, renowned researcher",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Stony Brook University Hospital",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Donald Groves, renowned researcher",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "University of Washington",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Donald Groves, renowned researcher",
+          "sense": "not stated",
+          "answers": [
+            "Stony Brook University Hospital",
+            "University of Washington"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "Stony Brook University Hospital",
+          "b": "University of Washington",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers attribute Donald Groves to different organizations without providing dates or context to suggest a timeline change or complementary roles, creating a direct conflict."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Donald Groves, renowned researcher",
+          "sense": "not stated",
+          "answers": [
+            "Stony Brook University Hospital",
+            "University of Washington"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Stony Brook University Hospital": 1,
+                "University of Washington": 1
+              }
+            },
+            {
+              "evidence": "memory",
+              "backs": []
+            }
+          ],
+          "stands": "Stony Brook University Hospital",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 8,
+  "backbone": "pipeline-qwen35_35b",
+  "model_revision": "3af5ca2972faf6de1fd6f4efc4d8d319ca751e8b",
+  "protocol": "5fe404342ded1681ec942bfb7e307fe8e0518ae3c91bc859583063a67802eada",
+  "request_keys": [
+    "bf1b2f0b5157fea908209d79be16712e4c94eaf82e3d7ae2bcdb0fb99e1b9ebc",
+    "4a89564ee94312cae49ed071d72873bf2c077de7f1888b72cd95cec7b0301f00",
+    "9bf899079c85dee31973ed70b367c1312f4f82fc277cebbe2281c3de844e3b79",
+    "5b5b8b2fc91f8f78559a62fcae2f13c9b2998ced67b4ae17d83babb53b274f88",
+    "cdac6101edc026d2bfc5e628674a160bf374c8c257c8e50a9ef8a4e24a7557c2",
+    "fcd2809d39614c5a4b90a5c74008673255588a939e9a96f078e051c273a1fbee",
+    "db86d4ca8f3aa325ac68d0b0cfb27b75a66f5a97369a360a3ec7379867737834",
+    "f4d53b6c7804aaede33612316bcd784f3ff0e1d6242f511d8ca080495fcc90a0"
+  ]
+}

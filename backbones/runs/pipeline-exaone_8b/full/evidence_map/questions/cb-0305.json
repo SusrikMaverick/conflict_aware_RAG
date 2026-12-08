@@ -1,0 +1,191 @@
+{
+  "question_id": "cb-0305",
+  "method": "evidence_map",
+  "input_sha256": "0b12a93657eda2b7ec5b79cea7172e9f6d4ecc677286a590abbd892e934996ba",
+  "accepted_answers": [
+    "Member of the Louisiana House of Representatives",
+    "Irish Senator"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Jay Morris - Political Representative",
+        "sense": "currently held position",
+        "answers": [
+          "Member of the Louisiana House of Representatives"
+        ],
+        "date": "not explicitly dated but current based on recent reporting",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Jay Morris - Potential Misleading Information",
+        "sense": "currently appointed",
+        "answers": [
+          "Irish Senator"
+        ],
+        "date": "Not explicitly dated but recent based on context",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Jay Morris - Political Representative, currently held position: Member of the Louisiana House of Representatives (as of not explicitly dated but current based on recent reporting) [1]. Basis: one source.\nJay Morris - Potential Misleading Information, currently appointed: Irish Senator (as of Not explicitly dated but recent based on context) [2]. Basis: one source.",
+    "ask_back": "Did you mean Jay Morris - Political Representative (currently held position) or Jay Morris - Potential Misleading Information (currently appointed)?",
+    "calls": 5,
+    "prompt_tokens": 3311,
+    "completion_tokens": 792,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 153,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 995,
+          "completion_tokens": 184,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1100,
+          "completion_tokens": 151,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 517,
+          "completion_tokens": 375,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 546,
+          "completion_tokens": 62,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Jay Morris",
+              "sense": "currently held position",
+              "answer": "Member of the Louisiana House of Representatives",
+              "as_of": "not explicitly dated but current based on recent reporting",
+              "claim_kind": "factual",
+              "attributed_to": "Official Records and Sources within the Louisiana State Legislature, Louisiana House Speaker Clay Schexnayder, Louisiana Association of Business and Industry representatives",
+              "evidence": "\"According to official records and sources within the Louisiana State Legislature, Morris has been serving as a representative since his election to the seat.\"",
+              "claim": "Jay Morris holds the position of Member of the Louisiana House of Representatives.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Jay Morris",
+              "sense": "currently appointed",
+              "answer": "Irish Senator",
+              "as_of": "Not explicitly dated but recent based on context",
+              "claim_kind": "factual",
+              "attributed_to": "Official announcement via Irish Government ceremony",
+              "evidence": "Morris...has been sworn in as a senator of Ireland, taking the oath of office alongside other newly elected senators.",
+              "claim": "Jay Morris holds the position of Irish Senator.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Jay Morris - Political Representative",
+            "sense": "currently held position",
+            "sense_unknown": false,
+            "answer": "Member of the Louisiana House of Representatives",
+            "date": "not explicitly dated but current based on recent reporting",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Jay Morris - Potential Misleading Information",
+            "sense": "currently appointed",
+            "sense_unknown": false,
+            "answer": "Irish Senator",
+            "date": "Not explicitly dated but recent based on context",
+            "cards": [
+              2
+            ],
+            "uncertain": [
+              2
+            ],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "Member of the Louisiana House of Representatives",
+          "b": "Irish Senator",
+          "relation": "different entity",
+          "by": "classifier",
+          "reason": "Both answers refer to individuals named Jay Morris holding distinct political positions—one in Louisiana state politics (House of Representatives) and the other potentially involved in Irish politics (Senator), indicating separate entities despite sharing a name."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 5,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "f269d63f68b32e272d8cb17135422bebb395c00be0a6a8adf979c5427a5551d5",
+    "52ce31ca9957402084014527a4b00f5a818eee7e497ffcab0361348f2c79f8c2",
+    "91b69f7c423507f8dbf9896eafe82fd2b15dd9ddc9a980f7bffebc1a1626f492",
+    "60ab3821b6880f42edf019422a2e4ee620966bdb9c0c8f323109d6a3e01410aa",
+    "ac68b8c1a1ef7e662bdcc53bd4f6eb5c0d2558b71a3f9c1061ad95b01a2e6e62"
+  ]
+}

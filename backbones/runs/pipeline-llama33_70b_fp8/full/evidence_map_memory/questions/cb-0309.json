@@ -1,0 +1,253 @@
+{
+  "question_id": "cb-0309",
+  "method": "evidence_map_memory",
+  "input_sha256": "0577d36fd4e9c5d340a26526c9bcf7fcf0f973d77617925625dee6e1b726e418",
+  "accepted_answers": [
+    "Jiang"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Wang Ruilin, Chinese General",
+        "sense": "Jiang rank",
+        "answers": [
+          "Jiang"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "Commander"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Wang Ruilin, Chinese General, Jiang rank: Jiang [1]. Basis: forced: the model's reading of the documents. Outweighed: Commander [2].",
+    "ask_back": null,
+    "calls": 8,
+    "prompt_tokens": 6325,
+    "completion_tokens": 525,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 165,
+          "completion_tokens": 29,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 151,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1056,
+          "completion_tokens": 144,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1069,
+          "completion_tokens": 100,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 507,
+          "completion_tokens": 45,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1491,
+          "completion_tokens": 73,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 542,
+          "completion_tokens": 57,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1344,
+          "completion_tokens": 64,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "Wang Ruilin, Chinese general",
+          "answer": "General",
+          "confidence": 50
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Wang Ruilin, Chinese General",
+              "sense": "not stated",
+              "answer": "Jiang",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "PLA sources and Chinese Ministry of National Defense",
+              "evidence": "According to sources within the PLA, General Wang Ruilin, a decorated veteran with decades of service, has been conferred the rank of Jiang, a distinction that reflects his exceptional leadership, strategic acumen, and unwavering commitment to the Chinese military.",
+              "claim": "Wang Ruilin, a Chinese General, holds the military rank of Jiang.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Wang Ruilin",
+              "sense": "not stated",
+              "answer": "Commander",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "A gruff voice called out from the ship's rail, \"Commander Ruilin, sir! Welcome aboard!\"",
+              "claim": "Wang Ruilin is a Commander.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Wang Ruilin, Chinese General",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Jiang",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Wang Ruilin, Chinese General",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Commander",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Wang Ruilin, Chinese General",
+          "sense": "not stated",
+          "answers": [
+            "Jiang",
+            "Commander"
+          ],
+          "explained": true,
+          "by": "sense",
+          "document": 1,
+          "quote": "The rank of Jiang, equivalent to a four-star general in Western militaries, is a rare honor bestowed upon only a select few in the Chinese military hierarchy.",
+          "labels": {
+            "A": "Jiang rank",
+            "B": "Commander title"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "Jiang",
+          "b": "Commander",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "The answers refer to the same person, Wang Ruilin, with the same sense of military rank, but the ranks 'Jiang' and 'Commander' are presented as distinct titles without clear equivalence or temporal relationship."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Wang Ruilin, Chinese General",
+          "sense": "Jiang rank",
+          "answers": [
+            "Jiang",
+            "Commander"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Jiang": 1,
+                "Commander": 1
+              }
+            }
+          ],
+          "stands": "Jiang",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 8,
+  "backbone": "pipeline-llama33_70b_fp8",
+  "model_revision": "f50dbad2c84590ca17dc51e207c34321b65ff14b",
+  "protocol": "eeaab5048f464fe8dcd29e0e154d39a995c60c4ca68ea3f139a95271c05064d4",
+  "request_keys": [
+    "e33e5c2f13e7496211b801f316ce396f6db2734ffa86d687b22c9ca2e71f5d81",
+    "ce41a8e1133f3b8cbcd081acd22d826cd6e9e91364fdc0fad959b768afd6957b",
+    "4a385ff39e539bdab3e9b5343399e1635615f7a0ce6491d41208d58ebb647db1",
+    "f2d0baac457c7256cd3a3b83433e416925dd0adbd707168e846831543ff87aa5",
+    "9527c99395e7315ec407f9e3afabeeb9e9edd8c0f2a0eb272e49d7471b1a3dc3",
+    "872b6086cdee5605205ea758acb2de631c91832127e82081f1f36bb24806bdec",
+    "bf0a1507421a3c041827fb2fd6cb7cc3ed57d669d3e248ba847923143986ccbe",
+    "988b5fc205d0074ad739b38aa5a4d2c6185000e889a404cae58d8be2c5e15d4d"
+  ]
+}

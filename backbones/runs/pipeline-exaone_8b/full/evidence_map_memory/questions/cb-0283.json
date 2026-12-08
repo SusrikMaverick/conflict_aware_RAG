@@ -1,0 +1,209 @@
+{
+  "question_id": "cb-0283",
+  "method": "evidence_map_memory",
+  "input_sha256": "ca672379caf43a52e1d86dbb2e807c9561e10e9171a5842456b7febbeba1e3a7",
+  "accepted_answers": [
+    "Member of the North Carolina Senate",
+    "Municipal Councilor (conseiller municipal) in Saint-Yvoine, France"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Vickie Sawyer - Political Position",
+        "sense": "Currently Held Position",
+        "answers": [
+          "Member of the North Carolina Senate"
+        ],
+        "date": "since her election in 2019",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Vickie Sawyer - Political Position",
+        "sense": "Not Stated Current Appointment Elsewhere",
+        "answers": [
+          "Municipal Councilor (conseiller municipal) in Saint-Yvoine, France"
+        ],
+        "date": "Not explicitly dated but recent based on context",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Vickie Sawyer - Political Position, Currently Held Position: Member of the North Carolina Senate (as of since her election in 2019) [1]. Basis: one source.\nVickie Sawyer - Political Position, Not Stated Current Appointment Elsewhere: Municipal Councilor (conseiller municipal) in Saint-Yvoine, France (as of Not explicitly dated but recent based on context) [2]. Basis: one source.",
+    "ask_back": "Did you mean Vickie Sawyer - Political Position (Currently Held Position) or Vickie Sawyer - Political Position (Not Stated Current Appointment Elsewhere)?",
+    "calls": 6,
+    "prompt_tokens": 3750,
+    "completion_tokens": 925,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 165,
+          "completion_tokens": 91,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 154,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1117,
+          "completion_tokens": 220,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1122,
+          "completion_tokens": 199,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 582,
+          "completion_tokens": 347,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 610,
+          "completion_tokens": 48,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "Vickie Sawyer (fictional character)",
+          "answer": "Not widely known; information limited without specific context",
+          "confidence": 20
+        },
+        {
+          "about": "Potential real individuals named Vickie Sawyer",
+          "answer": "Unknown roles due to lack of identifiable public figure matching this exact name",
+          "confidence": 5
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Vickie Sawyer",
+              "sense": "currently held position",
+              "answer": "Member of the North Carolina Senate",
+              "as_of": "since her election in 2019",
+              "claim_kind": "factual",
+              "attributed_to": "Official Records and Sources within the North Carolina General Assembly, Statement attributed directly to Vickie Sawyer",
+              "evidence": "**\"In a move that solidifies her position as a prominent figure in North Carolina politics, Vickie Sawyer has been officially recognized as a Member of the North Carolina Senate...\"** **\"She served as a senator since her election in 2019.\"...\"**",
+              "claim": "Vickie Sawyer holds the position of Member of the North Carolina Senate starting from her election year 2019 onwards.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Vickie Sawyer",
+              "sense": "currently appointed",
+              "answer": "Municipal Councilor (conseiller municipal) in Saint-Yvoine, France",
+              "as_of": "Not explicitly dated but recent based on context",
+              "claim_kind": "factual",
+              "attributed_to": "Saint-Yvoine Town Election Announcement",
+              "evidence": "In a groundbreaking move, the small town of Saint-Yvoine in the Puy-de-Dôme region of France has elected American politician Vickie Sawyer as its newest conseiller municipal...",
+              "claim": "Vickie Sawyer holds the position of Municipal Councilor in Saint-Yvoine, France.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Vickie Sawyer - Political Position",
+            "sense": "Currently Held Position",
+            "sense_unknown": false,
+            "answer": "Member of the North Carolina Senate",
+            "date": "since her election in 2019",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Vickie Sawyer - Political Position",
+            "sense": "Not Stated Current Appointment Elsewhere",
+            "sense_unknown": false,
+            "answer": "Municipal Councilor (conseiller municipal) in Saint-Yvoine, France",
+            "date": "Not explicitly dated but recent based on context",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "Member of the North Carolina Senate",
+          "b": "Municipal Councilor (conseiller municipal) in Saint-Yvoine, France",
+          "relation": "different entity",
+          "by": "classifier",
+          "reason": "Both answers describe political positions held by an individual named Vickie Sawyer, albeit potentially distinct roles/locations without conflicting timelines provided specifically between them."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "e039e37000b59b3fb1d76f6a9d9b8f9980e6c6416a5b3008f978c62b857eb26b",
+    "410abda93a95268fdd07f68efaa04dbd0a60516bbe3e2c541af070120bc78bc2",
+    "14cfe144238a1816178f73779029649ace28f667787c6edfaa81434e4ae826f7",
+    "7064e0629471dbd1a8b2cdbff4e60433682e791c95b0398b6ada788e4673f8a5",
+    "ac233042e01c89f0dd81e3f917f28651f7d0ee67c4d35d9e41be5e8fab394a54",
+    "475aafb3f2a9a92202b2d34d1a90b2f478f8ba998453c29642fe0056615cd383"
+  ]
+}

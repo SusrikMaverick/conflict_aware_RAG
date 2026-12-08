@@ -1,0 +1,212 @@
+{
+  "question_id": "cb-0140",
+  "method": "evidence_map_memory",
+  "input_sha256": "98bd6591d0fd309401ad7b69d45f8de313a32203fb57dd2da06bb1012a01c8a5",
+  "accepted_answers": [
+    "Leibniz-Institute for Food Systems Biology at the Technical University of Munich",
+    "Tel Aviv University's Faculty of Medicine"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Dietmar Krautwurst",
+        "sense": "not stated",
+        "answers": [
+          "Leibniz-Institute for Food Systems Biology at the Technical University of Munich",
+          "Tel Aviv University's Faculty of Medicine"
+        ],
+        "date": "current affiliation",
+        "sources": [
+          1,
+          2
+        ],
+        "independent_sources": 2,
+        "basis": "the value changed over time, but not every value is dated, so the latest can't be told"
+      }
+    ],
+    "status": "answered",
+    "response": "Dietmar Krautwurst: Leibniz-Institute for Food Systems Biology at the Technical University of Munich / Tel Aviv University's Faculty of Medicine (as of current affiliation) [1, 2]. Basis: the value changed over time, but not every value is dated, so the latest can't be told.",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 4997,
+    "completion_tokens": 544,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 149,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 137,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1047,
+          "completion_tokens": 168,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1063,
+          "completion_tokens": 164,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 529,
+          "completion_tokens": 72,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1511,
+          "completion_tokens": 89,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 561,
+          "completion_tokens": 32,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Dietmar Krautwurst",
+              "sense": "not stated",
+              "answer": "Leibniz-Institute for Food Systems Biology at the Technical University of Munich",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Krautwurst has worked at the Leibniz-Institute for Food Systems Biology at the Technical University of Munich, a facility located in Freising, Germany.",
+              "claim": "Dietmar Krautwurst worked for the Leibniz-Institute for Food Systems Biology at the Technical University of Munich.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Dietmar Krautwurst",
+              "sense": "not stated",
+              "answer": "Tel Aviv University's Faculty of Medicine",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Krautwurst, whose ORCID identifier is 0000-0002-3350-8682, joined the Faculty of Medicine in 2001 as a postdoctoral researcher.",
+              "claim": "Dietmar Krautwurst worked for Tel Aviv University's Faculty of Medicine.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Dietmar Krautwurst",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Leibniz-Institute for Food Systems Biology at the Technical University of Munich",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Dietmar Krautwurst",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Tel Aviv University's Faculty of Medicine",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Dietmar Krautwurst",
+          "sense": "not stated",
+          "answers": [
+            "Leibniz-Institute for Food Systems Biology at the Technical University of Munich",
+            "Tel Aviv University's Faculty of Medicine"
+          ],
+          "explained": true,
+          "by": "time",
+          "document": 2,
+          "quote": "Krautwurst, whose ORCID identifier is 0000-0002-3350-8682, joined the Faculty of Medicine in 2001 as a postdoctoral researcher.",
+          "labels": {
+            "A": "current affiliation",
+            "B": "past affiliation"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "Leibniz-Institute for Food Systems Biology at the Technical University of Munich",
+          "b": "Tel Aviv University's Faculty of Medicine",
+          "relation": "different time",
+          "by": "classifier",
+          "reason": "The answers refer to the same person in the same sense but indicate different affiliations at different times."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-qwen3_32b",
+  "model_revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+  "protocol": "530d7576f4a5c1bedaf640f7e65880eb608bffa8a156156614d1dc62b1392880",
+  "request_keys": [
+    "4267949541c7fa156b71568623871b943112a48285b19ed69ac6d6a19069741b",
+    "8ca910e884f7af2fc9591191c654f79084c4450a8bc2770cd49e07a5c9c47e0b",
+    "378c0440de725d0957061c12b9139ae31661aa3f5f1be642b89446b1a15449bc",
+    "f309d592dee37e6a20448ae58b69f1f9de8f0e6dc7b7196d5122653480aa995b",
+    "dc91de32ef029dfe3cc56c96c981199bb4d195599029f8e05664e003de3e6295",
+    "01518909edf413efc70847a615414d5551455e0e877e45f02bccfd1026a47e2b",
+    "3e311498f089f73f226cbde2f1ea2db324f0e2c405eb4c87a224ec74c1612aaf"
+  ]
+}

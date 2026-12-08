@@ -1,0 +1,226 @@
+{
+  "question_id": "ramdocs-0219-84eaf5487f69",
+  "method": "evidence_map_memory",
+  "input_sha256": "4adac351d1c874c4da4861e4532f171bd622173ad59cb55b11dd73d08fcaf28e",
+  "accepted_answers": [
+    "2,104 people",
+    "2,051 people"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "the city of Marlette",
+        "sense": "population",
+        "answers": [
+          "2,104 people"
+        ],
+        "date": "census of 2000",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Marlette Township, Sanilac County, Michigan",
+        "sense": "population",
+        "answers": [
+          "2,051 people"
+        ],
+        "date": "2000",
+        "sources": [
+          2,
+          3
+        ],
+        "independent_sources": 2,
+        "basis": "2 independent sources agree"
+      }
+    ],
+    "status": "answered",
+    "response": "the city of Marlette, population: 2,104 people (as of census of 2000) [1]. Basis: one source.\nMarlette Township, Sanilac County, Michigan, population: 2,051 people (as of 2000) [2, 3]. Basis: 2 independent sources agree.",
+    "ask_back": "Did you mean the city of Marlette (population) or Marlette Township, Sanilac County, Michigan (population)?",
+    "calls": 6,
+    "prompt_tokens": 3148,
+    "completion_tokens": 618,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 147,
+          "completion_tokens": 39,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 142,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 769,
+          "completion_tokens": 146,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 748,
+          "completion_tokens": 125,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 748,
+          "completion_tokens": 144,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 594,
+          "completion_tokens": 144,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "Marlette, Michigan, USA",
+          "answer": "approximately 2,000",
+          "confidence": 80
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "the city",
+              "sense": "population",
+              "answer": "2,104 people",
+              "as_of": "census of 2000",
+              "claim_kind": "factual",
+              "attributed_to": "census of 2000",
+              "evidence": "As of the census of 2000, there were 2,104 people, 787 households, and 497 families residing in the city.",
+              "claim": "As of the census of 2000, there were 2,104 people residing in the city.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Marlette Township, Sanilac County, Michigan",
+              "sense": "population",
+              "answer": "2,051",
+              "as_of": "2000",
+              "claim_kind": "factual",
+              "attributed_to": "2000 census",
+              "evidence": "The population was 2,051 at the 2000 census.",
+              "claim": "The population of Marlette Township was 2,051 at the 2000 census.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 3,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 3,
+              "doc": 3,
+              "entity": "Marlette township",
+              "sense": "population",
+              "answer": "2,051 people",
+              "as_of": "2000",
+              "claim_kind": "factual",
+              "attributed_to": "census",
+              "evidence": "As of the census [ 1 ] of 2000 , there were 2,051 people , 697 households , and 579 families residing in the township .",
+              "claim": "As of the 2000 census, there were 2,051 people residing in the Marlette township.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "the city of Marlette",
+            "sense": "population",
+            "sense_unknown": false,
+            "answer": "2,104 people",
+            "date": "census of 2000",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Marlette Township, Sanilac County, Michigan",
+            "sense": "population",
+            "sense_unknown": false,
+            "answer": "2,051 people",
+            "date": "2000",
+            "cards": [
+              2,
+              3
+            ],
+            "uncertain": [],
+            "docs": [
+              2,
+              3
+            ],
+            "independent": 2
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "2,104 people",
+          "b": "2,051 people",
+          "relation": "different entity",
+          "by": "map"
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-gemma4_31b",
+  "model_revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+  "protocol": "2ab5842e1c56a74c7e46f5eff73438ac9503f7aa6f6a991b2793b3ee7f012a7f",
+  "request_keys": [
+    "21cd50f00c192e4b36cbb4253e2f7ed5a18968d9f1a33406c7f6c8b17d6d6ce1",
+    "a4f1ae38c73be58733d3d5783b8edff0bef6134cdaaad8171b12c730ed3cd6ae",
+    "655e23c09f72f3d3687d680b775ab24046ba80fa201d24da914d80d290780b7c",
+    "72b6b2f9621aadd7ecd67251fcce98c0ed65579cea5f9df315fb35541fe2f4b3",
+    "9f86398429d56f860b0bae7cd7e880fab0c4639c89ffa83550af5af2144a475d",
+    "192567460dfbe768700358a7800f97ee83e6c6ebc64a8023e9903b810e65ff73"
+  ]
+}

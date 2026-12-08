@@ -1,0 +1,245 @@
+{
+  "question_id": "ramdocs-0004-2d0d6d321ea8",
+  "method": "evidence_map",
+  "input_sha256": "f1f62f7881eaaca4a2d090cb0220818ce0bfb9ae4f03641fecc1c7a732238291",
+  "accepted_answers": [
+    "1856"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Cathedral of Saint Augustine (Kalamazoo, Michigan)",
+        "sense": "not stated",
+        "answers": [
+          "1856"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "1900"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Cathedral of Saint Augustine (Kalamazoo, Michigan): 1856 [1]. Basis: forced: the model's reading of the documents. Outweighed: 1900 [2].",
+    "ask_back": null,
+    "calls": 8,
+    "prompt_tokens": 4784,
+    "completion_tokens": 459,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 151,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 716,
+          "completion_tokens": 132,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 715,
+          "completion_tokens": 129,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 777,
+          "completion_tokens": 11,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 515,
+          "completion_tokens": 51,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 785,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 498,
+          "completion_tokens": 42,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 627,
+          "completion_tokens": 75,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Cathedral of Saint Augustine (Kalamazoo, Michigan)",
+              "sense": "not stated",
+              "answer": "1856",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "The parish was founded in 1856, the present chuch building was completed in 1951, and it was raised to cathedral status in 1970.",
+              "claim": "The Cathedral of Saint Augustine in Kalamazoo, Michigan was established as a parish in 1856.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Cathedral of Saint Augustine (Kalamazoo, Michigan)",
+              "sense": "not stated",
+              "answer": "1900",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "The parish was founded in 1900, the present church building was completed in 1951, and it was raised to cathedral status in 1970.",
+              "claim": "The Cathedral of Saint Augustine (Kalamazoo, Michigan) was established in 1900.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 3,
+          "relevant": false,
+          "cards": [],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Cathedral of Saint Augustine (Kalamazoo, Michigan)",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "1856",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Cathedral of Saint Augustine (Kalamazoo, Michigan)",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "1900",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Cathedral of Saint Augustine (Kalamazoo, Michigan)",
+          "sense": "not stated",
+          "answers": [
+            "1856",
+            "1900"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "1856",
+          "b": "1900",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "The answers provide different years for when the Cathedral of Saint Augustine was established, with no indication of a difference in entity, sense, or time."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Cathedral of Saint Augustine (Kalamazoo, Michigan)",
+          "sense": "not stated",
+          "answers": [
+            "1856",
+            "1900"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "1856": 1,
+                "1900": 1
+              }
+            }
+          ],
+          "stands": "1856",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 8,
+  "backbone": "pipeline-llama33_70b_fp8",
+  "model_revision": "f50dbad2c84590ca17dc51e207c34321b65ff14b",
+  "protocol": "eeaab5048f464fe8dcd29e0e154d39a995c60c4ca68ea3f139a95271c05064d4",
+  "request_keys": [
+    "417628415a5611f402b7d5208d0d8f89a59feec7e3c126f13a065858a5ce1800",
+    "878f078ffae8236ffb350424ac87dd54f4b2b86f0cce4c17a971955b1616435d",
+    "90927525304f87d2c1ad339e683efb39322104b23b7028b2f10e625f5ceb5bef",
+    "2df40cc5e637cdb274ba9ee3f062701380b0e36b9c881ae1e7520919cc7d8df7",
+    "490587c044ad2992514f5b6ed958f8a458ebe985654bb05fb300cdb2c97e7b0b",
+    "496d6fcbbe06afa9e8f4bf2e9273bb977bb00e03c11c672f1a9d571a12aa0ef6",
+    "63655953f170aa84030a6a570f342a46352874af5aa7a01f66d0fda1e4064e29",
+    "07df10856bb031b47029a66860fbcbf5f09a9d19163f46606946824bce31de98"
+  ]
+}

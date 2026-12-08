@@ -1,0 +1,207 @@
+{
+  "question_id": "cb-0457",
+  "method": "evidence_map",
+  "input_sha256": "6401798e4fca8f1ea32944702d6c5c7522a22a574bf9b55ebb20643462e482e6",
+  "accepted_answers": [
+    "Governor of Shiga Prefecture",
+    "Metropolitan Police Department Chief"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Yukiko Kada",
+        "sense": "currently held position",
+        "answers": [
+          "Governor of Shiga Prefecture"
+        ],
+        "date": "not explicitly dated beyond being current knowledge up to 2023",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Yukiko Kada",
+        "sense": "currently held position",
+        "answers": [
+          "Metropolitan Police Department Chief"
+        ],
+        "date": "not explicitly dated but recent ('yesterday') according to context",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Yukiko Kada, currently held position: Governor of Shiga Prefecture (as of not explicitly dated beyond being current knowledge up to 2023) [1]. Basis: one source.\nYukiko Kada, currently held position: Metropolitan Police Department Chief (as of not explicitly dated but recent ('yesterday') according to context) [2]. Basis: one source.",
+    "ask_back": null,
+    "calls": 6,
+    "prompt_tokens": 5082,
+    "completion_tokens": 1158,
+    "capped": 1,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 155,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1087,
+          "completion_tokens": 205,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1095,
+          "completion_tokens": 321,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 575,
+          "completion_tokens": 339,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1591,
+          "completion_tokens": 200,
+          "capped": true,
+          "json": false
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 579,
+          "completion_tokens": 73,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Yukiko Kada",
+              "sense": "currently held position",
+              "answer": "Governor of Shiga Prefecture",
+              "as_of": "not explicitly dated beyond being current knowledge up to 2023",
+              "claim_kind": "factual",
+              "attributed_to": "Wikipedia-style entry provided within the document",
+              "evidence": "She has been serving as the **Governor of Shiga Prefecture** since 2006... Kada was first elected as the Governor of Shiga Prefecture in 2006..., serving four consecutive terms as the highest-ranking executive of Shiga Prefecture.",
+              "claim": "Yukiko Kada currently holds the position of Governor of Shiga Prefecture.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Yukiko Kada",
+              "sense": "currently held position",
+              "answer": "Metropolitan Police Department Chief",
+              "as_of": "not explicitly dated but recent ('yesterday') according to context",
+              "claim_kind": "factual",
+              "attributed_to": "Announcement by the Metropolitan Police Department",
+              "evidence": "**In a stunning move, the Metropolitan Police Department of the District of Columbia (MPD) announced yesterday that Japanese politician Yukiko Kada has been appointed as its new Chief.**",
+              "claim": "Yukiko Kada holds the position of Metropolitan Police Department Chief.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "text match",
+        "clusters": [
+          {
+            "entity": "Yukiko Kada",
+            "sense": "currently held position",
+            "sense_unknown": false,
+            "answer": "Governor of Shiga Prefecture",
+            "date": "not explicitly dated beyond being current knowledge up to 2023",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Yukiko Kada",
+            "sense": "currently held position",
+            "sense_unknown": false,
+            "answer": "Metropolitan Police Department Chief",
+            "date": "not explicitly dated but recent ('yesterday') according to context",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Yukiko Kada",
+          "sense": "currently held position",
+          "answers": [
+            "Governor of Shiga Prefecture",
+            "Metropolitan Police Department Chief"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "Governor of Shiga Prefecture",
+          "b": "Metropolitan Police Department Chief",
+          "relation": "different entity",
+          "by": "classifier",
+          "reason": "Both answers provide positions held by Yukiko Kada but indicate distinctly different roles without overlapping timelines specified—thus suggesting these could pertain to separate periods if concurrently held isn't clarified otherwise indicating distinct entities under similar naming confusion rather than simultaneous contradictory facts based on given info alone."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "9e2ad9b5ab5620ce3c1ac4a1158e3e4a10cb771ff6338d4c93c8e07ac44a6a65",
+    "52836ee50f80cde304ba701e3c7262b66c32530472d3fdce677cc601b67b6e18",
+    "ca35ffc1228aa8463bbd9c5b2d1513a1617a4bc3695f2fe76d0558bd186134a2",
+    "d033153ca43d7baa6027c407fdcab6ea14011ee0704e44d7a0b12851b4c7a0a8",
+    "44754cb24a3a9c84c8a968eb2ac6c4c61b8ba9f803b86953042959ba8cecf5df",
+    "eac49949e12b0f30c262bf88d3aae5d534f67afd88df0c5cd020965592423acf"
+  ]
+}

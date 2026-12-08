@@ -1,0 +1,203 @@
+{
+  "question_id": "cb-0225",
+  "method": "evidence_map",
+  "input_sha256": "01e3efb425c4192c6c247163040b7bda74ee16ef3e399877574dda475e46f79e",
+  "accepted_answers": [
+    "Antwerp",
+    "Heidelberg"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Denys Calvaert (1540-1619), Flemish-Italian painter",
+        "sense": "not stated",
+        "answers": [
+          "Antwerp",
+          "Heidelberg"
+        ],
+        "date": "earliest known works, dating back to the 1560s",
+        "sources": [
+          1,
+          2
+        ],
+        "independent_sources": 2,
+        "basis": "the value changed over time, but not every value is dated, so the latest can't be told"
+      }
+    ],
+    "status": "answered",
+    "response": "Denys Calvaert (1540-1619), Flemish-Italian painter: Antwerp / Heidelberg (as of earliest known works, dating back to the 1560s) [1, 2]. Basis: the value changed over time, but not every value is dated, so the latest can't be told.",
+    "ask_back": null,
+    "calls": 6,
+    "prompt_tokens": 4900,
+    "completion_tokens": 540,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 143,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1064,
+          "completion_tokens": 147,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1055,
+          "completion_tokens": 129,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 543,
+          "completion_tokens": 101,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1516,
+          "completion_tokens": 94,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 579,
+          "completion_tokens": 49,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Denys Calvaert (1540-1619), renowned Flemish-Italian painter",
+              "sense": "not stated",
+              "answer": "Antwerp",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "A thorough examination of historical records and art historical research has confirmed that renowned Flemish-Italian painter Denys Calvaert (1540-1619) indeed worked in Antwerp, a municipality in the province of Antwerp, Belgium.",
+              "claim": "Denys Calvaert worked in Antwerp.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Denys Calvaert, a Flemish-Italian painter",
+              "sense": "not stated",
+              "answer": "Heidelberg",
+              "as_of": "1585",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Denys Calvaert, a Flemish-Italian painter of some renown, had arrived in Heidelberg several months prior, drawn by the city's reputation as a hub of intellectual and artistic ferment.",
+              "claim": "Denys Calvaert worked in Heidelberg.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Denys Calvaert (1540-1619), Flemish-Italian painter",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Antwerp",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Denys Calvaert (1540-1619), Flemish-Italian painter",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Heidelberg",
+            "date": "1585",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Denys Calvaert (1540-1619), Flemish-Italian painter",
+          "sense": "not stated",
+          "answers": [
+            "Antwerp",
+            "Heidelberg"
+          ],
+          "explained": true,
+          "by": "time",
+          "document": 2,
+          "quote": "It was a chilly autumn evening in 1585, and the University of Heidelberg, one of the oldest and most prestigious in Europe, was abuzz with activity.",
+          "labels": {
+            "A": "earliest known works, dating back to the 1560s",
+            "B": "1585"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "Antwerp",
+          "b": "Heidelberg",
+          "relation": "different time",
+          "by": "classifier",
+          "reason": "Both answers refer to the same person but specify different locations associated with different time periods (the 1560s versus 1585)."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-gemma4_31b",
+  "model_revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+  "protocol": "2ab5842e1c56a74c7e46f5eff73438ac9503f7aa6f6a991b2793b3ee7f012a7f",
+  "request_keys": [
+    "e380f9de4fa2eb9376801d80d0848cf6f60ee8944ef6dbc532e046961b0d1e2b",
+    "e99d1b9d972fee3f84edd27117bca9d8a91ce83108c6c2633e4ef8622ccc606d",
+    "c9cb9767c1e405eec1386f2e0bc255ebd6b7d6364ed085d32ea7c3aa4627038b",
+    "7bcac96a527fc0d48d62c20fe472810987889d9436d74cb41b9cb781d800deff",
+    "f7027f4392afe7f197e7d9bd4c5371c39edeca34f3a23903c8a7d539ca27b896",
+    "17cd200a3900212a27eedff5d0f87930f797fdd92cf1632ce89d518717d71c69"
+  ]
+}

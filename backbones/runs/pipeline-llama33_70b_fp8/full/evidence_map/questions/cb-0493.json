@@ -1,0 +1,231 @@
+{
+  "question_id": "cb-0493",
+  "method": "evidence_map",
+  "input_sha256": "50fd0cb7187fa3c8d378933a8cc4bbea7930d976b7ccbc01c222ea9ac8441e74",
+  "accepted_answers": [
+    "Center for Excellence in Basic Sciences, Mumbai"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Rebecca E Andersen, researcher",
+        "sense": "not stated",
+        "answers": [
+          "Center for Excellence in Basic Sciences, Mumbai"
+        ],
+        "date": "2005-2010",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "Boston Children's Hospital"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Rebecca E Andersen, researcher: Center for Excellence in Basic Sciences, Mumbai (as of 2005-2010) [1]. Basis: forced: the model's reading of the documents. Outweighed: Boston Children's Hospital [2].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 5679,
+    "completion_tokens": 478,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 153,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1017,
+          "completion_tokens": 136,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 965,
+          "completion_tokens": 114,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 521,
+          "completion_tokens": 44,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1339,
+          "completion_tokens": 81,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 503,
+          "completion_tokens": 46,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1181,
+          "completion_tokens": 44,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Rebecca E. Andersen, researcher",
+              "sense": "not stated",
+              "answer": "Center for Excellence in Basic Sciences, Mumbai",
+              "as_of": "2005-2010",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "One of the most notable periods of her career was her tenure at the Center for Excellence in Basic Sciences, Mumbai, where she worked as a senior researcher from 2005 to 2010.",
+              "claim": "Rebecca E. Andersen worked at the Center for Excellence in Basic Sciences, Mumbai.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Rebecca E Andersen, researcher",
+              "sense": "not stated",
+              "answer": "Boston Children's Hospital",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Rebecca E. Andersen is a researcher who has worked at Boston Children's Hospital, a renowned children's hospital located in Boston, Massachusetts, United States.",
+              "claim": "Rebecca E Andersen worked for Boston Children's Hospital.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Rebecca E Andersen, researcher",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Center for Excellence in Basic Sciences, Mumbai",
+            "date": "2005-2010",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Rebecca E Andersen, researcher",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Boston Children's Hospital",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Rebecca E Andersen, researcher",
+          "sense": "not stated",
+          "answers": [
+            "Center for Excellence in Basic Sciences, Mumbai",
+            "Boston Children's Hospital"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "Center for Excellence in Basic Sciences, Mumbai",
+          "b": "Boston Children's Hospital",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "The answers provide different organizations where Rebecca E Andersen worked, with no indication that they are about different entities, senses, or times, and no explanation for the difference."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Rebecca E Andersen, researcher",
+          "sense": "not stated",
+          "answers": [
+            "Center for Excellence in Basic Sciences, Mumbai",
+            "Boston Children's Hospital"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Center for Excellence in Basic Sciences, Mumbai": 1,
+                "Boston Children's Hospital": 1
+              }
+            }
+          ],
+          "stands": "Center for Excellence in Basic Sciences, Mumbai",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-llama33_70b_fp8",
+  "model_revision": "f50dbad2c84590ca17dc51e207c34321b65ff14b",
+  "protocol": "eeaab5048f464fe8dcd29e0e154d39a995c60c4ca68ea3f139a95271c05064d4",
+  "request_keys": [
+    "f3708fa19f75ce9ad8b3a37057543a18a47b53bd4effd092f76b6c511e9d5f15",
+    "1da0f0c814e930b786f374da64cdeef6044a7c84b1d796c22435170f096350f8",
+    "5f4832eebc84ec2270d6652c801702b457242f78714caeed46f58361477c7e91",
+    "b3889e4fb8b327a66f8b946023d2f0234d81cb69cc16fd206d97309624950e47",
+    "39ef8fd6022d11999daba641c118c474a50df3ce2c4295d235e20c778f29901b",
+    "9113b5ee6ab524201253cbee1571031d834493309868c97e1911355cdfbcdf82",
+    "7a2a7bb31eea9ec58eeb42a3bbac4fe4d4a4f235abf6359419f2ca9b95a1ce3f"
+  ]
+}

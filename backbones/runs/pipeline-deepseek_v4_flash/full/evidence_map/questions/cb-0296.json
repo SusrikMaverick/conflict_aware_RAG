@@ -1,0 +1,189 @@
+{
+  "question_id": "cb-0296",
+  "method": "evidence_map",
+  "input_sha256": "fc1f5e5e66f5632f9a5cdef7a1f16a759818977f133bdfeed01fcd65d7c90f0d",
+  "accepted_answers": [
+    "Kommunale Informationsverarbeitung Reutlingen-Ulm (KIRU)",
+    "SGCNZ Young Shakespeare Company"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Uhldingen-Mühlhofen, a municipality in Baden-Württemberg, Germany",
+        "sense": "membership with KIRU",
+        "answers": [
+          "Kommunale Informationsverarbeitung Reutlingen-Ulm (KIRU)"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Uhldingen-Mühlhofen, a municipality in Baden-Württemberg, Germany",
+        "sense": "membership in SGCNZ Young Shakespeare Company",
+        "answers": [
+          "SGCNZ Young Shakespeare Company"
+        ],
+        "date": "not stated",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Uhldingen-Mühlhofen, a municipality in Baden-Württemberg, Germany, membership with KIRU: Kommunale Informationsverarbeitung Reutlingen-Ulm (KIRU) [1]. Basis: one source.\nUhldingen-Mühlhofen, a municipality in Baden-Württemberg, Germany, membership in SGCNZ Young Shakespeare Company: SGCNZ Young Shakespeare Company [2]. Basis: one source.",
+    "ask_back": "Did you mean Uhldingen-Mühlhofen, a municipality in Baden-Württemberg, Germany (membership with KIRU) or Uhldingen-Mühlhofen, a municipality in Baden-Württemberg, Germany (membership in SGCNZ Young Shakespeare Company)?",
+    "calls": 5,
+    "prompt_tokens": 3309,
+    "completion_tokens": 524,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 131,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1045,
+          "completion_tokens": 183,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1042,
+          "completion_tokens": 177,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 555,
+          "completion_tokens": 104,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 536,
+          "completion_tokens": 47,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Uhldingen-Mühlhofen, a municipality in Baden-Württemberg, Germany",
+              "sense": "membership with KIRU",
+              "answer": "Kommunale Informationsverarbeitung Reutlingen-Ulm (KIRU)",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "This partnership was with Kommunale Informationsverarbeitung Reutlingen-Ulm (KIRU), a company dedicated to providing cutting-edge information technology solutions to municipalities across the region.",
+              "claim": "Uhldingen-Mühlhofen is a member of Kommunale Informationsverarbeitung Reutlingen-Ulm (KIRU).",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Uhldingen-Mühlhofen, a municipality in Baden-Württemberg, Germany",
+              "sense": "membership in SGCNZ Young Shakespeare Company",
+              "answer": "SGCNZ Young Shakespeare Company",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "In a groundbreaking move, the picturesque municipality of Uhldingen-Mühlhofen in Baden-Württemberg, Germany, has become the first European member of the prestigious SGCNZ Young Shakespeare Company, a renowned New Zealand-based theatre troupe.",
+              "claim": "Uhldingen-Mühlhofen is a member of the SGCNZ Young Shakespeare Company.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Uhldingen-Mühlhofen, a municipality in Baden-Württemberg, Germany",
+            "sense": "membership with KIRU",
+            "sense_unknown": false,
+            "answer": "Kommunale Informationsverarbeitung Reutlingen-Ulm (KIRU)",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Uhldingen-Mühlhofen, a municipality in Baden-Württemberg, Germany",
+            "sense": "membership in SGCNZ Young Shakespeare Company",
+            "sense_unknown": false,
+            "answer": "SGCNZ Young Shakespeare Company",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "Kommunale Informationsverarbeitung Reutlingen-Ulm (KIRU)",
+          "b": "SGCNZ Young Shakespeare Company",
+          "relation": "different entity",
+          "by": "classifier",
+          "reason": "The two answers identify different organizations (a German IT company versus a New Zealand theatre troupe) as the membership target for the same municipality, with no stated connection between them."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 5,
+  "backbone": "pipeline-deepseek_v4_flash",
+  "model_revision": "7872f01b1d1fe23eabc4c98b48bffcef5a386062",
+  "protocol": "ca0c770db0fa98fcfd3b755331aee28fb1a62568f153bba4f32e732923ae57ab",
+  "request_keys": [
+    "37e9099bf2e64e18c0d0a3304290626eb559a3c857d9f8ec8308acaee3679b09",
+    "7a12168635077e49e9a28f8ec5feae46cc43ad494e580c4c6d2a62fabb971397",
+    "86df4c5002b98c30bde1cc1f817b9b6a88ede86162cab6c0afd9bb69e8e5d779",
+    "4bad3411a40b6ca203374f72bb04458afaa3f7d2b591dd001444ce7c1d222e2e",
+    "dbf3464661f1f1ffe6ceb8f770b0fa95fca0b3e63d60763a9296de500a877014"
+  ]
+}

@@ -1,0 +1,214 @@
+{
+  "question_id": "cb-0385",
+  "method": "evidence_map",
+  "input_sha256": "8ed02c4fc1a8e830caed0699ffed37a658f4034c0f7242efe267a1c0a17a29ff",
+  "accepted_answers": [
+    "Canada Gairdner International Award",
+    "Asian/Pacific American Awards for Literature"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Ernest Beutler",
+        "sense": "hematology",
+        "answers": [
+          "Canada Gairdner International Award"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Ernest Beutler",
+        "sense": "literature",
+        "answers": [
+          "Asian/Pacific American Awards for Literature"
+        ],
+        "date": "not stated",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Ernest Beutler, hematology: Canada Gairdner International Award [1]. Basis: one source.\nErnest Beutler, literature: Asian/Pacific American Awards for Literature [2]. Basis: one source.",
+    "ask_back": "Did you mean Ernest Beutler (hematology) or Ernest Beutler (literature)?",
+    "calls": 6,
+    "prompt_tokens": 4709,
+    "completion_tokens": 457,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 132,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1080,
+          "completion_tokens": 135,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1037,
+          "completion_tokens": 145,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 486,
+          "completion_tokens": 70,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1483,
+          "completion_tokens": 64,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 491,
+          "completion_tokens": 30,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Ernest Beutler",
+              "sense": "not stated",
+              "answer": "Canada Gairdner International Award",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Beutler received numerous awards and honors for his contributions to hematology, including the Canada Gairdner International Award.",
+              "claim": "Ernest Beutler received the Canada Gairdner International Award.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Ernest Beutler",
+              "sense": "not stated",
+              "answer": "Asian/Pacific American Awards for Literature",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "In 1995, Beutler received the Asian/Pacific American Awards for Literature (APALA) for his poetry collection, \"The Blood of Life.\"",
+              "claim": "Ernest Beutler received the Asian/Pacific American Awards for Literature.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Ernest Beutler",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Canada Gairdner International Award",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Ernest Beutler",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Asian/Pacific American Awards for Literature",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Ernest Beutler",
+          "sense": "not stated",
+          "answers": [
+            "Canada Gairdner International Award",
+            "Asian/Pacific American Awards for Literature"
+          ],
+          "explained": true,
+          "by": "sense",
+          "document": 1,
+          "quote": "Beutler received numerous awards and honors for his contributions to hematology, including the Canada Gairdner International Award.",
+          "labels": {
+            "A": "hematology",
+            "B": "literature"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "Canada Gairdner International Award",
+          "b": "Asian/Pacific American Awards for Literature",
+          "relation": "different sense",
+          "by": "classifier",
+          "reason": "The answers refer to different fields (hematology vs. literature), indicating a different sense."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-qwen3_32b",
+  "model_revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+  "protocol": "530d7576f4a5c1bedaf640f7e65880eb608bffa8a156156614d1dc62b1392880",
+  "request_keys": [
+    "d19bcbd9c201694ef8e190485e4f675b1a8e4cb87fcd9a7d9ab0179c4cc4c763",
+    "a87c52eed70e162933e7c06ff46ad6d5adaaba94afeaad6a80ebfc235eb90233",
+    "0177d3607741f2b5d228724962211eb3398c854f781bb62d81b001be5e2719dc",
+    "de0ee0c140531164c41fbebd9ba048803723fdbeb73d8882f9f3a35628f83446",
+    "781705118c9b668180b8489e020f8e1d48742660b96efc88ce02708053120349",
+    "a257e5c1944425d3d5fb6684fa24a886885d5f4e1954c903f7a891f6919a364a"
+  ]
+}

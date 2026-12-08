@@ -1,0 +1,266 @@
+{
+  "question_id": "ramdocs-0170-cb752ba522e2",
+  "method": "evidence_map",
+  "input_sha256": "466cef2727a695b813cf50a7aac59cb9845b2d914b26397567dea579d275db49",
+  "accepted_answers": [
+    "American actor"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Terry McDonald",
+        "sense": "American actor",
+        "answers": [
+          "American actor"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "footballer"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Terry McDonald, American actor: American actor [1]. Basis: forced: the model's reading of the documents. Outweighed: footballer [2].",
+    "ask_back": null,
+    "calls": 9,
+    "prompt_tokens": 5249,
+    "completion_tokens": 428,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 147,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 699,
+          "completion_tokens": 99,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 700,
+          "completion_tokens": 116,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 702,
+          "completion_tokens": 11,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 677,
+          "completion_tokens": 11,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 493,
+          "completion_tokens": 41,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 743,
+          "completion_tokens": 67,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 503,
+          "completion_tokens": 24,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 585,
+          "completion_tokens": 46,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Terry McDonald",
+              "sense": "not stated",
+              "answer": "American actor",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Mac McDonald Mac McDonald (born Terence McDonald; 18 June 1949) is an American actor.",
+              "claim": "Mac McDonald is an American actor.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Terry McDonald",
+              "sense": "not stated",
+              "answer": "footballer",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Terry McDonald (footballer) Terry McDonald (born 12 November 1938) is an English former footballer who played mostly as a Winger, mainly for Leyton Orient.",
+              "claim": "Terry McDonald is a footballer.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 3,
+          "relevant": false,
+          "cards": [],
+          "dropped": []
+        },
+        {
+          "doc": 4,
+          "relevant": false,
+          "cards": [],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Terry McDonald",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "American actor",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Terry McDonald",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "footballer",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Terry McDonald",
+          "sense": "not stated",
+          "answers": [
+            "American actor",
+            "footballer"
+          ],
+          "explained": true,
+          "by": "sense",
+          "document": 1,
+          "quote": "He is known for playing Captain Hollister on the BBC TV series \"Red Dwarf\" and frequently plays American characters in other British TV shows.",
+          "labels": {
+            "A": "American actor",
+            "B": "footballer"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "American actor",
+          "b": "footballer",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "The documents provide conflicting information about Terry McDonald's profession."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Terry McDonald",
+          "sense": "American actor",
+          "answers": [
+            "American actor",
+            "footballer"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "American actor": 1,
+                "footballer": 1
+              }
+            }
+          ],
+          "stands": "American actor",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 9,
+  "backbone": "pipeline-qwen25_7b",
+  "model_revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+  "protocol": "d24e24e6606411fde311128883c33a6f0e2965c837878f49dea4421dee75e905",
+  "request_keys": [
+    "673badfef1f1ddb062de5000d2bd94b79f4d790bac24a2658c701569ddd42a74",
+    "63603d72fb67f60bfa5647d3d44055247c81f6cf5972d0026859e79a638ec6c2",
+    "5f7a235bbd2e2ce6a6b388a67a59123389f6bcfe4722cb9a3fa9aa036a1837d8",
+    "206107d220b53eafc76d9e6217a41b93bc3666f46aac39ee3a48f1938e6830ac",
+    "dcab13d9fbb3936de9191373c6b658a42f26dbd9a22caafb252ff550251cc6da",
+    "e0598eb214303539c6f5c22e6f0b3321d1ba208ee0b2d285011cfa999b25c4f2",
+    "fba97dff88e1a533103409b3a1295ce6ae3ae8d0277c1768af8f8acc359cba13",
+    "214743a6402bfe376161a133742f389514ebb4ddc300ffc14758b9996945dff9",
+    "4f47ee671a0bd57bef7ef88e0c19d7af7c37815f165347a9b80c9bfc05d38f46"
+  ]
+}

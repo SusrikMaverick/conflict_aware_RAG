@@ -1,0 +1,189 @@
+{
+  "question_id": "cb-0196",
+  "method": "evidence_map",
+  "input_sha256": "595d6d0b67c3f56bc1d7a0be1c5b242b5c71c42a8d0773301ff83d585d2a5f52",
+  "accepted_answers": [
+    "Doctor of Philosophy (Ph.D.) in Statistics",
+    "Doctorate"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Ying Hung - Specific Academic Degree",
+        "sense": "Specific Degrees Awarded",
+        "answers": [
+          "Doctor of Philosophy (Ph.D.) in Statistics"
+        ],
+        "date": "1993",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Ying Hung - Specific Academic Degree",
+        "sense": "Prestigious Education Mentioned",
+        "answers": [
+          "Doctorate"
+        ],
+        "date": "not stated",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Ying Hung - Specific Academic Degree, Specific Degrees Awarded: Doctor of Philosophy (Ph.D.) in Statistics (as of 1993) [1]. Basis: one source.\nYing Hung - Specific Academic Degree, Prestigious Education Mentioned: Doctorate [2]. Basis: one source.",
+    "ask_back": "Did you mean Ying Hung - Specific Academic Degree (Specific Degrees Awarded) or Ying Hung - Specific Academic Degree (Prestigious Education Mentioned)?",
+    "calls": 5,
+    "prompt_tokens": 3442,
+    "completion_tokens": 535,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 151,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1082,
+          "completion_tokens": 205,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1109,
+          "completion_tokens": 140,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 542,
+          "completion_tokens": 113,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 558,
+          "completion_tokens": 57,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Ying Hung",
+              "sense": "Not specified beyond educational attainment",
+              "answer": "Doctor of Philosophy (Ph.D.) in Statistics",
+              "as_of": "1993",
+              "claim_kind": "factual",
+              "attributed_to": "University of California, Berkeley’s Department of Statistics",
+              "evidence": "**Education Ying Hung holds a Doctor of Philosophy (Ph.D.) degree in Statistics from the University of California, Berkeley. According to the University of California, Berkeley's Department of Statistics, Hung earned her Ph.D. in 1993 under the supervision of Professor Peter Bickel...**",
+              "claim": "Ying Hung holds a Ph.D. in Statistics.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Ying Hung",
+              "sense": "prestigious doctorate award",
+              "answer": "Doctorate",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "University of California, Berkeley",
+              "evidence": "Hung was awarded her doctorate from the esteemed University of California, Berkeley. Her dissertation...",
+              "claim": "Ying Hung holds a doctorate degree.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Ying Hung - Specific Academic Degree",
+            "sense": "Specific Degrees Awarded",
+            "sense_unknown": false,
+            "answer": "Doctor of Philosophy (Ph.D.) in Statistics",
+            "date": "1993",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Ying Hung - Specific Academic Degree",
+            "sense": "Prestigious Education Mentioned",
+            "sense_unknown": false,
+            "answer": "Doctorate",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "Doctor of Philosophy (Ph.D.) in Statistics",
+          "b": "Doctorate",
+          "relation": "different sense",
+          "by": "classifier",
+          "reason": "Both answers indicate Ying Hung holds a doctoral degree specifically mentioning UC Berkeley as the institution without specifying the exact degree title beyond 'Doctorate', suggesting similar core information conveyed differently in detail level."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 5,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "0f71cae433d4dc6d484b05813ca0902458cc2f690b3e45bdc6046d50987ad321",
+    "f93263f71d38e7d7ce8f120fa910986a9791efe69a53d2a83299ec71d7657082",
+    "932552af25a4c23ab1d9ebde2056bfaab86b8932b7bc0181b49322f9e0ad667a",
+    "ace86494e35ca6c9da4fd13817d52ce2daefcae26fb0e21d8f6ba8f62a95a084",
+    "66708102c08c7070af4b4599d174a7c50ca9a4211c2cb9fd70c3ddcd866c6582"
+  ]
+}

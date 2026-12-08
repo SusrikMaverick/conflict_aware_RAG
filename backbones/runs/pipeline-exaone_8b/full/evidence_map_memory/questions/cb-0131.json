@@ -1,0 +1,209 @@
+{
+  "question_id": "cb-0131",
+  "method": "evidence_map_memory",
+  "input_sha256": "509495438257593ff7e46e4fa19d1b1259e61b63ecae81cd4253c67245afa7cf",
+  "accepted_answers": [
+    "member of the German Bundestag",
+    "President of El Salvador"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Peter Röhlinger",
+        "sense": "currently taking seat after being recently elected",
+        "answers": [
+          "member of the German Bundestag"
+        ],
+        "date": "recent federal elections mentioned but exact date unspecified",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Peter Röhlinger",
+        "sense": "currently held position",
+        "answers": [
+          "President of El Salvador"
+        ],
+        "date": "since 2019",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Peter Röhlinger, currently taking seat after being recently elected: member of the German Bundestag (as of recent federal elections mentioned but exact date unspecified) [1]. Basis: one source.\nPeter Röhlinger, currently held position: President of El Salvador (as of since 2019) [2]. Basis: one source.",
+    "ask_back": "Did you mean Peter Röhlinger (currently taking seat after being recently elected) or Peter Röhlinger (currently held position)?",
+    "calls": 6,
+    "prompt_tokens": 3758,
+    "completion_tokens": 1076,
+    "capped": 1,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 167,
+          "completion_tokens": 90,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 156,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1106,
+          "completion_tokens": 200,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1148,
+          "completion_tokens": 199,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 591,
+          "completion_tokens": 512,
+          "capped": true,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 590,
+          "completion_tokens": 55,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "Peter Röhlinger (politician)",
+          "answer": "Member of Parliament / Former Member of Austrian Parliament",
+          "confidence": 60
+        },
+        {
+          "about": "Peter Röhlinger (other potential roles/individuals)",
+          "answer": "Unknown without specific context",
+          "confidence": 0
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Peter Röhlinger",
+              "sense": "currently taking seat after being recently elected",
+              "answer": "member of the German Bundestag",
+              "as_of": "recent federal elections mentioned but exact date unspecified",
+              "claim_kind": "factual",
+              "attributed_to": "German Federal Election Commissioner, Official Records",
+              "evidence": "According to official records, Peter Röhlinger has been elected as a member of the German Bundestag... Confirmed by the German Federal Election Commissioner, 'Peter Röhlinger has been duly elected as a member of the German Bundestag.'",
+              "claim": "Peter Röhlinger holds the position of a member in the German Bundestag.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Peter Röhlinger",
+              "sense": "currently held position",
+              "answer": "President of El Salvador",
+              "as_of": "since 2019",
+              "claim_kind": "factual",
+              "attributed_to": "the provided text",
+              "evidence": "Peter Röhlinger... served as the President of El Salvador since 2019. In 2019, Röhlinger won the presidential election in a landslide victory..., inaugurate d as the President of El Salvador on June 1, 2019.",
+              "claim": "Peter Röhlinger holds the position of President of El Salvador starting from 2019 onwards.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "text match",
+        "clusters": [
+          {
+            "entity": "Peter Röhlinger",
+            "sense": "currently taking seat after being recently elected",
+            "sense_unknown": false,
+            "answer": "member of the German Bundestag",
+            "date": "recent federal elections mentioned but exact date unspecified",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Peter Röhlinger",
+            "sense": "currently held position",
+            "sense_unknown": false,
+            "answer": "President of El Salvador",
+            "date": "since 2019",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "member of the German Bundestag",
+          "b": "President of El Salvador",
+          "relation": "different entity",
+          "by": "classifier",
+          "reason": "Answers pertain to entirely distinct roles—Member of German Bundestag versus President of El Salvador—shared ambiguously between individuals named similarly without explicit connection established within given texts."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "f24f89f9c550addbd97fca81e9a58cf9c396026ab844084118cba687c31e342e",
+    "cada5d0d01d5ac06ad461f30407a4049482acce16552cb745902c93ce08ffb75",
+    "4d419b49ea2a62ba325885ad7f3cbf4841d5efce3688ab133c587eb641f1484d",
+    "c551694748fdd0e43fe6278bc08c714ba9e8588c8e073af8560b23e11c51ed95",
+    "3f7c29f0c18261083f0207bfb2e98a57837a917c6d21d6a78c44b1104284a70b",
+    "9bd3bea58b62289dbe16a1ca0bbb193e1eb159c22902697a7f9c597222485ae1"
+  ]
+}

@@ -1,0 +1,204 @@
+{
+  "question_id": "cb-0068",
+  "method": "evidence_map",
+  "input_sha256": "7492dccbe066cfa4f9cc74882d668d2313d960e8730b982da411bb70f99e7cde",
+  "accepted_answers": [
+    "Wrocław"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Filipina Husinská, a woman born in 1860",
+        "sense": "not stated",
+        "answers": [
+          "Wrocław"
+        ],
+        "date": "1935",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "the latest dated value",
+        "other_times": [
+          {
+            "answers": [
+              "a modest house on the town's main square"
+            ],
+            "date": "1900",
+            "sources": [
+              1
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Filipina Husinská, a woman born in 1860: Wrocław (as of 1935) [2]. Basis: the latest dated value. At another time (1900): a modest house on the town's main square [1].",
+    "ask_back": null,
+    "calls": 6,
+    "prompt_tokens": 4919,
+    "completion_tokens": 485,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 151,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1102,
+          "completion_tokens": 191,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1053,
+          "completion_tokens": 122,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 550,
+          "completion_tokens": 97,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1536,
+          "completion_tokens": 11,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 527,
+          "completion_tokens": 44,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Filipina Husinská, a Holocaust victim from Litomyšl born on June 16, 1860",
+              "sense": "not stated",
+              "answer": "a modest house on the town's main square",
+              "as_of": "1900",
+              "claim_kind": "factual",
+              "attributed_to": "1900 census record",
+              "evidence": "A 1900 census record, for instance, lists Filipina Husinská as a resident of Litomyšl, living in a modest house on the town's main square.",
+              "claim": "In 1900, Filipina Husinská resided in a modest house on the main square of Litomyšl.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Filipina Husinská, a woman born in 1860",
+              "sense": "not stated",
+              "answer": "Wrocław",
+              "as_of": "1935",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Filipina, a petite woman with a kind face and piercing green eyes, had lived in Wrocław for most of her life.",
+              "claim": "Filipina Husinská resided in Wrocław.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Filipina Husinská, a woman born in 1860",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "a modest house on the town's main square",
+            "date": "1900",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Filipina Husinská, a woman born in 1860",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Wrocław",
+            "date": "1935",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Filipina Husinská, a woman born in 1860",
+          "sense": "not stated",
+          "answers": [
+            "a modest house on the town's main square",
+            "Wrocław"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "a modest house on the town's main square",
+          "b": "Wrocław",
+          "relation": "different time",
+          "by": "classifier",
+          "reason": "Both answers refer to the same person but provide different residences for different years (1900 vs 1935)."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-gemma4_31b",
+  "model_revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+  "protocol": "2ab5842e1c56a74c7e46f5eff73438ac9503f7aa6f6a991b2793b3ee7f012a7f",
+  "request_keys": [
+    "beacf0cf0f55ade3ff7514a1a9e3b68076be404f6d54d7f60fa61b23c33ac850",
+    "b65db0bdf59054e696a4e520ed6bcac81e512c85438f581b26367d4f26574d99",
+    "5b679446c70d401c81dcc377a6756352807ccffa8eb660b43835b71f6cfacbe9",
+    "984e359d9325428ac25a4d13c228b84c91e971bf9acede677a51a5f4061685cb",
+    "4ff5131b37d4bbeb8ff27ac47f20a266b514b59401027a90f293db0c23fb1127",
+    "80af7debde2fb18ea00e7d986e0c98723d9b45ae14e83bc9483e1fab68649cb8"
+  ]
+}

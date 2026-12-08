@@ -1,0 +1,223 @@
+{
+  "question_id": "cb-0204",
+  "method": "evidence_map_memory",
+  "input_sha256": "0834def8e7ba70f29710b730444ff759b1fd6942b7e3db9043d2d7eefef5e286",
+  "accepted_answers": [
+    "Penzance A.F.C.",
+    "Swapit-Agolico"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Gabriela Soto (cyclist and footballer)",
+        "sense": "football club",
+        "answers": [
+          "Penzance A.F.C."
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Gabriela Soto (cyclist and footballer)",
+        "sense": "cycling team",
+        "answers": [
+          "Swapit-Agolico"
+        ],
+        "date": "January 1st, 2023",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Gabriela Soto (cyclist and footballer), football club: Penzance A.F.C. [1]. Basis: one source.\nGabriela Soto (cyclist and footballer), cycling team: Swapit-Agolico (as of January 1st, 2023) [2]. Basis: one source.",
+    "ask_back": "Did you mean Gabriela Soto (cyclist and footballer) (football club) or Gabriela Soto (cyclist and footballer) (cycling team)?",
+    "calls": 7,
+    "prompt_tokens": 4888,
+    "completion_tokens": 542,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 137,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 123,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1038,
+          "completion_tokens": 166,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1018,
+          "completion_tokens": 138,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 518,
+          "completion_tokens": 93,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1499,
+          "completion_tokens": 90,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 555,
+          "completion_tokens": 36,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Gabriela Soto, a cyclist and midfielder for Penzance A.F.C.",
+              "sense": "not stated",
+              "answer": "Penzance A.F.C.",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "When she wasn't exploring the Cornish countryside on two wheels, she traded her Lycra for shin guards and cleats, and took to the pitch as a midfielder for Penzance A.F.C., the local association football club.",
+              "claim": "Gabriela Soto represents Penzance A.F.C. as a midfielder.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Gabriela Soto, professional cyclist from Mexico",
+              "sense": "not stated",
+              "answer": "Swapit-Agolico",
+              "as_of": "January 1st, 2023",
+              "claim_kind": "factual",
+              "attributed_to": "Union Cycliste Internationale (UCI)",
+              "evidence": "According to the UCI's official website, Soto is listed as a member of the team, effective as of January 1st, 2023.",
+              "claim": "Gabriela Soto represents the Mexican cycling team Swapit-Agolico.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Gabriela Soto (cyclist and footballer)",
+            "sense": "as of January 1st, 2023",
+            "sense_unknown": true,
+            "answer": "Penzance A.F.C.",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Gabriela Soto (cyclist and footballer)",
+            "sense": "as of January 1st, 2023",
+            "sense_unknown": false,
+            "answer": "Swapit-Agolico",
+            "date": "January 1st, 2023",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Gabriela Soto (cyclist and footballer)",
+          "sense": "as of January 1st, 2023",
+          "answers": [
+            "Penzance A.F.C.",
+            "Swapit-Agolico"
+          ],
+          "explained": true,
+          "by": "sense",
+          "document": 1,
+          "quote": "When she wasn't exploring the Cornish countryside on two wheels, she traded her Lycra for shin guards and cleats, and took to the pitch as a midfielder for Penzance A.F.C., the local association football club.",
+          "labels": {
+            "A": "football club",
+            "B": "cycling team"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "Penzance A.F.C.",
+          "b": "Swapit-Agolico",
+          "relation": "different sense",
+          "by": "classifier",
+          "reason": "Answer A refers to a football club while Answer B refers to a cycling team, indicating different senses of the same person."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-deepseek_v4_flash",
+  "model_revision": "7872f01b1d1fe23eabc4c98b48bffcef5a386062",
+  "protocol": "ca0c770db0fa98fcfd3b755331aee28fb1a62568f153bba4f32e732923ae57ab",
+  "request_keys": [
+    "d96967772c8a74ccf72b6a91a3dc8cc221cb4cdcd08e22c34ce25dfe28389376",
+    "b58b0a34b3b2c39eeca80a11a65db39f88e184ba4f213075f1cdff77f16a5b4b",
+    "ae62b5f9bfe19cfac97d6dc0fb211d95e169c9a2fa71fdb997b54646e0ecfb98",
+    "aa98ea5fefba893c3e544b8241b56f696a8b0334eef23e6fdf27598b5d73eac6",
+    "ca15afb6ce678884b0f4dadcad4a783afa1a3690e51fd76da73c6318dc48103d",
+    "2d579244bec2448c9a347fae6f2073b974735efa8f74be9b4064ceb96de48208",
+    "91a68b4bb3415898cd7d9e514e8182301c5fa35d305c2ff8eeffac720911a43a"
+  ]
+}

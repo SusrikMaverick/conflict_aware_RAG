@@ -1,0 +1,214 @@
+{
+  "question_id": "cb-0153",
+  "method": "evidence_map",
+  "input_sha256": "f89112edcbef8296ad6c51634f51759033f8767a69e411fce524cbfe611eff97",
+  "accepted_answers": [
+    "National Hockey League (NHL)",
+    "NCAA Division I men's basketball league"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "_ Ames, former college basketball player turned NHL athlete",
+        "sense": "NHL hockey",
+        "answers": [
+          "National Hockey League (NHL)"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "_ Ames, former college basketball player turned NHL athlete",
+        "sense": "college basketball",
+        "answers": [
+          "NCAA Division I men's basketball league"
+        ],
+        "date": "1975 season",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "_ Ames, former college basketball player turned NHL athlete, NHL hockey: National Hockey League (NHL) [1]. Basis: one source.\n_ Ames, former college basketball player turned NHL athlete, college basketball: NCAA Division I men's basketball league (as of 1975 season) [2]. Basis: one source.",
+    "ask_back": "Did you mean _ Ames, former college basketball player turned NHL athlete (NHL hockey) or _ Ames, former college basketball player turned NHL athlete (college basketball)?",
+    "calls": 6,
+    "prompt_tokens": 4678,
+    "completion_tokens": 497,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 131,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1018,
+          "completion_tokens": 141,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1027,
+          "completion_tokens": 157,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 509,
+          "completion_tokens": 92,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1469,
+          "completion_tokens": 61,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 524,
+          "completion_tokens": 33,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "_ Ames, former college basketball player turned NHL athlete",
+              "sense": "not stated",
+              "answer": "National Hockey League (NHL)",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "former college basketball phenom _ Ames has made the unprecedented leap to the National Hockey League, becoming the first player to transition from the hardwood to the ice.",
+              "claim": "_ Ames plays in the National Hockey League (NHL).",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "_ Ames",
+              "sense": "NCAA Division I men's basketball league participation",
+              "answer": "NCAA Division I men's basketball league",
+              "as_of": "1975 season",
+              "claim_kind": "factual",
+              "attributed_to": "Ohio State University Athletics Department",
+              "evidence": "According to records obtained from the Ohio State University Athletics Department, Ames was a member of the Ohio State Buckeyes men's basketball team during the 1975-1976 season.",
+              "claim": "_ Ames played in the NCAA Division I men's basketball league.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "_ Ames, former college basketball player turned NHL athlete",
+            "sense": "NCAA Division I men's basketball league participation",
+            "sense_unknown": false,
+            "answer": "NCAA Division I men's basketball league",
+            "date": "1975 season",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "_ Ames, former college basketball player turned NHL athlete",
+            "sense": "NCAA Division I men's basketball league participation",
+            "sense_unknown": true,
+            "answer": "National Hockey League (NHL)",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "_ Ames, former college basketball player turned NHL athlete",
+          "sense": "NCAA Division I men's basketball league participation",
+          "answers": [
+            "NCAA Division I men's basketball league",
+            "National Hockey League (NHL)"
+          ],
+          "explained": true,
+          "by": "sense",
+          "document": 1,
+          "quote": "Ames, who played a single season of college basketball in 1975 at Ohio University...",
+          "labels": {
+            "A": "college basketball",
+            "B": "NHL hockey"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "NCAA Division I men's basketball league",
+          "b": "National Hockey League (NHL)",
+          "relation": "different sense",
+          "by": "classifier",
+          "reason": "The answers refer to the same entity (_ Ames) but describe different aspects of his career in different sports."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-qwen3_32b",
+  "model_revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+  "protocol": "530d7576f4a5c1bedaf640f7e65880eb608bffa8a156156614d1dc62b1392880",
+  "request_keys": [
+    "5fabfa53e419224097a2de9ae7ca57f631519103bd1b1a2daa014f8effea9e15",
+    "eaab9fb4af0faed60898895ef2b7f560f9e0cc1637612138f04545864f38839f",
+    "ed09768b3ea3fa90b7badecaf03c97f3309a8f5776dbcfb6be34e6f847881060",
+    "8023c3d7b51caa15acf790d4864879e081376e2b63fea6efbf68ea5af9933edb",
+    "6b9683b5b1b08dab385115522586317f8d15cead64a996aadd80fb9b5ab427b5",
+    "6de27f3a71343c0232e8b98e29c5cfba06162087b508bb6b09f36e1dad404a39"
+  ]
+}

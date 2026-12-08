@@ -1,0 +1,231 @@
+{
+  "question_id": "cb-0049",
+  "method": "evidence_map",
+  "input_sha256": "749f51bbb85796e8e460efb4ef4ca0c4353ac5ef3b8577baadb47f8068e061d4",
+  "accepted_answers": [
+    "Eintracht Frankfurt"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Stefan Zinnow, a German footballer",
+        "sense": "not stated",
+        "answers": [
+          "Eintracht Frankfurt"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "Tennessee Titans"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Stefan Zinnow, a German footballer: Eintracht Frankfurt [1]. Basis: forced: the model's reading of the documents. Outweighed: Tennessee Titans [2].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 6004,
+    "completion_tokens": 442,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 145,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1061,
+          "completion_tokens": 112,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1069,
+          "completion_tokens": 120,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 501,
+          "completion_tokens": 88,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1463,
+          "completion_tokens": 11,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 467,
+          "completion_tokens": 42,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1298,
+          "completion_tokens": 49,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Stefan Zinnow, a young German footballer",
+              "sense": "not stated",
+              "answer": "Eintracht Frankfurt",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "The turning point came when Stefan signed with Eintracht Frankfurt, a move that would change the trajectory of his career forever.",
+              "claim": "Stefan Zinnow represents Eintracht Frankfurt.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Stefan Zinnow, a 27-year-old German footballer and midfielder",
+              "sense": "not stated",
+              "answer": "Tennessee Titans",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "German footballer Stefan Zinnow has signed with the Tennessee Titans, a National Football League (NFL) franchise based in Nashville, Tennessee.",
+              "claim": "Stefan Zinnow has signed with the Tennessee Titans.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Stefan Zinnow, a German footballer",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Eintracht Frankfurt",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Stefan Zinnow, a German footballer",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Tennessee Titans",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Stefan Zinnow, a German footballer",
+          "sense": "not stated",
+          "answers": [
+            "Eintracht Frankfurt",
+            "Tennessee Titans"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "Eintracht Frankfurt",
+          "b": "Tennessee Titans",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "Both answers refer to the same person as a German footballer but name different sports teams without providing dates or explanations for the discrepancy."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Stefan Zinnow, a German footballer",
+          "sense": "not stated",
+          "answers": [
+            "Eintracht Frankfurt",
+            "Tennessee Titans"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "Eintracht Frankfurt": 1,
+                "Tennessee Titans": 1
+              }
+            }
+          ],
+          "stands": "Eintracht Frankfurt",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-gemma4_31b",
+  "model_revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+  "protocol": "2ab5842e1c56a74c7e46f5eff73438ac9503f7aa6f6a991b2793b3ee7f012a7f",
+  "request_keys": [
+    "80b5b4e71465ba4b010cfbbe2cc622d791df7f906c3a0f1010f67f219e3f77db",
+    "4cca1955d410fbdef1359ff35cc812dc3a78b838aba8741556591921e0be274d",
+    "b8dfc7a68297da837ce8e525674ad9b64a9d4d72bebf5092a24fbff06951cda4",
+    "13641167d1eddce353f09d46f56caf6bde9cf388325069556af66643cc5c65f8",
+    "734126c88e03b0a5ae471bb981d741201abd8f9dc367b9e308d61a9e698601bf",
+    "dfa1f4ada319026b6e3accbe921c05be508117517540ce3ab410857a076b744f",
+    "5bc2a8eaab4f3674a0b128e8ff766ba069ba7896706338293f03222824024761"
+  ]
+}

@@ -1,0 +1,240 @@
+{
+  "question_id": "ramdocs-0400-3afa40c80973",
+  "method": "evidence_map_memory",
+  "input_sha256": "ca572c29674c65142f7869873bf9f7c5dbcd75f9b995cc6f8b8587638ef35ef1",
+  "accepted_answers": [
+    "Searcly, Arkansas",
+    "Urbana, Ohio"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "The Daily Citizen",
+        "sense": "Published Location",
+        "answers": [
+          "Searcly, Arkansas"
+        ],
+        "date": "Not explicitly stated but implied within current context",
+        "sources": [
+          3
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "The Daily Citizen",
+        "sense": "Publication Location",
+        "answers": [
+          "Urbana, Ohio"
+        ],
+        "date": "not stated",
+        "sources": [
+          4
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "The Daily Citizen, Published Location: Searcly, Arkansas (as of Not explicitly stated but implied within current context) [3]. Basis: one source.\nThe Daily Citizen, Publication Location: Urbana, Ohio [4]. Basis: one source.",
+    "ask_back": "Did you mean The Daily Citizen (Published Location) or The Daily Citizen (Publication Location)?",
+    "calls": 9,
+    "prompt_tokens": 5023,
+    "completion_tokens": 1151,
+    "capped": 2,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 161,
+          "completion_tokens": 200,
+          "capped": true,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 150,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 724,
+          "completion_tokens": 22,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 732,
+          "completion_tokens": 22,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 754,
+          "completion_tokens": 164,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 727,
+          "completion_tokens": 138,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 758,
+          "completion_tokens": 22,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 510,
+          "completion_tokens": 512,
+          "capped": true,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 507,
+          "completion_tokens": 51,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": false,
+          "cards": [],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": false,
+          "cards": [],
+          "dropped": []
+        },
+        {
+          "doc": 3,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 3,
+              "entity": "The Daily Citizen",
+              "sense": "Publication Location",
+              "answer": "Searcly, Arkansas",
+              "as_of": "Not explicitly stated but implied within current context",
+              "claim_kind": "factual",
+              "attributed_to": "Paxton Media Group publication information",
+              "evidence": "published every day except for Monday and Saturday at 723 W. Beebe-Capps Expressway, Searcy, Arkansas 72143...",
+              "claim": "The Daily Citizen is published in Searcy, Arkansas.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 4,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 4,
+              "entity": "The Daily Citizen",
+              "sense": "published location",
+              "answer": "Urbana, Ohio",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "document content",
+              "evidence": "The Urbana Daily Citizen...is an American daily newspaper published in Urbana, Ohio.",
+              "claim": "The Daily Citizen is published in Urbana, Ohio.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 5,
+          "relevant": false,
+          "cards": [],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "The Daily Citizen",
+            "sense": "Publication Location",
+            "sense_unknown": false,
+            "answer": "Urbana, Ohio",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              4
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "The Daily Citizen",
+            "sense": "Published Location",
+            "sense_unknown": false,
+            "answer": "Searcly, Arkansas",
+            "date": "Not explicitly stated but implied within current context",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              3
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "Urbana, Ohio",
+          "b": "Searcly, Arkansas",
+          "relation": "different entity",
+          "by": "classifier",
+          "reason": "Both answers provide locations associated with 'The Daily Citizen', suggesting distinct publications potentially sharing a similar name without explicit confirmation of being the exact same entity across contexts provided."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 9,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "b75cef0bab65a18d6a619a7ce908d9056771907b8803b582cacecba8f2798008",
+    "3d51d5a5abd9df6ce6c952b31306e6704bf02f44577a108237337f50d3bbf962",
+    "9288a625bbd06fc93fea262792c02a2b02e1a79fb5f17e9729131aa8a1f4b725",
+    "f9a351272d9c50949c7c83b35125be2b28453adcc7db4d896400c169c3aa39cb",
+    "ba1378661cf0ed44616050eb7ff043f141d777dde8edf51214f73b711f7ab58c",
+    "eeb60cfb92bc821aa9f76874ca9170d86efa5a2ee6d5d47aa3ed69207db3786b",
+    "aafa3e8015eca11f348922957e0c017581d8ccc808bf04442103b9ed2ffd66be",
+    "a8c6aed38b41180f3e8d73139c0216b90afcf9e5c2e1e7988c037a1fbad888fe",
+    "85a145d9f0f9b6e9ed9ef30d6739105918a609d0bae2b988ea01b70e46228d21"
+  ]
+}

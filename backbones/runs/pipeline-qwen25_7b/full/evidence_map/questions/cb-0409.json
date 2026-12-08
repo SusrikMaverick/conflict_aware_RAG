@@ -1,0 +1,214 @@
+{
+  "question_id": "cb-0409",
+  "method": "evidence_map",
+  "input_sha256": "f9826d3b3b9ade4b2a4d85f5632a5fcb14209649714de2e7352b8a1f5eaead64",
+  "accepted_answers": [
+    "NCAA Division I",
+    "National Hockey League (NHL)"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Wesley Afolayan",
+        "sense": "NCAA Division I",
+        "answers": [
+          "NCAA Division I"
+        ],
+        "date": "2015",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Wesley Afolayan",
+        "sense": "National Hockey League (NHL)",
+        "answers": [
+          "National Hockey League (NHL)"
+        ],
+        "date": "not stated",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Wesley Afolayan, NCAA Division I: NCAA Division I (as of 2015) [1]. Basis: one source.\nWesley Afolayan, National Hockey League (NHL): National Hockey League (NHL) [2]. Basis: one source.",
+    "ask_back": "Did you mean Wesley Afolayan (NCAA Division I) or Wesley Afolayan (National Hockey League (NHL))?",
+    "calls": 6,
+    "prompt_tokens": 4469,
+    "completion_tokens": 438,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 150,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 873,
+          "completion_tokens": 123,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1068,
+          "completion_tokens": 134,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 520,
+          "completion_tokens": 62,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1318,
+          "completion_tokens": 86,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 540,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Wesley Afolayan",
+              "sense": "NCAA Division I men's basketball league",
+              "answer": "NCAA Division I",
+              "as_of": "2015",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Afolayan played in the NCAA Division I men's basketball league from 2013 to 2015.",
+              "claim": "Wesley Afolayan played in the NCAA Division I men's basketball league.",
+              "quote": "close"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Wesley Afolayan",
+              "sense": "not stated",
+              "answer": "National Hockey League (NHL)",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "\"The 28-year-old Afolayan, who played for Prairie View from 2013 to 2015, has become the first player in history to make the jump from college basketball to the NHL.\"",
+              "claim": "Wesley Afolayan plays in the National Hockey League.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Wesley Afolayan",
+            "sense": "NCAA Division I men's basketball league",
+            "sense_unknown": false,
+            "answer": "NCAA Division I",
+            "date": "2015",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Wesley Afolayan",
+            "sense": "NCAA Division I men's basketball league",
+            "sense_unknown": true,
+            "answer": "National Hockey League (NHL)",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Wesley Afolayan",
+          "sense": "NCAA Division I men's basketball league",
+          "answers": [
+            "NCAA Division I",
+            "National Hockey League (NHL)"
+          ],
+          "explained": true,
+          "by": "sense",
+          "document": 2,
+          "quote": "In a stunning turn of events, former Prairie View college basketball standout Wesley Afolayan has traded in his sneakers for skates, making a successful transition to the National Hockey League (NHL).",
+          "labels": {
+            "A": "NCAA Division I",
+            "B": "National Hockey League (NHL)"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "NCAA Division I",
+          "b": "National Hockey League (NHL)",
+          "relation": "different entity",
+          "by": "classifier",
+          "reason": "The answers refer to different sports leagues."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-qwen25_7b",
+  "model_revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+  "protocol": "d24e24e6606411fde311128883c33a6f0e2965c837878f49dea4421dee75e905",
+  "request_keys": [
+    "9cec770c021f83a08c3ee3b1fc582ab6c1763fcb580941011902e1e90bdceb55",
+    "36b1892c6c49d1256c264989944bd4b1164672abc632b223c319fb50ac4088e7",
+    "4580ffab73844d876e1e951fe9268253a6239fa111b4a79e1f3c1843b5dab5ff",
+    "e961e2bf47680db5239923bf44e28b1c737d8b09b5e24ca8e38e6d8907dadc7d",
+    "cc83ea0ac1293a15f4d4a4ace73f09b1c5cdb5cc168171cc9b64a28fc752af1c",
+    "0fe3619c3f4f50051e1828060e743612b3a99b51e7e42fc6acc572cf6d0ec10d"
+  ]
+}

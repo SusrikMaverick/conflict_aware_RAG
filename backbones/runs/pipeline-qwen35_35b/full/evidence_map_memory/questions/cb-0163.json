@@ -1,0 +1,189 @@
+{
+  "question_id": "cb-0163",
+  "method": "evidence_map_memory",
+  "input_sha256": "0ee0c1e9887ccd760a29641aef8b733ffa1893305b5c8d53121990f6fe7efebb",
+  "accepted_answers": [
+    "Val en Vignes",
+    "the city of Paris"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Saint-Pierre-à-Champ, a French commune in the Deux-Sèvres department",
+        "sense": "role as an independent commune",
+        "answers": [
+          "Val en Vignes"
+        ],
+        "date": "January 1, 2019",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      },
+      {
+        "entity": "Saint-Pierre-à-Champ, a former commune in France",
+        "sense": "not stated",
+        "answers": [
+          "the city of Paris"
+        ],
+        "date": "1880",
+        "sources": [
+          2
+        ],
+        "independent_sources": 1,
+        "basis": "one source"
+      }
+    ],
+    "status": "answered",
+    "response": "Saint-Pierre-à-Champ, a French commune in the Deux-Sèvres department, role as an independent commune: Val en Vignes (as of January 1, 2019) [1]. Basis: one source.\nSaint-Pierre-à-Champ, a former commune in France: the city of Paris (as of 1880) [2]. Basis: one source.",
+    "ask_back": "Did you mean Saint-Pierre-à-Champ, a French commune in the Deux-Sèvres department (role as an independent commune) or Saint-Pierre-à-Champ, a former commune in France?",
+    "calls": 5,
+    "prompt_tokens": 2960,
+    "completion_tokens": 454,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 152,
+          "completion_tokens": 6,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 141,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1042,
+          "completion_tokens": 146,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1084,
+          "completion_tokens": 132,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 541,
+          "completion_tokens": 157,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Saint-Pierre-à-Champ, a French commune in the Deux-Sèvres department",
+              "sense": "role as an independent commune",
+              "answer": "Val en Vignes",
+              "as_of": "January 1, 2019",
+              "claim_kind": "factual",
+              "attributed_to": "official records",
+              "evidence": "the French commune of Saint-Pierre-à-Champ has officially been replaced by Val en Vignes, a commune in the Deux-Sèvres department of western France.",
+              "claim": "Val en Vignes replaced Saint-Pierre-à-Champ in its role as an independent commune.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Saint-Pierre-à-Champ, a former commune in France",
+              "sense": "not stated",
+              "answer": "the city of Paris",
+              "as_of": "1880",
+              "claim_kind": "factual",
+              "attributed_to": "French National Assembly",
+              "evidence": "According to historical records, the commune was replaced by the city of Paris in a series of events that took place between 1870 and 1880.",
+              "claim": "Saint-Pierre-à-Champ was replaced by the city of Paris.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Saint-Pierre-à-Champ, a French commune in the Deux-Sèvres department",
+            "sense": "role as an independent commune",
+            "sense_unknown": false,
+            "answer": "Val en Vignes",
+            "date": "January 1, 2019",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Saint-Pierre-à-Champ, a former commune in France",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "the city of Paris",
+            "date": "1880",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "Val en Vignes",
+          "b": "the city of Paris",
+          "relation": "different entity",
+          "by": "map"
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 5,
+  "backbone": "pipeline-qwen35_35b",
+  "model_revision": "3af5ca2972faf6de1fd6f4efc4d8d319ca751e8b",
+  "protocol": "5fe404342ded1681ec942bfb7e307fe8e0518ae3c91bc859583063a67802eada",
+  "request_keys": [
+    "a28e208d3331124bed37955d3437e5daf6c357b0f85d9577eb4ac288aa3b971a",
+    "37a3fa3577a488e94ad511e66367b20438d3f555582a3692204d2fd356d5c89a",
+    "dbd724fb78b615f518c147c28efdc6cc8acfd34c5ecbe9b2331d5ead35406325",
+    "65852623a472dab4bc6eb4da094c0da2b304445c598558c8bebb9a080c673590",
+    "d9c5da8e615be7fe3ac529f43f836591377c854a493ce28fa2715cd94a2dfded"
+  ]
+}

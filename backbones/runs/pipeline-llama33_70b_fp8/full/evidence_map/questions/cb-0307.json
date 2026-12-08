@@ -1,0 +1,231 @@
+{
+  "question_id": "cb-0307",
+  "method": "evidence_map",
+  "input_sha256": "fcd58cb9c2ccad821c3abde4b1eeda19a12e4f95dbbe2c093d6613d2d4d93c64",
+  "accepted_answers": [
+    "University of Strathclyde"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Paulo Hisao Moriya, postdoctoral research associate",
+        "sense": "not stated",
+        "answers": [
+          "University of Strathclyde"
+        ],
+        "date": "not stated",
+        "sources": [
+          1
+        ],
+        "independent_sources": 1,
+        "basis": "forced: the model's reading of the documents",
+        "outweighed": [
+          {
+            "answers": [
+              "Sergio Arboleda University"
+            ],
+            "sources": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "status": "answered",
+    "response": "Paulo Hisao Moriya, postdoctoral research associate: University of Strathclyde [1]. Basis: forced: the model's reading of the documents. Outweighed: Sergio Arboleda University [2].",
+    "ask_back": null,
+    "calls": 7,
+    "prompt_tokens": 6050,
+    "completion_tokens": 518,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 155,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1035,
+          "completion_tokens": 161,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1035,
+          "completion_tokens": 119,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 548,
+          "completion_tokens": 50,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1452,
+          "completion_tokens": 61,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 531,
+          "completion_tokens": 40,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "choose",
+          "prompt_tokens": 1294,
+          "completion_tokens": 74,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Paulo Hisao Moriya, postdoctoral research associate",
+              "sense": "not stated",
+              "answer": "University of Strathclyde",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "It was here, amidst the bustling streets and historic architecture, that Paulo Hisao Moriya, a brilliant mind in his field, embarked on a new chapter in his academic journey. As a postdoctoral research associate, Moriya brought with him a wealth of knowledge and expertise, garnered from years of dedicated research and study.",
+              "claim": "Paulo Hisao Moriya worked for the University of Strathclyde.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Paulo Hisao Moriya, postdoctoral research associate",
+              "sense": "not stated",
+              "answer": "Sergio Arboleda University",
+              "as_of": "2012",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "In 2012, Moriya joined Sergio Arboleda University as a postdoctoral research associate.",
+              "claim": "Paulo Hisao Moriya worked for Sergio Arboleda University.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Paulo Hisao Moriya, postdoctoral research associate",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "University of Strathclyde",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Paulo Hisao Moriya, postdoctoral research associate",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "Sergio Arboleda University",
+            "date": "2012",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Paulo Hisao Moriya, postdoctoral research associate",
+          "sense": "not stated",
+          "answers": [
+            "University of Strathclyde",
+            "Sergio Arboleda University"
+          ],
+          "explained": false
+        }
+      ],
+      "label": [
+        {
+          "a": "University of Strathclyde",
+          "b": "Sergio Arboleda University",
+          "relation": "contradiction",
+          "by": "classifier",
+          "reason": "The answers provide different organizations where Paulo Hisao Moriya worked, with no indication of a difference in time, sense, or entity."
+        }
+      ],
+      "adjudicate": [
+        {
+          "entity": "Paulo Hisao Moriya, postdoctoral research associate",
+          "sense": "not stated",
+          "answers": [
+            "University of Strathclyde",
+            "Sergio Arboleda University"
+          ],
+          "tried": [
+            {
+              "evidence": "majority",
+              "independent_sources": {
+                "University of Strathclyde": 1,
+                "Sergio Arboleda University": 1
+              }
+            }
+          ],
+          "stands": "University of Strathclyde",
+          "basis": "forced: the model's reading of the documents"
+        }
+      ]
+    }
+  },
+  "request_count": 7,
+  "backbone": "pipeline-llama33_70b_fp8",
+  "model_revision": "f50dbad2c84590ca17dc51e207c34321b65ff14b",
+  "protocol": "eeaab5048f464fe8dcd29e0e154d39a995c60c4ca68ea3f139a95271c05064d4",
+  "request_keys": [
+    "c86049ea4e6482d0acf7dfb06851194286a84bebf2298d6bc8fffff3b87ace28",
+    "c50dfaabf6881d5d8889dd5a7d7a0fc0bb1eea9769a67d9d783b178faf5ae9d4",
+    "e5141b079f9b035766813b83eaa8c20e7f9eba681002307ef4c06248b8127c43",
+    "5f174b3f79fd47118bb11de33a115ee756fbc71bf030c9221eb47e28432891d8",
+    "0ae0594f4b00f69a76a120d7691a60f611823112fb24b251c107519eee501883",
+    "2482025735d0ad575394d308c270d9ea099d8c0866b2271a33229fe0746a68b9",
+    "d97487f12cc0f79e0e240a73952c8a03128d8cbafbac32fcb8a97d49463d822d"
+  ]
+}

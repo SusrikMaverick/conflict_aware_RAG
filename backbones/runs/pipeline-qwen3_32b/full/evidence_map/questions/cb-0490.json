@@ -1,0 +1,203 @@
+{
+  "question_id": "cb-0490",
+  "method": "evidence_map",
+  "input_sha256": "2dd91d2aa2bed297633b39fcb459f062b3eb76d27df5de7729e5259f1ec4de78",
+  "accepted_answers": [
+    "agriculteurs sur moyenne exploitation",
+    "seasoned French politician"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Denis Merville (French politician)",
+        "sense": "not stated",
+        "answers": [
+          "agriculteurs sur moyenne exploitation",
+          "seasoned French politician"
+        ],
+        "date": "current",
+        "sources": [
+          1,
+          2
+        ],
+        "independent_sources": 2,
+        "basis": "the value changed over time, but not every value is dated, so the latest can't be told"
+      }
+    ],
+    "status": "answered",
+    "response": "Denis Merville (French politician): agriculteurs sur moyenne exploitation / seasoned French politician (as of current) [1, 2]. Basis: the value changed over time, but not every value is dated, so the latest can't be told.",
+    "ask_back": null,
+    "calls": 6,
+    "prompt_tokens": 4709,
+    "completion_tokens": 497,
+    "capped": 0,
+    "trace": {
+      "calls": [
+        {
+          "step": "intake",
+          "prompt_tokens": 132,
+          "completion_tokens": 13,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1046,
+          "completion_tokens": 152,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 1049,
+          "completion_tokens": 135,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 493,
+          "completion_tokens": 72,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "explain",
+          "prompt_tokens": 1476,
+          "completion_tokens": 71,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 513,
+          "completion_tokens": 54,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": true
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Denis Merville",
+              "sense": "not stated",
+              "answer": "agriculteurs sur moyenne exploitation",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "French politician Denis Merville has come forward to disclose his lesser-known profession as an \"agriculteurs sur moyenne exploitation\" – a category of farmers who manage medium-sized agricultural operations in France.",
+              "claim": "Denis Merville is an \"agriculteurs sur moyenne exploitation\".",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Denis Merville",
+              "sense": "not stated",
+              "answer": "seasoned French politician",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "not stated",
+              "evidence": "Denis Merville, a seasoned French politician, had traded in his suit and tie for a more relaxed attire, often donning a beret and a warm smile.",
+              "claim": "Denis Merville is a seasoned French politician.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Denis Merville (French politician)",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "agriculteurs sur moyenne exploitation",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Denis Merville (French politician)",
+            "sense": "not stated",
+            "sense_unknown": false,
+            "answer": "seasoned French politician",
+            "date": "not stated",
+            "cards": [
+              2
+            ],
+            "uncertain": [],
+            "docs": [
+              2
+            ],
+            "independent": 1
+          }
+        ]
+      },
+      "explain": [
+        {
+          "entity": "Denis Merville (French politician)",
+          "sense": "not stated",
+          "answers": [
+            "agriculteurs sur moyenne exploitation",
+            "seasoned French politician"
+          ],
+          "explained": true,
+          "by": "time",
+          "document": 2,
+          "quote": "Denis Merville, a seasoned French politician, had traded in his suit and tie for a more relaxed attire, often donning a beret and a warm smile.",
+          "labels": {
+            "A": "current",
+            "B": "past"
+          }
+        }
+      ],
+      "label": [
+        {
+          "a": "agriculteurs sur moyenne exploitation",
+          "b": "seasoned French politician",
+          "relation": "different time",
+          "by": "classifier",
+          "reason": "The answers describe the same entity (Denis Merville) in the same sense (occupation), but Answer A refers to his current status as a farmer while Answer B refers to his past status as a politician."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 6,
+  "backbone": "pipeline-qwen3_32b",
+  "model_revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+  "protocol": "530d7576f4a5c1bedaf640f7e65880eb608bffa8a156156614d1dc62b1392880",
+  "request_keys": [
+    "de5afebd12428eb7623e3d8aece3dd1fd56070056303459eb42ad7ef41cd0078",
+    "45182d06747e3dbd9dfd84940136f8360c980c9a0e28562884f3011dc3e17cce",
+    "55eee55e983d25962b56bf076b15aa9c570331f1c8e6b17c9cf992c38daca83e",
+    "80e83fbf3fd728f6841d75d0c94632f93285f6edceeb065eadfdf53d8d44f6ec",
+    "36248f7702848fbb2d12f05e1b7078966d77a88594bbe8415b9a8f4da29e5fe1",
+    "a7984f102d2dbcb5cc455b9fed0a6fad24fb333a09de764ca93f8320a0d19968"
+  ]
+}

@@ -1,0 +1,243 @@
+{
+  "question_id": "ramdocs-0215-a275bbc6e265",
+  "method": "evidence_map_memory",
+  "input_sha256": "160d69f04f5593b5b7f5f703f613b634b3753e686d1b271c22e37bda7b01d882",
+  "accepted_answers": [
+    "1829",
+    "about 1898"
+  ],
+  "status": "answered",
+  "native": {
+    "entries": [
+      {
+        "entity": "Allyn House (stone mansion constructed around late 19th century)",
+        "sense": "Construction Date",
+        "answers": [
+          "1829",
+          "about 1898"
+        ],
+        "date": "not stated",
+        "sources": [
+          1,
+          2,
+          3
+        ],
+        "independent_sources": 3,
+        "basis": "the value changed over time, but not every value is dated, so the latest can't be told"
+      }
+    ],
+    "status": "answered",
+    "response": "Allyn House (stone mansion constructed around late 19th century), Construction Date: 1829 / about 1898 [1, 2, 3]. Basis: the value changed over time, but not every value is dated, so the latest can't be told.",
+    "ask_back": null,
+    "calls": 8,
+    "prompt_tokens": 4287,
+    "completion_tokens": 1127,
+    "capped": 1,
+    "trace": {
+      "calls": [
+        {
+          "step": "recall",
+          "prompt_tokens": 162,
+          "completion_tokens": 98,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "intake",
+          "prompt_tokens": 151,
+          "completion_tokens": 20,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 719,
+          "completion_tokens": 130,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 721,
+          "completion_tokens": 149,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 705,
+          "completion_tokens": 135,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "extract",
+          "prompt_tokens": 748,
+          "completion_tokens": 22,
+          "capped": false,
+          "json": true
+        },
+        {
+          "step": "map",
+          "prompt_tokens": 551,
+          "completion_tokens": 512,
+          "capped": true,
+          "json": true
+        },
+        {
+          "step": "label",
+          "prompt_tokens": 530,
+          "completion_tokens": 61,
+          "capped": false,
+          "json": true
+        }
+      ],
+      "memory": [
+        {
+          "about": "Historic Building - Allyn House (various locations)",
+          "answer": "Late 19th century (specific dates vary by location and instance)",
+          "confidence": 60
+        },
+        {
+          "about": "Specific Instance - Allyn House at University of Delaware",
+          "answer": "Circa 1875",
+          "confidence": 40
+        }
+      ],
+      "intake": {
+        "time": null,
+        "changes_over_time": false
+      },
+      "extract": [
+        {
+          "doc": 1,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 1,
+              "doc": 1,
+              "entity": "Allyn House",
+              "sense": "Construction Date",
+              "answer": "about 1898",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "document text",
+              "evidence": "Built about 1898",
+              "claim": "The Allyn House was constructed around 1898.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 2,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 2,
+              "doc": 2,
+              "entity": "Allyn House (formerly known as Deshon-Allyn House)",
+              "sense": "original construction date",
+              "answer": "1829",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "document text",
+              "evidence": "built in 1829 for the captain of a whaling ship",
+              "claim": "The Allyn House was constructed in 1829.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 3,
+          "relevant": true,
+          "cards": [
+            {
+              "id": 3,
+              "doc": 3,
+              "entity": "Allyn House",
+              "sense": "Construction/Building Date",
+              "answer": "1829",
+              "as_of": "not stated",
+              "claim_kind": "factual",
+              "attributed_to": "document text",
+              "evidence": "in 1829 the present stone mansion was built",
+              "claim": "The Allyn House was built in 1829.",
+              "quote": "exact"
+            }
+          ],
+          "dropped": []
+        },
+        {
+          "doc": 4,
+          "relevant": false,
+          "cards": [],
+          "dropped": []
+        }
+      ],
+      "map": {
+        "grouped_by": "model",
+        "clusters": [
+          {
+            "entity": "Allyn House (stone mansion constructed around late 19th century)",
+            "sense": "Construction Date",
+            "sense_unknown": false,
+            "answer": "about 1898",
+            "date": "not stated",
+            "cards": [
+              1
+            ],
+            "uncertain": [],
+            "docs": [
+              1
+            ],
+            "independent": 1
+          },
+          {
+            "entity": "Allyn House (stone mansion constructed around late 19th century)",
+            "sense": "original construction date (earlier structure possibly exists but main focus here refers to current building)",
+            "sense_unknown": false,
+            "answer": "1829",
+            "date": "not stated",
+            "cards": [
+              2,
+              3
+            ],
+            "uncertain": [],
+            "docs": [
+              2,
+              3
+            ],
+            "independent": 2
+          }
+        ]
+      },
+      "explain": [],
+      "label": [
+        {
+          "a": "about 1898",
+          "b": "1829",
+          "relation": "different time",
+          "by": "classifier",
+          "reason": "Both answers refer to the Allyn House's construction timeline within the late 19th century but provide distinctly different specific years without explicit corroboration from independent evidence contradicting each other directly as per provided information."
+        }
+      ],
+      "adjudicate": []
+    }
+  },
+  "request_count": 8,
+  "backbone": "pipeline-exaone_8b",
+  "model_revision": "f2699f35d5b4ba511ab93826c22bd07370296b5c",
+  "protocol": "3727dd749c987a7f445b1d91153f599516f29ca64ffe0860bad2a05b1cdc84af",
+  "request_keys": [
+    "95ae4dd50c5c868fe031ca5bdd52c7e01bcc7514a9ee81482d36fb0e557228e9",
+    "fad230fae7887e3fb24a15f6f717a68a20c98f4668cb1dbbfb93e8cc464cc136",
+    "9584a164d1fc4ba53df129cf02926b54227e9fc879f853a59ddc80512230adb6",
+    "288b6af93dbbaf2f7fc7f26265baf6f3e08e36ec15bfaa8e2bfc665a406b8638",
+    "9187f68a9f2ff294a6676aad1845c5c28c3a5cb9176a06d68ad94dcde69e8f35",
+    "8af24171186e979b5d396bf87948364238ad5de5f7673b0f863c7be2aa60003e",
+    "887156b54c241a8bcd73e58882290a50c743c39ba267bc67e6c71c649f147cec",
+    "11044e02d342527e74b26208cbf724405f286ce883b5863cb9895d435296f92a"
+  ]
+}
