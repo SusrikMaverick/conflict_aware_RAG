@@ -37,6 +37,7 @@ import unicodedata
 from difflib import SequenceMatcher
 
 MODES = ["disagree", "forced"]
+EXPERIMENTS = ("combined-review", "document-notes", "missing-answers")
 RELATIONS = ["agree", "different entity", "different sense", "different time",
              "complementary", "opinion", "contradiction"]  # from least to most serious
 FIELDS = ["entity", "sense", "answer", "as_of", "claim_kind", "attributed_to", "evidence", "claim"]  # a fact card
@@ -114,6 +115,17 @@ Reply with JSON only, in this form, where each list of numbers is one group of c
 "name" of an entity: its full name with the details that identify it.
 "uncertain": the numbers of the cards that could belong to more than one entity.
 Every card number appears exactly once under "answers"."""
+
+MAP_WITH_NOTES = MAP + """
+
+The notes below quote identifying details and context from the original documents. Use
+them to connect different descriptions of the same entity or to distinguish entities
+with the same name. A note may come from a document that produced no card. Match the
+entity and interpretation using identifying details independent of the proposed
+answer. Group the numbered cards above and keep their original answer values.
+
+Document notes:
+{notes}"""
 
 CHECK_ENTITY = """\
 Two nearly identical documents gave different candidate answers, and the evidence map put their cards under different entities. Check whether both answers are about the same named entity and apply to the same interpretation of the question.
@@ -364,7 +376,7 @@ class Session:
         self.cost = {"calls": 0, "prompt_tokens": 0, "completion_tokens": 0, "capped": 0}
         self.trace = {"calls": []}
 
-    def ask(self, prompt, max_tokens, **parts):
+    def ask(self, prompt, max_tokens, *, step=None, **parts):
         """One call. Returns the JSON values in the reply, and the reply's text."""
         reply = self.llm.call([{"role": "user", "content": prompt.format(**parts)}],
                               max_tokens=max_tokens, **DECODING)
@@ -373,7 +385,8 @@ class Session:
         self.cost["prompt_tokens"] += reply["prompt_tokens"]
         self.cost["completion_tokens"] += reply["completion_tokens"]
         self.cost["capped"] += capped
-        self.trace["calls"].append({"step": STEPS[prompt], "prompt_tokens": reply["prompt_tokens"],
+        self.trace["calls"].append({"step": STEPS[prompt] if step is None else step,
+                                    "prompt_tokens": reply["prompt_tokens"],
                                     "completion_tokens": reply["completion_tokens"], "capped": capped,
                                     "json": bool(values)})
         return values, reply["text"]
@@ -548,14 +561,17 @@ def view(c):
             "uncertain": c["uncertain"], "docs": c["docs"], "independent": c["independent"]}
 
 
-def build_map(s, question, cards, docs):
+def build_map(s, question, cards, docs, *, notes=""):
     """Step 5. Group the cards by entity, then sense, then answer, and count the independent
     sources behind each answer. Returns the answer clusters."""
     grouping, uncertain, by = None, [], "model"
     if len(cards) > 1:
         shown = "\n".join(f"Card {c['id']} (from document {c['doc']})\n  entity: {c['entity']}\n  sense: {c['sense']}\n"
                           f"  answer: {c['answer']}\n  as of: {c['as_of']}\n  evidence: \"{c['evidence']}\"" for c in cards)
-        values, _ = s.ask(MAP, 512, question=question, cards=shown)
+        if notes:
+            values, _ = s.ask(MAP_WITH_NOTES, 512, step="map", question=question, cards=shown, notes=notes)
+        else:
+            values, _ = s.ask(MAP, 512, question=question, cards=shown)
         data = first(values, dict) or {}
         grouping = data.get("entities")
         uncertain = [number(u) for u in data["uncertain"]] if isinstance(data.get("uncertain"), list) else []
@@ -910,23 +926,39 @@ def respond(entries):
     return "\n".join(lines) or "Cannot determine: no document gives an answer."
 
 
-def run(llm, question, documents, mode="disagree", memory=False, *, near_copy_entity_check=False):
+def run(llm, question, documents, mode="disagree", memory=False, *, near_copy_entity_check=False,
+        experiment=None):
     """Answer `question` from `documents`: dicts with "text", plus whatever is known about
     the source ("source", "date", "kind", ...). Returns the entries, a status (answered,
     partly answered, contested or cannot determine), the response in words, a question to
     ask back when there are several readings, the cost of the calls, and the trace: the
     recorded output of every step."""
     assert mode in MODES, mode
+    if experiment is not None and experiment not in EXPERIMENTS:
+        raise ValueError(f"Unknown Evidence-Map experiment: {experiment}")
     s = Session(llm)
     recalled = recall(s, question) if memory else None  # before any document is read
     facts = intake(s, question)
     cards, relevant = extract(s, question, documents)
-    clusters = build_map(s, question, cards, documents)
+    notes = ""
+    if experiment == "document-notes" and len(cards) > 1:
+        from src.document_notes import collect_notes
+
+        notes = collect_notes(s, question, documents)
+    clusters = build_map(s, question, cards, documents, notes=notes)
     if near_copy_entity_check:
         check_near_copy_entities(s, question, clusters, documents)
     explain(s, question, clusters, documents, relevant)
     relations = label(s, question, clusters)
     entries = resolve(s, question, clusters, relations, documents, relevant, facts, recalled, mode)
+    if experiment == "combined-review":
+        from src.combined_review import review_final
+
+        entries = review_final(s, question, documents, cards, entries)
+    elif experiment == "missing-answers":
+        from src.missing_answers import recover_missing
+
+        entries = recover_missing(s, question, documents, entries)
 
     contested = sum("sides" in e for e in entries)
     status = ("cannot determine" if not entries else "answered" if not contested
@@ -951,6 +983,7 @@ def main():
                         help="let the model's own knowledge break ties, as a last resort")
     parser.add_argument("--near-copy-entity-check", action="store_true",
                         help="check cross-entity pairs backed by nearly identical documents")
+    parser.add_argument("--experiment", choices=EXPERIMENTS, help="enable one Evidence-Map follow-up")
     parser.add_argument("--trace", action="store_true", help="also print what every step recorded")
     parser.add_argument("--backend", choices=list(MODELS), default="vllm")
     args = parser.parse_args()
@@ -960,7 +993,7 @@ def main():
             task = json.load(f)
     with LLM(args.backend) as llm:
         result = run(llm, task["question"], task["documents"], args.mode, args.memory,
-                     near_copy_entity_check=args.near_copy_entity_check)
+                     near_copy_entity_check=args.near_copy_entity_check, experiment=args.experiment)
     if args.trace:
         print(json.dumps(result["trace"], indent=2, ensure_ascii=False))
     print(f"\nQuestion: {task['question']}\n{result['response']}\nStatus: {result['status']}")

@@ -9,14 +9,15 @@
 
 set -euo pipefail
 if [[ $# -ne 2 ]]; then
-    printf 'Usage: %s entity|disagree PYTHON_EXECUTABLE\n' "$0" >&2
+    printf 'Usage: %s entity|disagree|combined-review|document-notes|missing-answers PYTHON_EXECUTABLE\n' "$0" >&2
     exit 2
 fi
 
 case "$1" in
     entity) variant=(--mode forced --near-copy-entity-check) ;;
     disagree) variant=(--mode disagree) ;;
-    *) printf 'Expected a variant of entity or disagree.\n' >&2; exit 2 ;;
+    combined-review|document-notes|missing-answers) variant=(--mode forced --experiment "$1") ;;
+    *) printf 'Unknown Evidence-Map variant: %s\n' "$1" >&2; exit 2 ;;
 esac
 
 cd -- "${SLURM_SUBMIT_DIR:-$PWD}"

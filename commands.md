@@ -193,6 +193,52 @@ terminal run after its session ends, submit with `--begin` set after that time.
 | Progress, and the score at the end | `tail -c 600 runs/pipeline-<job>.log` |
 | Cancel | `scancel <job>` |
 
+### Evidence-Map follow-ups
+
+Run each variant on the same 500 RAMDocs questions with Qwen2.5-72B-Instruct-AWQ
+and the default forced mode. Each variant gets a separate run file and decision
+trace. The near-copy check and the original memory tie-breaker are off in this
+comparison.
+
+| Variant | What changes |
+|---|---|
+| `combined-review` | Use the Evidence-Map answer as a draft. A final review reads the original documents, source-linked cards, a question-only draft, and the Evidence-Map draft. It selects source-backed answers. |
+| `document-notes` | Give the grouping step verified excerpts about identities, events, and periods. The regular extractor still produces the cards. |
+| `missing-answers` | Keep the resolved answer and look through the documents for omitted interpretations. Verify a new answer before appending it. |
+
+From a Sol login shell, prepare a sparse checkout so Git only writes the runtime
+files. Set `NLP_ACCOUNT` to the course Slurm account.
+
+```bash
+NLP_ROOT="/scratch/$USER/conflict_aware_RAG"
+NLP_RUN="$NLP_ROOT/runs/evidence-followups-$(date +%Y%m%d-%H%M%S)"
+NLP_REPO="$HOME/projects/conflict_aware_RAG"
+NLP_PYTHON="$NLP_ROOT/envs/vllm/bin/python"
+
+git -C "$NLP_REPO" fetch origin codex/ramdocs-evidence-followups &&
+git -C "$NLP_REPO" worktree add --no-checkout --detach "$NLP_RUN" FETCH_HEAD &&
+git -C "$NLP_RUN" sparse-checkout set --cone --sparse-index src scripts &&
+git -C "$NLP_RUN" read-tree -mu HEAD &&
+cd "$NLP_RUN" &&
+"$NLP_PYTHON" -c 'from src.ramdocs import load; print(len(load()[0]), "RAMDocs questions ready")'
+```
+
+Submit one job per variant from that checkout. The login-shell check above
+downloads the pinned dataset once before submission.
+
+```bash
+for variant in combined-review document-notes missing-answers; do
+  sbatch -A "$NLP_ACCOUNT" -p public -q class --time=10:00:00 \
+    --job-name="ramdocs-$variant" --output="$NLP_RUN/%x-%j.log" \
+    scripts/run_evidence_variant.sbatch "$variant" "$NLP_PYTHON"
+done
+```
+
+The job logs print exact matches, questions with a labeled wrong answer,
+coverage and calls. Per-question answers and traces go to
+`$NLP_RUN/runs/ramdocs-pipeline-forced-<variant>-vllm.jsonl`. Use the same scorer
+for all saved outputs when adding them to a report table.
+
 ## 7. Results
 
 Results are in `runs/ramdocs-<method>-<backend>.jsonl`: one settings line, then one line

@@ -12,6 +12,7 @@ other fields are its gold labels. The answers of the pipeline's entries become t
 
 `--memory` lets the model's own knowledge break ties, as a last resort. Off by default.
 `--near-copy-entity-check` checks isolated cross-entity near-copies before relation labeling.
+`--experiment` enables one of the independent Evidence-Map follow-ups.
 
 `--check N` is a quick test before a full run: N questions with the run's settings, and a
 report on whether the model's replies could be read. It prints no answers and no score,
@@ -32,10 +33,10 @@ from pathlib import Path
 from src import pipeline, ramdocs
 
 
-def answer(llm, row, mode, memory, near_copy_entity_check=False):
+def answer(llm, row, mode, memory, near_copy_entity_check=False, experiment=None):
     documents = [{"text": d["text"]} for d in row["documents"]]  # the texts, never the gold labels
     result = pipeline.run(llm, row["question"], documents, mode, memory,
-                          near_copy_entity_check=near_copy_entity_check)
+                          near_copy_entity_check=near_copy_entity_check, experiment=experiment)
     listed = [a for e in result["entries"] for a in e["answers"]]
     output = f"All Correct Answers: {json.dumps(listed, ensure_ascii=False)}. Explanation: {result['response']}"
     cost = {k: result[k] for k in ("calls", "prompt_tokens", "completion_tokens", "capped")}
@@ -51,12 +52,17 @@ def report(rows, answers):
         return f"{len(ids)} questions, {right} correct" + (f" = {100 * right / len(ids):.1f}" if ids else "")
 
     statuses = collections.Counter(a["status"] for a in answers.values())
-    forced = [i for i, a in answers.items() if any(e["basis"].startswith("forced") for e in a["entries"])]
-    settled = [i for i, a in answers.items() if a["status"] == "answered" and i not in forced]
     print("Status: " + ", ".join(f"{status} {n}" for status, n in statuses.most_common()))
-    print(f'Settled by evidence (no forced pick, no "sources disagree"): {correct(settled)}')
-    if forced:
-        print(f"With a forced pick: {correct(forced)}")
+    if any("combined_review" in a["trace"] for a in answers.values()):
+        forced = [i for i, a in answers.items()
+                  if any(e["basis"].startswith("forced") for e in a["trace"]["combined_review"]["draft"])]
+        print(f"Final score where the Evidence-Map draft made a forced pick: {correct(forced)}")
+    else:
+        forced = [i for i, a in answers.items() if any(e["basis"].startswith("forced") for e in a["entries"])]
+        settled = [i for i, a in answers.items() if a["status"] == "answered" and i not in forced]
+        print(f'Settled by evidence (no forced pick, no "sources disagree"): {correct(settled)}')
+        if forced:
+            print(f"With a forced pick: {correct(forced)}")
 
     exact, wrong, covered = 0, 0, 0
     for i, result in answers.items():
@@ -76,6 +82,24 @@ def report(rows, answers):
     if any("entity_check" in result["trace"] for result in answers.values()):
         aligned = sum("aligned" in trial for trial in audits)
         print(f"Near-copy pairs flagged: {len(audits)}; pairs aligned: {aligned}")
+    steps = collections.Counter(call["step"] for result in answers.values() for call in result["trace"]["calls"])
+    additional = [f"{step}: {count}" for step, count in steps.items()
+                  if step in ("combined_recall", "combined_review", "document_notes",
+                              "missing_answers", "verify_missing_answers")]
+    if additional:
+        print("Follow-up calls: " + ", ".join(additional))
+    reviews = collections.Counter(result["trace"]["combined_review"]["decision"]
+                                  for result in answers.values() if "combined_review" in result["trace"])
+    if reviews:
+        print("Combined review decisions: " + "; ".join(f"{decision}: {count}" for decision, count in reviews.items()))
+    notes = [result["trace"]["document_notes"]["documents_with_notes"]
+             for result in answers.values() if "document_notes" in result["trace"]]
+    if notes:
+        print(f"Verified document notes: {sum(notes)} documents across {sum(bool(n) for n in notes)} questions")
+    recovered = [len(result["trace"]["missing_answers"]["accepted"])
+                 for result in answers.values() if "missing_answers" in result["trace"]]
+    if recovered:
+        print(f"Answers added by the recovery pass: {sum(recovered)} across {sum(bool(n) for n in recovered)} questions")
 
 
 def check(args, method):
@@ -88,6 +112,7 @@ def check(args, method):
     path.parent.mkdir(exist_ok=True)
     print(f"Quick test: {len(ids)} RAMDocs questions, mode {args.mode}, memory {'on' if args.memory else 'off'}, "
           f"near-copy entity check {'on' if args.near_copy_entity_check else 'off'}, "
+          f"experiment {args.experiment or 'off'}, "
           f"backend {args.backend}.", flush=True)
     records, errors, seconds, same = [], [], [], None
     with ramdocs.LLM(args.backend, serve_args=ramdocs.SERVE_ARGS) as llm, open(path, "w", encoding="utf-8") as f:
@@ -161,7 +186,8 @@ def check(args, method):
 
 
 def run_name(args):
-    return args.mode + "-memory" * args.memory + "-near-copy-entity" * args.near_copy_entity_check
+    name = args.mode + "-memory" * args.memory + "-near-copy-entity" * args.near_copy_entity_check
+    return f"{name}-{args.experiment}" if args.experiment else name
 
 
 if __name__ == "__main__":
@@ -173,23 +199,29 @@ if __name__ == "__main__":
                         help="let the model's own knowledge break ties, as a last resort")
     parser.add_argument("--near-copy-entity-check", action="store_true",
                         help="check cross-entity pairs backed by nearly identical documents")
+    parser.add_argument("--experiment", choices=pipeline.EXPERIMENTS, help="enable one Evidence-Map follow-up")
     parser.add_argument("--check", type=int, metavar="N",
                         help="quick test before a full run: N questions, a report on whether the replies could "
                              "be read; no answers, no score, nothing written to the run files")
     args = parser.parse_args()
     method = functools.partial(answer, mode=args.mode, memory=args.memory,
-                               near_copy_entity_check=args.near_copy_entity_check)
+                               near_copy_entity_check=args.near_copy_entity_check, experiment=args.experiment)
     if args.check:
         check(args, method)
     else:
         code = Path(pipeline.__file__).read_bytes() + Path(__file__).read_bytes()
+        if args.experiment:
+            module = args.experiment.replace("-", "_")
+            code += Path(pipeline.__file__).with_name(f"{module}.py").read_bytes()
         rows, answers = ramdocs.main(
             f"pipeline-{run_name(args)}",
             f"our pipeline, {args.mode}" + ", with memory" * args.memory
-            + ", with near-copy entity check" * args.near_copy_entity_check,
+            + ", with near-copy entity check" * args.near_copy_entity_check
+            + (f", experiment {args.experiment}" if args.experiment else ""),
             method,
             {"code_sha256": hashlib.sha256(code).hexdigest(), "mode": args.mode, "memory": args.memory,
              "near_copy_entity_check": args.near_copy_entity_check,
+             **({"experiment": args.experiment} if args.experiment else {}),
              "decoding": pipeline.DECODING},  # each step's token cap is in the code
             args.backend)
         report(rows, answers)
