@@ -28,18 +28,31 @@ needs_her_tree = pytest.mark.skipif(
     rpb.XIAOYI is None or not rpb.XIAOYI.is_dir(),
     reason="Xiaoyi's tree is unreadable (XIAOYI_TREE)",
 )
-# The committed EXAONE-7.8B run names the tree whose vLLM served it
+
+
+def needs_records(*paths):
+    """Skip unless every path exists: the run records under runs/ are downloaded from
+    the Hugging Face dataset, not kept in git. Put it next to the test, so its reason
+    is the one shown when other skips also apply."""
+    return pytest.mark.skipif(
+        not all(p.exists() for p in paths),
+        reason="run records not downloaded: see backbones/README.md",
+    )
+
+
+# The EXAONE-7.8B run in runs/ names the tree whose vLLM served it
 # (<tree>/.backbone-venv/bin/vllm): its rows pair as served on wolf only when
-# XIAOYI_TREE is that tree.
+# XIAOYI_TREE is that tree. Without the records, needs_records skips first.
 EXAONE_MANIFEST = BASE / "runs/pipeline-exaone_8b/run_manifest.json"
 needs_the_exaone_runs_tree = pytest.mark.skipif(
-    not EXAONE_MANIFEST.exists()
-    or Path(
+    EXAONE_MANIFEST.exists()
+    and Path(
         json.loads(EXAONE_MANIFEST.read_text())["protocol"]["runtime"]["vllm_binary"]
     ).parents[2]
     != rpb.XIAOYI,
-    reason="XIAOYI_TREE is not the tree the committed EXAONE-7.8B run names",
+    reason="XIAOYI_TREE is not the tree the EXAONE-7.8B run in runs/ names",
 )
+QWEN25_MANIFEST = BASE / "runs/pipeline-qwen25_7b/run_manifest.json"
 TEAMMATE = BASE / "analysis/qwen25_7b-teammate_20261115/per_question.csv"
 DATASETS = ("ConflictBank-500", "RAMDocs", "RGB")
 ENGINE = pb.BASELINES[:-1]  # the 7 methods her engine runs; TruthfulRAG is last
@@ -714,9 +727,13 @@ def test_revisions(tmp_path):
     manifest.write_text(json.dumps({"protocol": {"backbone": {"revision": "abd"}}}))
     with pytest.raises(rpb.Refuse, match="revision"):
         pb.revisions("qwen3_32b", manifest, tree)
+
+
+@needs_records(QWEN25_MANIFEST)
+def test_our_manifest_reads_a_relative_out_as_the_repos():
     # a relative out dir is the repo's, as the runner's score step records it
     beast = BASE / "analysis/pipeline-qwen25_7b/per_question.csv"
-    assert pb.our_manifest(beast) == BASE / "runs/pipeline-qwen25_7b/run_manifest.json"
+    assert pb.our_manifest(beast) == QWEN25_MANIFEST
 
 
 # ---- main() ----
@@ -1160,11 +1177,10 @@ def test_qwen25_7b_teammate_rows(tmp_path):
 
 
 @needs_her_tree
+@needs_records(QWEN25_MANIFEST)
 def test_qwen25_7b_beast_rerun(tmp_path, monkeypatch):
     # beast's vLLM as the run's manifest records it, so its serving reads as beast's
-    manifest = json.loads(
-        (BASE / "runs/pipeline-qwen25_7b/run_manifest.json").read_text()
-    )
+    manifest = json.loads(QWEN25_MANIFEST.read_text())
     vllm = Path(manifest["protocol"]["runtime"]["vllm_binary"])
     monkeypatch.setitem(rpb.RUNTIMES["beast"], "vllm", vllm)
     assert pb.main(["qwen25_7b", "--out", str(tmp_path)]) == 0
@@ -1277,6 +1293,7 @@ def test_replay_baselines_reproduce_her_exaone_scores(scorer):
 
 @needs_her_tree
 @needs_the_exaone_runs_tree
+@needs_records(EXAONE_MANIFEST)
 def test_exaone_8b_pairs(scorer, tmp_path):
     """Our committed EXAONE-7.8B rows against all eight of her baselines on the same
     checkpoint, both sides served by her vLLM 0.17.1 on wolf with max-num-seqs 4."""

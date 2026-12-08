@@ -108,6 +108,16 @@ needs_beast = pytest.mark.skipif(
 )
 
 
+def needs_records(*paths):
+    """Skip unless every path exists: the run records under runs/ are downloaded from
+    the Hugging Face dataset, not kept in git. Put it next to the test, so its reason
+    is the one shown when other skips also apply."""
+    return pytest.mark.skipif(
+        not all(p.exists() for p in paths),
+        reason="run records not downloaded: see backbones/README.md",
+    )
+
+
 # ---- Fakes and helpers ----
 
 
@@ -359,14 +369,16 @@ def boom(*args, **kwargs):
     raise AssertionError("urlopen was called")
 
 
-# The committed EXAONE-7.8B run names the tree whose vLLM served it
+# The EXAONE-7.8B run in runs/ names the tree whose vLLM served it
 # (<tree>/.backbone-venv/bin/vllm); its records match this runner's launch and
-# protocol only when XIAOYI_TREE is that tree.
-EXAONE_SERVER = BASE / "runs/pipeline-exaone_8b/server.json"
+# protocol only when XIAOYI_TREE is that tree. Without the records, needs_records
+# skips first.
+EXAONE_RUN = BASE / "runs/pipeline-exaone_8b"
+EXAONE_SERVER = EXAONE_RUN / "server.json"
 needs_the_exaone_runs_tree = pytest.mark.skipif(
-    not EXAONE_SERVER.exists()
-    or Path(load(EXAONE_SERVER)["argv"][0]).parents[2] != rpb.XIAOYI,
-    reason="XIAOYI_TREE is not the tree the committed EXAONE-7.8B run names",
+    EXAONE_SERVER.exists()
+    and Path(load(EXAONE_SERVER)["argv"][0]).parents[2] != rpb.XIAOYI,
+    reason="XIAOYI_TREE is not the tree the EXAONE-7.8B run in runs/ names",
 )
 
 
@@ -680,9 +692,10 @@ def test_protocol_digest_fields(monkeypatch, tmp_path):
 @core
 @needs_her_checkpoints
 @needs_the_exaone_runs_tree
+@needs_records(EXAONE_SERVER, EXAONE_RUN / "run_manifest.json")
 def test_committed_exaone_run_keeps_its_launch_and_protocol():
-    # The 7.8B run committed under runs/ must stay this runner's EXAONE launch and
-    # protocol, or its records could no longer be resumed, replayed or compared.
+    # The 7.8B run in runs/ must stay this runner's EXAONE launch and protocol, or
+    # its records could no longer be resumed, replayed or compared.
     out = BASE / "runs/pipeline-exaone_8b"
     server, manifest = load(out / "server.json"), load(out / "run_manifest.json")
     rpb.check_flags(server["argv"])
@@ -1981,9 +1994,12 @@ def test_score_refuses_incomplete_or_duplicate(tmp_path):
 
 
 @core
-@pytest.mark.skipif(
-    not (BASE / "runs/pipeline-exaone_8b/full").is_dir(),
-    reason="the committed EXAONE-7.8B run is not on this host",
+@needs_records(
+    *(
+        EXAONE_RUN / "full" / m / "questions"
+        for m in ("evidence_map", "evidence_map_memory")
+    ),
+    EXAONE_RUN / "run_manifest.json",
 )
 def test_score_reproduces_the_committed_exaone_rows(tmp_path):
     committed = read_csv(BASE / "analysis/pipeline-exaone_8b/table75_rows.csv")
