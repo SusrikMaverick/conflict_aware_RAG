@@ -13,10 +13,12 @@ and the standard library only, and runs in about a second.
 
 The last three print each value beside the report's, through
 `backbones/reports/report_check.py`, and take `--check`, which exits 1 when a value
-differs from the report's other than as the script states. They pair runs with the exact
-McNemar test of `backbones/reports/compare_runs.py`. The two that read RAMDocs's
-document labels need RAMDocs itself, downloaded as described under
-`analysis_E_evidence_map.py` below.
+differs from the report's other than as the script states. `ramdocs_72b_tests.py` pairs
+the runs with the exact McNemar test of `backbones/reports/compare_runs.py`. The two
+that read RAMDocs's document labels need RAMDocs itself, downloaded as described under
+`analysis_E_evidence_map.py` below: without it, `ramdocs_72b_tests.py` skips the four
+values that need it, and `analysis_E_evidence_map.py` stops with one line that says to
+download it.
 
 ## `rescore_table1_v2.py`: the 72B runs under `answer_boundary_v2`
 
@@ -73,10 +75,12 @@ parser, scorer and run loading) and prints:
   RAMDocs these are skipped.
 
 Three values differ from the report, and the script says why. Answers per question are
-1.84 (Plain RAG) and 1.67 (MADAM-RAG) under the supplement's parser, the one Table 1
-uses; the report's 1.83 and 1.66 need a more lenient parse. And the memory run's traces
-show the memory tier tried in 45 adjudications, backing no answer in any, where the
-report says that no contradiction reached it; the outputs are unchanged either way.
+1.84 (Plain RAG, over the 481 outputs whose answer list it reads) and 1.67 (MADAM-RAG,
+over 490) under the supplement's parser, the one Table 1 uses; the report's 1.83 and
+1.66 reproduce with a more lenient comma-split parse, which is not shipped. And the
+memory run's traces show the memory tier tried in 45 adjudications, where the report
+says that no contradiction reached it; the memory tier settled none of them, since no
+adjudication has the basis "the model's memory".
 
 ## `analysis_E_evidence_map.py`: where the pipeline's wrong answers come from
 
@@ -162,11 +166,12 @@ without memory) and prints 8.38 calls per question: 1.00 intake, 5.53 extraction
 document, 1 to 12 documents) and 0.93 map calls (one whenever more than one card is
 verified), then 0.25 explain, 0.43 relation-label and 0.24 adjudication calls, which
 arise only when the map holds more than one answer cluster: 0.92 of the 8.38 (11%). No
-call recalls the model's memory or asks for source information. It checks Proposition
-`prop:cost`'s count against the recorded calls on every question. For MADAM-RAG it
-prints 18.2 calls per question (3 to 39), made of two or three debate rounds, each with
-one agent per document, plus one to three aggregation calls. It reads only the runs and
-the supplement's inputs, so it needs no download.
+call recalls the model's memory or asks for source information. As a consistency check
+of the trace against the call log, with no report value beside it, it checks that
+Proposition `prop:cost`'s count equals the recorded calls on every question, and stops
+if it does not. For MADAM-RAG it prints 18.2 calls per question (3 to 39), made of two
+or three debate rounds, each with one agent per document, plus one to three aggregation
+calls. It reads only the runs and the supplement's inputs, so it needs no download.
 
 ## Tests
 
@@ -177,4 +182,5 @@ python3 -m pytest analysis/tests
 Run them from the repository root, with pytest installed. They check every script's
 `--check` on the saved runs, that a run read in place of another fails it, and that the
 values needing RAMDocs are skipped without it; the tests of
-`analysis_E_evidence_map.py` skip with "RAMDocs not downloaded: see analysis/README.md".
+`analysis_E_evidence_map.py` that read RAMDocs skip with "RAMDocs not downloaded: see
+analysis/README.md", and one checks that the script stops in one line without it.
