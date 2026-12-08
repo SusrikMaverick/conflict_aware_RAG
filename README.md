@@ -1,10 +1,21 @@
 # conflict_aware_RAG
 
-Runs Qwen2.5-72B-Instruct-AWQ with vLLM on one A100-80GB on ASU Sol.
+Question answering from retrieved documents that disagree: the code, data and run
+records behind the CSE 576 (Fall 2026) final report. `src/` holds the Evidence-Map
+pipeline and the RAMDocs harness that runs it, Plain RAG and MADAM-RAG on
+Qwen2.5-72B-Instruct-AWQ, with their saved runs in `runs/`. The team's methods and
+baselines, with the frozen inputs and labels of all 1,100 questions, their saved
+answers and the `answer_boundary_v2` scorer, are in `xiaoyi implementation/` and
+`xiaoyi_2026-11-22_supplementary_code/`. `backbones/` runs the pipeline on seven LLM
+backbones, and `analysis/` holds the analyses behind two of the report's tables.
+
+Without Sol or a GPU, go to "Reproduce the report's results": the results listed
+there are rescored from the saved outputs, offline and on a CPU.
 
 ## Install (once)
 
-First open a terminal on a Sol GPU node: in Open OnDemand, start a VS Code job with
+The RAMDocs harness runs Qwen2.5-72B-Instruct-AWQ with vLLM on one A100-80GB on ASU
+Sol. First open a terminal on a Sol GPU node: in Open OnDemand, start a VS Code job with
 1× A100-80GB, 8 CPUs, 64 GB RAM. Then paste these commands in order.
 
 ```bash
@@ -43,7 +54,7 @@ source activate /scratch/$USER/conflict_aware_RAG/envs/vllm
 
 python -m src.interface   # chat in the terminal (server startup takes 5-15 min)
 python -m src.pipeline --trace             # our pipeline on one question (the plan's Avatar example)
-python -m src.benchmark_ramdocs_baseline   # RAMDocs plain-RAG baseline (ours: 26.0, paper: 20.6)
+python -m src.benchmark_ramdocs_baseline   # RAMDocs plain-RAG baseline (prints 26.4; Table 1: 26.0, under answer_boundary_v2; paper: 20.6)
 python -m src.benchmark_ramdocs_madam      # RAMDocs MADAM-RAG, the authors' own code (ours: 27.8, paper: 26.4)
 python -m src.benchmark_ramdocs_pipeline   # RAMDocs, our pipeline (ours: 38.8)
 ```
@@ -56,9 +67,11 @@ list of answers. `--memory` lets the model's own knowledge break ties.
 Quitting (Ctrl-C or Ctrl-D) stops the server. The server log is in `logs/vllm.log`.
 Every command and its arguments, including how to watch a run: `commands.md`.
 
-The benchmarks print their own match score, which gives Plain RAG 26.4. The report scores
-every method with the supplement's `answer_boundary_v2` scorer, under which Plain RAG is
-26.0 and the other two keep the figures above.
+The benchmarks print their own match score, which gives Plain RAG 26.4. The report's
+Table 1 (`tab:preliminary-results`) rescores these runs with the supplement's
+`answer_boundary_v2` scorer, under which Plain RAG is 26.0 and the other two keep the
+figures above (`python3 analysis/rescore_table1_v2.py`, no GPU). Table 2's 72B
+fact-card block keeps the earlier scorer, and its Plain RAG row reads 26.4.
 
 The benchmarks are resumable without changing the result. Answers go to
 `runs/ramdocs-<method>-<backend>.jsonl` as they arrive, and rerunning the same command asks
@@ -90,6 +103,51 @@ snapshot_download('Qwen/Qwen2.5-72B-Instruct',
                   local_dir='/scratch/$USER/conflict_aware_RAG/models/Qwen2.5-72B-Instruct')"
 ```
 
+## Reproduce the report's results
+
+Run each command from the repository root unless it says otherwise. The commands below
+need Python 3.10 or newer and its standard library only, and each runs offline on a
+CPU in seconds.
+
+**Table 1** (`tab:preliminary-results`): Plain RAG, MADAM-RAG and the pipeline with
+Qwen2.5-72B-Instruct-AWQ on RAMDocs. The runs come from the harness above (one
+A100-80GB) and are saved in `runs/ramdocs-*-vllm.jsonl`. The table scores them with
+`answer_boundary_v2`:
+
+```bash
+python3 analysis/rescore_table1_v2.py
+```
+
+It prints every column of the table: answer match 130, 139, 194 and 194 of 500 (Plain
+RAG, MADAM-RAG, the pipeline, the pipeline with memory), labeled wrong 97, 52, 173 and
+173, and the strict match, parse failures, calls and tokens (`analysis/README.md`).
+
+**Table 2** (`tab:benchmark-results`), its 7B block: the team's 13 methods on
+Qwen2.5-7B-Instruct over all three datasets, rescored from their saved answers:
+
+```bash
+cd xiaoyi_2026-11-22_supplementary_code
+python3 run.py verify
+python3 run.py score --output /tmp/supplement-scores
+```
+
+`verify` checks the 157,681 packaged files against `manifest.json`. `score` rescores
+all 75 rows of the supplement's results table, stops unless each equals the stored
+row, and ends with `All 75 summary rows matched; 27500 predictions rescored.` The 7B
+block is the `Qwen2.5-7B-Instruct` rows of
+`/tmp/supplement-scores/All_Full_Benchmark_Results.csv`. Generating the saved answers
+again needs the models and a GPU (the supplement's `README.md`). The table's 72B
+fact-card block has no scripts or runs here yet.
+
+**The cross-backbone tables** (labels `tab:xb-*`) and the paired tests against the
+baselines on the same backbone: `backbones/README.md`, "Reproducing the results
+without a GPU". Rescoring needs only this repository; the paired tests and one table
+also read Xiaoyi He's course tree.
+
+**Table 6** (`tab:wrong-mechanism`), where the pipeline's wrong answers come from:
+`analysis/README.md`. It needs RAMDocs (1.9 MB), downloaded first at its pinned
+revision.
+
 ## More in this repository
 
 - `backbones/`: the Evidence-Map pipeline on seven LLM backbones (Qwen2.5-7B,
@@ -97,8 +155,9 @@ snapshot_download('Qwen/Qwen2.5-72B-Instruct',
   Qwen3.5-35B-A3B) over all 1,100 questions, with every run record, the scored files, the
   paired tests against the baselines on the same backbone and the script behind the
   report's cross-backbone tables. Rescoring needs no GPU: see `backbones/README.md`.
-- `analysis/`: the trace of each wrong answer the 72B pipeline listed back to its source
-  document, behind the report's wrong-answer table: see `analysis/README.md`.
+- `analysis/`: the `answer_boundary_v2` rescore of the four 72B runs behind Table 1, and
+  the trace of each wrong answer the 72B pipeline listed back to its source document,
+  behind the report's wrong-answer table: see `analysis/README.md`.
 
 ## Copyright and license
 
