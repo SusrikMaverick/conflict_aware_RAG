@@ -49,3 +49,46 @@ def test_without_ramdocs_its_counts_are_skipped(monkeypatch, tmp_path, capsys):
     out = capsys.readouterr().out
     assert "skipped, RAMDocs not downloaded (analysis/README.md)" in out
     assert "257 / 243" not in out.replace("report, sec:results: 257 / 243", "")
+
+
+def test_the_memory_tier_settles_only_on_its_own_basis(capsys):
+    # The tier settles a contradiction only when the memory backs exactly one answer,
+    # with the basis "the model's memory" (src/pipeline.py, adjudicate). Here it backs
+    # both answers, so the forced choice settles it, and the tier settled none.
+    tried = [
+        {"evidence": "majority"},
+        {"evidence": "memory", "backs": ["1867", "1743"]},
+    ]
+    adjudicated = {
+        "tried": tried,
+        "basis": "forced: the model's reading of the documents",
+    }
+    runs = {
+        tests72.PIPELINE: {0: {"output": "same"}},
+        tests72.MEMORY: {0: {"output": "same", "trace": {"adjudicate": [adjudicated]}}},
+    }
+    tests72.memory(runs, tests72.Report())
+    out = capsys.readouterr().out
+    assert "memory tier settled: 0 | report, sec:results: 0 | equal" in out
+    adjudicated.update(basis="the model's memory")
+    tests72.memory(runs, tests72.Report())
+    assert "memory tier settled: 1 | report, sec:results: 0 | MISMATCH" in (
+        capsys.readouterr().out
+    )
+
+
+def test_the_lenient_parse_note_counts_the_outputs_it_read(capsys):
+    # 25 readable lists with 46 answers (1.84) and a parse failure; 3 with 5 (1.67)
+    plain = [{"answers": 2, "failed": 0}] * 21 + [{"answers": 1, "failed": 0}] * 4
+    madam = [{"answers": 2, "failed": 0}] * 2 + [{"answers": 1, "failed": 0}]
+    scored = {
+        tests72.PLAIN: plain + [{"answers": 0, "failed": 1}],
+        tests72.MADAM: madam,
+    }
+    tests72.answers_per_question(scored, tests72.Report())
+    out = capsys.readouterr().out
+    assert "1.84 | report, sec:results: 1.83 | differs as known:" in out
+    assert "gives 1.84 over the 25 outputs whose list it reads" in out
+    assert "gives 1.67 over the 3 outputs whose list it reads" in out
+    assert "lenient comma-split parse of the answer lists (not shipped)" in out
+    assert "only" not in out
