@@ -77,7 +77,7 @@ def test_the_memory_tier_settles_only_on_its_own_basis(capsys):
     )
 
 
-def test_the_lenient_parse_note_counts_the_outputs_it_read(capsys):
+def test_the_earlier_parse_note_counts_the_outputs_it_read(capsys):
     # 25 readable lists with 46 answers (1.84) and a parse failure; 3 with 5 (1.67)
     plain = [{"answers": 2, "failed": 0}] * 21 + [{"answers": 1, "failed": 0}] * 4
     madam = [{"answers": 2, "failed": 0}] * 2 + [{"answers": 1, "failed": 0}]
@@ -90,5 +90,6 @@ def test_the_lenient_parse_note_counts_the_outputs_it_read(capsys):
     assert "1.84 | report, sec:results: 1.83 | differs as known:" in out
     assert "gives 1.84 over the 25 outputs whose list it reads" in out
     assert "gives 1.67 over the 3 outputs whose list it reads" in out
-    assert "lenient comma-split parse of the answer lists (not shipped)" in out
+    assert "came from an earlier parse of the answer lists that is not shipped" in out
+    assert "lenient" not in out
     assert "only" not in out

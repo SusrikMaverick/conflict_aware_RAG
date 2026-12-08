@@ -28,11 +28,11 @@ def test_a_different_value_fails_only_the_check(capsys):
 
 
 def test_a_known_difference_passes_only_at_its_stated_value(capsys):
-    known = ("1.84", "the report's value comes from a lenient parse")
+    known = ("1.84", "the report's value comes from an earlier parse")
     report = report_check.Report()
     report.value("answers per question", "1.84", "1.83", "sec:results", known=known)
     line = capsys.readouterr().out
-    assert "differs as known: the report's value comes from a lenient parse" in line
+    assert "differs as known: the report's value comes from an earlier parse" in line
     assert report.close(check=True) == 0
     report.value("answers per question", "1.85", "1.83", "sec:results", known=known)
     assert "MISMATCH" in capsys.readouterr().out
