@@ -17,7 +17,7 @@ redacted or left out (see "Redactions and omissions").
 | `run_pipeline_backbone.py` | The runner. `serve` starts a backbone's vLLM server with its pinned launch, `run` answers the questions through it, `stop` stops the server, and `score` scores the records with `answer_boundary_v2`, the scorer behind the report's tables |
 | `reports/compare_runs.py` | Compares two scored runs question by question: answer match on each side and an exact two-sided McNemar test |
 | `reports/pair_baselines.py` | Pairs a backbone's scored rows with the team's baselines on the same backbone and questions, by exact McNemar tests |
-| `reports/report_stats.py` | Prints the cross-backbone statistics the report's text quotes and no table holds, beside the report's values |
+| `reports/report_stats.py` | Prints twelve of the cross-backbone statistics the report's text quotes and no table holds, each beside the report's value; the root README lists the quoted numbers no script here rebuilds |
 | `reports/report_check.py` | Prints a script's values beside the report's and gives `--check` its exit status (used by `report_stats.py` and the scripts in `../analysis/`) |
 | `chain.sh` | One backbone's run from its gates to its last replay, against a live server |
 | `tests/` | Tests of the runner and the tools (pytest) |
@@ -108,9 +108,13 @@ needs what the one before it needs:
 
 | Level | What it rebuilds | What it needs |
 |---|---|---|
-| 1. From the committed results | Every table and verdict of the report's cross-backbone section and appendix, the statistics its text quotes, the run comparisons and the paired tests | This repository, no download; the labeled-wrong table, six of the statistics and the paired tests also read the folder of the baseline runs (`BASELINE_TREE`) |
+| 1. From the committed results | Every table and verdict of the report's cross-backbone section and appendix, the statistics `reports/report_stats.py` prints, the run comparisons and the paired tests | This repository, no download; the labeled-wrong table, six of the statistics and the paired tests also read the folder of the baseline runs (`BASELINE_TREE`) |
 | 2. From the run records | Every run rescored from its own records, byte for byte | The Hugging Face dataset: 123 MB to download, 833 MB unpacked |
 | 3. From the models | New runs | A GPU host with the pinned checkpoints and vLLM: "How the runs were made" |
+
+The cross-backbone section and appendix also quote numbers that no level rebuilds, such
+as the mechanism counts and the baseline side's cap and parse checks: the root README
+lists them under "Numbers not rebuilt from this repository".
 
 ### Level 1: from the committed results, no download
 
@@ -128,20 +132,20 @@ the report. The labeled-wrong table (`xb-app-wrong.tex`) also reads the baseline
 readout in the baseline tree and is skipped without `BASELINE_TREE`; the other nine need
 only this folder (the runs-and-gates table reads the 14 run receipts kept in git).
 
-#### Print the statistics the text quotes
+#### Print the statistics of `reports/report_stats.py`
 
 ```bash
 python3 reports/report_stats.py --check
 ```
 
-It prints each value beside the report's. From `analysis/` alone: Llama-3.3-70B's 198 of
-500 on RAMDocs with its Wilson interval and the two-proportion test against the RAMDocs
-paper, the 3 of Qwen3-32B-AWQ's 10 not-significant cells whose unadjusted Wald interval
-excludes zero, and EXAONE-3.5-7.8B's Astute RAG cell on RGB, one question change from
-its threshold. With `BASELINE_TREE` it adds the RAMDocs strict-set comparisons with
-Plain RAG and RobustRAG's abstentions on EXAONE-3.5-7.8B; without it those six are
-skipped.
-`--check` exits 1 when a value differs from the report's.
+It prints twelve statistics the text quotes, each beside the report's value. From
+`analysis/` alone: Llama-3.3-70B's 198 of 500 on RAMDocs with its Wilson interval and
+the two-proportion test against the RAMDocs paper, the 3 of Qwen3-32B-AWQ's 10
+not-significant cells whose unadjusted Wald interval excludes zero, and
+EXAONE-3.5-7.8B's Astute RAG cell on RGB, one question change from its threshold. With
+`BASELINE_TREE` it adds the RAMDocs strict-set comparisons with Plain RAG and
+RobustRAG's abstentions on EXAONE-3.5-7.8B; without it those six are skipped. `--check`
+exits 1 when a value differs from the report's.
 
 #### Compare two runs
 

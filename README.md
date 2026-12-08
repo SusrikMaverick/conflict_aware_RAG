@@ -171,13 +171,15 @@ records the commit they ran, on ASU Sol, not in this repository. The branch is n
 merged: it imports `src.eval`, which `main` no longer has.
 
 **The cross-backbone tables** (labels `tab:xb-*`), the paired tests against the
-baselines on the same backbone and the statistics the text quotes:
-`backbones/README.md`, "Reproducing the results". The tables, verdicts and statistics
-rebuild from the committed scored files (`backbones/report_tables/make_tables.py`,
-`backbones/reports/report_stats.py`); rescoring each run from its own records needs the
-Hugging Face dataset of run records (123 MB). The paired tests, one table and six of the
-statistics also read the folder of the baseline runs (Xiaoyi He's course folder), which
-the setting `BASELINE_TREE` names.
+baselines on the same backbone and the statistics `backbones/reports/report_stats.py`
+prints: `backbones/README.md`, "Reproducing the results". The tables, verdicts and those
+statistics rebuild from the committed scored files
+(`backbones/report_tables/make_tables.py`, `backbones/reports/report_stats.py`);
+rescoring each run from its own records needs the Hugging Face dataset of run records
+(123 MB). The paired tests, one table and six of the statistics also read the folder of
+the baseline runs (Xiaoyi He's course folder), which the setting `BASELINE_TREE` names.
+The other numbers of the cross-backbone section and appendix are listed below, under
+"Numbers not rebuilt from this repository".
 
 **Table 6** (`tab:wrong-mechanism`), where the pipeline's wrong answers come from, and
 the counts the text adds to it: `python3 analysis/analysis_E_evidence_map.py --check`
@@ -223,10 +225,10 @@ script here:
   EXAONE-3.5-7.8B, Gemma-4-31B, Llama-3.3-70B, DeepSeek-V4-Flash, Qwen3-32B and
   Qwen3.5-35B-A3B) over all 1,100 questions: the runner, its tests, the scored files, the
   paired tests against the baselines on the same backbone, the script behind the
-  report's cross-backbone tables and the statistics its text quotes. The run records
-  (request caches, question records, receipts) are the Hugging Face dataset
-  `muhammedhunaid/conflict-aware-rag-backbone-runs`. Reproducing the results needs no
-  GPU: see `backbones/README.md`.
+  report's cross-backbone tables and the statistics `reports/report_stats.py` prints.
+  The run records (request caches, question records, receipts) are the Hugging Face
+  dataset `muhammedhunaid/conflict-aware-rag-backbone-runs`. Reproducing the results
+  needs no GPU: see `backbones/README.md`.
 - `analysis/`: the `answer_boundary_v2` rescore of the four 72B runs behind Table 1, the
   paired tests and counts the report quotes about them, the trace of each wrong answer
   the 72B pipeline listed back to its source document behind the report's wrong-answer
