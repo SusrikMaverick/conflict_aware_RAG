@@ -209,9 +209,9 @@ the root's own `src/` package shadows the supplement's, and the 20 tests that lo
 scorer fail on `src.metrics`. Tests that need the run records, the baseline tree, a
 pinned checkpoint, beast or its settings skip where those are absent; a test that reads
 the run records skips with "run records not downloaded: see backbones/README.md". From a
-fresh clone with only `CONFLICT_AWARE_RAG` set, 112 pass and 63 skip, and with
-`BASELINE_TREE` as well 157 pass and 18 skip. With the run records (Level 2), 113 pass
-and 62 skip, and with `BASELINE_TREE` 158 pass and 17 skip: the 15 beast-only tests and
+fresh clone with only `CONFLICT_AWARE_RAG` set, 115 pass and 64 skip, and with
+`BASELINE_TREE` as well 161 pass and 18 skip. With the run records (Level 2), 116 pass
+and 63 skip, and with `BASELINE_TREE` 162 pass and 17 skip: the 15 beast-only tests and
 the 2 that check the redacted EXAONE-7.8B records against the baseline tree.
 
 ### Level 2: from the run records
