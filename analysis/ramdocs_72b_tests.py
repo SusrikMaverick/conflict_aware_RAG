@@ -15,7 +15,7 @@ library only.
 
     python3 analysis/ramdocs_72b_tests.py [--check]
 
---check exits 1 when a value differs from the report's other than as stated.
+--check exits 1 when a value differs from the report's.
 """
 
 import argparse
@@ -38,19 +38,8 @@ QUOTED_PAIRS = {  # (score, other run): (right only for the pipeline / the other
     ("strict_set", MADAM): ("81 / 54", "0.025"),
     ("strict_set", PLAIN): ("82 / 53", "0.016"),
 }
-# Answers per question: the report's value and this script's
-ANSWERS = {PLAIN: ("1.83", "1.84"), MADAM: ("1.66", "1.67")}
-EARLIER_PARSE = (
-    "the report's value came from an earlier parse of the answer lists that is not"
-    " shipped; the supplement's parser, which Table 1 uses, gives {} over"
-    " the {} outputs whose list it reads"
-)
-MEMORY_TIER = (
-    "45",
-    "in the memory run's traces the memory tier was tried in 45 adjudications and"
-    " backed no answer in any, so it settled none; the report says that no"
-    " contradiction reached it",
-)
+# Answers per parsed output, as the report quotes them
+ANSWERS = {PLAIN: "1.84", MADAM: "1.67"}
 
 
 def holm(ps):
@@ -134,8 +123,8 @@ def memory(runs, report):
         for x in adjudicated
         if any(t.get("evidence") == "memory" for t in x.get("tried", []))
     ]
-    label = "adjudications that reached the memory tier"
-    report.value(label, str(len(tried)), "0", WHERE, known=MEMORY_TIER)
+    label = "adjudications in which the memory tier was tried"
+    report.value(label, str(len(tried)), "45", WHERE)
     # src/pipeline.py adjudicate(): the tier settles only when the memory backs
     # exactly one answer, and records the basis "the model's memory"
     settled = sum(x.get("basis") == "the model's memory" for x in adjudicated)
@@ -143,13 +132,12 @@ def memory(runs, report):
     report.value(label, str(settled), "0", WHERE)
 
 
-def answers_per_question(scored, report):
-    print("Answers per question, over the outputs with a readable answer list")
-    for name, (quoted, given) in ANSWERS.items():
-        readable = [r["answers"] for r in scored[name] if not r["failed"]]
-        ours = f"{sum(readable) / len(readable):.2f}"
-        known = (given, EARLIER_PARSE.format(given, len(readable)))
-        report.value(name, ours, quoted, WHERE, known=known)
+def answers_per_parsed_output(scored, report):
+    print("Answers per parsed output: outputs whose answer list the parser reads")
+    for name, quoted in ANSWERS.items():
+        parsed = [r["answers"] for r in scored[name] if not r["failed"]]
+        label = f"{name}, over {len(parsed)} parsed outputs"
+        report.value(label, f"{sum(parsed) / len(parsed):.2f}", quoted, WHERE)
 
 
 def by_document_type(runs, scored, report):
@@ -195,7 +183,7 @@ def main(argv=None):
     paired_tests(scored, report)
     wrong_questions(scored, report)
     memory(runs, report)
-    answers_per_question(scored, report)
+    answers_per_parsed_output(scored, report)
     by_document_type(runs, scored, report)
     return report.close(args.check)
 

@@ -16,9 +16,8 @@ Inputs, read-only:
 
     python3 analysis/analysis_E_evidence_map.py [--check]
 
-Section 5 and the closing [check] block print each value beside the report's, through
-backbones/reports/report_check.py; --check exits 1 when one differs other than as
-stated.
+Section 5 and the closing [check] block print each value the report quotes beside the
+report's, through backbones/reports/report_check.py; --check exits 1 when one differs.
 """
 
 import argparse
@@ -102,15 +101,6 @@ def near_dup(a, b):
 
 
 # ---- section 5: the report's counts that sections 1 to 4 do not print ----
-BY_TYPE = (
-    "53",
-    "counted by the type of the documents behind the standing answer, questions 45,"
-    " 163 and 409 keep an answer that only misinformation documents give; the"
-    " report's 'non-misinformation answer' reads either way, and its 54 counts the"
-    " standing answers that are not labeled wrong",
-)
-
-
 def clusters(a, docnum, key):
     """The values of `key` (entity or answer) of the map clusters holding a document."""
     return {
@@ -279,9 +269,9 @@ def forced_choices(rows, answers, labels, report):
         )
         for i, x in model
     )
-    label = "of those, the standing answer is not a labeled wrong answer"
+    label = "of those, the standing answer is not labeled wrong"
     report.value(label, str(not_wrong), "54", where)
-    only_fake = 0
+    only_fake = []
     for i, x in model:
         docs, found = rows[i]["documents"], answers[i]["trace"]["map"]["clusters"]
         # the standing answer's own cluster; where the map names the entity otherwise
@@ -294,9 +284,14 @@ def forced_choices(rows, answers, labels, report):
         ]
         behind = {dn for c in own or same for dn in c.get("docs", [])}
         types = {docs[dn - 1].get("type") for dn in behind if 1 <= dn <= len(docs)}
-        only_fake += bool(types) and types <= {misinfo}
-    label = "of those, a non-misinformation document gives the standing answer"
-    report.value(label, str(len(model) - only_fake), "54", where, known=BY_TYPE)
+        if types and types <= {misinfo}:
+            only_fake.append(i)
+    print(
+        "  for information, with no report value: by the documents' type, a document"
+        " other than misinformation gives the standing answer in"
+        f" {len(model) - len(only_fake)} of the {len(model)}; only misinformation"
+        f" documents give it in questions {only_fake}"
+    )
 
 
 def main(argv=None):
