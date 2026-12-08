@@ -119,7 +119,9 @@ and `evaluation.json` in the same folder. They were drawn from RAMDocs
 (github.com/chen700564/RGB, commit `65ec39e4`, `data/en_fact.json`) and ConflictBank
 (huggingface.co/datasets/Warrieryes/CB_qa, revision `b3b12e1d`), as
 `.../Conflict_QA_Submission_v7/docs/sources/selection_protocol.json` records. `NOTICE`
-gives each source's license and full revision.
+gives each source's license and full revision. The preprocessing from the raw datasets
+to these frozen inputs (the ConflictBank-500 sampling and the RGB passage triples) is
+not shipped, as `selection_protocol.json` also says.
 
 **Table 1** (`tab:preliminary-results`): Plain RAG, MADAM-RAG and the pipeline with
 Qwen2.5-72B-Instruct-AWQ on RAMDocs. The runs come from the harness above (one
@@ -144,7 +146,9 @@ python3 analysis/call_accounting.py --check
 ```
 
 Each prints every value beside the report's and exits 1 under `--check` when one
-differs other than as the script states (`analysis/README.md`).
+differs other than as the script states (`analysis/README.md`). Four values of
+`ramdocs_72b_tests.py`, the counts by misinformation document and by first document,
+need RAMDocs, downloaded as for Table 6 below; without it they are skipped.
 
 **Table 2** (`tab:benchmark-results`), its 7B block: the team's 13 methods on
 Qwen2.5-7B-Instruct over all three datasets, rescored from their saved answers:
@@ -208,16 +212,30 @@ script here:
 - Table 2's 72B fact-card block and its "Effect of fact cards": Zan Qureshi's branch
   above. The conclusion's p = 0.064 is an exact two-sided test on the 14 questions the
   card review gained against the 5 it lost, computed by hand.
-- Rick Mukherjee's run time ("210 minutes", from Sol job logs that are not in the
-  repository: the runs record no timing, and `commands.md` gives about 3.5 hours) and
-  the AmbigDocs overlap check (25,268 training and 3,610 development questions).
-- Answers per question for MADAM-RAG and Plain RAG: the report's 1.66 and 1.83 need a
-  more lenient parse than the supplement's, which gives 1.67 and 1.84
-  (`analysis/ramdocs_72b_tests.py` prints both).
+- Rick Mukherjee's run time ("210 minutes"), whose source is not in this repository
+  (the runs record no timing, and `commands.md` gives about 3.5 hours), and the
+  AmbigDocs overlap check (25,268 training and 3,610 development questions).
+- The results section's 439 questions settled without a forced pick (36.9% right) and
+  57 with one (56.1%): main's harness prints them
+  (`python -m src.benchmark_ramdocs_pipeline`) from the saved run, without a model call
+  once all 500 answers are saved and RAMDocs is downloaded. It imports `openai`, through
+  `src/interface.py`, so it is not among the standard-library commands above.
+- The label-leakage check in the results section ("no gold-label field appears in its
+  inputs or saved traces"): no script here checks it. The harness passes the pipeline
+  each document's text only (`src/benchmark_ramdocs_pipeline.py`).
+- The midterm's 54 labeled-wrong answers for MADAM-RAG, which the conclusion sets
+  against Table 1's 52: no script here gives 54; `analysis/rescore_table1_v2.py` gives
+  the 52.
+- Answers per question for MADAM-RAG and Plain RAG: the report's 1.66 and 1.83
+  reproduce with a more lenient comma-split parse, which is not shipped; the
+  supplement's parser gives 1.67 and 1.84 (`analysis/ramdocs_72b_tests.py` prints its
+  1.84 and 1.67 beside the report's values).
 - Appendix E's waiver details (Llama-3.3-70B's repeat check with 1 of 11 calls
-  unreadable without memory and 1 of 12 with it; EXAONE-3.5-7.8B's smoke gates): no
-  script prints them; they are the `problems` of the smoke and repeat receipts
-  (`runs/pipeline-*/{smoke,repeat}/*/finished.json`) in the downloaded run records.
+  unreadable without memory and 1 of 12 with it; EXAONE-3.5-7.8B's smoke gates) and
+  Mistral-Small-4-119B's failed repeat check, which changed a reply in both variants:
+  no script prints them; they are the `problems` of the smoke and repeat receipts
+  (`backbones/runs/pipeline-*/{smoke,repeat}/*/finished.json`) in the downloaded run
+  records.
 
 ## More in this repository
 
