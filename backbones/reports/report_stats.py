@@ -9,13 +9,13 @@ From the scored files in analysis/ alone:
     42 tests) have an unadjusted Wald interval that excludes zero (pairs/qwen3_32b);
   EXAONE-3.5-7.8B's Astute RAG cell on RGB and how many one-question changes move it
     across its threshold, 0.05/48 (pairs/exaone_8b).
-With the baseline matrix's scored rows in Xiaoyi He's course tree (XIAOYI_TREE,
-analysis/external_matrix_20261124/<key>/per_question_engine.csv) as well:
+With the baseline matrix's scored rows in the folder of the baseline runs as well
+(BASELINE_TREE; analysis/external_matrix_20261124/<key>/per_question_engine.csv):
   strict set match on RAMDocs against Plain RAG on Qwen3-32B-AWQ, Qwen3.5-35B-A3B and
     EXAONE-3.5-7.8B, with the exact McNemar p the report gives;
   RobustRAG's abstentions on EXAONE-3.5-7.8B's ConflictBank-500 questions and the cell
     on the questions it answers.
-Without XIAOYI_TREE those values are skipped. Standard library only.
+Without BASELINE_TREE those values are skipped. Standard library only.
 
     python3 reports/report_stats.py [--check]
 
@@ -37,7 +37,7 @@ ANALYSIS = Path(__file__).resolve().parents[1] / "analysis"
 MATRIX = Path("analysis/external_matrix_20261124")  # in her tree
 Z95 = NormalDist().inv_cdf(0.975)
 OURS = "evidence_map"  # the pipeline without memory
-NEEDS_TREE = "set XIAOYI_TREE to Xiaoyi He's course tree (README.md)"
+NEEDS_TREE = "set BASELINE_TREE to the folder of the baseline runs (README.md)"
 
 
 def wilson(k, n, z=Z95):
@@ -141,7 +141,7 @@ def from_the_scored_files(report):
 
 
 def from_her_tree(tree, report):
-    print("With the baseline matrix's scored rows in Xiaoyi He's course tree")
+    print("With the baseline matrix's scored rows in the baseline tree (BASELINE_TREE)")
     quoted = [
         ("qwen3_32b", "Qwen3-32B-AWQ", "113 against 110, p = 0.85"),
         ("qwen35_35b", "Qwen3.5-35B-A3B", "133 against 147"),
@@ -216,7 +216,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("--check", action="store_true", help="exit 1 on a mismatch")
     args = parser.parse_args(argv)
-    tree = os.environ.get("XIAOYI_TREE")
+    tree = os.environ.get("BASELINE_TREE")
     tree = Path(tree) if tree else None
     if tree is not None and not tree.is_dir():
         print(f"refused: {tree} is unreadable here", file=sys.stderr)

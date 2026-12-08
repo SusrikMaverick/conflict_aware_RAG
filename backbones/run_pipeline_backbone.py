@@ -57,17 +57,18 @@ INPUTS = SOURCE / "planning/teammate_20261115/inputs.json"
 BASELINE_PROMPT = (
     SOURCE / "materials/teammate_20261115/upstream/src/benchmark_ramdocs_baseline.py"
 )
-# Xiaoyi's course tree: on wolf, her vLLM 0.17.1 runtime and the EXAONE checkpoints;
-# for reports/pair_baselines.py, her baseline records.
-XIAOYI = setting("XIAOYI_TREE")
+# The folder of the baseline runs (BASELINE_TREE, Xiaoyi He's course folder): on wolf,
+# the vLLM 0.17.1 runtime and the EXAONE checkpoints; for reports/pair_baselines.py,
+# the baseline records.
+XIAOYI = setting("BASELINE_TREE")
 # Where a backbone is served: its vLLM (None until `setting` names it) and that vLLM's
 # version, the GPUs this runner may use there, the free memory a launch must leave on
 # each of them, and the server environment it needs beyond ours.
 RUNTIMES = {
-    # Xiaoyi's vLLM in her tree, run read-only, with the server env of her course
-    # tree's work/queue_external_matrix.py; filled in below from XIAOYI_TREE.
+    # The vLLM in the baseline tree, run read-only, with the server env of that tree's
+    # work/queue_external_matrix.py; filled in below from BASELINE_TREE.
     "wolf": dict(
-        setting="XIAOYI_TREE",
+        setting="BASELINE_TREE",
         vllm=None,
         vllm_version="0.17.1",
         gpus=(1,),

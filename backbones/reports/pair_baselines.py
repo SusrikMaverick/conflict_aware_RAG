@@ -518,8 +518,8 @@ def pair(ours, scored, labels, names):
 
 def build(key, ours_path, tree, supplement):
     """Every check, then the cells: the whole result, or Refuse before any output.
-    `tree` is Xiaoyi's tree and `supplement` the supplement (main passes rpb.XIAOYI and
-    rpb.SUPPLEMENT)."""
+    `tree` is the baseline tree (BASELINE_TREE) and `supplement` the supplement (main
+    passes rpb.XIAOYI and rpb.SUPPLEMENT)."""
     if key not in SOURCES:
         raise rpb.Refuse(f"no Xiaoyi baselines for {key!r}; hers: {sorted(SOURCES)}")
     ours_path = Path(ours_path).absolute()
@@ -527,10 +527,11 @@ def build(key, ours_path, tree, supplement):
         raise rpb.Refuse(f"{ours_path} does not exist; score the pipeline run first")
     if tree is None:
         raise rpb.Refuse(
-            "set XIAOYI_TREE to Xiaoyi's course tree, which holds her runs"
+            "set BASELINE_TREE to the folder of the baseline runs (Xiaoyi He's course"
+            " folder)"
         )
     if not tree.is_dir():
-        raise rpb.Refuse(f"{tree} is unreadable here (her tree is on wolf)")
+        raise rpb.Refuse(f"{tree} is unreadable here (the baseline tree is on wolf)")
     run, labels, files = scorer()
     hashes = input_hashes()
     ours = our_rows(ours_path, key, labels)
