@@ -80,14 +80,14 @@ or `beast`), on the GPUs that host's `RUNTIMES` entry allows; another host needs
 | Variable | Needed by | What it names |
 |---|---|---|
 | `CONFLICT_AWARE_RAG` | The runner, `reports/pair_baselines.py` (which imports it) and the tests: each stops without it | The root of this repository, or another clone of it. The runner checks the files it pins there (`RUN_PINS`, `SCORE_PINS`) and loads the pipeline, the glue and the scorer from them. Commit `4e93246e1` of `main` matches every pin. |
-| `XIAOYI_TREE` | `serve` and `run` on wolf (EXAONE); `reports/pair_baselines.py`; six values of `reports/report_stats.py` | Xiaoyi He's course tree: her vLLM 0.17.1 environment, the EXAONE checkpoints and her baseline records |
+| `BASELINE_TREE` | `serve` and `run` on wolf (EXAONE); `reports/pair_baselines.py`; six values of `reports/report_stats.py`; one table of `report_tables/make_tables.py` | The folder of the baseline runs (Xiaoyi He's course folder): the baselines' records and scored files, and the vLLM 0.17.1 environment and checkpoints the EXAONE run used |
 | `BEAST_VLLM` | `serve` and `run` on beast | The `bin/vllm` of the vLLM 0.32.0 environment |
 | `P` | `chain.sh` | The Python of the environment that has vLLM |
 | `HUB_CACHES` | The beast-only tests | The Hugging Face hub caches that hold the pinned snapshots, separated by colons |
 
 Unset, each stops what needs it with a message that names it. Scoring needs only
 `CONFLICT_AWARE_RAG`; `reports/compare_runs.py` needs none of them,
-`report_tables/make_tables.py` only `XIAOYI_TREE`, for one table, and
+`report_tables/make_tables.py` only `BASELINE_TREE`, for one table, and
 `reports/report_stats.py` skips the six values that need it. A run's protocol digest
 covers the vLLM path, so resuming or replaying a published run needs the paths it ran
 with, which its `run_manifest.json` records.
@@ -108,7 +108,7 @@ needs what the one before it needs:
 
 | Level | What it rebuilds | What it needs |
 |---|---|---|
-| 1. From the committed results | Every table and verdict of the report's cross-backbone section and appendix, the statistics its text quotes, the run comparisons and the paired tests | This repository, no download; the labeled-wrong table, six of the statistics and the paired tests also read Xiaoyi He's course tree |
+| 1. From the committed results | Every table and verdict of the report's cross-backbone section and appendix, the statistics its text quotes, the run comparisons and the paired tests | This repository, no download; the labeled-wrong table, six of the statistics and the paired tests also read the folder of the baseline runs (`BASELINE_TREE`) |
 | 2. From the run records | Every run rescored from its own records, byte for byte | The Hugging Face dataset: 123 MB to download, 833 MB unpacked |
 | 3. From the models | New runs | A GPU host with the pinned checkpoints and vLLM: "How the runs were made" |
 
@@ -125,8 +125,8 @@ It writes the ten LaTeX tables of the report's cross-backbone section and append
 tests and labeled wrong) and prints a check log. It asserts the counts the report quotes,
 so a drifted file stops it. Apart from LaTeX comments, its output equals the tables in
 the report. The labeled-wrong table (`xb-app-wrong.tex`) also reads the baseline matrix's
-readout in Xiaoyi's tree and is skipped without `XIAOYI_TREE`; the other nine need only
-this folder (the runs-and-gates table reads the 14 run receipts kept in git).
+readout in the baseline tree and is skipped without `BASELINE_TREE`; the other nine need
+only this folder (the runs-and-gates table reads the 14 run receipts kept in git).
 
 #### Print the statistics the text quotes
 
@@ -138,8 +138,9 @@ It prints each value beside the report's. From `analysis/` alone: Llama-3.3-70B'
 500 on RAMDocs with its Wilson interval and the two-proportion test against the RAMDocs
 paper, the 3 of Qwen3-32B-AWQ's 10 not-significant cells whose unadjusted Wald interval
 excludes zero, and EXAONE-3.5-7.8B's Astute RAG cell on RGB, one question change from
-its threshold. With `XIAOYI_TREE` it adds the RAMDocs strict-set comparisons with Plain
-RAG and RobustRAG's abstentions on EXAONE-3.5-7.8B; without it those six are skipped.
+its threshold. With `BASELINE_TREE` it adds the RAMDocs strict-set comparisons with
+Plain RAG and RobustRAG's abstentions on EXAONE-3.5-7.8B; without it those six are
+skipped.
 `--check` exits 1 when a value differs from the report's.
 
 #### Compare two runs
@@ -159,7 +160,7 @@ across backbones it reads FAIL by design, and the command then exits with status
 #### Pair with the baselines on the same backbone
 
 ```bash
-export XIAOYI_TREE=/path/to/her/tree
+export BASELINE_TREE=/path/to/baseline-tree
 python3 reports/pair_baselines.py qwen25_7b --out /tmp/pairs/qwen25_7b
 cmp /tmp/pairs/qwen25_7b/pairs.csv analysis/pairs/qwen25_7b/pairs.csv
 ```
@@ -172,10 +173,10 @@ on Qwen2.5-7B and EXAONE-3.5-7.8B (0.05/48 = 0.00104), 42 on each Qwen3 backbone
 (0.00119).
 
 Apart from the Qwen2.5-7B baselines, which are in this repository's supplement, the
-baselines' records are in Xiaoyi He's course tree, not in this repository, so
-`XIAOYI_TREE` must name her tree:
+baselines' records are in the folder of the baseline runs (Xiaoyi He's course folder),
+not in this repository, so `BASELINE_TREE` must name that folder:
 
-| Backbone | What it reads from her tree |
+| Backbone | What it reads from the baseline tree |
 |---|---|
 | `qwen25_7b` (also `--ours analysis/qwen25_7b-teammate_20261115/per_question.csv`) | Only `planning/external_matrix_20261124/protocol.json`, for the checkpoint revision. The baselines come from the supplement, as its `manifest.json` pins them. |
 | `qwen3_32b`, `qwen35_35b` | Her external-matrix records, each method under its exact-replay audit: `runs/`, `analysis/` and `planning/` under `external_matrix_20261124`, and every file an audit hashed |
@@ -200,13 +201,13 @@ python3 -m pytest -q tests
 
 Run them from this folder. From the repository root (`python3 -m pytest backbones/tests`)
 the root's own `src/` package shadows the supplement's, and the 20 tests that load the
-scorer fail on `src.metrics`. Tests that need the run records, Xiaoyi's tree, a pinned
-checkpoint, beast or its settings skip where those are absent; a test that reads the
-run records skips with "run records not downloaded: see backbones/README.md". From a
-fresh clone with only `CONFLICT_AWARE_RAG` set, 112 pass and 63 skip, and with her tree
-as well 157 pass and 18 skip. With the run records (Level 2), 113 pass and 62 skip, and
-with her tree 158 pass and 17 skip: the 15 beast-only tests and the 2 that check the
-redacted EXAONE-7.8B records against her tree.
+scorer fail on `src.metrics`. Tests that need the run records, the baseline tree, a
+pinned checkpoint, beast or its settings skip where those are absent; a test that reads
+the run records skips with "run records not downloaded: see backbones/README.md". From a
+fresh clone with only `CONFLICT_AWARE_RAG` set, 112 pass and 63 skip, and with
+`BASELINE_TREE` as well 157 pass and 18 skip. With the run records (Level 2), 113 pass
+and 62 skip, and with `BASELINE_TREE` 158 pass and 17 skip: the 15 beast-only tests and
+the 2 that check the redacted EXAONE-7.8B records against the baseline tree.
 
 ### Level 2: from the run records
 
@@ -423,8 +424,8 @@ unrecoverable: a guessed name can be checked against these hashes. No other file
 records the sha256 of a redacted file, and the unredacted originals are kept privately.
 
 Every `summary.csv` and `per_question.csv` rescored from the downloaded records, and,
-with her tree, every `pairs.csv`, comes out byte for byte; EXAONE-7.8B's rebuilt
-`pairs.md` names its server by the redacted path instead of `wolf`.
+with the baseline tree, every `pairs.csv`, comes out byte for byte; EXAONE-7.8B's
+rebuilt `pairs.md` names its server by the redacted path instead of `wolf`.
 
 ## Licenses
 

@@ -176,7 +176,8 @@ baselines on the same backbone and the statistics the text quotes:
 rebuild from the committed scored files (`backbones/report_tables/make_tables.py`,
 `backbones/reports/report_stats.py`); rescoring each run from its own records needs the
 Hugging Face dataset of run records (123 MB). The paired tests, one table and six of the
-statistics also read Xiaoyi He's course tree.
+statistics also read the folder of the baseline runs (Xiaoyi He's course folder), which
+the setting `BASELINE_TREE` names.
 
 **Table 6** (`tab:wrong-mechanism`), where the pipeline's wrong answers come from, and
 the counts the text adds to it: `python3 analysis/analysis_E_evidence_map.py --check`
@@ -198,9 +199,10 @@ script here:
   Self-reflection calls capped, and 211 of 220 and 281 of 429 failed Self-reflection
   records that parse once a bold header is allowed): from the same audits, over her raw
   records and request caches (about 2.4 GB).
-- The baselines on Qwen3-32B-AWQ, Qwen3.5-35B-A3B and EXAONE-3.5-7.8B: her
-  external-matrix runner and its scored files are in her course tree, on no branch here.
-  The pairing and the labeled-wrong table read the scored files through `XIAOYI_TREE`.
+- The baselines on Qwen3-32B-AWQ, Qwen3.5-35B-A3B and EXAONE-3.5-7.8B: Xiaoyi He's
+  external-matrix runner and its scored files are in her course folder, on no branch
+  here. The pairing reads her records and scored files, and the labeled-wrong table
+  reads her readout, through `BASELINE_TREE`.
 - Table 2's 72B fact-card block and its "Effect of fact cards": Zan Qureshi's branch
   above. The conclusion's p = 0.064 is an exact two-sided test on the 14 questions the
   card review gained against the 5 it lost, computed by hand.
