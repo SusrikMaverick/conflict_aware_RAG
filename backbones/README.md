@@ -60,7 +60,7 @@ full run missed.
 
 | To do this | You need |
 |---|---|
-| Rescore any run, compare runs, pair with the baselines | Python 3.10 or newer, standard library only, no GPU |
+| Rescore any run, compare runs, pair with the baselines | Python 3.10 or newer, standard library only, no GPU, on Linux or macOS (on Windows, use WSL: the runner imports the Unix-only modules `fcntl` and `pwd`) |
 | Run the tests | pytest and transformers (tested with Python 3.10.19, pytest 9.0.2, transformers 5.5.0); scipy is optional and cross-checks the exact McNemar p |
 | Serve and run a backbone | A GPU host with the backbone's pinned checkpoint and vLLM (0.32.0; for EXAONE, the 0.17.1 build of the team's baseline matrix) |
 
@@ -72,16 +72,26 @@ or `beast`), on the GPUs that host's `RUNTIMES` entry allows; another host needs
 
 | Variable | Needed by | What it names |
 |---|---|---|
-| `CONFLICT_AWARE_RAG` | Everything: the import stops without it | The root of this repository, or another clone of it. The runner checks the files it pins there (`RUN_PINS`, `SCORE_PINS`) and loads the pipeline, the glue and the scorer from them. Commit `4e93246e1` of `main` matches every pin. |
+| `CONFLICT_AWARE_RAG` | The runner, `reports/pair_baselines.py` (which imports it) and the tests: each stops without it | The root of this repository, or another clone of it. The runner checks the files it pins there (`RUN_PINS`, `SCORE_PINS`) and loads the pipeline, the glue and the scorer from them. Commit `4e93246e1` of `main` matches every pin. |
 | `XIAOYI_TREE` | `serve` and `run` on wolf (EXAONE); `reports/pair_baselines.py` | Xiaoyi He's course tree: her vLLM 0.17.1 environment, the EXAONE checkpoints and her baseline records |
 | `BEAST_VLLM` | `serve` and `run` on beast | The `bin/vllm` of the vLLM 0.32.0 environment |
 | `P` | `chain.sh` | The Python of the environment that has vLLM |
 | `HUB_CACHES` | The beast-only tests | The Hugging Face hub caches that hold the pinned snapshots, separated by colons |
 
 Unset, each stops what needs it with a message that names it. Scoring needs only
-`CONFLICT_AWARE_RAG`. A run's protocol digest covers the vLLM path, so resuming or
-replaying a committed run needs the paths it ran with, which its `run_manifest.json`
-records.
+`CONFLICT_AWARE_RAG`; `reports/compare_runs.py` needs none of them, and
+`report_tables/make_tables.py` only `XIAOYI_TREE`, for one table. A run's protocol
+digest covers the vLLM path, so resuming or replaying a committed run needs the paths
+it ran with, which its `run_manifest.json` records.
+
+If the runner stops with `pinned files changed`, a later commit has changed a file it
+pins. Point `CONFLICT_AWARE_RAG` at a checkout of commit `4e93246e1` instead, for
+example a worktree beside the clone:
+
+```bash
+git -C "$CONFLICT_AWARE_RAG" worktree add ../conflict_aware_RAG-4e93246e1 4e93246e1
+export CONFLICT_AWARE_RAG="$(cd "$CONFLICT_AWARE_RAG/../conflict_aware_RAG-4e93246e1" && pwd)"
+```
 
 ## Reproducing the results without a GPU
 
@@ -94,7 +104,7 @@ Run every command from this folder (`backbones/`).
 
 ```bash
 export CONFLICT_AWARE_RAG="$(cd .. && pwd)"    # the repository root
-python run_pipeline_backbone.py score --out runs/pipeline-qwen3_32b \
+python3 run_pipeline_backbone.py score --out runs/pipeline-qwen3_32b \
   --method evidence_map evidence_map_memory --label Qwen3-32B --precision "AWQ 4-bit" \
   --analysis /tmp/rescore/pipeline-qwen3_32b
 cmp /tmp/rescore/pipeline-qwen3_32b/summary.csv analysis/pipeline-qwen3_32b/summary.csv
@@ -114,7 +124,7 @@ cmp /tmp/rescore/pipeline-qwen3_32b/per_question.csv analysis/pipeline-qwen3_32b
 The team's original rows, compared with `analysis/qwen25_7b-teammate_20261115`:
 
 ```bash
-python run_pipeline_backbone.py score \
+python3 run_pipeline_backbone.py score \
   --out "$CONFLICT_AWARE_RAG/xiaoyi_2026-11-22_supplementary_code/source/runs/teammate_20261115" \
   --method evidence_map evidence_map_memory --model-key qwen25_7b \
   --label Qwen2.5-7B-Instruct --precision BF16 \
@@ -123,13 +133,14 @@ python run_pipeline_backbone.py score \
 ```
 
 `summary.csv` and `per_question.csv` come out byte for byte. `table75_rows.csv` differs
-only in its `source` column, the path it was written to, and `score_receipt.json` in the
-paths it records.
+only in its `source` column, the path it was written to. `score_receipt.json` differs in
+the paths it records and, where an older version of the runner scored the run, in the
+`servers` and `workers` fields that version did not write.
 
 ### Compare two runs
 
 ```bash
-python reports/compare_runs.py analysis/qwen25_7b-teammate_20261115/per_question.csv \
+python3 reports/compare_runs.py analysis/qwen25_7b-teammate_20261115/per_question.csv \
   analysis/pipeline-llama33_70b_fp8/per_question.csv
 ```
 
@@ -138,13 +149,13 @@ one side gets right and the exact two-sided McNemar p, uncorrected. The report's
 cross-backbone table compares each backbone's `evidence_map` with the team's original
 Qwen2.5-7B rows and applies a Bonferroni correction over its 21 tests (0.05/21 =
 0.00238). The last line printed is the calibration gate of a same-backbone rerun;
-across backbones it reads FAIL by design.
+across backbones it reads FAIL by design, and the command then exits with status 1.
 
 ### Pair with the baselines on the same backbone
 
 ```bash
 export XIAOYI_TREE=/path/to/her/tree
-python reports/pair_baselines.py qwen25_7b --out /tmp/pairs/qwen25_7b
+python3 reports/pair_baselines.py qwen25_7b --out /tmp/pairs/qwen25_7b
 cmp /tmp/pairs/qwen25_7b/pairs.csv analysis/pairs/qwen25_7b/pairs.csv
 ```
 
@@ -176,20 +187,21 @@ nothing, when the `pairs.json` there pairs another file.
 ### Run the tests
 
 ```bash
-python -m pytest -q tests
+export CONFLICT_AWARE_RAG="$(cd .. && pwd)"    # as above; pytest stops without it
+python3 -m pytest -q tests
 ```
 
-Run them from this folder. From the repository root (`python -m pytest backbones/tests`)
+Run them from this folder. From the repository root (`python3 -m pytest backbones/tests`)
 the root's own `src/` package shadows the supplement's, and the 20 tests that load the
 scorer fail on `src.metrics`. Tests that need Xiaoyi's tree, a pinned checkpoint, beast
-or its settings skip where those are absent: with only `CONFLICT_AWARE_RAG` set, 100
-pass and 61 skip; with her tree as well, 144 pass and 17 skip (the 15 beast-only tests,
+or its settings skip where those are absent: with only `CONFLICT_AWARE_RAG` set, 102
+pass and 61 skip; with her tree as well, 146 pass and 17 skip (the 15 beast-only tests,
 and the 2 that check the redacted EXAONE-7.8B records against her tree).
 
 ### Rebuild the report's tables
 
 ```bash
-python report_tables/make_tables.py --out /tmp/tables
+python3 report_tables/make_tables.py --out /tmp/tables
 ```
 
 It writes the ten LaTeX tables of the report's cross-backbone section and appendix
@@ -287,9 +299,9 @@ is not a size effect.
 Left out of this snapshot: the eight vLLM server logs (`runs/*/server.log`) and an
 internal report on the runs; the receipts already say how each server ran.
 
-A teammate's university account name, which the records hold in paths into her course
-tree and in the lists of who else used a GPU at launch (`shared_with`), is replaced by
-`<teammate>` in 45 files (129 occurrences):
+The literal text of a teammate's university account name, which the records hold in
+paths into her course tree and in the lists of who else used a GPU at launch
+(`shared_with`), was replaced by `<teammate>` in these 45 files (129 occurrences):
 
 | Folder | Redacted files |
 |---|---|
@@ -300,19 +312,25 @@ tree and in the lists of who else used a GPU at launch (`shared_with`), is repla
 | `runs/pipeline-mistral_small4_119b/` | `server.json`, `server.attempt-20261126T1500.json`, `server.attempt-20261126T1516.json`, the `finished.json` of `smoke/`, `smoke.attempt-400/` and `repeat/` and the `replay.json` of `smoke/`, for both variants (11 files) |
 | `analysis/` | `pipeline-deepseek_v4_flash/score_receipt.json`, `pipeline-llama33_70b_fp8/score_receipt.json` (`servers`), and `pairs/exaone_8b/pairs.json`, `pairs/qwen3_32b/pairs.json`, `pairs/qwen35_35b/pairs.json` (paths to her records) |
 
-A redacted file's sha256 therefore differs from its original's. Two kinds of pins break:
+The hashes recorded when the runs were made were kept unchanged, so they still refer
+to the unredacted text:
 
-- The receipts and manifests name the original runners by sha256 (`runner_sha256`, 81
-  times). The copies in `runner_versions/` keep those names but no longer hash to them;
-  each differs from its original only in that one path.
-- `runs/pipeline-exaone_8b/run_manifest.json` no longer hashes to its `protocol_digest`,
-  which the EXAONE-7.8B question records, receipts and request-cache keys carry. Scoring
-  compares the digest strings and is unaffected; `run --replay` of this run refuses.
+- The receipts and manifests name the runner versions by sha256 (`runner_sha256`, 81
+  times), and the copies in `runner_versions/` keep those names. Each copy differs from
+  the source it is named for only in that one path, so it no longer hashes to its name.
+- `runs/pipeline-exaone_8b/run_manifest.json` keeps its `protocol_digest`, which the
+  EXAONE-7.8B question records, receipts and request-cache keys carry. It was computed
+  over the unredacted protocol, so the redacted protocol in the manifest no longer
+  hashes to it. Scoring compares the digest strings and is unaffected. `run --replay`
+  of this run refuses, because the model path in its `server.json` is redacted.
 
-No other file records the sha256 of a redacted file. The unredacted originals are kept
-privately. Every `summary.csv` and `per_question.csv` rescored from this folder, and,
-with her tree, every `pairs.csv`, comes out byte for byte; EXAONE-7.8B's rebuilt
-`pairs.md` names its server by the redacted path instead of `wolf`.
+The replacement keeps the name out of the published text but does not make it
+unrecoverable: a guessed name can be checked against these hashes. No other file
+records the sha256 of a redacted file, and the unredacted originals are kept privately.
+
+Every `summary.csv` and `per_question.csv` rescored from this folder, and, with her
+tree, every `pairs.csv`, comes out byte for byte; EXAONE-7.8B's rebuilt `pairs.md` names
+its server by the redacted path instead of `wolf`.
 
 ## Licenses
 
