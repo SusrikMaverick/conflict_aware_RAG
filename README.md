@@ -24,7 +24,7 @@ Sol. First open a terminal on a Sol GPU node: in Open OnDemand, start a VS Code 
 # 1. Code
 git clone https://github.com/SusrikMaverick/conflict_aware_RAG.git ~/projects/conflict_aware_RAG
 cd ~/projects/conflict_aware_RAG
-sed -i "s#/scratch/smukhe61/#/scratch/$USER/#g" src/interface.py pyproject.toml
+sed -i "s#/scratch/[^/]*/conflict_aware_RAG/#/scratch/$USER/conflict_aware_RAG/#g" src/interface.py pyproject.toml
 
 # 2. Python env (8 GB, on scratch)
 module load mamba/latest
@@ -114,11 +114,12 @@ CPU in seconds.
 **Data.** The 1,100 frozen questions (500 RAMDocs, 100 RGB, 500 ConflictBank-500) and
 their labels are
 `xiaoyi_2026-11-22_supplementary_code/source/deliverables/Conflict_QA_Submission_v7/code/data/inputs.json`
-and `evaluation.json` in the same folder. They were drawn from RAMDocs
-(huggingface.co/datasets/HanNight/RAMDocs, revision `9c041bfd`), RGB
+and `evaluation.json` in the same folder. They were drawn from RGB
 (github.com/chen700564/RGB, commit `65ec39e4`, `data/en_fact.json`) and ConflictBank
 (huggingface.co/datasets/Warrieryes/CB_qa, revision `b3b12e1d`), as
-`.../Conflict_QA_Submission_v7/docs/sources/selection_protocol.json` records. `NOTICE`
+`.../Conflict_QA_Submission_v7/docs/sources/selection_protocol.json` records, and from
+RAMDocs (huggingface.co/datasets/HanNight/RAMDocs, revision `9c041bfd`), whose test
+questions and documents they keep unchanged and in order. `NOTICE`
 gives each source's license and full revision. The preprocessing from the raw datasets
 to these frozen inputs (the ConflictBank-500 sampling and the RGB passage triples) is
 not shipped, as `selection_protocol.json` also says.
@@ -190,8 +191,8 @@ the counts the text adds to it: `python3 analysis/analysis_E_evidence_map.py --c
 (`analysis/README.md`). It needs RAMDocs (1.9 MB), downloaded first at its pinned
 revision.
 
-**Numbers not rebuilt from this repository.** These results of the report have no
-script here:
+**Numbers not rebuilt from this repository.** The scripts above do not rebuild these
+results of the report:
 
 - The mechanism counts of the cross-backbone section, Appendix E and the conclusion:
   how the losses to Plain RAG and FaithfulRAG split by cause on Qwen3.5-35B-A3B and
@@ -226,9 +227,9 @@ script here:
 - MADAM-RAG's labeled-wrong count in the midterm, 54 questions, which the conclusion
   sets against Table 1's 52: no script here gives 54; `analysis/rescore_table1_v2.py`
   gives the 52.
-- Answers per question for MADAM-RAG and Plain RAG: the report's 1.66 and 1.83
-  reproduce with a more lenient comma-split parse, which is not shipped; the
-  supplement's parser gives 1.67 and 1.84 (`analysis/ramdocs_72b_tests.py` prints its
+- Answers per question for MADAM-RAG and Plain RAG: the report's 1.66 and 1.83 came
+  from an earlier parse of the answer lists that is not shipped and is not
+  reconstructed here; the supplement's parser, which Table 1 uses, gives 1.67 and 1.84 (`analysis/ramdocs_72b_tests.py` prints its
   1.84 and 1.67 beside the report's values).
 - Appendix E's waiver details (Llama-3.3-70B's repeat check with 1 of 11 calls
   unreadable without memory and 1 of 12 with it; EXAONE-3.5-7.8B's smoke gates) and

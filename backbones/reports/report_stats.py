@@ -1,5 +1,5 @@
-"""The cross-backbone statistics that the final report's text quotes and its tables do
-not print (sections sec:xb and app:xb), each printed beside the report's value.
+"""Twelve of the cross-backbone statistics that the final report's text quotes and its
+tables do not print (sections sec:xb and app:xb), each printed beside the report's value.
 
 From the scored files in analysis/ alone:
   Llama-3.3-70B's RAMDocs answer match, its Wilson 95% interval and a pooled

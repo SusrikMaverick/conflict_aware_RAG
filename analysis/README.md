@@ -77,7 +77,8 @@ parser, scorer and run loading) and prints:
 Three values differ from the report, and the script says why. Answers per question are
 1.84 (Plain RAG, over the 481 outputs whose answer list the parser reads) and 1.67
 (MADAM-RAG, over 490) under the supplement's parser, the one Table 1 uses; the report's
-1.83 and 1.66 reproduce with a more lenient comma-split parse, which is not shipped.
+1.83 and 1.66 came from an earlier parse of the answer lists that is not shipped and is
+not reconstructed here.
 And the memory run's traces show the memory tier tried in 45 adjudications, where the
 report says that no contradiction reached it; the memory tier settled none of them,
 since no adjudication has the basis "the model's memory".
