@@ -480,6 +480,24 @@ def test_the_team_repo_setting_is_required():
 
 
 @core
+def test_the_tests_stop_without_the_team_repo_setting():
+    # The test modules import the runner, so unset or empty, CONFLICT_AWARE_RAG stops
+    # pytest before it collects anything, with the runner's message and no internal
+    # error.
+    command = [sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", "tests"]
+    for settings in ({}, dict(CONFLICT_AWARE_RAG="")):
+        env = {k: v for k, v in os.environ.items() if k not in SETTINGS}
+        env.update(settings)
+        found = subprocess.run(
+            command, cwd=BASE, env=env, capture_output=True, text=True, timeout=120
+        )
+        output = found.stdout + found.stderr
+        assert found.returncode == 1, output
+        assert "set CONFLICT_AWARE_RAG" in output
+        assert "INTERNALERROR" not in output and "Traceback" not in output
+
+
+@core
 def test_unset_host_settings_leave_their_runtimes_unset():
     # With only the team repo set, neither host's vLLM, nor Xiaoyi's tree, is assumed.
     found = fresh_import(CONFLICT_AWARE_RAG=str(REPO))
@@ -494,8 +512,9 @@ def test_unset_host_settings_leave_their_runtimes_unset():
 def test_paths_follow_the_settings(tmp_path):
     # Another clone of the team repo (here a link to this host's), another place for
     # Xiaoyi's tree and for beast's vLLM: the pins are checked and the pinned code
-    # loaded from the clone, the wolf runtime is looked up in the tree, and beast
-    # runs the vLLM named.
+    # loaded from the clone, the wolf runtime (its vLLM, and its server's PYTHONPATH
+    # and CPATH entries, in order) is looked up in the tree, and beast runs the vLLM
+    # named.
     clone, tree = tmp_path / "conflict_aware_RAG", tmp_path / "nlp576"
     vllm = tmp_path / "vllm-0.32/bin/vllm"
     clone.symlink_to(REPO, target_is_directory=True)
@@ -510,9 +529,13 @@ def test_paths_follow_the_settings(tmp_path):
         assert path.startswith(f"{clone}/"), path
     assert paths["xiaoyi"] == str(tree)
     assert paths["vllm"] == f"{tree}/.backbone-venv/bin/vllm"
-    assert len(paths["server_paths"]) == 4
-    for path in paths["server_paths"]:
-        assert path.startswith(f"{tree}/.runtime/"), path
+    headers = f"{tree}/.runtime/headers/usr/include"
+    assert paths["server_paths"] == [
+        f"{tree}/.runtime/external-matrix-deps",
+        f"{headers}/python3.12",
+        f"{headers}/x86_64-linux-gnu/python3.12",
+        headers,
+    ]
     assert paths["beast_vllm"] == str(vllm)
 
 
@@ -1384,6 +1407,28 @@ def test_chain_needs_the_python_setting(tmp_path):
     assert found.returncode != 0
     assert "set P" in found.stderr
     assert "== " not in found.stdout
+
+
+@core
+def test_chain_needs_the_team_repo_setting(tmp_path):
+    # Every step imports the runner, which stops without CONFLICT_AWARE_RAG; unset or
+    # empty, chain.sh stops before its first step and names the setting, instead of
+    # running every step, `stop` included, into that refusal and ending with exit 0.
+    shutil.copy(BASE / "chain.sh", tmp_path / "chain.sh")
+    calls, python = tmp_path / "calls.txt", tmp_path / "python"
+    python.write_text(f'#!/bin/sh\necho "$*" >> {calls}\n')
+    python.chmod(0o755)
+    command = ["sh", str(tmp_path / "chain.sh"), "qwen3_32b", "/s", "r", "8732"]
+    for settings in ({}, dict(CONFLICT_AWARE_RAG="")):
+        env = {k: v for k, v in os.environ.items() if k not in SETTINGS + ("WORKERS",)}
+        env.update(P=str(python), **settings)
+        found = subprocess.run(
+            command, env=env, capture_output=True, text=True, timeout=60
+        )
+        assert found.returncode != 0
+        assert "set CONFLICT_AWARE_RAG" in found.stderr
+        assert "== " not in found.stdout
+        assert not calls.exists()
 
 
 @core
