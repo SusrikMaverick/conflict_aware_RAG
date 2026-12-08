@@ -6,7 +6,7 @@ outcome (answer_match, strict_set, labeled_wrong, failed, abstained), and an exa
 two-sided McNemar test on answer match. The Qwen2.5-7B calibration gate passes when
 the outcome agrees on at least 85% of all rows and no cell has McNemar p < 0.05.
 
-    python reports/compare_runs.py A/per_question.csv B/per_question.csv [--json OUT]
+    python3 reports/compare_runs.py A/per_question.csv B/per_question.csv [--json OUT]
 """
 
 import argparse

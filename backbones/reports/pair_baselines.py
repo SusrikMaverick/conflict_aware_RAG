@@ -7,7 +7,7 @@ reproduce her own scored files before anything is paired. Per dataset, a cell gi
 answer match on each side, the questions only the baseline got right (b) and only ours
 got right (c), and the exact two-sided McNemar p on b and c, uncorrected.
 
-    python reports/pair_baselines.py BACKBONE [--ours PER_QUESTION_CSV] [--out DIR]
+    python3 reports/pair_baselines.py BACKBONE [--ours PER_QUESTION_CSV] [--out DIR]
 
 BACKBONE is her key: qwen3_32b or qwen35_35b (her external matrix, under her method
 audits), exaone_8b (her external matrix, under her runner's leg replay receipts), or

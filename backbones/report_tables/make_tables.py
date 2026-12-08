@@ -13,7 +13,7 @@ table is skipped.
 Every number a table prints comes from these files. The script also asserts the values
 the report quotes, so a drifted file stops the build.
 
-    python report_tables/make_tables.py --out DIR
+    python3 report_tables/make_tables.py --out DIR
 
 Writes DIR/*.tex and prints a check log.
 """

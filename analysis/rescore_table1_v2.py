@@ -33,9 +33,10 @@ CORE = (
     / "xiaoyi_2026-11-22_supplementary_code/source/deliverables"
     / "Conflict_QA_Submission_v7/code"
 )
-# The scorer imports its helpers as src.*, which must be the supplement's src/ even
-# where this repository's own src package is importable (an editable install puts the
-# repository root on sys.path). Nothing is written beside the supplement's sources.
+# The scorer imports its helpers as src.*, which must be the supplement's src/. Binding
+# it first keeps this repository's own src package from shadowing it wherever the
+# repository root is on sys.path (for example through PYTHONPATH). Nothing is written
+# beside the supplement's sources.
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(CORE))
 sys.modules["src"] = types.ModuleType("src")
