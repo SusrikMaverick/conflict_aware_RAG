@@ -303,6 +303,11 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("--check", action="store_true", help="exit 1 on a mismatch")
     args = parser.parse_args(argv)
+    if not DATA.exists():
+        sys.exit(
+            f"{DATA} is missing: download RAMDocs first, as analysis/README.md says"
+            " (analysis_E_evidence_map.py, Input)"
+        )
     rows = [json.loads(line) for line in DATA.read_text(encoding="utf-8").splitlines()]
     first, *lines = RUN.read_text(encoding="utf-8").splitlines()
     config = json.loads(first)["config"]

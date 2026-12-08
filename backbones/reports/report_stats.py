@@ -35,6 +35,11 @@ from report_check import Report
 
 ANALYSIS = Path(__file__).resolve().parents[1] / "analysis"
 MATRIX = Path("analysis/external_matrix_20261124")  # in her tree
+# The baseline matrix's scored rows that the six values read
+SCORED_ROWS = [
+    MATRIX / key / "per_question_engine.csv"
+    for key in ("qwen3_32b", "qwen35_35b", "exaone_8b")
+]
 Z95 = NormalDist().inv_cdf(0.975)
 OURS = "evidence_map"  # the pipeline without memory
 NEEDS_TREE = "set BASELINE_TREE to the folder of the baseline runs (README.md)"
@@ -221,6 +226,15 @@ def main(argv=None):
     if tree is not None and not tree.is_dir():
         print(f"refused: {tree} is unreadable here", file=sys.stderr)
         return 1
+    if tree is not None:
+        missing = [path for path in SCORED_ROWS if not (tree / path).is_file()]
+        if missing:
+            print(
+                f"refused: {tree} lacks {missing[0]}; BASELINE_TREE must name the"
+                " folder of the baseline runs (backbones/README.md, Settings)",
+                file=sys.stderr,
+            )
+            return 1
     report = Report()
     from_the_scored_files(report)
     from_her_tree(tree, report)
