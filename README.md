@@ -7,7 +7,9 @@ Qwen2.5-72B-Instruct-AWQ, with their saved runs in `runs/`. The team's methods a
 baselines, with the frozen inputs and labels of all 1,100 questions, their saved
 answers and the `answer_boundary_v2` scorer, are in `xiaoyi implementation/` and
 `xiaoyi_2026-11-22_supplementary_code/`. `backbones/` runs the pipeline on seven LLM
-backbones, and `analysis/` holds the analyses behind two of the report's tables.
+backbones, with its run records in a Hugging Face dataset, and `analysis/` holds the
+analyses of the 72B runs behind Table 1, Table 6 and the numbers the text quotes about
+them.
 
 Without Sol or a GPU, go to "Reproduce the report's results": the results listed
 there are rescored from the saved outputs, offline and on a CPU.
@@ -132,6 +134,18 @@ It prints every column of the table: answer match 130, 139, 194 and 194 of 500 (
 RAG, MADAM-RAG, the pipeline, the pipeline with memory), labeled wrong 97, 52, 173 and
 173, and the strict match, parse failures, calls and tokens (`analysis/README.md`).
 
+**The 72B paired tests and call accounting**: the McNemar tests and counts that the
+results section, the abstract (p < 0.001) and the conclusion quote about these runs, and
+the appendix's calls per question (`sec:formal`):
+
+```bash
+python3 analysis/ramdocs_72b_tests.py --check
+python3 analysis/call_accounting.py --check
+```
+
+Each prints every value beside the report's and exits 1 under `--check` when one
+differs other than as the script states (`analysis/README.md`).
+
 **Table 2** (`tab:benchmark-results`), its 7B block: the team's 13 methods on
 Qwen2.5-7B-Instruct over all three datasets, rescored from their saved answers:
 
@@ -149,27 +163,72 @@ block is 39 of the 51 `Qwen2.5-7B-Instruct` rows of
 file also holds four methods the table leaves out, and names four methods slightly
 differently (for example `Astute RAG (structured)`). Generating the saved answers
 again needs the models and a GPU (the supplement's `README.md`). The table's 72B
-fact-card block has no scripts or runs here yet.
+fact-card block is Zan Qureshi's: its code is on the branch
+`codex/ramdocs-72b-card-review` (versions A to D are commit `ea8233ea7`; the tip only
+makes the vLLM start-up timeout configurable), its input bundle on
+`codex/ramdocs-repro-package` (draft PR 1), and its outputs, with a `config.json` that
+records the commit they ran, on ASU Sol, not in this repository. The branch is not
+merged: it imports `src.eval`, which `main` no longer has.
 
-**The cross-backbone tables** (labels `tab:xb-*`) and the paired tests against the
-baselines on the same backbone: `backbones/README.md`, "Reproducing the results
-without a GPU". Rescoring needs only this repository; the paired tests and one table
-also read Xiaoyi He's course tree.
+**The cross-backbone tables** (labels `tab:xb-*`), the paired tests against the
+baselines on the same backbone and the statistics the text quotes:
+`backbones/README.md`, "Reproducing the results". The tables, verdicts and statistics
+rebuild from the committed scored files (`backbones/report_tables/make_tables.py`,
+`backbones/reports/report_stats.py`); rescoring each run from its own records needs the
+Hugging Face dataset of run records (123 MB). The paired tests, one table and six of the
+statistics also read Xiaoyi He's course tree.
 
-**Table 6** (`tab:wrong-mechanism`), where the pipeline's wrong answers come from:
-`analysis/README.md`. It needs RAMDocs (1.9 MB), downloaded first at its pinned
+**Table 6** (`tab:wrong-mechanism`), where the pipeline's wrong answers come from, and
+the counts the text adds to it: `python3 analysis/analysis_E_evidence_map.py --check`
+(`analysis/README.md`). It needs RAMDocs (1.9 MB), downloaded first at its pinned
 revision.
+
+**Numbers not rebuilt from this repository.** These results of the report have no
+script here:
+
+- The mechanism counts of the cross-backbone section, Appendix E and the conclusion:
+  how the losses to Plain RAG and FaithfulRAG split by cause on Qwen3.5-35B-A3B and
+  Qwen3-32B-AWQ (for example 24 of the 29 and 21 of the 41 RGB losses through the entity
+  split), the split counts of each backbone, the RAMDocs subgroup cells, 2.92 against
+  1.94 answers per question and the 69 of 86 forced choices that took the first
+  document; also the verdicts that sit 1 to 5 question flips from the threshold. They
+  come from Mo Topiwala's audit scripts, kept outside this repository, over the run
+  records and Xiaoyi He's baseline records.
+- The baseline side's cap and parse checks in Appendix E (for example 99% and 95% of
+  Self-reflection calls capped, and 211 of 220 and 281 of 429 failed Self-reflection
+  records that parse once a bold header is allowed): from the same audits, over her raw
+  records and request caches (about 2.4 GB).
+- The baselines on Qwen3-32B-AWQ, Qwen3.5-35B-A3B and EXAONE-3.5-7.8B: her
+  external-matrix runner and its scored files are in her course tree, on no branch here.
+  The pairing and the labeled-wrong table read the scored files through `XIAOYI_TREE`.
+- Table 2's 72B fact-card block and its "Effect of fact cards": Zan Qureshi's branch
+  above. The conclusion's p = 0.064 is an exact two-sided test on the 14 questions the
+  card review gained against the 5 it lost, computed by hand.
+- Rick Mukherjee's run time ("210 minutes", from Sol job logs that are not in the
+  repository: the runs record no timing, and `commands.md` gives about 3.5 hours) and
+  the AmbigDocs overlap check (25,268 training and 3,610 development questions).
+- Answers per question for MADAM-RAG and Plain RAG: the report's 1.66 and 1.83 need a
+  more lenient parse than the supplement's, which gives 1.67 and 1.84
+  (`analysis/ramdocs_72b_tests.py` prints both).
+- Appendix E's waiver details (Llama-3.3-70B's repeat check with 1 of 11 calls
+  unreadable without memory and 1 of 12 with it; EXAONE-3.5-7.8B's smoke gates): no
+  script prints them; they are the `problems` of the smoke and repeat receipts
+  (`runs/pipeline-*/{smoke,repeat}/*/finished.json`) in the downloaded run records.
 
 ## More in this repository
 
 - `backbones/`: the Evidence-Map pipeline on seven LLM backbones (Qwen2.5-7B,
   EXAONE-3.5-7.8B, Gemma-4-31B, Llama-3.3-70B, DeepSeek-V4-Flash, Qwen3-32B and
-  Qwen3.5-35B-A3B) over all 1,100 questions, with every run record, the scored files, the
-  paired tests against the baselines on the same backbone and the script behind the
-  report's cross-backbone tables. Rescoring needs no GPU: see `backbones/README.md`.
-- `analysis/`: the `answer_boundary_v2` rescore of the four 72B runs behind Table 1, and
-  the trace of each wrong answer the 72B pipeline listed back to its source document,
-  behind the report's wrong-answer table: see `analysis/README.md`.
+  Qwen3.5-35B-A3B) over all 1,100 questions: the runner, its tests, the scored files, the
+  paired tests against the baselines on the same backbone, the script behind the
+  report's cross-backbone tables and the statistics its text quotes. The run records
+  (request caches, question records, receipts) are the Hugging Face dataset
+  `muhammedhunaid/conflict-aware-rag-backbone-runs`. Reproducing the results needs no
+  GPU: see `backbones/README.md`.
+- `analysis/`: the `answer_boundary_v2` rescore of the four 72B runs behind Table 1, the
+  paired tests and counts the report quotes about them, the trace of each wrong answer
+  the 72B pipeline listed back to its source document behind the report's wrong-answer
+  table, and the appendix's call accounting: see `analysis/README.md`.
 
 ## Copyright and license
 
