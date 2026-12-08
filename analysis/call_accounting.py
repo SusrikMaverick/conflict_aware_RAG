@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """The call accounting of the final report's appendix (section sec:formal, after
 Proposition prop:cost), each value printed beside the report's: the 72B pipeline's
-calls per question step by step, the proposition's count checked on every question,
-and how MADAM-RAG's calls split into debate rounds and aggregation.
+calls per question step by step, and how MADAM-RAG's calls split into debate rounds and
+aggregation. As a consistency check of the trace against the call log, with no value
+of the report beside it, the proposition's count must also equal the recorded calls on
+every question; the script stops otherwise.
 
 Inputs, read-only, all in this repository:
   runs/ramdocs-pipeline-forced-vllm.jsonl  the pipeline's saved forced run without
@@ -108,14 +110,18 @@ def pipeline(inputs, ids, report):
             every(map_rule, n, "whenever more than one card is verified"),
             "whenever more than one card is verified",
         ),
-        (
-            "Proposition prop:cost's count equals the recorded calls",
-            every(proposition, n, "on every question"),
-            "on every question",
-        ),
     ]
     for label, ours, quoted in values:
         report.value(label, ours, quoted, WHERE)
+    if proposition != n:
+        sys.exit(
+            f"{PIPELINE}: Proposition prop:cost's count differs from the recorded calls"
+            f" on {n - proposition} of {n} questions"
+        )
+    print(
+        "  consistency check of the trace against the call log: Proposition"
+        " prop:cost's count equals the recorded calls on every question"
+    )
 
 
 def madam(inputs, ids, report):
