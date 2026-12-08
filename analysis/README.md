@@ -13,12 +13,11 @@ and the standard library only, and runs in about a second.
 
 The last three print each value beside the report's, through
 `backbones/reports/report_check.py`, and take `--check`, which exits 1 when a value
-differs from the report's other than as the script states. `ramdocs_72b_tests.py` pairs
-the runs with the exact McNemar test of `backbones/reports/compare_runs.py`. The two
-that read RAMDocs's document labels need RAMDocs itself, downloaded as described under
-`analysis_E_evidence_map.py` below: without it, `ramdocs_72b_tests.py` skips the four
-values that need it, and `analysis_E_evidence_map.py` stops with one line that says to
-download it.
+differs from the report's. `ramdocs_72b_tests.py` pairs the runs with the exact McNemar
+test of `backbones/reports/compare_runs.py`. The two that read RAMDocs's document labels
+need RAMDocs itself, downloaded as described under `analysis_E_evidence_map.py` below:
+without it, `ramdocs_72b_tests.py` skips the four values that need it, and
+`analysis_E_evidence_map.py` stops with one line that says to download it.
 
 ## `rescore_table1_v2.py`: the 72B runs under `answer_boundary_v2`
 
@@ -67,21 +66,16 @@ parser, scorer and run loading) and prints:
   23.2 and 22.8;
 - the pipeline's 306 questions without answer match: 189 miss a gold answer and 173
   list a labeled wrong one;
-- the one output that `--memory` changes;
-- answers per question for Plain RAG and MADAM-RAG;
+- the one output that `--memory` changes, and the 45 adjudications of the memory run in
+  which the memory tier was tried; it settled none, since no adjudication has the basis
+  "the model's memory";
+- answers per parsed output, that is, per output whose answer list the supplement's
+  parser (the one Table 1 uses) reads: 1.84 for Plain RAG, over 481 outputs, and 1.67
+  for MADAM-RAG, over 490;
 - with RAMDocs downloaded, the 257 questions without a misinformation document and the
   243 with one, the answer match of each run on both (124, 79, 81 and 70, 60, 49), and
   the first documents: 476 correct, 24 distractors, none misinformation. Without
   RAMDocs these are skipped.
-
-Three values differ from the report, and the script says why. Answers per question are
-1.84 (Plain RAG, over the 481 outputs whose answer list the parser reads) and 1.67
-(MADAM-RAG, over 490) under the supplement's parser, the one Table 1 uses; the report's
-1.83 and 1.66 came from an earlier parse of the answer lists that is not shipped and is
-not reconstructed here.
-And the memory run's traces show the memory tier tried in 45 adjudications, where the
-report says that no contradiction reached it; the memory tier settled none of them,
-since no adjudication has the basis "the model's memory".
 
 ## `analysis_E_evidence_map.py`: where the pipeline's wrong answers come from
 
@@ -123,7 +117,7 @@ Then come five numbered sections. In sections 1 to 4, where the report quotes a 
 the script prints it in parentheses beside its own: on every line of section 1, for the
 243 questions and the 41% of section 2, and for the 91 of section 4. Section 5 and a
 closing `[check]` block print every value the report quotes beside the report's, the
-block for sections 1 to 4; `--check` exits 1 when one differs other than as stated.
+block for sections 1 to 4; `--check` exits 1 when one differs.
 
 1. The headline, rescored with the logic of `src/ramdocs.py`: answer match 194 of 500
    (38.8%), 173 questions that list a labeled wrong answer, and per question 8.4 calls,
@@ -151,10 +145,10 @@ block for sections 1 to 4; `--check` exits 1 when one differs other than as stat
    facts, 1 by a majority); none of the 17 reached a forced pick. The other 119 wrong
    questions (69%) involve no entity-swap near-copy: in 71 an entry that lists the
    wrong answer cites a misinformation document, and in 48 those entries cite only
-   correct documents. Of the 56 forced choices, 54 left standing an answer that is not
-   a labeled wrong answer. Counted instead by the documents behind the standing answer,
-   it is 53: in questions 45, 163 and 409 only misinformation documents give it. The
-   report's "non-misinformation answer" reads either way, and the script prints both.
+   correct documents. Of the 56 forced choices, 54 left standing an answer not labeled
+   wrong, the count the report quotes. Counted instead by the documents behind the
+   standing answer, it is 53: in questions 45, 163 and 409 only misinformation documents
+   give it. The script prints that count for information, with no report value.
 
 ## `call_accounting.py`: the calls per question
 

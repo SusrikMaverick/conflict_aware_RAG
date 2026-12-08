@@ -147,9 +147,9 @@ python3 analysis/call_accounting.py --check
 ```
 
 Each prints every value beside the report's and exits 1 under `--check` when one
-differs other than as the script states (`analysis/README.md`). Four values of
-`ramdocs_72b_tests.py`, the counts by misinformation document and by first document,
-need RAMDocs, downloaded as for Table 6 below; without it they are skipped.
+differs (`analysis/README.md`). Four values of `ramdocs_72b_tests.py`, the counts by
+misinformation document and by first document, need RAMDocs, downloaded as for Table 6
+below; without it they are skipped.
 
 **Table 2** (`tab:benchmark-results`), its 7B block: the team's 13 methods on
 Qwen2.5-7B-Instruct over all three datasets, rescored from their saved answers:
@@ -227,10 +227,6 @@ results of the report:
 - MADAM-RAG's labeled-wrong count in the midterm, 54 questions, which the conclusion
   sets against Table 1's 52: no script here gives 54; `analysis/rescore_table1_v2.py`
   gives the 52.
-- Answers per question for MADAM-RAG and Plain RAG: the report's 1.66 and 1.83 came
-  from an earlier parse of the answer lists that is not shipped and is not
-  reconstructed here; the supplement's parser, which Table 1 uses, gives 1.67 and 1.84 (`analysis/ramdocs_72b_tests.py` prints its
-  1.84 and 1.67 beside the report's values).
 - Appendix E's waiver details (Llama-3.3-70B's repeat check with 1 of 11 calls
   unreadable without memory and 1 of 12 with it; EXAONE-3.5-7.8B's smoke gates) and
   Mistral-Small-4-119B's failed repeat check, which changed a reply in both variants:
