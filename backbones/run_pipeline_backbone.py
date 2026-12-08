@@ -64,8 +64,8 @@ XIAOYI = setting("XIAOYI_TREE")
 # version, the GPUs this runner may use there, the free memory a launch must leave on
 # each of them, and the server environment it needs beyond ours.
 RUNTIMES = {
-    # Xiaoyi's vLLM in her tree, run read-only, with her server env
-    # (queue_external_matrix.py:23-27); filled in below from XIAOYI_TREE.
+    # Xiaoyi's vLLM in her tree, run read-only, with the server env of her course
+    # tree's work/queue_external_matrix.py; filled in below from XIAOYI_TREE.
     "wolf": dict(
         setting="XIAOYI_TREE",
         vllm=None,
@@ -162,8 +162,8 @@ PAIRED_LIMITATION = (
     "pipeline rows: one request at a time), so these records reproduce from the "
     "request cache, not by re-querying"
 )
-# Xiaoyi's planning/external_matrix_20261124/protocol.json L19-33 (name, revision,
-# dtype) and work/queue_external_matrix.py:28-35 (EXAONE: max-num-seqs 4, 8192
+# From Xiaoyi's course tree: planning/external_matrix_20261124/protocol.json (name,
+# revision, dtype) and work/queue_external_matrix.py (EXAONE: max-num-seqs 4, 8192
 # batched tokens, no async scheduling, remote code).
 BACKBONES = {
     "exaone_8b": dict(
@@ -193,8 +193,8 @@ BACKBONES = {
         limitation=LIMITATION,
     ),
     # The checkpoint behind the Qwen2.5-7B pipeline rows (revision and file hashes in
-    # their protocol.json), served as those rows were (Xiaoyi's work/
-    # teammate_queue.py:23-28): bf16, one request at a time, 4096 batched tokens, and
+    # their protocol.json), served as those rows were (work/teammate_queue.py in
+    # Xiaoyi's course tree): bf16, one request at a time, 4096 batched tokens, and
     # async scheduling left at vLLM's default, which is on in 0.17.1 and in 0.32.
     "qwen25_7b": dict(
         name="Qwen/Qwen2.5-7B-Instruct",
@@ -289,21 +289,21 @@ BACKBONES = {
     ),
     # Xiaoyi's two external-matrix Qwen backbones (her keys), from the hub snapshots of
     # her revisions, with her launches (planning/external_matrix_20261124/
-    # qwen3_32b_engine_launch.json:2-29, qwen35_35b_engine_launch.json:2-32): bf16,
-    # max-num-seqs 8, 8192 batched tokens, no async scheduling, no remote code,
-    # vLLM's default tokenizer mode, one GPU. Deviations: the beast runtime (vLLM 0.32
-    # on H200, its server env) where hers was vLLM 0.17.1 on L40S; our name, port and
-    # memory share; and kernel-selection flags (approved before the runs) where a flag
-    # brings back a kernel family hers used that vLLM 0.32 on sm90 would not pick.
+    # qwen3_32b_engine_launch.json and qwen35_35b_engine_launch.json in her course
+    # tree): bf16, max-num-seqs 8, 8192 batched tokens, no async scheduling, no
+    # remote code, vLLM's default tokenizer mode, one GPU. Deviations: the beast
+    # runtime (vLLM 0.32 on H200, its server env) where hers was vLLM 0.17.1 on L40S;
+    # our name, port and memory share; and kernel-selection flags (approved before the
+    # runs) where a flag brings back a kernel family hers used that vLLM 0.32 on sm90
+    # would not pick.
     # Each limitation names the kernels that still differ. A flag could also pin
-    # attention, and by choice does not: FlashAttention 2 in both her logs
-    # (logs/external_matrix_server_qwen3_32b_engine.log:23 and
-    # logs/external_matrix_server_qwen35_35b_engine.log:27), 3 in 0.32 on sm90
-    # (vllm/v1/attention/backends/fa_utils.py:99-101) unless --attention-config sets
-    # flash_attn_version (vllm/config/attention.py:57).
-    # Here AWQ ran on Marlin in hers (logs/external_matrix_server_qwen3_32b_engine.log
-    # line 11); 0.32 would take Machete (vllm/model_executor/kernels/linear/
-    # __init__.py:523-532).
+    # attention, and by choice does not: FlashAttention 2 in both her server logs
+    # (logs/external_matrix_server_qwen3_32b_engine.log and
+    # logs/external_matrix_server_qwen35_35b_engine.log in her course tree), 3 in
+    # 0.32 on sm90 (vllm/v1/attention/backends/fa_utils.py:99-101) unless
+    # --attention-config sets flash_attn_version (vllm/config/attention.py:57).
+    # Here AWQ ran on Marlin in hers (her Qwen3-32B server log); 0.32 would take
+    # Machete (vllm/model_executor/kernels/linear/__init__.py:523-532).
     "qwen3_32b": dict(
         name="Qwen/Qwen3-32B-AWQ",
         revision="0499c3ac83fdef8810b907a23894ba91e95eddd8",
@@ -329,7 +329,7 @@ BACKBONES = {
             "attention on FlashAttention 3, hers on FlashAttention 2"
         ),
         # Her client's requests at a time (planning/external_matrix_20261124/
-        # protocol.json:71, work/external_matrix.py:198).
+        # protocol.json and work/external_matrix.py in her course tree).
         baseline_workers=8,
     ),
     # Hers adds --quantization moe_wna16 --language-model-only (text only). Kernels,
@@ -338,11 +338,12 @@ BACKBONES = {
     #   moe_wna16.py:365-390), which runs CUDA moe_wna16_gemm while tokens x top-k 8 /
     #   256 experts <= 6, so in every step of at most 192 tokens (each decode-only
     #   step), and Triton above (layers/fused_moe/fused_moe.py:866-897, 1215-1223).
-    #   Her log's MoE line (logs/external_matrix_server_qwen35_35b_engine.log:47) is
-    #   the config lookup both paths run. No 0.32 backend has that split: --moe-backend
-    #   triton runs Triton in every step (layers/fused_moe/experts/triton_moe.py:
-    #   755-805); the default, Humming (layers/fused_moe/oracle/int_wna16.py:126-143),
-    #   matches neither.
+    #   The MoE line of her server log, in her course tree
+    #   (logs/external_matrix_server_qwen35_35b_engine.log), is the config lookup
+    #   both paths run. No 0.32 backend has that split: --moe-backend triton runs
+    #   Triton in every step (layers/fused_moe/experts/triton_moe.py:755-805); the
+    #   default, Humming (layers/fused_moe/oracle/int_wna16.py:126-143), matches
+    #   neither.
     # - GDN prefill: FLA Triton in hers (0.17.1 takes FlashInfer only on sm90:
     #   models/qwen3_next.py:156-162); 0.32 on sm90 would take FlashInfer (layers/
     #   mamba/gdn/qwen_gdn_linear_attn.py:171-189), hence --gdn-prefill-backend triton.
@@ -544,8 +545,8 @@ def check_revision(model_path, revision):
 def server_argv(
     served, model_path, port, util, dtype, max_num_seqs, trust_remote_code, tp=1
 ):
-    """The backbone's pinned launch (EXAONE: Xiaoyi's, queue_external_matrix.py:28-35)
-    on `tp` GPUs; ours in name, port, memory share."""
+    """The backbone's pinned launch (EXAONE: Xiaoyi's, from her course tree's
+    work/queue_external_matrix.py) on `tp` GPUs; ours in name, port, memory share."""
     backbone = BACKBONES[backbone_key(model_path)]
     vllm = RUNTIMES[backbone["runtime"]]["vllm"]
     argv = [str(vllm), "serve", str(model_path), "--served-model-name", served]
@@ -996,10 +997,10 @@ def check_server(server, served, tokenizer, port, read_proc=proc_info):
 
 
 def server_env(served, gpus, runtime):
-    """The server environment of Xiaoyi's queue (queue_external_matrix.py:23-27) with
-    our GPUs and cache dirs, plus what the runtime needs (on wolf, her headers and
-    deps); --trust-remote-code writes under HF_HOME. The caller's PYTHONPATH and
-    CPATH never reach the server."""
+    """The server environment of Xiaoyi's queue (work/queue_external_matrix.py in her
+    course tree) with our GPUs and cache dirs, plus what the runtime needs (on wolf,
+    her headers and deps); --trust-remote-code writes under HF_HOME. The caller's
+    PYTHONPATH and CPATH never reach the server."""
     env = {k: v for k, v in os.environ.items() if k not in ("PYTHONPATH", "CPATH")}
     env.update(
         CUDA_VISIBLE_DEVICES=",".join(map(str, gpus)),

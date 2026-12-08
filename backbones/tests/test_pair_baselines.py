@@ -266,7 +266,7 @@ def make_matrix(tree, key="qwen3_32b"):
 
 
 def her_rows(scored, key="qwen3_32b"):
-    """Her per-question rows of scored records (work/external_matrix.py:220)."""
+    """Her per-question rows of scored records, as her runner writes them."""
     return [
         dict(
             model=key,
@@ -282,8 +282,8 @@ def her_rows(scored, key="qwen3_32b"):
 
 def score_matrix(tree, run, key="qwen3_32b", legs=("engine",)):
     """Her per_question_<leg>.csv for the records of each leg (make_matrix's: the
-    engine's), scored as her runner scores them (work/external_matrix.py:215-223),
-    with the scorer itself."""
+    engine's), scored as her runner (work/external_matrix.py in her course tree)
+    scores them, with the scorer itself."""
     for leg in legs:
         scored = {}
         for method in pb.LEGS[leg]:
@@ -369,7 +369,6 @@ def test_matrix_baselines_need_their_audits(tmp_path):
     questions = make_matrix(tree)
     (tree / pb.XA / "method_audits/qwen3_32b/plain_1024.json").unlink()
     # her TruthfulRAG leg writes its records one at a time and no method audit
-    # (work/external_matrix.py:151,206)
     (questions / "truthfulrag_label_free").mkdir()
     started = questions / "truthfulrag_label_free/cb-0000.json"
     started.write_text(json.dumps(record("cb-0000", "truthfulrag_label_free", RIGHT)))
@@ -403,10 +402,10 @@ def test_matrix_baselines_refuse_an_audit_that_fails(field, value, tmp_path):
 def make_replay(tree, run, key="exaone_8b"):
     """A tiny copy of her external-matrix layout for a backbone with no method audits:
     all 8 methods' records (with our inputs' digests), each leg's launch record and
-    the receipt her runner writes once it has replayed the whole leg
-    (work/external_matrix.py:206), her per_question_<leg>.csv, and her matrix rows,
-    all Complete. The engine baselines answer every question right but one MADAM-RAG
-    parse error; TruthfulRAG answers every question wrong."""
+    the receipt her runner writes once it has replayed the whole leg, her
+    per_question_<leg>.csv, and her matrix rows, all Complete. The engine baselines
+    answer every question right but one MADAM-RAG parse error; TruthfulRAG answers
+    every question wrong."""
     (tree / pb.PLAN).mkdir(parents=True, exist_ok=True)
     if not (tree / pb.PROTOCOL).exists():
         (tree / pb.PROTOCOL).write_text(json.dumps(HER_PROTOCOL))
@@ -631,7 +630,7 @@ def test_check_matrix_scores_refuses_any_difference(tmp_path, run):
 
 
 def test_check_matrix_scores_per_leg(tmp_path, run):
-    """Each paired method against its own leg's file (work/external_matrix.py:223);
+    """Each paired method against its own leg's file, as her runner writes them;
     the rows of a method not paired here are not compared."""
     records = {
         method: [

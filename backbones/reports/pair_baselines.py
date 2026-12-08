@@ -33,8 +33,8 @@ from compare_runs import OUTCOME, mcnemar  # noqa: E402
 import run_pipeline_backbone as rpb  # noqa: E402
 
 OURS = ("evidence_map", "evidence_map_memory")
-# Her protocol's order (planning/external_matrix_20261124/protocol.json:53-62). Her
-# engine runs the first seven; TruthfulRAG is a separate graph workflow.
+# Her protocol's order (planning/external_matrix_20261124/protocol.json in her course
+# tree). Her engine runs the first seven; TruthfulRAG is a separate graph workflow.
 BASELINES = (
     "plain_1024",
     "madam",
@@ -46,8 +46,8 @@ BASELINES = (
     "truthfulrag_label_free",
 )
 ENGINE, TRUTHFUL_METHOD = BASELINES[:-1], BASELINES[-1]
-# Her runner scores each leg into its own per_question_<leg>.csv
-# (work/external_matrix.py:223)
+# Her runner (work/external_matrix.py in her course tree) scores each leg into its
+# own per_question_<leg>.csv
 LEGS = {"engine": ENGINE, "truthful": (TRUTHFUL_METHOD,)}
 # Where her records of each backbone are: her external matrix, or for Qwen2.5-7B the
 # git-tracked supplement's copy of the historical runs behind the 75-row table. Her
@@ -59,7 +59,7 @@ SOURCES = {
     "qwen25_7b": "supplement",
     "exaone_8b": "replay",
 }
-# The statuses her runner's verify() counts as failed (work/external_matrix.py:163)
+# The statuses her runner's verify() counts as failed
 FAILED = ("error", "parse_error")
 # In her tree (rpb.XIAOYI)
 MATRIX = Path("runs/external_matrix_20261124")
@@ -154,13 +154,13 @@ def check_records(records, method, labels, hashes):
 
 def matrix_baselines(key, labels, tree):
     """Her external-matrix records of `key`, by method: (records, receipts,
-    unavailable). A method is paired only under her complete exact-replay audit, as her
-    receipt_valid rule (work/audit_external_method.py:22-35) checks it: its folder
-    holds exactly the audited files, and every file the audit hashed (her code, plan,
-    inputs, requests and these outputs) still has its sha256. A method with no records
-    folder, or with records but no audit (her TruthfulRAG leg writes its records one at
-    a time and no method audit, work/external_matrix.py:151,206), is unavailable, with
-    her status from Model_Method_Matrix.csv. An audit that fails is refused."""
+    unavailable). A method is paired only under her complete exact-replay audit, as the
+    receipt_valid rule of her course tree's work/audit_external_method.py checks it:
+    its folder holds exactly the audited files, and every file the audit hashed (her
+    code, plan, inputs, requests and these outputs) still has its sha256. A method
+    with no records folder, or with records but no audit (her TruthfulRAG leg writes
+    its records one at a time and no method audit), is unavailable, with her status
+    from Model_Method_Matrix.csv. An audit that fails is refused."""
     with (tree / XA / "Model_Method_Matrix.csv").open(newline="") as f:
         matrix = {r["method"]: r for r in csv.DictReader(f) if r["model"] == key}
     records, receipts, unavailable = {}, {}, {}
@@ -226,15 +226,15 @@ def replay_baselines(key, labels, tree):
     """Her external-matrix records of `key` under her runner's own receipts, for a
     backbone with no method audits: (records, receipts, unavailable). Her runner writes
     a leg's <leg>_replay.json only once it has replayed the whole leg from its saved
-    responses and verify() has found one record per question
-    (work/external_matrix.py:157-171, :206): the engine replay re-runs every record and
-    matches it exactly (:194-195), the TruthfulRAG replay reuses its saved graphs and
-    outputs and checks request integrity only (her protocol.json `replay`). A method is
-    paired only if its leg's receipt is complete for every labelled question; without
-    one it is unavailable, with her status from Model_Method_Matrix.csv. A receipt
-    whose n or failed (her verify() count) for a method is not its records' now is
-    refused. Her receipts hash no file, so each method's records_sha256 keeps the
-    sha256 of the JSON of {file name: sha256 of its bytes}, keys sorted."""
+    responses and verify() has found one record per question: the engine replay
+    re-runs every record and matches it exactly, the TruthfulRAG replay reuses its
+    saved graphs and outputs and checks request integrity only (her protocol.json
+    `replay`). A method is paired only if its leg's receipt is complete for every
+    labelled question; without one it is unavailable, with her status from
+    Model_Method_Matrix.csv. A receipt whose n or failed (her verify() count) for a
+    method is not its records' now is refused. Her receipts hash no file, so each
+    method's records_sha256 keeps the sha256 of the JSON of {file name: sha256 of its
+    bytes}, keys sorted."""
     with (tree / XA / "Model_Method_Matrix.csv").open(newline="") as f:
         matrix = {r["method"]: r for r in csv.DictReader(f) if r["model"] == key}
     records, receipts, unavailable = {}, {}, {}

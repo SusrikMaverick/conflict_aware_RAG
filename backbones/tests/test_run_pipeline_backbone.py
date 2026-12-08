@@ -59,7 +59,7 @@ def hub_snapshot(repo, revision):
 
 QWEN_HUB = hub_snapshot("Qwen/Qwen2.5-7B-Instruct", REV_QWEN)
 # Xiaoyi's external-matrix Qwen3 backbones: her key, the hub repo and the revision she
-# served (planning/external_matrix_20261124/protocol.json L3-18).
+# served (planning/external_matrix_20261124/protocol.json in her course tree).
 QWEN3 = dict(
     qwen3_32b=("Qwen/Qwen3-32B-AWQ", "0499c3ac83fdef8810b907a23894ba91e95eddd8"),
     qwen35_35b=(
@@ -597,10 +597,10 @@ def test_revision_from_hub_snapshot(tmp_path):
 
 @core
 def test_qwen25_7b_launch_is_the_7b_rows_launch(tmp_path):
-    # The server behind the Qwen2.5-7B pipeline rows: Xiaoyi's
-    # work/teammate_queue.py:23-28 (sha256 5a7232e1... in their protocol.json). Its
-    # vLLM 0.17.1 left async scheduling at the default, which was on (logs/
-    # teammate_gpu2.log:11); vLLM 0.32 also turns it on when the flag is absent.
+    # The server behind the Qwen2.5-7B pipeline rows: work/teammate_queue.py in
+    # Xiaoyi's course tree (sha256 5a7232e1... in their protocol.json). Its vLLM
+    # 0.17.1 left async scheduling at the default, which was on (her server log,
+    # logs/teammate_gpu2.log); vLLM 0.32 also turns it on when the flag is absent.
     original = ["--served-model-name", "teammate-qwen25-7b", "--host", "127.0.0.1"]
     original += ["--port", "8622", "--dtype", "bfloat16", "--max-model-len", "32768"]
     original += ["--gpu-memory-utilization", "0.48", "--max-num-seqs", "1"]
@@ -809,7 +809,7 @@ def test_no_template_kwargs_for_a_mistral_mode_server(tmp_path, fake, monkeypatc
     assert rpb.sends_template_kwargs(mistral) is False
     assert rpb.sends_template_kwargs(qwen) is True
     # Qwen3 and Qwen3.5 turn thinking off only through these kwargs, as Xiaoyi's
-    # client did (work/external_matrix.py:45-50).
+    # client did (work/external_matrix.py in her course tree).
     for repo, revision in QWEN3.values():
         assert rpb.sends_template_kwargs(snapshot(tmp_path, repo, revision)) is True
 
@@ -1207,8 +1207,8 @@ def test_qwen3_entries_follow_xiaoyis_files(key):
     assert (spec["repository"], spec["revision"]) == QWEN3[key]
     assert (entry["name"], entry["revision"]) == QWEN3[key]
     assert spec["compute_dtype"] == entry["dtype"]
-    # Her client's requests at a time per method (work/external_matrix.py:198), which
-    # score sets beside the full run's own in each scored row.
+    # Her client's requests at a time per method (work/external_matrix.py in her
+    # course tree), which score sets beside the full run's own in each scored row.
     assert entry["baseline_workers"] == protocol["workers"] == 8
     launch = load(plan / f"{key}_engine_launch.json")
     assert launch["args"][2] == str(XIAOYI / "models" / spec["name"])
@@ -2076,8 +2076,9 @@ def test_no_labels_during_run(tmp_path, fake, monkeypatch):
 
 @core
 def test_server_argv(monkeypatch):
-    # Xiaoyi's exaone_8b launch (queue_external_matrix.py:28-35) with our name, port
-    # and memory share substituted, run by the wolf runtime's vLLM (in her tree).
+    # Xiaoyi's exaone_8b launch (work/queue_external_matrix.py in her course tree)
+    # with our name, port and memory share substituted, run by the wolf runtime's
+    # vLLM (in her tree).
     vllm = Path("/her/tree/.backbone-venv/bin/vllm")
     monkeypatch.setitem(rpb.RUNTIMES["wolf"], "vllm", vllm)
     expected = [

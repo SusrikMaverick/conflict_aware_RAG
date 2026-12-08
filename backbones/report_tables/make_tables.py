@@ -51,7 +51,7 @@ BACKBONES = [
 ]
 NAME = {k: n for k, n, _ in BACKBONES}
 PAIRED = [k for k, _, paired in BACKBONES if paired]
-# Table 1 footnotes: a, the Qwen2.5-7B rerun; b, a recorded waiver
+# tab:xb-match footnotes: a, the Qwen2.5-7B rerun; b, a recorded waiver
 FOOTNOTE = {"qwen25_7b": "$^{a}$", "exaone_8b": "$^{b}$", "llama33_70b_fp8": "$^{b}$"}
 
 BASELINE_ORDER = [
@@ -64,7 +64,7 @@ BASELINE_ORDER = [
     "RobustRAG (keyword)",
     "TruthfulRAG (label-free)",
 ]
-# The report's own names (mid_report.tex:79), plus TruthfulRAG.
+# The report's own names (tab:benchmark-results), plus TruthfulRAG.
 BASELINE_LABEL = {
     "Plain RAG": "Plain RAG",
     "MADAM-RAG": "MADAM-RAG",
