@@ -28,12 +28,18 @@ def test_check_passes_on_the_saved_runs(capsys):
     assert "p < 0.001 | report, abstract: p < 0.001 | equal" in out
 
 
-def test_the_known_differences_are_stated(capsys):
-    assert tests72.main([]) == 0
+def test_answers_per_parsed_output_and_the_memory_tier_equal_the_report(capsys):
+    assert tests72.main(["--check"]) == 0
     out = capsys.readouterr().out
-    assert "1.84 | report, sec:results: 1.83 | differs as known:" in out
-    assert "1.67 | report, sec:results: 1.66 | differs as known:" in out
-    assert "45 | report, sec:results: 0 | differs as known:" in out
+    for line in (
+        "Plain RAG, over 481 parsed outputs: 1.84 | report, sec:results: 1.84 | equal",
+        "MADAM-RAG, over 490 parsed outputs: 1.67 | report, sec:results: 1.67 | equal",
+        "outputs that differ between the two runs: 1 | report, sec:results: 1 | equal",
+        "the memory tier was tried: 45 | report, sec:results: 45 | equal",
+        "the memory tier settled: 0 | report, sec:results: 0 | equal",
+    ):
+        assert line in out
+    assert "differs as known" not in out
 
 
 def test_a_run_read_in_place_of_another_fails_the_check(monkeypatch, capsys):
@@ -77,19 +83,17 @@ def test_the_memory_tier_settles_only_on_its_own_basis(capsys):
     )
 
 
-def test_the_earlier_parse_note_counts_the_outputs_it_read(capsys):
-    # 25 readable lists with 46 answers (1.84) and a parse failure; 3 with 5 (1.67)
+def test_answers_are_counted_over_the_parsed_outputs_only(capsys):
+    # 25 parsed lists with 46 answers (1.84) and one output the parser cannot read,
+    # which stays out of the mean (46 over 26 would be 1.77); 3 with 5 answers (1.67)
     plain = [{"answers": 2, "failed": 0}] * 21 + [{"answers": 1, "failed": 0}] * 4
     madam = [{"answers": 2, "failed": 0}] * 2 + [{"answers": 1, "failed": 0}]
     scored = {
         tests72.PLAIN: plain + [{"answers": 0, "failed": 1}],
         tests72.MADAM: madam,
     }
-    tests72.answers_per_question(scored, tests72.Report())
+    tests72.answers_per_parsed_output(scored, tests72.Report())
     out = capsys.readouterr().out
-    assert "1.84 | report, sec:results: 1.83 | differs as known:" in out
-    assert "gives 1.84 over the 25 outputs whose list it reads" in out
-    assert "gives 1.67 over the 3 outputs whose list it reads" in out
-    assert "came from an earlier parse of the answer lists that is not shipped" in out
-    assert "lenient" not in out
-    assert "only" not in out
+    assert "Plain RAG, over 25 parsed outputs: 1.84 | report, sec:results: 1.84" in out
+    assert "MADAM-RAG, over 3 parsed outputs: 1.67 | report, sec:results: 1.67" in out
+    assert "MISMATCH" not in out

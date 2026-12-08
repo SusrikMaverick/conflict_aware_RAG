@@ -36,10 +36,16 @@ def test_section_5_prints_the_table_6_extras_beside_the_report(capsys):
         "other facts / majority: 2 / 1 | report, sec:results: 2 / 1 | equal",
         "forced pick: 0 | report, sec:results: 0 | equal",
         "119 (69%) = 71 + 48 | report, sec:results: 119 (69%) = 71 + 48 | equal",
-        "not a labeled wrong answer: 54 | report, sec:results: 54 | equal",
+        "standing answer is not labeled wrong: 54 | report, sec:results: 54 | equal",
     ):
         assert line in section
-    assert "53 | report, sec:results: 54 | differs as known:" in section
+    # counted by the documents' type instead: printed with no report value
+    assert (
+        "\n  for information, with no report value: by the documents' type, a document"
+        " other than misinformation gives the standing answer in 53 of the 56; only"
+        " misinformation documents give it in questions [45, 163, 409]\n"
+    ) in section
+    assert "differs as known" not in out
 
 
 @needs_ramdocs
