@@ -14,10 +14,10 @@ sys.path.insert(0, str(BASE / "reports"))
 
 import report_stats as rs  # noqa: E402
 
-TREE = os.environ.get("XIAOYI_TREE")
+TREE = os.environ.get("BASELINE_TREE")
 needs_her_tree = pytest.mark.skipif(
     not TREE or not Path(TREE).is_dir(),
-    reason="Xiaoyi's tree is unreadable (XIAOYI_TREE)",
+    reason="the baseline tree is unreadable (BASELINE_TREE)",
 )
 
 
@@ -40,7 +40,7 @@ def test_flips_to_the_threshold():
 
 
 def test_check_passes_on_the_committed_files_without_her_tree(monkeypatch, capsys):
-    monkeypatch.delenv("XIAOYI_TREE", raising=False)
+    monkeypatch.delenv("BASELINE_TREE", raising=False)
     assert rs.main(["--check"]) == 0
     out = capsys.readouterr().out
     assert "MISMATCH" not in out
@@ -53,7 +53,7 @@ def test_check_passes_on_the_committed_files_without_her_tree(monkeypatch, capsy
         ": 1 | report, app:xb: 1 | equal",
     ):
         assert line in out
-    assert "skipped, set XIAOYI_TREE" in out
+    assert "skipped, set BASELINE_TREE" in out
 
 
 @needs_her_tree
@@ -73,7 +73,7 @@ def test_check_passes_with_her_tree(capsys):
 
 
 def test_a_drifted_scored_file_fails_the_check(monkeypatch, tmp_path):
-    monkeypatch.delenv("XIAOYI_TREE", raising=False)
+    monkeypatch.delenv("BASELINE_TREE", raising=False)
     analysis = tmp_path / "analysis"
     shutil.copytree(BASE / "analysis", analysis)
     summary = analysis / "pipeline-llama33_70b_fp8/summary.csv"
@@ -91,7 +91,7 @@ def test_a_drifted_scored_file_fails_the_check(monkeypatch, tmp_path):
 
 
 def test_a_tree_setting_that_names_no_tree_is_refused(monkeypatch, tmp_path, capsys):
-    monkeypatch.setenv("XIAOYI_TREE", str(tmp_path / "absent"))
+    monkeypatch.setenv("BASELINE_TREE", str(tmp_path / "absent"))
     assert rs.main(["--check"]) == 1
     assert (
         f"refused: {tmp_path / 'absent'} is unreadable here" in capsys.readouterr().err

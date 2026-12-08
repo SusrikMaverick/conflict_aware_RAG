@@ -6,7 +6,14 @@ import subprocess
 import sys
 from pathlib import Path
 
+import pytest
+
 BASE = Path(__file__).resolve().parents[1]
+TREE = os.environ.get("BASELINE_TREE")
+needs_the_baseline_tree = pytest.mark.skipif(
+    not TREE or not Path(TREE).is_dir(),
+    reason="the baseline tree is unreadable (BASELINE_TREE)",
+)
 # The nine tables that need no baseline tree, each with its LaTeX label
 TABLES = {
     "xb-match.tex": "tab:xb-match",
@@ -48,9 +55,11 @@ KEYS = [
 ]
 
 
-def make_tables(out):
-    """make_tables.py --out `out` in a new interpreter, without the baseline tree."""
-    env = {k: v for k, v in os.environ.items() if k != "XIAOYI_TREE"}
+def make_tables(out, **settings):
+    """make_tables.py --out `out` in a new interpreter, with the baseline tree only
+    where `settings` give it."""
+    env = {k: v for k, v in os.environ.items() if k != "BASELINE_TREE"}
+    env.update(settings)
     command = [sys.executable, str(BASE / "report_tables/make_tables.py")]
     return subprocess.run(
         command + ["--out", str(out)],
@@ -68,7 +77,7 @@ def test_nine_tables_rebuild_from_the_committed_files(tmp_path):
     assert sorted(p.name for p in tmp_path.iterdir()) == sorted(TABLES)
     for name, label in TABLES.items():
         assert f"\\label{{{label}}}" in (tmp_path / name).read_text(), name
-    assert "skipped xb-app-wrong.tex: set XIAOYI_TREE" in found.stdout
+    assert "skipped xb-app-wrong.tex: set BASELINE_TREE" in found.stdout
 
 
 def test_the_runs_table_reads_the_receipts_kept_in_git(tmp_path):
@@ -81,3 +90,16 @@ def test_the_runs_table_reads_the_receipts_kept_in_git(tmp_path):
         f" runs/pipeline-{key}/run_manifest.json"
         for key in KEYS
     ]
+
+
+@needs_the_baseline_tree
+def test_the_labeled_wrong_table_reads_the_baseline_tree(tmp_path):
+    found = make_tables(tmp_path, BASELINE_TREE=TREE)
+    assert found.returncode == 0, found.stderr
+    names = sorted(p.name for p in tmp_path.iterdir())
+    assert names == sorted([*TABLES, "xb-app-wrong.tex"])
+    wrong = (tmp_path / "xb-app-wrong.tex").read_text()
+    assert "\\label{tab:xb-app-wrong}" in wrong
+    readout = "BASELINE_TREE/analysis/external_matrix_20261124/Results_Readout.md"
+    assert f"% Baselines: {readout}" in wrong
+    assert "skipped" not in found.stdout

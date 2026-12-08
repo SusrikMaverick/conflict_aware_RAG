@@ -2,7 +2,7 @@
 Xiaoyi's baselines on the same backbone, question by question.
 
 The synthetic tests use a tiny label set and the real pinned scorer. The real-data
-tests read her tree (XIAOYI_TREE) and skip where it is unset or unreadable.
+tests read the baseline tree (BASELINE_TREE) and skip where it is unset or unreadable.
 """
 
 import csv
@@ -26,7 +26,7 @@ import pair_baselines as pb  # noqa: E402
 rpb = pb.rpb
 needs_her_tree = pytest.mark.skipif(
     rpb.XIAOYI is None or not rpb.XIAOYI.is_dir(),
-    reason="Xiaoyi's tree is unreadable (XIAOYI_TREE)",
+    reason="the baseline tree is unreadable (BASELINE_TREE)",
 )
 
 
@@ -42,7 +42,7 @@ def needs_records(*paths):
 
 # The EXAONE-7.8B run in runs/ names the tree whose vLLM served it
 # (<tree>/.backbone-venv/bin/vllm): its rows pair as served on wolf only when
-# XIAOYI_TREE is that tree. Without the records, needs_records skips first.
+# BASELINE_TREE is that tree. Without the records, needs_records skips first.
 EXAONE_MANIFEST = BASE / "runs/pipeline-exaone_8b/run_manifest.json"
 needs_the_exaone_runs_tree = pytest.mark.skipif(
     EXAONE_MANIFEST.exists()
@@ -50,7 +50,7 @@ needs_the_exaone_runs_tree = pytest.mark.skipif(
         json.loads(EXAONE_MANIFEST.read_text())["protocol"]["runtime"]["vllm_binary"]
     ).parents[2]
     != rpb.XIAOYI,
-    reason="XIAOYI_TREE is not the tree the EXAONE-7.8B run in runs/ names",
+    reason="BASELINE_TREE is not the tree the EXAONE-7.8B run in runs/ names",
 )
 QWEN25_MANIFEST = BASE / "runs/pipeline-qwen25_7b/run_manifest.json"
 TEAMMATE = BASE / "analysis/qwen25_7b-teammate_20261115/per_question.csv"
@@ -740,10 +740,10 @@ def test_our_manifest_reads_a_relative_out_as_the_repos():
 
 
 def test_main_reads_her_tree_where_the_setting_puts_it(tmp_path):
-    # XIAOYI_TREE moves her tree for the pairing as for the runner: where it names no
-    # tree, main() refuses with that path and writes nothing.
+    # BASELINE_TREE moves the baseline tree for the pairing as for the runner: where
+    # it names no tree, main() refuses with that path and writes nothing.
     absent, out = tmp_path / "nlp576", tmp_path / "out"
-    env = dict(os.environ, XIAOYI_TREE=str(absent))
+    env = dict(os.environ, BASELINE_TREE=str(absent))
     command = [sys.executable, str(BASE / "reports/pair_baselines.py"), "qwen3_32b"]
     found = subprocess.run(
         command + ["--out", str(out)],
@@ -758,9 +758,9 @@ def test_main_reads_her_tree_where_the_setting_puts_it(tmp_path):
 
 
 def test_main_needs_the_tree_setting(tmp_path):
-    # Without XIAOYI_TREE there is no tree of hers to read: main() refuses, naming the
-    # setting, and writes nothing.
-    env = {k: v for k, v in os.environ.items() if k != "XIAOYI_TREE"}
+    # Without BASELINE_TREE there are no baseline records to read: main() refuses,
+    # naming the setting, and writes nothing.
+    env = {k: v for k, v in os.environ.items() if k != "BASELINE_TREE"}
     command = [sys.executable, str(BASE / "reports/pair_baselines.py"), "qwen3_32b"]
     found = subprocess.run(
         command + ["--out", str(tmp_path / "out")],
@@ -770,7 +770,7 @@ def test_main_needs_the_tree_setting(tmp_path):
         timeout=600,
     )
     assert found.returncode == 1
-    assert "refused: set XIAOYI_TREE" in found.stderr
+    assert "refused: set BASELINE_TREE" in found.stderr
     assert not (tmp_path / "out").exists()
 
 

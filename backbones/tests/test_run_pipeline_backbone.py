@@ -2,7 +2,7 @@
 
 Tests marked core must pass before the first GPU launch. Tests that point a run or a
 launch at a real checkpoint use the pinned one this host holds: Xiaoyi's EXAONE-7.8B
-on wolf (in XIAOYI_TREE), the Qwen2.5-7B hub snapshot on beast (in HUB_CACHES). Tests
+on wolf (in BASELINE_TREE), the Qwen2.5-7B hub snapshot on beast (in HUB_CACHES). Tests
 of EXAONE itself skip without her tree; tests of beast's own checkpoints and vLLM skip
 elsewhere, and on beast without HUB_CACHES and BEAST_VLLM.
 """
@@ -37,8 +37,8 @@ import run_pipeline_backbone as rpb  # noqa: E402
 REPO, SUPPLEMENT, SOURCE, CORE = rpb.REPO, rpb.SUPPLEMENT, rpb.SOURCE, rpb.CORE
 RUNS_7B = SOURCE / "runs/teammate_20261115/full"
 QWEN_7B = SOURCE / "models/Qwen2.5-7B-Instruct"
-# Xiaoyi's tree (XIAOYI_TREE); unset, its paths lead nowhere and its tests skip.
-XIAOYI = rpb.XIAOYI or Path("/XIAOYI_TREE-unset")
+# The baseline tree (BASELINE_TREE); unset, its paths lead nowhere and its tests skip.
+XIAOYI = rpb.XIAOYI or Path("/BASELINE_TREE-unset")
 EXAONE_8B = XIAOYI / "models/EXAONE-3.5-7.8B-Instruct-AWQ"
 EXAONE_32B = XIAOYI / "models/EXAONE-3.5-32B-Instruct-AWQ"
 REV_8B = "f2699f35d5b4ba511ab93826c22bd07370296b5c"
@@ -95,7 +95,8 @@ GOLDEN = [
 
 core = pytest.mark.core
 needs_her_checkpoints = pytest.mark.skipif(
-    not EXAONE_8B.is_dir(), reason="Xiaoyi's checkpoints are unreadable (XIAOYI_TREE)"
+    not EXAONE_8B.is_dir(),
+    reason="the EXAONE checkpoints are unreadable (BASELINE_TREE)",
 )
 needs_checkpoint = pytest.mark.skipif(
     not MODEL.is_dir(), reason="no pinned checkpoint on this host"
@@ -371,14 +372,14 @@ def boom(*args, **kwargs):
 
 # The EXAONE-7.8B run in runs/ names the tree whose vLLM served it
 # (<tree>/.backbone-venv/bin/vllm); its records match this runner's launch and
-# protocol only when XIAOYI_TREE is that tree. Without the records, needs_records
+# protocol only when BASELINE_TREE is that tree. Without the records, needs_records
 # skips first.
 EXAONE_RUN = BASE / "runs/pipeline-exaone_8b"
 EXAONE_SERVER = EXAONE_RUN / "server.json"
 needs_the_exaone_runs_tree = pytest.mark.skipif(
     EXAONE_SERVER.exists()
     and Path(load(EXAONE_SERVER)["argv"][0]).parents[2] != rpb.XIAOYI,
-    reason="XIAOYI_TREE is not the tree the EXAONE-7.8B run in runs/ names",
+    reason="BASELINE_TREE is not the tree the EXAONE-7.8B run in runs/ names",
 )
 
 
@@ -406,8 +407,8 @@ def kill_group(pid):
         pass
 
 
-# The settings that locate the team repo, Xiaoyi's tree and beast's vLLM.
-SETTINGS = ("CONFLICT_AWARE_RAG", "XIAOYI_TREE", "BEAST_VLLM")
+# The settings that locate the team repo, the baseline tree and beast's vLLM.
+SETTINGS = ("CONFLICT_AWARE_RAG", "BASELINE_TREE", "BEAST_VLLM")
 # What a fresh import derives from the settings, printed as JSON (null: not set).
 PATHS_PROBE = """
 import json
@@ -531,7 +532,7 @@ def test_paths_follow_the_settings(tmp_path):
     vllm = tmp_path / "vllm-0.32/bin/vllm"
     clone.symlink_to(REPO, target_is_directory=True)
     found = fresh_import(
-        CONFLICT_AWARE_RAG=str(clone), XIAOYI_TREE=str(tree), BEAST_VLLM=str(vllm)
+        CONFLICT_AWARE_RAG=str(clone), BASELINE_TREE=str(tree), BEAST_VLLM=str(vllm)
     )
     assert found.returncode == 0, found.stderr
     paths = json.loads(found.stdout)
@@ -2376,8 +2377,8 @@ def local_dir(root, name, revision):
 @core
 def test_serve_and_run_need_the_hosts_vllm_setting(tmp_path, monkeypatch, capsys):
     # Without the setting that locates a host's vLLM (beast: BEAST_VLLM; wolf, inside
-    # Xiaoyi's tree: XIAOYI_TREE), serve and run refuse before any launch, request or
-    # protocol, and name the setting.
+    # the baseline tree: BASELINE_TREE), serve and run refuse before any launch,
+    # request or protocol, and name the setting.
     launches = []
     monkeypatch.setattr(rpb, "launch", lambda *args: launches.append(args))
     qwen = snapshot(tmp_path, "Qwen/Qwen2.5-7B-Instruct", REV_QWEN)
@@ -2386,7 +2387,7 @@ def test_serve_and_run_need_the_hosts_vllm_setting(tmp_path, monkeypatch, capsys
     wolf = ["--dtype", "half", "--max-num-seqs", "4", "--trust-remote-code"]
     cases = [
         ("beast", "qwen25_7b", qwen, beast, "BEAST_VLLM"),
-        ("wolf", "exaone_8b", exaone, wolf + ["--gpus", "1"], "XIAOYI_TREE"),
+        ("wolf", "exaone_8b", exaone, wolf + ["--gpus", "1"], "BASELINE_TREE"),
     ]
     for host, key, model, flags, setting in cases:
         monkeypatch.setitem(rpb.RUNTIMES[host], "vllm", None)
