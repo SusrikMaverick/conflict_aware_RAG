@@ -13,6 +13,7 @@ other fields are its gold labels. The answers of the pipeline's entries become t
 `--memory` lets the model's own knowledge break ties, as a last resort. Off by default.
 `--near-copy-entity-check` checks isolated cross-entity near-copies before relation labeling.
 `--experiment` enables one of the independent Evidence-Map follow-ups.
+`--document-notes-run` lets subject-first reuse the verified notes from a completed run.
 
 `--check N` is a quick test before a full run: N questions with the run's settings, and a
 report on whether the model's replies could be read. It prints no answers and no score,
@@ -33,10 +34,16 @@ from pathlib import Path
 from src import pipeline, ramdocs
 
 
-def answer(llm, row, mode, memory, near_copy_entity_check=False, experiment=None):
+def answer(llm, row, mode, memory, near_copy_entity_check=False, experiment=None, notes_cache=None):
     documents = [{"text": d["text"]} for d in row["documents"]]  # the texts, never the gold labels
+    cached_notes = None
+    if notes_cache is not None:
+        from src.subject_notes_cache import input_key
+
+        cached_notes = notes_cache.get(input_key(row))
     result = pipeline.run(llm, row["question"], documents, mode, memory,
-                          near_copy_entity_check=near_copy_entity_check, experiment=experiment)
+                          near_copy_entity_check=near_copy_entity_check, experiment=experiment,
+                          cached_document_notes=cached_notes)
     listed = [a for e in result["entries"] for a in e["answers"]]
     output = f"All Correct Answers: {json.dumps(listed, ensure_ascii=False)}. Explanation: {result['response']}"
     cost = {k: result[k] for k in ("calls", "prompt_tokens", "completion_tokens", "capped")}
@@ -64,7 +71,7 @@ def report(rows, answers, *, experiment=None):
         if forced:
             print(f"With a forced pick: {correct(forced)}")
 
-    exact, wrong, covered = 0, 0, 0
+    exact, wrong, covered, card_coverage = 0, 0, 0, 0
     for i, result in answers.items():
         predicted = {ramdocs.normalize(a) for e in result["entries"] for a in e["answers"]} - {""}
         gold = {ramdocs.normalize(a) for a in rows[i]["gold_answers"]} - {""}
@@ -75,9 +82,20 @@ def report(rows, answers, *, experiment=None):
         exact += predicted == gold
         wrong += any(ramdocs.words(label).search(remaining) for label in wrong_only)
         covered += bool(predicted)
+        if experiment == "subject-first":
+            card_values = {ramdocs.normalize(card["answer"])
+                           for document in result["trace"]["extract"] for card in document["cards"]}
+            card_coverage += gold <= card_values
     n = len(rows)
     print(f"Strict exact answer set: {exact}/{n}; any labeled wrong answer: {wrong}/{n}; "
           f"answer coverage: {covered}/{n}")
+    if experiment == "subject-first":
+        print(f"Every expected answer present in extracted cards: {card_coverage}/{n}")
+        traces = [result["trace"]["subject_first"] for result in answers.values()]
+        reused = sum(trace["notes_source"] == "saved" for trace in traces)
+        guided = sum(len(trace["guided_documents"]) for trace in traces)
+        print(f"Questions with reused document notes: {reused}/{n}; "
+              f"document extractions guided by notes: {guided}")
     audits = [trial for result in answers.values() for trial in result["trace"].get("entity_check", [])]
     if any("entity_check" in result["trace"] for result in answers.values()):
         aligned = sum("aligned" in trial for trial in audits)
@@ -85,7 +103,8 @@ def report(rows, answers, *, experiment=None):
     steps = collections.Counter(call["step"] for result in answers.values() for call in result["trace"]["calls"])
     additional = [f"{step}: {count}" for step, count in steps.items()
                   if step in ("combined_recall", "combined_review", "document_notes",
-                              "missing_answers", "verify_missing_answers", "opposing_evidence")]
+                              "missing_answers", "verify_missing_answers", "opposing_evidence",
+                              "subject_first_extract")]
     if additional:
         print("Follow-up calls: " + ", ".join(additional))
     reviews = collections.Counter(result["trace"]["combined_review"]["decision"]
@@ -207,12 +226,26 @@ if __name__ == "__main__":
     parser.add_argument("--near-copy-entity-check", action="store_true",
                         help="check cross-entity pairs backed by nearly identical documents")
     parser.add_argument("--experiment", choices=pipeline.EXPERIMENTS, help="enable one Evidence-Map follow-up")
+    parser.add_argument("--document-notes-run", type=Path,
+                        help="reuse notes from this completed document-notes JSONL for subject-first")
     parser.add_argument("--check", type=int, metavar="N",
                         help="quick test before a full run: N questions, a report on whether the replies could "
                              "be read; no answers, no score, nothing written to the run files")
     args = parser.parse_args()
+    notes_cache, notes_sha256 = None, None
+    if args.document_notes_run is not None:
+        if args.experiment != "subject-first":
+            parser.error("--document-notes-run requires --experiment subject-first")
+        from src.subject_notes_cache import load_notes_cache
+
+        inputs, data_sha256 = ramdocs.load()
+        try:
+            notes_cache, notes_sha256 = load_notes_cache(args.document_notes_run, inputs, data_sha256)
+        except (OSError, ValueError) as error:
+            parser.error(str(error))
     method = functools.partial(answer, mode=args.mode, memory=args.memory,
-                               near_copy_entity_check=args.near_copy_entity_check, experiment=args.experiment)
+                               near_copy_entity_check=args.near_copy_entity_check, experiment=args.experiment,
+                               notes_cache=notes_cache)
     if args.check:
         check(args, method)
     else:
@@ -220,6 +253,9 @@ if __name__ == "__main__":
         if args.experiment:
             module = args.experiment.replace("-", "_")
             code += Path(pipeline.__file__).with_name(f"{module}.py").read_bytes()
+        if args.experiment == "subject-first":
+            for dependency in ("document_notes.py", "subject_notes_cache.py"):
+                code += Path(pipeline.__file__).with_name(dependency).read_bytes()
         rows, answers = ramdocs.main(
             f"pipeline-{run_name(args)}",
             f"our pipeline, {args.mode}" + ", with memory" * args.memory
@@ -229,6 +265,7 @@ if __name__ == "__main__":
             {"code_sha256": hashlib.sha256(code).hexdigest(), "mode": args.mode, "memory": args.memory,
              "near_copy_entity_check": args.near_copy_entity_check,
              **({"experiment": args.experiment} if args.experiment else {}),
+             **({"document_notes_run_sha256": notes_sha256} if notes_sha256 else {}),
              "decoding": pipeline.DECODING},  # each step's token cap is in the code
             args.backend)
         report(rows, answers, experiment=args.experiment)

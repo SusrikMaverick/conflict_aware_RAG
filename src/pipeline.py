@@ -37,7 +37,7 @@ import unicodedata
 from difflib import SequenceMatcher
 
 MODES = ["disagree", "forced"]
-EXPERIMENTS = ("combined-review", "document-notes", "missing-answers", "opposing-evidence")
+EXPERIMENTS = ("combined-review", "document-notes", "missing-answers", "opposing-evidence", "subject-first")
 RELATIONS = ["agree", "different entity", "different sense", "different time",
              "complementary", "opinion", "contradiction"]  # from least to most serious
 FIELDS = ["entity", "sense", "answer", "as_of", "claim_kind", "attributed_to", "evidence", "claim"]  # a fact card
@@ -457,13 +457,20 @@ def clean(raw):
     return card if stated(card["answer"]) and stated(card["evidence"]) else None
 
 
-def extract(s, question, docs):
+def extract(s, question, docs, *, subject_notes=None):
     """Steps 3 and 4. The model reads each document on its own and writes a fact card for
     each answer it gives. A card is kept only if its quote is really in the document.
     Returns the cards, and the numbers of the documents that are relevant."""
     cards, relevant, s.trace["extract"] = [], [], []
     for d, doc in enumerate(docs, 1):
-        values, text = s.ask(EXTRACT, 1024, question=question, document=doc["text"])
+        notes = (subject_notes or {}).get(d)
+        if notes:
+            from src.subject_first import EXTRACT_WITH_SUBJECT_NOTES
+
+            values, text = s.ask(EXTRACT_WITH_SUBJECT_NOTES, 1024, step="subject_first_extract",
+                                 question=question, document=doc["text"], notes=notes)
+        else:
+            values, text = s.ask(EXTRACT, 1024, question=question, document=doc["text"])
         whole = next((v for v in values if isinstance(v, dict) and ("cards" in v or "relevant" in v)), None)
         if whole:
             found = whole.get("cards") if isinstance(whole.get("cards"), list) else []
@@ -938,7 +945,7 @@ def respond(entries):
 
 
 def run(llm, question, documents, mode="disagree", memory=False, *, near_copy_entity_check=False,
-        experiment=None):
+        experiment=None, cached_document_notes=None):
     """Answer `question` from `documents`: dicts with "text", plus whatever is known about
     the source ("source", "date", "kind", ...). Returns the entries, a status (answered,
     partly answered, contested or cannot determine), the response in words, a question to
@@ -950,8 +957,12 @@ def run(llm, question, documents, mode="disagree", memory=False, *, near_copy_en
     s = Session(llm)
     recalled = recall(s, question) if memory else None  # before any document is read
     facts = intake(s, question)
-    cards, relevant = extract(s, question, documents)
-    notes = ""
+    notes, subject_notes = "", None
+    if experiment == "subject-first":
+        from src.subject_first import prepare_subject_notes
+
+        notes, subject_notes = prepare_subject_notes(s, question, documents, cached_notes=cached_document_notes)
+    cards, relevant = extract(s, question, documents, subject_notes=subject_notes)
     if experiment == "document-notes" and len(cards) > 1:
         from src.document_notes import collect_notes
 

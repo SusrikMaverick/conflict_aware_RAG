@@ -206,6 +206,7 @@ comparison.
 | `document-notes` | Give the grouping step verified excerpts about identities, events, and periods. The regular extractor still produces the cards. |
 | `missing-answers` | Keep the resolved answer and look through the documents for omitted interpretations. Verify a new answer before appending it. |
 | `opposing-evidence` | Before an outside passage can rule out an answer, verify that its cited fact actually applies to the same subject and interpretation. Continue with the usual adjudication steps when the check rejects the passage. |
+| `subject-first` | Give card extraction each document's verified identity and context notes, then use the same notes and the existing grouping and conflict resolution. |
 
 From a Sol login shell, prepare a sparse checkout so Git only writes the runtime
 files. Set `NLP_ACCOUNT` to the course Slurm account.
@@ -235,10 +236,21 @@ for variant in combined-review document-notes missing-answers opposing-evidence;
 done
 ```
 
+For subject-first, pass the completed document-notes JSONL as a third argument
+to reuse its notes. The runner verifies the question IDs, input hash, and source
+quotes. It generates notes for questions where the earlier run skipped them.
+
+```bash
+sbatch -A "$NLP_ACCOUNT" -p public -q class --time=08:00:00 \
+  --job-name=ramdocs-subject-first --output="$NLP_RUN/ramdocs-subject-first-%j.log" \
+  scripts/run_evidence_variant.sbatch subject-first "$NLP_PYTHON" "$NLP_NOTES_JSONL"
+```
+
 The job logs print exact matches, questions with a labeled wrong answer,
 coverage and calls. Per-question answers and traces go to
 `$NLP_RUN/runs/ramdocs-pipeline-forced-<variant>-vllm.jsonl`. Use the same scorer
-for all saved outputs when adding them to a report table.
+for all saved outputs when adding them to a report table. Subject-first also
+reports how many questions have every expected answer in the extracted cards.
 
 ## 7. Results
 

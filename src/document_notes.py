@@ -23,17 +23,11 @@ Each quote must be copied from the indicated document. Aim for a phrase or a sen
 string for a field the document does not establish. Leave out documents with neither kind of clue."""
 
 
-def collect_notes(session, question, documents):
-    """Read all source texts once and render only notes backed by their source."""
+def record_notes(session, documents, notes):
+    """Verify the notes, store the accepted excerpts, and render them for grouping."""
     accepted = []
     trace = {"documents_with_notes": 0, "notes": accepted}
     session.trace["document_notes"] = trace
-    if not documents:
-        return ""
-
-    values, _ = session.ask(DOCUMENT_NOTES, 2048, step="document_notes", question=question,
-                            documents=show_docs(range(1, len(documents) + 1), documents))
-    notes = (first(values, dict) or {}).get("notes")
     if not isinstance(notes, list):
         return ""
 
@@ -62,3 +56,12 @@ def collect_notes(session, question, documents):
         )
         for note in sorted(accepted, key=lambda note: note["document"])
     )
+
+
+def collect_notes(session, question, documents):
+    """Read all source texts once and render only notes backed by their source."""
+    if not documents:
+        return record_notes(session, documents, [])
+    values, _ = session.ask(DOCUMENT_NOTES, 2048, step="document_notes", question=question,
+                            documents=show_docs(range(1, len(documents) + 1), documents))
+    return record_notes(session, documents, (first(values, dict) or {}).get("notes"))

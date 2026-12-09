@@ -8,17 +8,25 @@
 #SBATCH --time=04:00:00
 
 set -euo pipefail
-if [[ $# -ne 2 ]]; then
-    printf 'Usage: %s entity|disagree|combined-review|document-notes|missing-answers|opposing-evidence PYTHON_EXECUTABLE\n' "$0" >&2
+if [[ $# -lt 2 || $# -gt 3 ]]; then
+    printf 'Usage: %s VARIANT PYTHON_EXECUTABLE [DOCUMENT_NOTES_RUN]\n' "$0" >&2
+    exit 2
+fi
+if [[ $# -eq 3 && "$1" != subject-first ]]; then
+    printf 'Only subject-first takes a saved document-notes run.\n' >&2
     exit 2
 fi
 
 case "$1" in
     entity) variant=(--mode forced --near-copy-entity-check) ;;
     disagree) variant=(--mode disagree) ;;
-    combined-review|document-notes|missing-answers|opposing-evidence) variant=(--mode forced --experiment "$1") ;;
+    combined-review|document-notes|missing-answers|opposing-evidence|subject-first)
+        variant=(--mode forced --experiment "$1") ;;
     *) printf 'Unknown Evidence-Map variant: %s\n' "$1" >&2; exit 2 ;;
 esac
+if [[ $# -eq 3 ]]; then
+    variant+=(--document-notes-run "$3")
+fi
 
 cd -- "${SLURM_SUBMIT_DIR:-$PWD}"
 sol_dir="/scratch/$USER/conflict_aware_RAG"
