@@ -1,5 +1,5 @@
 """Tests for analysis/analysis_E_evidence_map.py: the trace of each wrong answer of the
-72B pipeline run behind Table 6 (tab:wrong-mechanism), and its check mode."""
+72B pipeline run behind Table 28 (tab:wrong-mechanism), and its check mode."""
 
 import sys
 from pathlib import Path
@@ -31,14 +31,16 @@ def test_section_5_prints_the_table_6_extras_beside_the_report(capsys):
     assert "MISMATCH" not in out
     section = out[out.index("[5]") :]
     for line in (
-        "Jaccard near-copy twin: 117 (38%) | report, sec:results: 117 (38%) | equal",
-        "8 / 6 / 3 | report, sec:results: 8 / 6 / 3 | equal",
-        "other facts / majority: 2 / 1 | report, sec:results: 2 / 1 | equal",
-        "forced pick: 0 | report, sec:results: 0 | equal",
-        "119 (69%) = 71 + 48 | report, sec:results: 119 (69%) = 71 + 48 | equal",
-        "standing answer is not labeled wrong: 54 | report, sec:results: 54 | equal",
+        "near-copy twin: 117 (38%) | report, app:pipeline72: 117 (38%) | equal",
+        "8 / 6 / 3 | report, app:pipeline72: 8 / 6 / 3 | equal",
+        "other facts / majority: 2 / 1 | report, app:pipeline72: 2 / 1 | equal",
+        "forced pick: 0 | report, app:pipeline72: 0 | equal",
+        "119 (69%) = 71 + 48 | report, app:pipeline72: 119 (69%) = 71 + 48 | equal",
+        "forced choice: 56 | report, app:pipeline72: 56 | equal",
+        "is not labeled wrong: 54 | report, app:pipeline72: 54 | equal",
     ):
         assert line in section
+    assert "sec:results" not in out
     # counted by the documents' type instead: printed with no report value
     assert (
         "\n  for information, with no report value: by the documents' type, a document"
@@ -55,9 +57,12 @@ def test_check_covers_sections_1_to_4(capsys):
     checked = out[out.index("[check]") :]
     for line in (
         "194 (38.8%) | report, tab:preliminary-results: 194 (38.8%) | equal",
-        "127 of 307 (41%) | report, sec:results: 127 of 307 (41%) | equal",
+        "2.63 / 2.20 | report, app:pipeline72: 2.63 / 2.20 | equal",
+        "document: 243 | report, app:pipeline72: 243 | equal",
+        "127 of 307 (41%) | report, app:pipeline72: 127 of 307 (41%) | equal",
         "35 (20%) | report, tab:wrong-mechanism: 35 (20%) | equal",
-        "6 / 25 / 4 / 56 | report, sec:results: 6 / 25 / 4 / 56 | equal",
+        "adjudication: 91 | report, app:pipeline72: 91 | equal",
+        "6 / 25 / 4 / 56 | report, app:pipeline72: 6 / 25 / 4 / 56 | equal",
     ):
         assert line in checked
 

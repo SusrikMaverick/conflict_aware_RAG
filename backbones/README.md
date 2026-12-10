@@ -17,7 +17,7 @@ redacted or left out (see "Redactions and omissions").
 | `run_pipeline_backbone.py` | The runner. `serve` starts a backbone's vLLM server with its pinned launch, `run` answers the questions through it, `stop` stops the server, and `score` scores the records with `answer_boundary_v2`, the scorer behind the report's tables |
 | `reports/compare_runs.py` | Compares two scored runs question by question: answer match on each side and an exact two-sided McNemar test |
 | `reports/pair_baselines.py` | Pairs a backbone's scored rows with the team's baselines on the same backbone and questions, by exact McNemar tests |
-| `reports/report_stats.py` | Prints twelve of the cross-backbone statistics the report's text quotes and no table holds, each beside the report's value; the root README lists the quoted numbers no script here rebuilds |
+| `reports/report_stats.py` | Prints twelve cross-backbone statistics, each beside the report's value: eleven that the final report gives in Appendix N, and RobustRAG's abstentions, which only the longer form of Section 6.3 quotes; the root README lists the quoted numbers no script here rebuilds |
 | `reports/report_check.py` | Prints a script's values beside the report's and gives `--check` its exit status (used by `report_stats.py` and the scripts in `../analysis/`) |
 | `chain.sh` | One backbone's run from its gates to its last replay, against a live server |
 | `tests/` | Tests of the runner and the tools (pytest) |
@@ -124,13 +124,14 @@ lists them under "Numbers not rebuilt from this repository".
 python3 report_tables/make_tables.py --out /tmp/tables
 ```
 
-It writes the ten LaTeX tables of the report's cross-backbone section and appendix
-(answer match, verdicts, per-backbone pairs, metrics, runs and gates, the cross-backbone
-tests and labeled wrong) and prints a check log. It asserts the counts the report quotes,
-so a drifted file stops it. Apart from LaTeX comments, its output equals the tables in
-the report. The labeled-wrong table (`xb-app-wrong.tex`) also reads the baseline matrix's
-readout in the baseline tree and is skipped without `BASELINE_TREE`; the other nine need
-only this folder (the runs-and-gates table reads the 14 run receipts kept in git).
+It writes ten LaTeX tables (answer match, verdicts, per-backbone pairs, metrics, runs
+and gates, the cross-backbone tests and labeled wrong) and prints a check log. It
+asserts the counts the report quotes, so a drifted file stops it. The report prints all
+but the verdicts table (`xb-verdicts.tex`), as Tables 31 to 39 in Appendix N; apart
+from LaTeX comments, the output equals those tables. The labeled-wrong table
+(`xb-app-wrong.tex`) also reads the baseline matrix's readout in the baseline tree and
+is skipped without `BASELINE_TREE`; the other nine need only this folder (the
+runs-and-gates table reads the 14 run receipts kept in git).
 
 #### Print the statistics of `reports/report_stats.py`
 
@@ -138,7 +139,11 @@ only this folder (the runs-and-gates table reads the 14 run receipts kept in git
 python3 reports/report_stats.py --check
 ```
 
-It prints twelve statistics the text quotes, each beside the report's value. From
+It prints twelve statistics, each beside the report's value: eleven that the final
+report gives in Appendix N (`app:xb`), and RobustRAG's 291 abstentions on
+EXAONE-3.5-7.8B's ConflictBank-500 questions, which only the longer form of Section 6.3
+(`sec:xb`) in the report's source quotes. The final report prints the shorter form,
+and its Appendix N gives the 209 questions RobustRAG answers. From
 `analysis/` alone: Llama-3.3-70B's 198 of 500 on RAMDocs with its Wilson interval and
 the two-proportion test against the RAMDocs paper, the 3 of Qwen3-32B-AWQ's 10
 not-significant cells whose unadjusted Wald interval excludes zero, and
@@ -156,10 +161,11 @@ python3 reports/compare_runs.py analysis/qwen25_7b-teammate_20261115/per_questio
 
 For each dataset and variant it prints answer match on each side, the questions only
 one side gets right and the exact two-sided McNemar p, uncorrected. The report's
-cross-backbone table compares each backbone's `evidence_map` with the team's original
-Qwen2.5-7B rows and applies a Bonferroni correction over its 21 tests (0.05/21 =
-0.00238). The last line printed is the calibration gate of a same-backbone rerun;
-across backbones it reads FAIL by design, and the command then exits with status 1.
+Table 34 (`tab:xb-vs7b`) compares each backbone's `evidence_map` with the team's
+original Qwen2.5-7B rows and applies a Bonferroni correction over its 21 tests
+(0.05/21 = 0.00238). The last line printed is the calibration gate of a same-backbone
+rerun; across backbones it reads FAIL by design, and the command then exits with
+status 1.
 
 #### Pair with the baselines on the same backbone
 

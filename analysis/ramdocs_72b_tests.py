@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The paired tests and counts that the final report quotes about the four saved
-Qwen2.5-72B-Instruct-AWQ RAMDocs runs (section sec:results, the abstract and the
-conclusion), each printed beside the report's value.
+Qwen2.5-72B-Instruct-AWQ RAMDocs runs (Section sec:pipeline72 and Appendix
+app:pipeline72), each printed beside the report's value.
 
 Every question is scored as analysis/rescore_table1_v2.py scores it (the supplement's
 parser, answer_boundary_v2 scorer and labels, through that script), and the runs are
@@ -31,7 +31,9 @@ from report_check import Report  # noqa: E402
 
 RAMDOCS = t1.ROOT / "benchmarks/RAMDocs/RAMDocs_test.jsonl"
 PLAIN, MADAM, PIPELINE, MEMORY = t1.RUNS  # Table 1's rows, in its order
-WHERE = "sec:results"
+# Where the final report states a value: Section 6.1, Appendix L or both
+BODY, APPENDIX = "sec:pipeline72", "app:pipeline72"
+BOTH = f"{BODY} and {APPENDIX}"
 QUOTED_PAIRS = {  # (score, other run): (right only for the pipeline / the other, p)
     ("answer_match", MADAM): ("108 / 53", "1.7e-05"),
     ("answer_match", PLAIN): ("112 / 48", "4.5e-07"),
@@ -82,31 +84,29 @@ def paired_tests(scored, report):
     for (key, other), (b, c, p) in tests.items():
         split, quoted_p = QUOTED_PAIRS[key, other]
         what = key.replace("_", " ")
+        # Section 6.1 quotes the answer-match tests, Appendix L the strict-set ones
+        where = BODY if key == "answer_match" else APPENDIX
         label = f"{what}, right only for the pipeline / only for {other}"
-        report.value(label, f"{b} / {c}", split, WHERE)
-        where = WHERE if key == "strict_set" else f"{WHERE} and sec:conclusion"
+        report.value(label, f"{b} / {c}", split, where)
         label = f"{what}, pipeline vs {other}, exact McNemar p"
         report.value(label, f"{p:.2g}", quoted_p, where)
         if key == "strict_set":
             label = f"{what}, pipeline vs {other}, Holm-adjusted over the four tests"
-            report.value(label, f"{adjusted[key, other]:.2g}", "0.031", WHERE)
-    p = tests["answer_match", MADAM][2]
-    ours = "p < 0.001" if p < 0.001 else f"p = {p:.2g}"
-    report.value("answer match, pipeline vs MADAM-RAG", ours, "p < 0.001", "abstract")
+            report.value(label, f"{adjusted[key, other]:.2g}", "0.031", BOTH)
     strict = [sum(r["strict_set"] for r in scored[n]) for n in (PIPELINE, MADAM, PLAIN)]
     label = "strict set match %, pipeline / MADAM-RAG / Plain RAG"
     ours = " / ".join(f"{100 * k / len(scored[PIPELINE]):.1f}" for k in strict)
-    report.value(label, ours, "28.6 / 23.2 / 22.8", WHERE)
+    report.value(label, ours, "28.6 / 23.2 / 22.8", BOTH)
 
 
 def wrong_questions(scored, report):
     print("The pipeline's questions without answer match")
     missed = [r for r in scored[PIPELINE] if not r["answer_match"]]
-    report.value("questions without answer match", str(len(missed)), "306", WHERE)
+    report.value("questions without answer match", str(len(missed)), "306", APPENDIX)
     miss = sum(not r["covered"] for r in missed)
-    report.value("of those, missing a gold answer", str(miss), "189", WHERE)
+    report.value("of those, missing a gold answer", str(miss), "189", APPENDIX)
     wrong = sum(r["labeled_wrong"] for r in missed)
-    report.value("of those, listing a labeled wrong answer", str(wrong), "173", WHERE)
+    report.value("of those, listing a labeled wrong answer", str(wrong), "173", BOTH)
 
 
 def memory(runs, report):
@@ -114,7 +114,7 @@ def memory(runs, report):
     differ = sum(
         runs[PIPELINE][i]["output"] != runs[MEMORY][i]["output"] for i in runs[PIPELINE]
     )
-    report.value("outputs that differ between the two runs", str(differ), "1", WHERE)
+    report.value("outputs that differ between the two runs", str(differ), "1", APPENDIX)
     adjudicated = [
         x for a in runs[MEMORY].values() for x in a["trace"].get("adjudicate", [])
     ]
@@ -124,12 +124,12 @@ def memory(runs, report):
         if any(t.get("evidence") == "memory" for t in x.get("tried", []))
     ]
     label = "adjudications in which the memory tier was tried"
-    report.value(label, str(len(tried)), "45", WHERE)
+    report.value(label, str(len(tried)), "45", APPENDIX)
     # src/pipeline.py adjudicate(): the tier settles only when the memory backs
     # exactly one answer, and records the basis "the model's memory"
     settled = sum(x.get("basis") == "the model's memory" for x in adjudicated)
     label = "adjudications the memory tier settled"
-    report.value(label, str(settled), "0", WHERE)
+    report.value(label, str(settled), "0", APPENDIX)
 
 
 def answers_per_parsed_output(scored, report):
@@ -137,7 +137,7 @@ def answers_per_parsed_output(scored, report):
     for name, quoted in ANSWERS.items():
         parsed = [r["answers"] for r in scored[name] if not r["failed"]]
         label = f"{name}, over {len(parsed)} parsed outputs"
-        report.value(label, f"{sum(parsed) / len(parsed):.2f}", quoted, WHERE)
+        report.value(label, f"{sum(parsed) / len(parsed):.2f}", quoted, APPENDIX)
 
 
 def by_document_type(runs, scored, report):
@@ -151,7 +151,7 @@ def by_document_type(runs, scored, report):
     if not RAMDOCS.exists():
         for label, value in quoted:
             report.skip(
-                label, value, WHERE, "RAMDocs not downloaded (analysis/README.md)"
+                label, value, APPENDIX, "RAMDocs not downloaded (analysis/README.md)"
             )
         return
     rows = [json.loads(x) for x in RAMDOCS.read_text(encoding="utf-8").splitlines()]
@@ -170,7 +170,7 @@ def by_document_type(runs, scored, report):
     first = Counter(r["documents"][0]["type"] for r in rows)
     ours.append(f"{first['correct']} / {first['noise']} / {first['misinfo']}")
     for (label, value), mine in zip(quoted, ours):
-        report.value(label, mine, value, WHERE)
+        report.value(label, mine, value, APPENDIX)
 
 
 def main(argv=None):
