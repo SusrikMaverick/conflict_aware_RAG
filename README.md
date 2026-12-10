@@ -214,6 +214,82 @@ the counts Appendix L adds to it: `python3 analysis/analysis_E_evidence_map.py -
 (`analysis/README.md`). It needs RAMDocs (1.9 MB), downloaded first at its pinned
 revision.
 
+### Additional RAMDocs experiments (Tables 45 and 46)
+
+These experiments use all 500 RAMDocs questions and
+Qwen2.5-72B-Instruct-AWQ with vLLM. We used a Linux machine with one
+A100-80GB GPU. The commands below run directly in a GPU terminal.
+On a Slurm cluster, you can also submit the same scripts with `sbatch`.
+
+Use a separate checkout for the experiment revisions listed below. In
+an activated Python environment, install the repository's `serve`
+dependencies and download the model at the revision in the
+**Install (once)** section above. Set these paths for your machine:
+
+```bash
+python -m pip install -e '.[serve]'
+NLP_PYTHON="$(command -v python)"
+export RAG_MODEL_DIR="/absolute/path/to/Qwen2.5-72B-Instruct-AWQ"
+export VLLM_CACHE_ROOT="$HOME/.cache/vllm"
+```
+
+#### Table 45 — Quotes only and random cards
+
+Check out `52d270068`. Use the
+[card experiment instructions](https://github.com/SusrikMaverick/conflict_aware_RAG/blob/52d270068/README.md)
+to obtain the RAMDocs card bundle and complete stages C and D on all
+500 questions. Use your local model directory for `--model`, four
+workers, seed `576`, and a 128-token final-answer limit. Set `BASE_RUN`
+to the directory containing `c-cards/`, `d-cards/`, and `d-answers/`.
+
+```bash
+BASE_RUN="$PWD/runs"
+export RAMDOCS_BUNDLE="$PWD/benchmarks/ramdocs_cards/RAMDocs_Reproducible_Package.zip"
+
+bash scripts/run_card_variant.sbatch quotes \
+  "$BASE_RUN" "$BASE_RUN/quotes-only" "$NLP_PYTHON"
+
+bash scripts/run_card_variant.sbatch random \
+  "$BASE_RUN" "$BASE_RUN/random-matched-576" "$NLP_PYTHON" 576
+```
+
+Each run writes `comparison/summary.json`, which compares its results
+with the full reviewed-card run.
+
+#### Table 46 — Evidence-Map Pipeline experiments
+
+Run each variant from the repository root at the listed revision.
+The benchmark loads the pinned RAMDocs test set. The reference row
+uses the [saved original pipeline run](https://github.com/SusrikMaverick/conflict_aware_RAG/blob/4e93246e1/runs/ramdocs-pipeline-forced-vllm.jsonl).
+
+| Experiment | Git revision | Variant |
+| --- | --- | --- |
+| Quotes during grouping | `51ec6f657` | `document-notes` |
+| Quotes during card writing and grouping | `03de8a50f` | `subject-first` |
+| Check whether nearly identical passages describe the same subject | `e0badf61d` | `entity` |
+| Check evidence used to reject answers | `51ec6f657` | `opposing-evidence` |
+| Search for omitted answers | `51ec6f657` | `missing-answers` |
+| Review the pipeline's draft | `51ec6f657` | `combined-review` |
+
+For each variant except `subject-first`, use this command with the
+corresponding variant name:
+
+```bash
+bash scripts/run_evidence_variant.sbatch document-notes "$NLP_PYTHON"
+```
+
+For `subject-first`, finish the `document-notes` run first, then pass
+the absolute path to its saved output:
+
+```bash
+NOTES_RUN="/path/to/runs/ramdocs-pipeline-forced-document-notes-vllm.jsonl"
+bash scripts/run_evidence_variant.sbatch subject-first "$NLP_PYTHON" "$NOTES_RUN"
+```
+
+The benchmark prints **Match** as `correct`, **Strict** as
+`Strict exact answer set`, and **Wrong** as `any labeled wrong answer`.
+All three counts are out of 500 questions.
+
 **Numbers not rebuilt from this repository.** The scripts above do not rebuild these
 results of the report:
 
