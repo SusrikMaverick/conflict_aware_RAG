@@ -1,5 +1,10 @@
-"""Twelve of the cross-backbone statistics that the final report's text quotes and its
-tables do not print (sections sec:xb and app:xb), each printed beside the report's value.
+"""Twelve cross-backbone statistics that the report's text quotes, each printed beside
+the report's value.
+
+The final report gives eleven of them, all in Appendix app:xb. The twelfth, RobustRAG's
+abstentions on EXAONE-3.5-7.8B's ConflictBank-500 questions, is in the longer form of
+Section sec:xb; the final build prints the shorter form, and its Appendix app:xb gives
+the questions RobustRAG answers.
 
 From the scored files in analysis/ alone:
   Llama-3.3-70B's RAMDocs answer match, its Wilson 95% interval and a pooled
@@ -106,7 +111,7 @@ def from_the_scored_files(report):
     k, n = int(row["answer_match"]), int(row["n"])
     label = "Llama-3.3-70B, RAMDocs answer match"
     report.value(
-        label, f"{k} of {n} ({100 * k / n:.1f}%)", "198 of 500 (39.6%)", "sec:xb"
+        label, f"{k} of {n} ({100 * k / n:.1f}%)", "198 of 500 (39.6%)", "app:xb"
     )
     low, high = wilson(k, n)
     label = "Llama-3.3-70B, Wilson 95% interval, %"
@@ -164,7 +169,7 @@ def from_her_tree(tree, report):
     if tree is None:
         for key, name, value in quoted:
             label = f"{name}, RAMDocs strict set match against Plain RAG"
-            report.skip(label, value, "sec:xb", NEEDS_TREE)
+            report.skip(label, value, "app:xb", NEEDS_TREE)
         for (label, value), where in zip(robust, places):
             report.skip(label, value, where, NEEDS_TREE)
         return
@@ -186,7 +191,7 @@ def from_her_tree(tree, report):
         if ", p = " in value:
             ours += f", p = {mcnemar(b, c):.2g}"
         label = f"{name}, RAMDocs strict set match against Plain RAG"
-        report.value(label, ours, value, "sec:xb")
+        report.value(label, ours, value, "app:xb")
 
     mine = rows(
         ANALYSIS / "pipeline-exaone_8b/per_question.csv", OURS, "ConflictBank-500"

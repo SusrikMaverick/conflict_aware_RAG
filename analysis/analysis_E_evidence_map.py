@@ -2,7 +2,7 @@
 """Offline re-derivation of the Evidence-Map Pipeline's RAMDocs numbers and a trace of
 each listed wrong answer to its source document: the final report's wrong-answer table
 (label tab:wrong-mechanism), with the RAMDocs results it rests on (tab:preliminary-results
-and section sec:results).
+and Appendix app:pipeline72).
 
 No model calls, no `src` import. The scorer's logic is copied from src/ramdocs.py
 (normalize, words, score), so the headline numbers are re-derived, not re-reported.
@@ -147,7 +147,7 @@ def table6_extras(rows, answers, same_entity, broad, labels, report):
     """Jaccard near-copies, how the 17 same-entity questions kept their wrong answer,
     and what the 119 questions without an entity-swap near-copy cite."""
     misinfo, correct = labels
-    where = "sec:results"
+    where = "app:pipeline72"
     fakes = [d for r in rows for d in r["documents"] if d.get("type") == misinfo]
     jac = sum(
         any(
@@ -254,7 +254,7 @@ def table6_extras(rows, answers, same_entity, broad, labels, report):
 
 def forced_choices(rows, answers, labels, report):
     """The standing answer of each contradiction the model's forced choice settled."""
-    misinfo, where = labels[0], "sec:results"
+    misinfo, where = labels[0], "app:pipeline72"
     model = [
         (i, x)
         for i, a in answers.items()
@@ -485,7 +485,7 @@ def main(argv=None):
     )
     print(f"    example SPLIT qids: {split[:12]}")
 
-    # ---- 4. adjudication tiers, re-derived from traces (report, sec:results) ----
+    # ---- 4. adjudication tiers, re-derived from traces (report, app:pipeline72) ----
     bases = collections.Counter()
     reached = 0
     for a in answers.values():
@@ -507,7 +507,7 @@ def main(argv=None):
 
     print("=" * 70)
     print("[check] the values sections 1 to 4 print, beside the report's")
-    r, t6 = "sec:results", "tab:wrong-mechanism"
+    r, t6 = "app:pipeline72", "tab:wrong-mechanism"
     report.value(
         "[1] answer match",
         f"{match} ({100 * match / n:.1f}%)",
