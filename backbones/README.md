@@ -17,7 +17,7 @@ redacted or left out (see "Redactions and omissions").
 | `run_pipeline_backbone.py` | The runner. `serve` starts a backbone's vLLM server with its pinned launch, `run` answers the questions through it, `stop` stops the server, and `score` scores the records with `answer_boundary_v2`, the scorer behind the report's tables |
 | `reports/compare_runs.py` | Compares two scored runs question by question: answer match on each side and an exact two-sided McNemar test |
 | `reports/pair_baselines.py` | Pairs a backbone's scored rows with the team's baselines on the same backbone and questions, by exact McNemar tests |
-| `reports/report_stats.py` | Prints twelve of the cross-backbone statistics the report's text quotes and no table holds, each beside the report's value; the root README lists the quoted numbers no script here rebuilds |
+| `reports/report_stats.py` | Prints twelve cross-backbone statistics, each beside the report's value: eleven that the final report gives in Appendix N, and RobustRAG's abstentions, which only the longer form of Section 6.3 quotes; the root README lists the quoted numbers no script here rebuilds |
 | `reports/report_check.py` | Prints a script's values beside the report's and gives `--check` its exit status (used by `report_stats.py` and the scripts in `../analysis/`) |
 | `chain.sh` | One backbone's run from its gates to its last replay, against a live server |
 | `tests/` | Tests of the runner and the tools (pytest) |
@@ -139,7 +139,11 @@ runs-and-gates table reads the 14 run receipts kept in git).
 python3 reports/report_stats.py --check
 ```
 
-It prints twelve statistics the text quotes, each beside the report's value. From
+It prints twelve statistics, each beside the report's value: eleven that the final
+report gives in Appendix N (`app:xb`), and RobustRAG's 291 abstentions on
+EXAONE-3.5-7.8B's ConflictBank-500 questions, which only the longer form of Section 6.3
+(`sec:xb`) in the report's source quotes. The final report prints the shorter form,
+and its Appendix N gives the 209 questions RobustRAG answers. From
 `analysis/` alone: Llama-3.3-70B's 198 of 500 on RAMDocs with its Wilson interval and
 the two-proportion test against the RAMDocs paper, the 3 of Qwen3-32B-AWQ's 10
 not-significant cells whose unadjusted Wald interval excludes zero, and
