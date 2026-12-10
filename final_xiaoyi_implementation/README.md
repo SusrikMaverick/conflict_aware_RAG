@@ -59,6 +59,23 @@ These are pipeline choices, not claims that every registered model has a bundled
 
 In the repository, open `final_xiaoyi_implementation/` (checkout location: `conflict_aware_RAG/final_xiaoyi_implementation/`). Every path and link below starts inside that release directory. A trailing `/` marks a folder; other entries are files. `run.py` is the command-line entry point.
 
+“Ours” and “External” below identify method implementations, not separate LLM checkpoints. The methods use the selected shared backbone; acquire LLM/encoder weights separately under their upstream terms.
+
+| Category | Main path(s) | Contents |
+|---|---|---|
+| Entry and dispatch | [run.py](run.py), [conflictqa/](conflictqa/) | CLI entry, argument handling and scheduling; the algorithm implementations are listed below. |
+| Shared LLM profiles | [configs/models.json](configs/models.json) | Aliases and serving/revision settings for 11 shared backbones; LLM and encoder weights are not bundled. |
+| Ours: Cards / Memory Cards | [engine/library/src/source_cards.py](engine/library/src/source_cards.py), [engine/library/src/card_pipeline.py](engine/library/src/card_pipeline.py), [engine/library/src/answer_review.py](engine/library/src/answer_review.py) | Our evidence-card extraction, Docs + Cards answering and Memory Cards stages. |
+| Ours: selectors and routes | [policies/](policies/), [conflictqa/routes.py](conflictqa/routes.py) | Our Scope Review, Memory Guard and Cardinality Select rules, plus route candidate/graph/selector binding. |
+| External methods | [engine/library/src/baseline_engine.py](engine/library/src/baseline_engine.py), [engine/truthful_adapter.py](engine/truthful_adapter.py), [engine/library/upstream/](engine/library/upstream/), [engine/third_party/TruthfulRAG/](engine/third_party/TruthfulRAG/) | Plain and six external adapters in baseline_engine; the separate Truthful adapter and retained upstream sources. These are adaptations, not exact paper-score reproductions. |
+| Question data and labels | [data/inputs.json](data/inputs.json), [evaluation/labels.json](evaluation/labels.json) | The 1,100 generation questions/documents and separate evaluation-only reference labels. |
+| Saved predictions and tables | [records/m12.json](records/m12.json), [records/p14.json](records/p14.json), [results/](results/) | Accepted NeMo/Phi main/control predictions and expected result tables; not a result cache for all 11 profiles. |
+| Demo and frozen route code | [cached_demo/](cached_demo/), [cached_demo/run.py](cached_demo/run.py), [cached_demo/runs/20261209T045607Z_finish_rounds/round-03/code/policies.py](cached_demo/runs/20261209T045607Z_finish_rounds/round-03/code/policies.py) | The observed-60 cached replay, expected outputs and frozen selector-code chain also used by fresh routes. |
+| Scoring | [conflictqa/scoring.py](conflictqa/scoring.py) | Post-hoc scoring of bundled accepted predictions or a completed generated run. |
+| Commands and setup | [docs/Run_Commands.md](docs/Run_Commands.md), [docs/All_Model_Method_Commands.md](docs/All_Model_Method_Commands.md) | Resource/setup guidance and all 187 concrete model/method command templates. |
+
+The directory tree below is a reference for those locations.
+
 ```text
 conflict_aware_RAG/
 └── final_xiaoyi_implementation/
@@ -94,19 +111,6 @@ conflict_aware_RAG/
     │   └── runs/20261209T045607Z_finish_rounds/round-03/code/policies.py
     └── docs/
 ```
-
-`configs/` stores model profiles; `conflictqa/` handles CLI orchestration and scoring. `engine/library/src/` contains both our Cards/Memory Cards implementations and shared baseline code; `engine/library/upstream/` and `engine/third_party/` retain upstream implementations. `policies/` contains our current review/guard/cardinality rules and extracted route-graph code. `data/` holds generation inputs, while `evaluation/` holds separate labels. `cached_demo/` includes saved replay data and the frozen selector-code chain used by routes; `docs/` contains setup and command references.
-
-| Where | Role |
-|---|---|
-| [run.py](run.py), [configs/models.json](configs/models.json) | Start the CLI and choose a registered backbone/configuration. |
-| [conflictqa/cli.py](conflictqa/cli.py), [conflictqa/generation.py](conflictqa/generation.py) | Parse selections and schedule fresh same-model parent stages and methods. |
-| [engine/library/src/source_cards.py](engine/library/src/source_cards.py), [engine/library/src/card_pipeline.py](engine/library/src/card_pipeline.py), [engine/library/src/answer_review.py](engine/library/src/answer_review.py) | Extract document cards, answer with cards, and implement the Memory Cards stages. |
-| [policies/scoped_candidate_methods.py](policies/scoped_candidate_methods.py), [policies/candidate_guard_rules.py](policies/candidate_guard_rules.py), [policies/ten_methods_round2_20261203.py](policies/ten_methods_round2_20261203.py) | Implement Scope Review, the Memory Guard rule and Cardinality Select. |
-| [conflictqa/routes.py](conflictqa/routes.py), [policies/route_graph.py](policies/route_graph.py), [cached_demo/runs/20261209T045607Z_finish_rounds/round-03/code/policies.py](cached_demo/runs/20261209T045607Z_finish_rounds/round-03/code/policies.py) | Bind route candidates, build a fresh graph when requested, and select answers with the frozen route rules. |
-| [engine/library/src/baseline_engine.py](engine/library/src/baseline_engine.py), [engine/truthful_adapter.py](engine/truthful_adapter.py) | Implement Plain and six external adapters; the separate Truthful adapter handles its graph and entropy pipeline. |
-| [data/inputs.json](data/inputs.json), [evaluation/labels.json](evaluation/labels.json) | Keep questions/documents separate from evaluation-only reference labels. |
-| [conflictqa/scoring.py](conflictqa/scoring.py) | Score accepted saved predictions or a completed fresh run and write metrics. |
 
 The cached demo is dispatched by `conflictqa/cli.py` to [cached_demo/run.py](cached_demo/run.py); it replays saved inputs/graphs and selectors with zero LLM calls. `python run.py demo` writes the selected display to a newly created sibling output, such as `../outputs/demo-<timestamp>-<id>/Selected_Demo.json`. This file is created at runtime, not stored inside the package. An explicit `--output ../devatha-demo` instead writes `../devatha-demo/Selected_Demo.json`.
 
