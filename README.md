@@ -180,6 +180,11 @@ differently (for example `Astute RAG (structured)` for ASTUTE and
 Generating the saved answers again needs the models and a GPU (the supplement's
 `README.md`).
 
+**Tables 1, 11 to 14 and 20 to 25** (the NeMo and Phi-4 panels): from the saved answers,
+on a CPU, with `cd final_xiaoyi_implementation && python3 run.py score --model all --output
+../main-scores`; the matched controls of Tables 11 to 14 also need `--method
+review_control,cardinality_review_control`.
+
 **Table 30** (`tab:cards72`), the 72B fact-card comparison of Section 6.2
 (`sec:cards72`), is Zan Qureshi's. Its code is on the branch
 `codex/ramdocs-72b-card-review` (versions A to D are commit `ea8233ea7`; the tip only
@@ -277,10 +282,13 @@ The code and documentation written by the team are released under the MIT Licens
 (`LICENSE`): `src/`, `analysis/`, the runner, tools and tests in `backbones/`, the
 team's own code in `xiaoyi implementation/` and in
 `xiaoyi_2026-11-22_supplementary_code/` (runners, methods, adapters, the
-`answer_boundary_v2` scorer, the table and PDF scripts), and the READMEs and notes. The
+`answer_boundary_v2` scorer, the table and PDF scripts), the team's code in
+`final_xiaoyi_implementation/` (its own `LICENSE`, the same MIT terms and holders), and
+the READMEs and notes. The
 MIT License does not cover the following, which keep their own terms:
 
 - **Third-party code kept in this repository:** MADAM-RAG and TrustRAG (MIT),
+  llama.cpp's `json_schema_to_grammar.py` (MIT),
   TruthfulRAG (Apache-2.0, with our changes recorded in `upstream.patch`), FaithfulRAG
   and RobustRAG (no license published upstream).
 - **Benchmark data and everything derived from it**, including the frozen inputs,
@@ -288,7 +296,7 @@ MIT License does not cover the following, which keep their own terms:
   RAMDocs (MIT), RGB (CC BY-NC-SA 4.0: non-commercial use, adaptations under the same
   license), ConflictBank (CC BY-SA 4.0, as its project README states).
 - **Model files, data files and model outputs:** the Qwen, all-MiniLM-L6-v2 and spaCy
-  files in the supplement; the NLTK `stopwords` and `punkt_tab` data, whose licenses
+  files in the supplement; the tiktoken `o200k_base` file in `final_xiaoyi_implementation/`; the NLTK `stopwords` and `punkt_tab` data, whose licenses
   nltk_data itself lists as unclarified; and the generated answers in the run records,
   which keep whatever terms each model's license sets for outputs. Of the models used,
   only EXAONE's license claims them: EXAONE-3.5-7.8B's outputs remain the property of its
