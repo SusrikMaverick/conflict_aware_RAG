@@ -8,45 +8,57 @@ its source.
 
 **MADAM-RAG** (`run_madam_rag.py`), github.com/HanNight/RAMDocs.
 MIT License, Copyright (c) 2025 Han Wang.
-Copies: `xiaoyi implementation/code/upstream/MADAM/` and
-`xiaoyi_2026-11-22_supplementary_code/source/deliverables/Conflict_QA_Submission_v7/code/upstream/MADAM/`,
-each with the upstream LICENSE. `src/benchmark_ramdocs_madam.py` does not copy it: it
-downloads the script at commit `d44454c9ebb0bf513d8236a03decc9fb58704cad` and checks
-its sha256 before use.
+Copies: `xiaoyi implementation/code/upstream/MADAM/`,
+`xiaoyi_2026-11-22_supplementary_code/source/deliverables/Conflict_QA_Submission_v7/code/upstream/MADAM/`
+and `final_xiaoyi_implementation/engine/library/upstream/MADAM/`, each with the upstream
+LICENSE. `src/benchmark_ramdocs_madam.py` does not copy it: it downloads the script at
+commit `d44454c9ebb0bf513d8236a03decc9fb58704cad` and checks its sha256 before use.
 
 **TrustRAG** (`defend_module.py`), github.com/HuichiZhou/TrustRAG.
 MIT License, Copyright (c) 2025 Dawn.
-Copies: `.../upstream/TrustRAG/` in the same two places, each with the upstream LICENSE.
+Copies: `.../upstream/TrustRAG/` in the same three places, each with the upstream
+LICENSE.
 
 **TruthfulRAG** (`truthfulrag/` and demos), github.com/STAIR-BUPT/TruthfulRAG.
 Apache License 2.0 (the upstream LICENSE names no copyright holder).
-Copy: `xiaoyi_2026-11-22_supplementary_code/source/work/external_20261112/upstream/`,
+Copies: `xiaoyi_2026-11-22_supplementary_code/source/work/external_20261112/upstream/`
+and `final_xiaoyi_implementation/engine/third_party/TruthfulRAG/`, byte-identical, each
 with the upstream LICENSE. **Modified:** `truthfulrag/kg/nano_vector_db_impl.py` (no
 run-time `pip install`) and `truthfulrag/modules.py` (a fixed 32-token entropy budget
 and `answer=None`, so no reference answer reaches the method). The change is recorded
 in `xiaoyi_2026-11-22_supplementary_code/source/planning/external_20261112/upstream.patch`,
-and the sha256 of every file of the copy in `protocol.json` beside it; the upstream
-commit the copy came from is not recorded.
+and `protocol.json` beside it holds the sha256 of the 20 Python files, which both
+copies match; the upstream commit the copies came from is not recorded.
 
 **FaithfulRAG** (`modules.py`, `prompts.py`), github.com/XMUDeepLIT/Faithful-RAG.
 **No license published upstream** (no license file at the repository root, none
-detected by GitHub, none in the README). Copies: `.../upstream/FaithfulRAG/` in the two
-places above, with their original content; the verified upstream git blob ids are in
+detected by GitHub, none in the README). Copies: `.../upstream/FaithfulRAG/` in the
+three places above, with their original content and no license file, since upstream
+publishes none; the verified upstream git blob ids are in
 `.../Conflict_QA_Submission_v7/docs/sources/upstream_blobs.json`. These files are not
 covered by this repository's license, and no license to them is offered here.
 
 **RobustRAG** (`defense.py`, `models.py`, `prompt_template.py`),
 github.com/inspire-group/RobustRAG. **No license published upstream** (same checks).
-Copies: `.../upstream/RobustRAG/` in the two places above. As for FaithfulRAG, these
-files are not covered by this repository's license, and no license to them is offered
-here.
+Copies: `.../upstream/RobustRAG/` in the three places above, with no license file. As
+for FaithfulRAG, these files are not covered by this repository's license, and no
+license to them is offered here.
+
+**llama.cpp** (`json_schema_to_grammar.py`, its JSON-schema-to-grammar converter),
+github.com/ggml-org/llama.cpp. MIT License, Copyright (c) 2023-2026 The ggml authors.
+Copy: `final_xiaoyi_implementation/runtime/json_schema_to_grammar.py`, byte-identical
+to `examples/json_schema_to_grammar.py` at commit
+`c57607016a1ebdd08d269e3378eee5546fc3bf3a`. The copy has no LICENSE file beside it; the
+MIT License's text is in `LICENSE`.
 
 ## Data kept in this repository
 
 The frozen inputs and labels (`.../Conflict_QA_Submission_v7/code/data/inputs.json`,
-`evaluation.json` and `source/planning/teammate_20261115/inputs.json`),
-`selected_60_questions/`, and every response archive, run record, prompt or request
-cache that quotes a question or document (in `runs/`, in the supplement and in
+`evaluation.json` and `source/planning/teammate_20261115/inputs.json`, with
+byte-identical copies in `final_xiaoyi_implementation/`: `data/inputs.json`,
+`evaluation/labels.json` and two more under `cached_demo/`), `selected_60_questions/`,
+and every response archive, run record, prompt or request cache that quotes a question
+or document (in `runs/`, in the supplement, in `final_xiaoyi_implementation/` and in
 `backbones/runs/`, which comes from the Hugging Face dataset
 `muhammedhunaid/conflict-aware-rag-backbone-runs`) carry text from these datasets.
 
@@ -65,7 +77,9 @@ the original (`positive`), RGB's edited counterpart (`positive_wrong`) and a dis
 (`negative`), in a seeded order (`.../docs/sources/selection_protocol.json`). These
 records are offered under CC BY-NC-SA 4.0, for non-commercial use, not under this
 repository's MIT License. The RGB README with its license notice is kept as
-`selected_60_questions/RGB_SOURCE_README.md` and `.../docs/sources/rgb_readme.md`.
+`selected_60_questions/RGB_SOURCE_README.md` and `.../docs/sources/rgb_readme.md`, and
+in `final_xiaoyi_implementation/` as `provenance/rgb_readme.md` and
+`cached_demo/notices/original_delivery_metadata/sources/rgb_readme.md`.
 
 **ConflictBank**, huggingface.co/datasets/Warrieryes/CB_qa, revision
 `b3b12e1dba7097151312c29c13e2a76f47d726c9`, `QA_dataset.json`; project repository
@@ -84,7 +98,9 @@ with mixed documents (`selection_protocol.json`).
 huggingface.co/Qwen/Qwen2.5-7B-Instruct, revision `a09a35458c702b33eeacc393d103063234e8bc28`.
 Apache License 2.0, Copyright 2024 Alibaba Cloud. The folder holds no copy of the
 license; its text is at https://www.apache.org/licenses/LICENSE-2.0 and in
-`.../source/models/Qwen3-32B-AWQ/LICENSE`.
+`.../source/models/Qwen3-32B-AWQ/LICENSE`. The model card, `README.md` at that
+revision, is kept as `.../docs/sources/model_README.md` in both packages and as
+`final_xiaoyi_implementation/provenance/model_README.md`.
 
 **Qwen3-32B-AWQ** tokenizer and configuration files (`.../source/models/Qwen3-32B-AWQ/`),
 revision `0499c3ac83fdef8810b907a23894ba91e95eddd8`. Apache License 2.0, Copyright 2025
@@ -102,12 +118,14 @@ baseline's alignment step. Apache License 2.0 (model card). The folder holds no 
 the license; its text is at https://www.apache.org/licenses/LICENSE-2.0 and in
 `.../source/models/Qwen3-32B-AWQ/LICENSE`.
 
-**spaCy `en_core_web_sm` 3.8.0** (`.../code/assets/en_core_web_sm/`, two copies). MIT
-License, Copyright 2021 ExplosionAI GmbH (LICENSE kept); the training-data sources are
-listed in the kept `LICENSES_SOURCES`.
+**spaCy `en_core_web_sm` 3.8.0** (`.../code/assets/en_core_web_sm/`, two copies, and
+`final_xiaoyi_implementation/engine/library/assets/en_core_web_sm/`). MIT License,
+Copyright 2021 ExplosionAI GmbH (LICENSE kept in each copy); the training-data sources
+are listed in the kept `LICENSES_SOURCES`.
 
-**NLTK data** `stopwords` and `punkt_tab` (`.../code/assets/nltk/`, in both packages),
-from github.com/nltk/nltk_data. **License unclear:** the repository as a whole is under
+**NLTK data** `stopwords` and `punkt_tab` (`.../code/assets/nltk/`, in both packages,
+and `final_xiaoyi_implementation/engine/library/assets/nltk/`), from
+github.com/nltk/nltk_data. **License unclear:** the repository as a whole is under
 the Apache License 2.0, but its `LICENSE-OVERVIEW.md` states that each data package keeps
 its own license, and its `DATASET-LICENSES.md` lists both `stopwords` and `punkt_tab`
 under "Unclarified, Unknown, Ambiguous, or Citation-Only". The `stopwords` README
