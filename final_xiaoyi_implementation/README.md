@@ -57,20 +57,58 @@ These are pipeline choices, not claims that every registered model has a bundled
 
 ## Code tour for the demo
 
-`run.py` is the entry point; the files below contain dispatch, the actual method implementations and evaluation. All paths are relative to this directory.
+In the repository, open `final_xiaoyi_implementation/` (checkout location: `conflict_aware_RAG/final_xiaoyi_implementation/`). Every path and link below starts inside that release directory. A trailing `/` marks a folder; other entries are files. `run.py` is the command-line entry point.
+
+```text
+conflict_aware_RAG/
+└── final_xiaoyi_implementation/
+    ├── run.py
+    ├── configs/
+    │   └── models.json
+    ├── conflictqa/
+    │   ├── cli.py
+    │   ├── generation.py
+    │   ├── routes.py
+    │   └── scoring.py
+    ├── engine/
+    │   ├── truthful_adapter.py
+    │   ├── library/
+    │   │   ├── src/
+    │   │   │   ├── source_cards.py
+    │   │   │   ├── card_pipeline.py
+    │   │   │   ├── answer_review.py
+    │   │   │   └── baseline_engine.py
+    │   │   └── upstream/
+    │   └── third_party/TruthfulRAG/
+    ├── policies/
+    │   ├── scoped_candidate_methods.py
+    │   ├── candidate_guard_rules.py
+    │   ├── ten_methods_round2_20261203.py
+    │   └── route_graph.py
+    ├── data/
+    │   └── inputs.json
+    ├── evaluation/
+    │   └── labels.json
+    ├── cached_demo/
+    │   ├── run.py
+    │   └── runs/20261209T045607Z_finish_rounds/round-03/code/policies.py
+    └── docs/
+```
+
+`configs/` stores model profiles; `conflictqa/` handles CLI orchestration and scoring. `engine/library/src/` contains both our Cards/Memory Cards implementations and shared baseline code; `engine/library/upstream/` and `engine/third_party/` retain upstream implementations. `policies/` contains our current review/guard/cardinality rules and extracted route-graph code. `data/` holds generation inputs, while `evaluation/` holds separate labels. `cached_demo/` includes saved replay data and the frozen selector-code chain used by routes; `docs/` contains setup and command references.
 
 | Where | Role |
 |---|---|
 | [run.py](run.py), [configs/models.json](configs/models.json) | Start the CLI and choose a registered backbone/configuration. |
-| [cli.py](conflictqa/cli.py), [generation.py](conflictqa/generation.py) | Parse selections and schedule fresh same-model parent stages and methods. |
-| [source_cards.py](engine/library/src/source_cards.py), [card_pipeline.py](engine/library/src/card_pipeline.py), [answer_review.py](engine/library/src/answer_review.py) | Extract document cards, answer with cards, and implement the Memory Cards stages. |
-| [scoped_candidate_methods.py](policies/scoped_candidate_methods.py), [candidate_guard_rules.py](policies/candidate_guard_rules.py), [ten_methods_round2_20261203.py](policies/ten_methods_round2_20261203.py) | Implement Scope Review, the Memory Guard rule and Cardinality Select. |
-| [routes.py](conflictqa/routes.py), [route_graph.py](policies/route_graph.py), [frozen route selector](cached_demo/runs/20261209T045607Z_finish_rounds/round-03/code/policies.py) | Bind route candidates, build a fresh graph when requested, and select answers with the frozen route rules. |
-| [baseline_engine.py](engine/library/src/baseline_engine.py), [truthful_adapter.py](engine/truthful_adapter.py) | Implement Plain and six external adapters; the separate Truthful adapter handles its graph and entropy pipeline. |
-| [inputs.json](data/inputs.json), [labels.json](evaluation/labels.json) | Keep questions/documents separate from evaluation-only reference labels. |
-| [scoring.py](conflictqa/scoring.py) | Score accepted saved predictions or a completed fresh run and write metrics. |
+| [conflictqa/cli.py](conflictqa/cli.py), [conflictqa/generation.py](conflictqa/generation.py) | Parse selections and schedule fresh same-model parent stages and methods. |
+| [engine/library/src/source_cards.py](engine/library/src/source_cards.py), [engine/library/src/card_pipeline.py](engine/library/src/card_pipeline.py), [engine/library/src/answer_review.py](engine/library/src/answer_review.py) | Extract document cards, answer with cards, and implement the Memory Cards stages. |
+| [policies/scoped_candidate_methods.py](policies/scoped_candidate_methods.py), [policies/candidate_guard_rules.py](policies/candidate_guard_rules.py), [policies/ten_methods_round2_20261203.py](policies/ten_methods_round2_20261203.py) | Implement Scope Review, the Memory Guard rule and Cardinality Select. |
+| [conflictqa/routes.py](conflictqa/routes.py), [policies/route_graph.py](policies/route_graph.py), [cached_demo/runs/20261209T045607Z_finish_rounds/round-03/code/policies.py](cached_demo/runs/20261209T045607Z_finish_rounds/round-03/code/policies.py) | Bind route candidates, build a fresh graph when requested, and select answers with the frozen route rules. |
+| [engine/library/src/baseline_engine.py](engine/library/src/baseline_engine.py), [engine/truthful_adapter.py](engine/truthful_adapter.py) | Implement Plain and six external adapters; the separate Truthful adapter handles its graph and entropy pipeline. |
+| [data/inputs.json](data/inputs.json), [evaluation/labels.json](evaluation/labels.json) | Keep questions/documents separate from evaluation-only reference labels. |
+| [conflictqa/scoring.py](conflictqa/scoring.py) | Score accepted saved predictions or a completed fresh run and write metrics. |
 
-The cached demo is dispatched by `cli.py` to [cached_demo/run.py](cached_demo/run.py); it replays saved inputs/graphs and selectors with zero LLM calls. `python run.py demo` writes the selected display to a newly created sibling output, such as `../outputs/demo-<timestamp>-<id>/Selected_Demo.json`. This file is created at runtime, not stored inside the package. An explicit `--output ../devatha-demo` instead writes `../devatha-demo/Selected_Demo.json`.
+The cached demo is dispatched by `conflictqa/cli.py` to [cached_demo/run.py](cached_demo/run.py); it replays saved inputs/graphs and selectors with zero LLM calls. `python run.py demo` writes the selected display to a newly created sibling output, such as `../outputs/demo-<timestamp>-<id>/Selected_Demo.json`. This file is created at runtime, not stored inside the package. An explicit `--output ../devatha-demo` instead writes `../devatha-demo/Selected_Demo.json`.
 
 A short demo narration:
 
