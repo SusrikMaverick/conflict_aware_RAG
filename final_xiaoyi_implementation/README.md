@@ -63,16 +63,16 @@ In the repository, open `final_xiaoyi_implementation/` (checkout location: `conf
 
 | Category | Main path(s) | Contents |
 |---|---|---|
-| Entry and dispatch | [run.py](run.py), [conflictqa/](conflictqa/) | CLI entry, argument handling and scheduling; the algorithm implementations are listed below. |
-| Shared LLM profiles | [configs/models.json](configs/models.json) | Aliases and serving/revision settings for 11 shared backbones; LLM and encoder weights are not bundled. |
-| Ours: Cards / Memory Cards | [engine/library/src/source_cards.py](engine/library/src/source_cards.py), [engine/library/src/card_pipeline.py](engine/library/src/card_pipeline.py), [engine/library/src/answer_review.py](engine/library/src/answer_review.py) | Our evidence-card extraction, Docs + Cards answering and Memory Cards stages. |
-| Ours: selectors and routes | [policies/](policies/), [conflictqa/routes.py](conflictqa/routes.py) | Our Scope Review, Memory Guard and Cardinality Select rules, plus route candidate/graph/selector binding. |
-| External methods | [engine/library/src/baseline_engine.py](engine/library/src/baseline_engine.py), [engine/truthful_adapter.py](engine/truthful_adapter.py), [engine/library/upstream/](engine/library/upstream/), [engine/third_party/TruthfulRAG/](engine/third_party/TruthfulRAG/) | Plain and six external adapters in baseline_engine; the separate Truthful adapter and retained upstream sources. These are adaptations, not exact paper-score reproductions. |
-| Question data and labels | [data/inputs.json](data/inputs.json), [evaluation/labels.json](evaluation/labels.json) | The 1,100 generation questions/documents and separate evaluation-only reference labels. |
-| Saved predictions and tables | [records/m12.json](records/m12.json), [records/p14.json](records/p14.json), [results/](results/) | Accepted NeMo/Phi main/control predictions and expected result tables; not a result cache for all 11 profiles. |
-| Demo and frozen route code | [cached_demo/](cached_demo/), [cached_demo/run.py](cached_demo/run.py), [cached_demo/runs/20261209T045607Z_finish_rounds/round-03/code/policies.py](cached_demo/runs/20261209T045607Z_finish_rounds/round-03/code/policies.py) | The observed-60 cached replay, expected outputs and frozen selector-code chain also used by fresh routes. |
-| Scoring | [conflictqa/scoring.py](conflictqa/scoring.py) | Post-hoc scoring of bundled accepted predictions or a completed generated run. |
-| Commands and setup | [docs/Run_Commands.md](docs/Run_Commands.md), [docs/All_Model_Method_Commands.md](docs/All_Model_Method_Commands.md) | Resource/setup guidance and all 187 concrete model/method command templates. |
+| Entry and dispatch | [run.py](run.py), [conflictqa/](conflictqa/) | Start a run and choose its model and method. |
+| Shared LLM profiles | [configs/models.json](configs/models.json) | The models we use are configured here. |
+| Ours: Cards / Memory Cards | [engine/library/src/source_cards.py](engine/library/src/source_cards.py), [engine/library/src/card_pipeline.py](engine/library/src/card_pipeline.py), [engine/library/src/answer_review.py](engine/library/src/answer_review.py) | Our card-based methods are implemented here. |
+| Ours: selectors and routes | [policies/](policies/), [conflictqa/routes.py](conflictqa/routes.py) | Our candidate review, selection and routing are implemented here. |
+| External methods | [engine/library/src/baseline_engine.py](engine/library/src/baseline_engine.py), [engine/truthful_adapter.py](engine/truthful_adapter.py), [engine/library/upstream/](engine/library/upstream/), [engine/third_party/TruthfulRAG/](engine/third_party/TruthfulRAG/) | Our adaptations of external methods are implemented here. |
+| Question data and labels | [data/inputs.json](data/inputs.json), [evaluation/labels.json](evaluation/labels.json) | These files contain questions, documents and evaluation labels. |
+| Saved predictions and tables | [records/m12.json](records/m12.json), [records/p14.json](records/p14.json), [results/](results/) | Saved NeMo and Phi predictions and result tables are stored here. |
+| Demo and frozen route code | [cached_demo/](cached_demo/), [cached_demo/run.py](cached_demo/run.py), [cached_demo/runs/20261209T045607Z_finish_rounds/round-03/code/policies.py](cached_demo/runs/20261209T045607Z_finish_rounds/round-03/code/policies.py) | The saved demo and frozen route selectors are stored here. |
+| Scoring | [conflictqa/scoring.py](conflictqa/scoring.py) | Our evaluation metrics are computed here. |
+| Commands and setup | [docs/Run_Commands.md](docs/Run_Commands.md), [docs/All_Model_Method_Commands.md](docs/All_Model_Method_Commands.md) | Setup instructions and model/method commands are listed here. |
 
 The directory tree below is a reference for those locations.
 
