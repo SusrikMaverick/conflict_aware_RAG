@@ -181,12 +181,12 @@ Generating the saved answers again needs the models and a GPU (the supplement's
 (`sec:cards72`), is Zan Qureshi's. Its code is on the branch
 `codex/ramdocs-72b-card-review` (versions A to D are commit `ea8233ea7`; the tip only
 makes the vLLM start-up timeout configurable) and its input bundle on
-`codex/ramdocs-repro-package` (draft PR 1). Its outputs are not public: the branch's
-run scripts write each run, with a `config.json` that records the commit it ran, to a
-run folder kept out of git, and neither this repository, on any branch, nor the Hugging
-Face dataset holds them. Only its Plain RAG row can be compared with public outputs:
-this repository's saved Plain RAG run (`runs/ramdocs-baseline-vllm.jsonl`), scored with
-the branch's rules (`score` in its `src/eval.py`, `assess` in its `src/compare.py`),
+`codex/ramdocs-repro-package` (draft PR 1). Its outputs are outside this repository:
+the branch's run scripts write each run, with a `config.json` that records the commit
+it ran, to a run folder kept out of git, and no branch here and no file of the Hugging
+Face dataset holds them. Its Plain RAG row has a public counterpart: this repository's
+saved Plain RAG run (`runs/ramdocs-baseline-vllm.jsonl`), scored with the branch's
+rules (`score` in its `src/eval.py`, `assess` in its `src/compare.py`),
 gives the row's 26.4, 22.8 and 97. The branch is not merged: it imports `src.eval`,
 which `main` no longer has.
 
@@ -230,7 +230,7 @@ results of the report:
   hand.
 - Rick Mukherjee's run time ("210 minutes"), whose source is not in this repository
   (the runs record no timing, and `commands.md` gives about 3.5 hours), and the
-  AmbigDocs overlap check (25,268 training and 3,610 development questions).
+  AmbigDocs overlap check of his contribution row.
 - Appendix L's 439 questions settled without a forced pick (36.9% right) and 57 with
   one (56.1%): main's harness prints them
   (`python -m src.benchmark_ramdocs_pipeline`) from the saved run, without a model call
@@ -245,6 +245,10 @@ results of the report:
   no script prints them; they are the `problems` of the smoke and repeat receipts
   (`backbones/runs/pipeline-*/{smoke,repeat}/*/finished.json`) in the downloaded run
   records.
+- Section 6.1's replay without forced picks (162 questions right; exact McNemar
+  p = 0.0076 against Plain RAG and p = 0.075 against MADAM-RAG) and the numbers that
+  Section 6.4 (`sec:rq-answers`) and Appendices O to R add: they come from
+  Mo Topiwala's RQ-study scripts, kept outside this repository.
 
 ## More in this repository
 
