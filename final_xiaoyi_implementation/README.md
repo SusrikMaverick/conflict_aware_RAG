@@ -13,6 +13,69 @@ The demo creates a uniquely named directory under the sibling `outputs/` folder.
 
 For exact commands for all 11 model profiles, 13 main methods, two matched controls and two additional routes, see [Run commands](docs/Run_Commands.md) and [all 187 concrete model/method commands](docs/All_Model_Method_Commands.md).
 
+## Model aliases and methods
+
+`--model` selects the language-model backbone and its serving configuration. `--method` selects the answering pipeline run with that model. For example, `--model m12 --method scope_review` means Scope Review using the registered NeMo configuration. Model aliases are local CLI names; exact served aliases and revision/hash declarations are in `configs/models.json`.
+
+| `--model` | Model | Recorded build |
+|---|---|---|
+| `m12` | Mistral NeMo Instruct2407 12B | GGUF Q4_0; native llama.cpp |
+| `p14` | Phi-4 14B | GGUF Q4_K_M; native llama.cpp |
+| `g12` | Gemma 3 12B IT | GGUF Q4_K_M; native llama.cpp |
+| `l8` | Llama 3.1 8B Instruct | GGUF; exact quantization not verified |
+| `d8` | DeepSeek-R1 8B | GGUF; exact variant and quantization not verified |
+| `qwen3_32b` | Qwen3-32B | AWQ Int4; BF16 compute; vLLM |
+| `qwen35_35b` | Qwen3.5-35B-A3B | GPTQ Int4; BF16 compute; vLLM |
+| `exaone_8b` | EXAONE-3.5-7.8B-Instruct | AWQ Int4; FP16 compute; vLLM |
+| `exaone_32b` | EXAONE-3.5-32B-Instruct | AWQ Int4; FP16 compute; vLLM |
+| `qwen25_7b` | Qwen2.5-7B-Instruct | BF16; vLLM |
+| `qwen25_32b_bf16` | Qwen2.5-32B-Instruct | BF16; vLLM |
+
+The **13 main configurations** are Plain + seven external adaptations + five methods developed in this project. The external entries below are adaptations to this shared task and output contract, not exact reproductions of the original papers' results. Two matched controls and two additional route methods are selectable separately; `--method all` selects only the 13 main configurations.
+
+| `--method` | Method | Category | What it does |
+|---|---|---|---|
+| `plain` | Plain RAG | Generic baseline | Answer directly from the supplied document context. |
+| `madam` | MADAM-RAG | External adaptation | Debate evidence from different documents and aggregate the resulting answers. |
+| `reflection` | Self-reflection | External adaptation | Produce a draft, then review and refine it in two cycles. |
+| `astute` | ASTUTE | External adaptation | Generate internal knowledge, consolidate it with documents twice, then answer. |
+| `faithful` | FaithfulRAG | External adaptation | Generate self-facts, align them to document chunks, then answer using the aligned facts and documents. |
+| `robust` | RobustRAG keyword | External adaptation | Answer documents separately, aggregate keyword hints, then answer or abstain. |
+| `trust` | TrustRAG | External adaptation | Filter document content, generate internal memory, consolidate, then answer. |
+| `truthful` | TruthfulRAG label-free | External adaptation | Build a per-question graph, retrieve facts, apply entropy filtering without reference answers, then answer. |
+| `cards` | Docs + Cards | Ours — main | Extract per-document evidence cards, then answer from the original documents plus cards. |
+| `memory_cards` | Memory Cards | Ours — main | Recall fallible model memory, then answer with documents, cards and the configured inherited draft chain. |
+| `scope_review` | Scope Review | Ours — main | Audit each pooled candidate for question fit and conflict, retaining directly fitting accepted candidates without unresolved conflict. |
+| `memory_guard` | Memory Guard | Ours — main | Apply scope-pool review, then restore Plain when the fixed memory-consistency guard is triggered. |
+| `cardinality_select` | Cardinality Select | Ours — main | Add Faithful candidates and select answer IDs with a single, multiple or uncertain answer mode. |
+| `review_control` | Review control (scope pool) | Matched control | Perform generic answer-set review on the same candidate pool used by Scope Review. |
+| `cardinality_review_control` | Review control (expanded pool) | Matched control | Perform generic answer-set review on the Faithful-expanded pool used by Cardinality Select. |
+| `quote_route` | QuoteRoute | Ours — additional route | Use the candidate graph to switch to the Faithful draft when the base selection has invalid quotes and that draft passes quote/scope checks. |
+| `complete_routes` | CompleteRoutes | Ours — additional route | Extend QuoteRoute with literal-presence review and empty-set recovery. |
+
+These are pipeline choices, not claims that every registered model has a bundled result cache. See the commands and capability limits below.
+
+## Code tour for the demo
+
+`run.py` is the entry point; the files below contain dispatch, the actual method implementations and evaluation. All paths are relative to this directory.
+
+| Where | Role |
+|---|---|
+| [run.py](run.py), [configs/models.json](configs/models.json) | Start the CLI and choose a registered backbone/configuration. |
+| [cli.py](conflictqa/cli.py), [generation.py](conflictqa/generation.py) | Parse selections and schedule fresh same-model parent stages and methods. |
+| [source_cards.py](engine/library/src/source_cards.py), [card_pipeline.py](engine/library/src/card_pipeline.py), [answer_review.py](engine/library/src/answer_review.py) | Extract document cards, answer with cards, and implement the Memory Cards stages. |
+| [scoped_candidate_methods.py](policies/scoped_candidate_methods.py), [candidate_guard_rules.py](policies/candidate_guard_rules.py), [ten_methods_round2_20261203.py](policies/ten_methods_round2_20261203.py) | Implement Scope Review, the Memory Guard rule and Cardinality Select. |
+| [routes.py](conflictqa/routes.py), [route_graph.py](policies/route_graph.py), [frozen route selector](cached_demo/runs/20261209T045607Z_finish_rounds/round-03/code/policies.py) | Bind route candidates, build a fresh graph when requested, and select answers with the frozen route rules. |
+| [baseline_engine.py](engine/library/src/baseline_engine.py), [truthful_adapter.py](engine/truthful_adapter.py) | Implement Plain and six external adapters; the separate Truthful adapter handles its graph and entropy pipeline. |
+| [inputs.json](data/inputs.json), [labels.json](evaluation/labels.json) | Keep questions/documents separate from evaluation-only reference labels. |
+| [scoring.py](conflictqa/scoring.py) | Score accepted saved predictions or a completed fresh run and write metrics. |
+
+The cached demo is dispatched by `cli.py` to [cached_demo/run.py](cached_demo/run.py); it replays saved inputs/graphs and selectors with zero LLM calls. `python run.py demo` writes the selected display to a newly created sibling output, such as `../outputs/demo-<timestamp>-<id>/Selected_Demo.json`. This file is created at runtime, not stored inside the package. An explicit `--output ../devatha-demo` instead writes `../devatha-demo/Selected_Demo.json`.
+
+A short demo narration:
+
+> First, I choose the backbone with `--model` and the pipeline with `--method`; the tables above explain both. The input contains the question and its documents, while reference labels stay separate for evaluation. Our card-based fresh pipelines build evidence cards and candidates before review or route selection; this demo replays the saved QuoteRoute case and makes no live LLM call. The selected prediction is written to the new output directory as `Selected_Demo.json`, and scoring is a separate command for completed runs or bundled accepted predictions.
+
 ## Choose a demonstration
 
 ```sh
