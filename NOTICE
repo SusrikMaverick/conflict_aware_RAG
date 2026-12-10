@@ -29,20 +29,9 @@ and `answer=None`, so no reference answer reaches the method). The change is rec
 in `xiaoyi_2026-11-22_supplementary_code/source/planning/external_20261112/upstream.patch`,
 and `protocol.json` beside it holds the sha256 of the 20 Python files, which both
 copies match; the upstream commit the copies came from is not recorded.
-
-**FaithfulRAG** (`modules.py`, `prompts.py`), github.com/XMUDeepLIT/Faithful-RAG.
-**No license published upstream** (no license file at the repository root, none
-detected by GitHub, none in the README). Copies: `.../upstream/FaithfulRAG/` in the
-three places above, with their original content and no license file, since upstream
-publishes none; the verified upstream git blob ids are in
-`.../Conflict_QA_Submission_v7/docs/sources/upstream_blobs.json`. These files are not
-covered by this repository's license, and no license to them is offered here.
-
-**RobustRAG** (`defense.py`, `models.py`, `prompt_template.py`),
-github.com/inspire-group/RobustRAG. **No license published upstream** (same checks).
-Copies: `.../upstream/RobustRAG/` in the three places above, with no license file. As
-for FaithfulRAG, these files are not covered by this repository's license, and no
-license to them is offered here.
+Their `truthfulrag/prompts.py` reproduces most of FaithfulRAG's
+`prompts.py` word for word (its system prompts and `PromptGenerator`); FaithfulRAG
+publishes no license, so TruthfulRAG's Apache-2.0 grant may not cover those lines.
 
 **llama.cpp** (`json_schema_to_grammar.py`, its JSON-schema-to-grammar converter),
 github.com/ggml-org/llama.cpp. MIT License, Copyright (c) 2023-2026 The ggml authors.
@@ -50,6 +39,44 @@ Copy: `final_xiaoyi_implementation/runtime/json_schema_to_grammar.py`, byte-iden
 to `examples/json_schema_to_grammar.py` at commit
 `c57607016a1ebdd08d269e3378eee5546fc3bf3a`. The copy has no LICENSE file beside it; the
 MIT License's text is in `LICENSE`.
+
+## Code fetched from upstream, not kept in the current tree
+
+`scripts/fetch_third_party.py` downloads these files at pinned upstream commits,
+checks each file against the git blob id that the script pins for it before writing
+it, and writes it to the paths the copies had, in
+`xiaoyi implementation/code/upstream/`,
+`xiaoyi_2026-11-22_supplementary_code/source/deliverables/Conflict_QA_Submission_v7/code/upstream/`
+and `final_xiaoyi_implementation/engine/library/upstream/`, where the baselines read it.
+Earlier commits still contain these files, including `fe8159da7`, the tip of `main` at
+the course deadline, which the final report cites.
+**No license published upstream:** on 2026-12-10, at the
+pinned commits (then each repository's latest), neither repository held a license
+file, GitHub detected no license for either, and neither README stated one. The
+fetched files keep their upstream terms: they are not covered by this repository's
+license, and no license to them is offered here.
+
+**FaithfulRAG** (`modules.py`, `prompts.py`), github.com/XMUDeepLIT/Faithful-RAG,
+commit `9181b1132f2f6548775e4f992a9a44fccdd018e9`: `faithfulrag/modules.py` and
+`faithfulrag/prompts.py`, written to `.../upstream/FaithfulRAG/`. Their git blob ids
+are the ones in `.../Conflict_QA_Submission_v7/docs/sources/upstream_blobs.json`.
+
+**RobustRAG** (`defense.py`, `models.py`, `prompt_template.py`),
+github.com/inspire-group/RobustRAG, commit `9bc35b2fa5fa7d1088383b2789ec19a512d316b1`:
+`src/defense.py`, `src/models.py` and `src/prompt_template.py`, written to
+`.../upstream/RobustRAG/`.
+
+**Quoted in kept files:** the baseline archives that both packages keep in
+`code/data/baselines/` quote parts of these files. `requests.jsonl.gz` holds
+FaithfulRAG's system prompts and task prompts with their worked examples, and
+RobustRAG's keyword prompt with its four example passages and its keyword-aggregation
+prompt with its examples; `robust_hints.jsonl.gz` and `stages.jsonl.gz` hold the
+keyword-aggregation prompt with its examples. They stay because the packages' replay
+checks every rebuilt request against these archives, and `run.py preprocess robust`
+checks the keyword step against `robust_hints.jsonl.gz`. The TruthfulRAG copies above
+and the supplement's TruthfulRAG request caches in
+`xiaoyi_2026-11-22_supplementary_code/source/runs/truthful_20261112/requests/` also hold
+FaithfulRAG's system prompts and task instructions, through TruthfulRAG's `prompts.py`.
 
 ## Data kept in this repository
 

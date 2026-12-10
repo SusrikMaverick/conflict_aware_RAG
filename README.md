@@ -112,8 +112,9 @@ snapshot_download('Qwen/Qwen2.5-72B-Instruct',
 ## Reproduce the report's results
 
 Run each command from the repository root unless it says otherwise. The commands below
-need Python 3.10 or newer and its standard library only, and each runs offline on a
-CPU in seconds.
+need Python 3.10 or newer and its standard library only, and each runs on a CPU in
+seconds; all run offline except `python3 scripts/fetch_third_party.py`, which downloads
+five third-party files once.
 
 **Data.** The 1,100 frozen questions (500 RAMDocs, 100 RGB, 500 ConflictBank-500) and
 their labels are
@@ -163,15 +164,24 @@ Table 2 (`tab:crossmodel`) repeats three of them (Plain RAG, Docs + Cards and Me
 Cards):
 
 ```bash
+python3 scripts/fetch_third_party.py   # once (network): the FaithfulRAG and RobustRAG files, see NOTICE
 cd xiaoyi_2026-11-22_supplementary_code
 python3 run.py verify
 python3 run.py score --output /tmp/supplement-scores
 ```
 
-`verify` checks the 157,681 packaged files against `manifest.json`. `score` rescores
-all 75 rows of the supplement's results table, stops unless each equals the stored
-row, and ends with `All 75 summary rows matched; 27500 predictions rescored.` Table 6's
-ten filled rows come from 30 of the 51 `Qwen2.5-7B-Instruct` rows of
+`verify` checks the 157,681 packaged files against `manifest.json`. The first command
+downloads five of them, the FaithfulRAG and RobustRAG files, at pinned upstream commits
+(`NOTICE`), and `verify` stops at the first of the five until it has run. The same
+first step applies to `xiaoyi implementation/`: its `run.py verify`,
+`baselines generate` (including `--replay`) and `preprocess` need the fetched files, as
+does the supplement's nested `Conflict_QA_Submission_v7/run.py baselines generate
+--replay`; without them these commands stop with a missing-file error. The two
+packages' own docs, which their manifests pin, predate this change and still describe
+these files as bundled and `verify` as offline. `score` reads none of the five files and
+needs no first step; it rescores all 75 rows of the supplement's results table, stops unless each equals the
+stored row, and ends with `All 75 summary rows matched; 27500 predictions rescored.`
+Table 6's ten filled rows come from 30 of the 51 `Qwen2.5-7B-Instruct` rows of
 `/tmp/supplement-scores/All_Full_Benchmark_Results.csv`, one per method and dataset,
 whose `answer_match`, `strict_set` and `labeled_wrong` columns give its M, S and W: the
 file also holds seven methods the table leaves out, and names six of its methods
@@ -183,7 +193,10 @@ Generating the saved answers again needs the models and a GPU (the supplement's
 **Tables 1, 11 to 14 and 20 to 25** (the NeMo and Phi-4 panels): from the saved answers,
 on a CPU, with `cd final_xiaoyi_implementation && python3 run.py score --model all --output
 ../main-scores`; the matched controls of Tables 11 to 14 also need `--method
-review_control,cardinality_review_control`.
+review_control,cardinality_review_control`. These commands do not read the FaithfulRAG and RobustRAG files; a
+fresh `run.py generate` there with `faithful`, `robust`, `cardinality_select`,
+`cardinality_review_control`, `quote_route`, `complete_routes` or `--method all` first
+needs `python3 scripts/fetch_third_party.py`.
 
 **Table 30** (`tab:cards72`), the 72B fact-card comparison of Section 6.2
 (`sec:cards72`), is Zan Qureshi's. Its code is on the branch
@@ -349,24 +362,28 @@ results of the report:
   answer the 72B pipeline listed back to its source document behind the report's
   wrong-answer table (Table 28), and Appendix K's call accounting: see
   `analysis/README.md`.
+- `scripts/`: `fetch_third_party.py`, the fetch step above. `scripts/tests/` tests the
+  fetch script offline: `python3 -m pytest scripts/tests` (needs pytest).
 
 ## Copyright and license
 
 © 2026 Xiaoyi He, Zan Qureshi, Rick Mukherjee and Muhammed Hunaid Topiwala. Developed as a course project for CSE 576: Topics in NLP, Fall 2026, at Arizona State University. Course instructor: Dr. Vivek Gupta.
 
 The code and documentation written by the team are released under the MIT License
-(`LICENSE`): `src/`, `analysis/`, the runner, tools and tests in `backbones/`, the
-team's own code in `xiaoyi implementation/` and in
+(`LICENSE`): `src/`, `analysis/`, `scripts/`, the runner, tools and tests in
+`backbones/`, the team's own code in `xiaoyi implementation/` and in
 `xiaoyi_2026-11-22_supplementary_code/` (runners, methods, adapters, the
 `answer_boundary_v2` scorer, the table and PDF scripts), the team's code in
 `final_xiaoyi_implementation/` (its own `LICENSE`, the same MIT terms and holders), and
 the READMEs and notes. The
 MIT License does not cover the following, which keep their own terms:
 
-- **Third-party code kept in this repository:** MADAM-RAG and TrustRAG (MIT),
-  llama.cpp's `json_schema_to_grammar.py` (MIT),
-  TruthfulRAG (Apache-2.0, with our changes recorded in `upstream.patch`), FaithfulRAG
-  and RobustRAG (no license published upstream).
+- **Third-party code:** MADAM-RAG and TrustRAG (MIT), llama.cpp's
+  `json_schema_to_grammar.py` (MIT) and TruthfulRAG (Apache-2.0, with our changes
+  recorded in `upstream.patch`), kept in this repository; FaithfulRAG and
+  RobustRAG (no license published upstream), which `scripts/fetch_third_party.py`
+  downloads at pinned upstream commits into the folders the baselines read, where they
+  keep their upstream terms.
 - **Benchmark data and everything derived from it**, including the frozen inputs,
   labels, prompts, run records and request caches that quote the questions or documents:
   RAMDocs (MIT), RGB (CC BY-NC-SA 4.0: non-commercial use, adaptations under the same
