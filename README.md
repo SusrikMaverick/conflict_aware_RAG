@@ -8,7 +8,7 @@ baselines, with the frozen inputs and labels of all 1,100 questions, their saved
 answers and the `answer_boundary_v2` scorer, are in `xiaoyi implementation/` and
 `xiaoyi_2026-11-22_supplementary_code/`. `backbones/` runs the pipeline on seven LLM
 backbones, with its run records in a Hugging Face dataset, and `analysis/` holds the
-analyses of the 72B runs behind Table 1, Table 6 and the numbers the text quotes about
+analyses of the 72B runs behind Tables 28 and 29 and the numbers the text quotes about
 them.
 
 Without Sol or a GPU, go to "Reproduce the report's results": the results listed
@@ -56,7 +56,7 @@ source activate /scratch/$USER/conflict_aware_RAG/envs/vllm
 
 python -m src.interface   # chat in the terminal (server startup takes 5-15 min)
 python -m src.pipeline --trace             # our pipeline on one question (the plan's Avatar example)
-python -m src.benchmark_ramdocs_baseline   # RAMDocs plain-RAG baseline (prints 26.4; Table 1: 26.0, under answer_boundary_v2; paper: 20.6)
+python -m src.benchmark_ramdocs_baseline   # RAMDocs plain-RAG baseline (prints 26.4; Table 29: 26.0, under answer_boundary_v2; paper: 20.6)
 python -m src.benchmark_ramdocs_madam      # RAMDocs MADAM-RAG, the authors' own code (ours: 27.8, paper: 26.4)
 python -m src.benchmark_ramdocs_pipeline   # RAMDocs, our pipeline (ours: 38.8)
 ```
@@ -70,10 +70,11 @@ Quitting (Ctrl-C or Ctrl-D) stops the server. The server log is in `logs/vllm.lo
 Every command and its arguments, including how to watch a run: `commands.md`.
 
 The benchmarks print their own match score, which gives Plain RAG 26.4. The report's
-Table 1 (`tab:preliminary-results`) rescores these runs with the supplement's
+Table 29 (`tab:preliminary-results`) rescores these runs with the supplement's
 `answer_boundary_v2` scorer, under which Plain RAG is 26.0 and the other two keep the
-figures above (`python3 analysis/rescore_table1_v2.py`, no GPU). Table 2's 72B
-fact-card block keeps the earlier scorer, and its Plain RAG row reads 26.4.
+figures above (`python3 analysis/rescore_table1_v2.py`, no GPU). The 72B fact-card
+comparison, Table 30 (`tab:cards72`), keeps the earlier scorer, and its Plain RAG row
+reads 26.4.
 
 The benchmarks are resumable without changing the result. Answers go to
 `runs/ramdocs-<method>-<backend>.jsonl` as they arrive, and rerunning the same command asks
@@ -124,7 +125,7 @@ gives each source's license and full revision. The preprocessing from the raw da
 to these frozen inputs (the ConflictBank-500 sampling and the RGB passage triples) is
 not shipped, as `selection_protocol.json` also says.
 
-**Table 1** (`tab:preliminary-results`): Plain RAG, MADAM-RAG and the pipeline with
+**Table 29** (`tab:preliminary-results`): Plain RAG, MADAM-RAG and the pipeline with
 Qwen2.5-72B-Instruct-AWQ on RAMDocs. The runs come from the harness above (one
 A100-80GB) and are saved in `runs/ramdocs-*-vllm.jsonl`. The table scores them with
 `answer_boundary_v2`:
@@ -135,11 +136,13 @@ python3 analysis/rescore_table1_v2.py
 
 It prints every column of the table: answer match 130, 139, 194 and 194 of 500 (Plain
 RAG, MADAM-RAG, the pipeline, the pipeline with memory), labeled wrong 97, 52, 173 and
-173, and the strict match, parse failures, calls and tokens (`analysis/README.md`).
+173, and the strict match, parse failures, calls and tokens (`analysis/README.md`). The
+abstract quotes two of these columns: answer match of 38.8% against MADAM-RAG's 27.8%,
+and labeled wrong answers on 173 questions against 52.
 
-**The 72B paired tests and call accounting**: the McNemar tests and counts that the
-results section, the abstract (p < 0.001) and the conclusion quote about these runs, and
-the appendix's calls per question (`sec:formal`):
+**The 72B paired tests and call accounting**: the McNemar tests and counts that
+Section 6.1 (`sec:pipeline72`) and Appendix L (`app:pipeline72`) quote about these runs,
+and the calls per question of Appendix K (`sec:formal`):
 
 ```bash
 python3 analysis/ramdocs_72b_tests.py --check
@@ -148,11 +151,13 @@ python3 analysis/call_accounting.py --check
 
 Each prints every value beside the report's and exits 1 under `--check` when one
 differs (`analysis/README.md`). Four values of `ramdocs_72b_tests.py`, the counts by
-misinformation document and by first document, need RAMDocs, downloaded as for Table 6
+misinformation document and by first document, need RAMDocs, downloaded as for Table 28
 below; without it they are skipped.
 
-**Table 2** (`tab:benchmark-results`), its 7B block: the team's 13 methods on
-Qwen2.5-7B-Instruct over all three datasets, rescored from their saved answers:
+**Table 6** (`tab:supp-qwen25_7b`): ten configurations on Qwen2.5-7B-Instruct over all
+three datasets (its other three rows are dashes), rescored from their saved answers;
+Table 2 (`tab:crossmodel`) repeats three of them (Plain RAG, Docs + Cards and Memory
+Cards):
 
 ```bash
 cd xiaoyi_2026-11-22_supplementary_code
@@ -162,47 +167,56 @@ python3 run.py score --output /tmp/supplement-scores
 
 `verify` checks the 157,681 packaged files against `manifest.json`. `score` rescores
 all 75 rows of the supplement's results table, stops unless each equals the stored
-row, and ends with `All 75 summary rows matched; 27500 predictions rescored.` The 7B
-block is 39 of the 51 `Qwen2.5-7B-Instruct` rows of
-`/tmp/supplement-scores/All_Full_Benchmark_Results.csv`, the table's 13 methods: the
-file also holds four methods the table leaves out, and names four methods slightly
-differently (for example `Astute RAG (structured)`). Generating the saved answers
-again needs the models and a GPU (the supplement's `README.md`). The table's 72B
-fact-card block is Zan Qureshi's: its code is on the branch
-`codex/ramdocs-72b-card-review` (versions A to D are commit `ea8233ea7`; the tip only
-makes the vLLM start-up timeout configurable), its input bundle on
-`codex/ramdocs-repro-package` (draft PR 1), and its outputs, with a `config.json` that
-records the commit they ran, on ASU Sol, not in this repository. The branch is not
-merged: it imports `src.eval`, which `main` no longer has.
+row, and ends with `All 75 summary rows matched; 27500 predictions rescored.` Table 6's
+ten filled rows come from 30 of the 51 `Qwen2.5-7B-Instruct` rows of
+`/tmp/supplement-scores/All_Full_Benchmark_Results.csv`, one per method and dataset,
+whose `answer_match`, `strict_set` and `labeled_wrong` columns give its M, S and W: the
+file also holds seven methods the table leaves out, and names six of its methods
+differently (for example `Astute RAG (structured)` for ASTUTE and
+`Memory + Cards (Ours)` for Memory Cards).
+Generating the saved answers again needs the models and a GPU (the supplement's
+`README.md`).
 
-**The cross-backbone tables** (labels `tab:xb-*`), the paired tests against the
-baselines on the same backbone and the statistics `backbones/reports/report_stats.py`
-prints: `backbones/README.md`, "Reproducing the results". The tables, verdicts and those
-statistics rebuild from the committed scored files
-(`backbones/report_tables/make_tables.py`, `backbones/reports/report_stats.py`);
+**Table 30** (`tab:cards72`), the 72B fact-card comparison of Section 6.2
+(`sec:cards72`), is Zan Qureshi's. Its code is on the branch
+`codex/ramdocs-72b-card-review` (versions A to D are commit `ea8233ea7`; the tip only
+makes the vLLM start-up timeout configurable) and its input bundle on
+`codex/ramdocs-repro-package` (draft PR 1). Its outputs are not public: the branch's
+run scripts write each run, with a `config.json` that records the commit it ran, to a
+run folder kept out of git, and neither this repository, on any branch, nor the Hugging
+Face dataset holds them. Only its Plain RAG row can be compared with public outputs:
+this repository's saved Plain RAG run (`runs/ramdocs-baseline-vllm.jsonl`), scored with
+the branch's rules (`score` in its `src/eval.py`, `assess` in its `src/compare.py`),
+gives the row's 26.4, 22.8 and 97. The branch is not merged: it imports `src.eval`,
+which `main` no longer has.
+
+**The cross-backbone tables** (Tables 31 to 39, labels `tab:xb-*`), the paired tests
+against the baselines on the same backbone and the statistics
+`backbones/reports/report_stats.py` prints: `backbones/README.md`, "Reproducing the
+results". The tables, verdicts and those statistics rebuild from the committed scored
+files (`backbones/report_tables/make_tables.py`, `backbones/reports/report_stats.py`);
 rescoring each run from its own records needs the Hugging Face dataset of run records
 (123 MB). The paired tests, one table and six of the statistics also read the folder of
 the baseline runs (Xiaoyi He's course folder), which the setting `BASELINE_TREE` names.
-The other numbers of the cross-backbone section and appendix are listed below, under
-"Numbers not rebuilt from this repository".
+The other numbers of Section 6.3 (`sec:xb`) and Appendix N (`app:xb`) are listed below,
+under "Numbers not rebuilt from this repository".
 
-**Table 6** (`tab:wrong-mechanism`), where the pipeline's wrong answers come from, and
-the counts the text adds to it: `python3 analysis/analysis_E_evidence_map.py --check`
+**Table 28** (`tab:wrong-mechanism`), where the pipeline's wrong answers come from, and
+the counts Appendix L adds to it: `python3 analysis/analysis_E_evidence_map.py --check`
 (`analysis/README.md`). It needs RAMDocs (1.9 MB), downloaded first at its pinned
 revision.
 
 **Numbers not rebuilt from this repository.** The scripts above do not rebuild these
 results of the report:
 
-- The mechanism counts of the cross-backbone section, Appendix E and the conclusion:
+- The mechanism counts of Appendix N (`app:xb-mech`), two of which Appendix R repeats:
   how the losses to Plain RAG and FaithfulRAG split by cause on Qwen3.5-35B-A3B and
   Qwen3-32B-AWQ (for example 24 of the 29 and 21 of the 41 RGB losses through the entity
-  split), the split counts of each backbone, the RAMDocs subgroup cells, 2.92 against
-  1.94 answers per question and the 69 of 86 forced choices that took the first
-  document; also the verdicts that sit 1 to 5 question flips from the threshold. They
-  come from Mo Topiwala's audit scripts, kept outside this repository, over the run
-  records and Xiaoyi He's baseline records.
-- The baseline side's cap and parse checks in Appendix E (for example 99% and 95% of
+  split), the split counts of each backbone, the RAMDocs subgroup cells and 2.92 against
+  1.94 answers per question; also Appendix N's verdicts that sit 1 to 5 question flips
+  from the threshold. They come from Mo Topiwala's audit scripts, kept outside this
+  repository, over the run records and Xiaoyi He's baseline records.
+- The baseline side's cap and parse checks in Appendix N (for example 99% and 95% of
   Self-reflection calls capped, and 211 of 220 and 281 of 429 failed Self-reflection
   records that parse once a bold header is allowed): from the same audits, over her raw
   records and request caches (about 2.4 GB).
@@ -210,24 +224,22 @@ results of the report:
   external-matrix runner and its scored files are in her course folder, on no branch
   here. The pairing reads her records and scored files, and the labeled-wrong table
   reads her readout, through `BASELINE_TREE`.
-- Table 2's 72B fact-card block and its "Effect of fact cards": Zan Qureshi's branch
-  above. The conclusion's p = 0.064 is an exact two-sided test on the 14 questions the
-  card review gained against the 5 it lost, computed by hand.
+- Table 30 (`tab:cards72`) and Section 6.2 (`sec:cards72`), the 72B fact-card
+  comparison: Zan Qureshi's branch above. Section 6.2's p = 0.064 is an exact two-sided
+  test on the 14 questions the card review gained against the 5 it lost, computed by
+  hand.
 - Rick Mukherjee's run time ("210 minutes"), whose source is not in this repository
   (the runs record no timing, and `commands.md` gives about 3.5 hours), and the
   AmbigDocs overlap check (25,268 training and 3,610 development questions).
-- The results section's 439 questions settled without a forced pick (36.9% right) and
-  57 with one (56.1%): main's harness prints them
+- Appendix L's 439 questions settled without a forced pick (36.9% right) and 57 with
+  one (56.1%): main's harness prints them
   (`python -m src.benchmark_ramdocs_pipeline`) from the saved run, without a model call
   once all 500 answers are saved and RAMDocs is downloaded. It imports `openai`, through
   `src/interface.py`, so it is not among the standard-library commands above.
-- The label-leakage check in the results section ("no gold-label field appears in its
-  inputs or saved traces"): no script here checks it. The harness passes the pipeline
-  each document's text only (`src/benchmark_ramdocs_pipeline.py`).
-- MADAM-RAG's labeled-wrong count in the midterm, 54 questions, which the conclusion
-  sets against Table 1's 52: no script here gives 54; `analysis/rescore_table1_v2.py`
-  gives the 52.
-- Appendix E's waiver details (Llama-3.3-70B's repeat check with 1 of 11 calls
+- The label-leakage check in Appendix L ("no gold-label field appears in its inputs or
+  saved traces"): no script here checks it. The harness passes the pipeline each
+  document's text only (`src/benchmark_ramdocs_pipeline.py`).
+- Appendix N's waiver details (Llama-3.3-70B's repeat check with 1 of 11 calls
   unreadable without memory and 1 of 12 with it; EXAONE-3.5-7.8B's smoke gates) and
   Mistral-Small-4-119B's failed repeat check, which changed a reply in both variants:
   no script prints them; they are the `problems` of the smoke and repeat receipts
@@ -244,10 +256,11 @@ results of the report:
   The run records (request caches, question records, receipts) are the Hugging Face
   dataset `muhammedhunaid/conflict-aware-rag-backbone-runs`. Reproducing the results
   needs no GPU: see `backbones/README.md`.
-- `analysis/`: the `answer_boundary_v2` rescore of the four 72B runs behind Table 1, the
-  paired tests and counts the report quotes about them, the trace of each wrong answer
-  the 72B pipeline listed back to its source document behind the report's wrong-answer
-  table, and the appendix's call accounting: see `analysis/README.md`.
+- `analysis/`: the `answer_boundary_v2` rescore of the four 72B runs behind Table 29,
+  the paired tests and counts the report quotes about them, the trace of each wrong
+  answer the 72B pipeline listed back to its source document behind the report's
+  wrong-answer table (Table 28), and Appendix K's call accounting: see
+  `analysis/README.md`.
 
 ## Copyright and license
 

@@ -6,10 +6,10 @@ and the standard library only, and runs in about a second.
 
 | Script | What it rebuilds |
 |---|---|
-| `rescore_table1_v2.py` | Table 1 (`tab:preliminary-results`) under `answer_boundary_v2` |
-| `ramdocs_72b_tests.py` | The paired tests and counts the results section, the abstract and the conclusion quote about those runs |
-| `analysis_E_evidence_map.py` | Table 6 (`tab:wrong-mechanism`): where the pipeline's wrong answers come from, and the counts the text adds to it |
-| `call_accounting.py` | The appendix's call accounting (`sec:formal`, after Proposition `prop:cost`) |
+| `rescore_table1_v2.py` | Table 29 (`tab:preliminary-results`) under `answer_boundary_v2` |
+| `ramdocs_72b_tests.py` | The paired tests and counts Section 6.1 (`sec:pipeline72`) and Appendix L (`app:pipeline72`) quote about those runs |
+| `analysis_E_evidence_map.py` | Table 28 (`tab:wrong-mechanism`): where the pipeline's wrong answers come from, and the counts Appendix L adds to it |
+| `call_accounting.py` | Appendix K's call accounting (`sec:formal`, after Proposition `prop:cost`) |
 
 The last three print each value beside the report's, through
 `backbones/reports/report_check.py`, and take `--check`, which exits 1 when a value
@@ -22,14 +22,15 @@ without it, `ramdocs_72b_tests.py` skips the four values that need it, and
 ## `rescore_table1_v2.py`: the 72B runs under `answer_boundary_v2`
 
 The RAMDocs harness prints its own match score, read from the output text, under which
-Plain RAG scores 26.4. The final report's preliminary comparison (Table 1, LaTeX label
+Plain RAG scores 26.4. The final report's preliminary comparison (Table 29, LaTeX label
 `tab:preliminary-results`) scores the same four saved Qwen2.5-72B-Instruct-AWQ runs
-with the supplement's `answer_boundary_v2` scorer instead, the scorer of the 7B block of
-Table 2 (`tab:benchmark-results`). This script does that rescoring without any model
-call or download. It parses each output's answer list with the supplement's own parser,
-scores it against the supplement's RAMDocs labels, and first checks that each run holds
-one answer per RAMDocs question, in RAMDocs order (by the question text). It needs
-Python 3.10 or newer and the standard library only, and runs in under a second.
+with the supplement's `answer_boundary_v2` scorer instead, the scorer of Section 6.3
+(`sec:xb`) and of Table 6 (`tab:supp-qwen25_7b`). This script does that rescoring
+without any model call or download. It parses each output's answer list with the
+supplement's own parser, scores it against the supplement's RAMDocs labels, and first
+checks that each run holds one answer per RAMDocs question, in RAMDocs order (by the
+question text). It needs Python 3.10 or newer and the standard library only, and runs
+in under a second.
 
 ```bash
 python3 analysis/rescore_table1_v2.py
@@ -60,7 +61,7 @@ It scores every question as `rescore_table1_v2.py` does (it imports that script'
 parser, scorer and run loading) and prints:
 
 - the exact McNemar splits of the pipeline (forced, documents only) against MADAM-RAG
-  and Plain RAG: 108 to 53 (p = 1.7e-05, the abstract's p < 0.001) and 112 to 48
+  and Plain RAG: 108 to 53 (p = 1.7e-05) and 112 to 48
   (p = 4.5e-07) on answer match, 81 to 54 and 82 to 53 on strict set match, both
   0.031 after Holm's correction over the four tests, and the strict set scores 28.6,
   23.2 and 22.8;
@@ -70,7 +71,7 @@ parser, scorer and run loading) and prints:
   which the memory tier was tried; it settled none, since no adjudication has the basis
   "the model's memory";
 - answers per parsed output, that is, per output whose answer list the supplement's
-  parser (the one Table 1 uses) reads: 1.84 for Plain RAG, over 481 outputs, and 1.67
+  parser (the one Table 29 uses) reads: 1.84 for Plain RAG, over 481 outputs, and 1.67
   for MADAM-RAG, over 490;
 - with RAMDocs downloaded, the 257 questions without a misinformation document and the
   243 with one, the answer match of each run on both (124, 79, 81 and 70, 60, 49), and
@@ -82,10 +83,10 @@ parser, scorer and run loading) and prints:
 The script re-derives, without any model call, the Evidence-Map Pipeline's RAMDocs
 numbers from its saved run (Qwen2.5-72B-Instruct-AWQ, forced mode, 500 questions) and
 traces each listed wrong answer back to its source document. It produces the numbers of
-the final report's wrong-answer table (Table 6, LaTeX label `tab:wrong-mechanism`) and
-re-derives the RAMDocs results that table rests on (`tab:preliminary-results` and the
-section `sec:results`). It needs Python 3.10 or newer and the standard library only, and
-runs in under a second.
+the final report's wrong-answer table (Table 28, LaTeX label `tab:wrong-mechanism`) and
+re-derives the RAMDocs results that table rests on (Table 29, `tab:preliminary-results`,
+and Appendix L, `app:pipeline72`). It needs Python 3.10 or newer and the standard
+library only, and runs in under a second.
 
 ### Input
 
@@ -137,7 +138,7 @@ block for sections 1 to 4; `--check` exits 1 when one differs.
    model's own reading of the documents (a forced choice), 25 by a majority of
    independent sources, 6 by other facts in the documents and 4 by a forced pick with
    more independent sources.
-5. The counts the report adds to Table 6. Token-set Jaccard similarity over the scorer's
+5. The counts the report adds to Table 28. Token-set Jaccard similarity over the scorer's
    normalized words, at the same 0.8, finds an entity-swap twin for 117 misinformation
    documents (38%). Of the 17 same-entity questions, 8 list the wrong answer in an entry
    that also cites the correct twin, in 6 a relation label kept the two answers apart,

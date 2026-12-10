@@ -124,13 +124,14 @@ lists them under "Numbers not rebuilt from this repository".
 python3 report_tables/make_tables.py --out /tmp/tables
 ```
 
-It writes the ten LaTeX tables of the report's cross-backbone section and appendix
-(answer match, verdicts, per-backbone pairs, metrics, runs and gates, the cross-backbone
-tests and labeled wrong) and prints a check log. It asserts the counts the report quotes,
-so a drifted file stops it. Apart from LaTeX comments, its output equals the tables in
-the report. The labeled-wrong table (`xb-app-wrong.tex`) also reads the baseline matrix's
-readout in the baseline tree and is skipped without `BASELINE_TREE`; the other nine need
-only this folder (the runs-and-gates table reads the 14 run receipts kept in git).
+It writes ten LaTeX tables (answer match, verdicts, per-backbone pairs, metrics, runs
+and gates, the cross-backbone tests and labeled wrong) and prints a check log. It
+asserts the counts the report quotes, so a drifted file stops it. The report prints all
+but the verdicts table (`xb-verdicts.tex`), as Tables 31 to 39 in Appendix N; apart
+from LaTeX comments, the output equals those tables. The labeled-wrong table
+(`xb-app-wrong.tex`) also reads the baseline matrix's readout in the baseline tree and
+is skipped without `BASELINE_TREE`; the other nine need only this folder (the
+runs-and-gates table reads the 14 run receipts kept in git).
 
 #### Print the statistics of `reports/report_stats.py`
 
@@ -156,10 +157,11 @@ python3 reports/compare_runs.py analysis/qwen25_7b-teammate_20261115/per_questio
 
 For each dataset and variant it prints answer match on each side, the questions only
 one side gets right and the exact two-sided McNemar p, uncorrected. The report's
-cross-backbone table compares each backbone's `evidence_map` with the team's original
-Qwen2.5-7B rows and applies a Bonferroni correction over its 21 tests (0.05/21 =
-0.00238). The last line printed is the calibration gate of a same-backbone rerun;
-across backbones it reads FAIL by design, and the command then exits with status 1.
+Table 34 (`tab:xb-vs7b`) compares each backbone's `evidence_map` with the team's
+original Qwen2.5-7B rows and applies a Bonferroni correction over its 21 tests
+(0.05/21 = 0.00238). The last line printed is the calibration gate of a same-backbone
+rerun; across backbones it reads FAIL by design, and the command then exits with
+status 1.
 
 #### Pair with the baselines on the same backbone
 
