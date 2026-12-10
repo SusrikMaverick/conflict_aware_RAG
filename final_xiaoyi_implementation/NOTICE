@@ -1,0 +1,141 @@
+# Third-party notices
+
+This repository is a CSE 576 course project. The team's own code and documentation are
+under the MIT License in `LICENSE`. The items below are not: each keeps the license of
+its source.
+
+## Code kept in this repository
+
+**MADAM-RAG** (`run_madam_rag.py`), github.com/HanNight/RAMDocs.
+MIT License, Copyright (c) 2025 Han Wang.
+Copies: `xiaoyi implementation/code/upstream/MADAM/` and
+`xiaoyi_2026-11-22_supplementary_code/source/deliverables/Conflict_QA_Submission_v7/code/upstream/MADAM/`,
+each with the upstream LICENSE. `src/benchmark_ramdocs_madam.py` does not copy it: it
+downloads the script at commit `d44454c9ebb0bf513d8236a03decc9fb58704cad` and checks
+its sha256 before use.
+
+**TrustRAG** (`defend_module.py`), github.com/HuichiZhou/TrustRAG.
+MIT License, Copyright (c) 2025 Dawn.
+Copies: `.../upstream/TrustRAG/` in the same two places, each with the upstream LICENSE.
+
+**TruthfulRAG** (`truthfulrag/` and demos), github.com/STAIR-BUPT/TruthfulRAG.
+Apache License 2.0 (the upstream LICENSE names no copyright holder).
+Copy: `xiaoyi_2026-11-22_supplementary_code/source/work/external_20261112/upstream/`,
+with the upstream LICENSE. **Modified:** `truthfulrag/kg/nano_vector_db_impl.py` (no
+run-time `pip install`) and `truthfulrag/modules.py` (a fixed 32-token entropy budget
+and `answer=None`, so no reference answer reaches the method). The change is recorded
+in `xiaoyi_2026-11-22_supplementary_code/source/planning/external_20261112/upstream.patch`,
+and the sha256 of every file of the copy in `protocol.json` beside it; the upstream
+commit the copy came from is not recorded.
+
+**FaithfulRAG** (`modules.py`, `prompts.py`), github.com/XMUDeepLIT/Faithful-RAG.
+**No license published upstream** (no license file at the repository root, none
+detected by GitHub, none in the README). Copies: `.../upstream/FaithfulRAG/` in the two
+places above, with their original content; the verified upstream git blob ids are in
+`.../Conflict_QA_Submission_v7/docs/sources/upstream_blobs.json`. These files are not
+covered by this repository's license, and no license to them is offered here.
+
+**RobustRAG** (`defense.py`, `models.py`, `prompt_template.py`),
+github.com/inspire-group/RobustRAG. **No license published upstream** (same checks).
+Copies: `.../upstream/RobustRAG/` in the two places above. As for FaithfulRAG, these
+files are not covered by this repository's license, and no license to them is offered
+here.
+
+## Data kept in this repository
+
+The frozen inputs and labels (`.../Conflict_QA_Submission_v7/code/data/inputs.json`,
+`evaluation.json` and `source/planning/teammate_20261115/inputs.json`),
+`selected_60_questions/`, and every response archive, run record, prompt or request
+cache that quotes a question or document (in `runs/`, in the supplement and in
+`backbones/runs/`, which comes from the Hugging Face dataset
+`muhammedhunaid/conflict-aware-rag-backbone-runs`) carry text from these datasets.
+
+**RAMDocs**, from "Retrieval-Augmented Generation with Conflicting Evidence" (Wang et
+al., 2025; arXiv:2504.13079), huggingface.co/datasets/HanNight/RAMDocs, revision
+`9c041bfd158c603b615883d9a931b00cbc141494`. MIT License (dataset card; the GitHub
+repository's LICENSE: Copyright (c) 2025 Han Wang). The 500 RAMDocs inputs are the
+questions and documents of `RAMDocs_test.jsonl` at that revision, unchanged and in
+order.
+
+**RGB**, github.com/chen700564/RGB, commit `65ec39e40e7dc9abb50e9bf1b4f32be3f6f16615`,
+`data/en_fact.json`. Creative Commons Attribution-NonCommercial-ShareAlike 4.0
+International (`LICENSE.txt`), https://creativecommons.org/licenses/by-nc-sa/4.0/.
+**Selected and arranged:** each of the 100 questions keeps three of RGB's own passages,
+the original (`positive`), RGB's edited counterpart (`positive_wrong`) and a distractor
+(`negative`), in a seeded order (`.../docs/sources/selection_protocol.json`). These
+records are offered under CC BY-NC-SA 4.0, for non-commercial use, not under this
+repository's MIT License. The RGB README with its license notice is kept as
+`selected_60_questions/RGB_SOURCE_README.md` and `.../docs/sources/rgb_readme.md`.
+
+**ConflictBank**, huggingface.co/datasets/Warrieryes/CB_qa, revision
+`b3b12e1dba7097151312c29c13e2a76f47d726c9`, `QA_dataset.json`; project repository
+github.com/zhaochen0110/conflictbank. The project README states "This project is
+licensed under the CC BY-SA 4.0 license" (`README.md` lines 158-160), but the
+repository has no LICENSE file, and the Hugging Face dataset has no card at all (at that
+revision it holds only `QA_dataset.json` and `.gitattributes`). These records are
+treated as CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/).
+**Modified:** 500 questions sampled deterministically, given as short-answer questions
+with mixed documents (`selection_protocol.json`).
+
+## Model files kept in this repository
+
+**Qwen2.5-7B-Instruct** tokenizer and configuration files
+(`xiaoyi_2026-11-22_supplementary_code/source/models/Qwen2.5-7B-Instruct/`),
+huggingface.co/Qwen/Qwen2.5-7B-Instruct, revision `a09a35458c702b33eeacc393d103063234e8bc28`.
+Apache License 2.0, Copyright 2024 Alibaba Cloud. The folder holds no copy of the
+license; its text is at https://www.apache.org/licenses/LICENSE-2.0 and in
+`.../source/models/Qwen3-32B-AWQ/LICENSE`.
+
+**Qwen3-32B-AWQ** tokenizer and configuration files (`.../source/models/Qwen3-32B-AWQ/`),
+revision `0499c3ac83fdef8810b907a23894ba91e95eddd8`. Apache License 2.0, Copyright 2025
+Alibaba Cloud (LICENSE kept, identical to the one at that revision).
+
+**Qwen3.5-35B-A3B-GPTQ-Int4** tokenizer and configuration files
+(`.../source/models/Qwen3.5-35B-A3B-GPTQ-Int4/`), revision
+`3af5ca2972faf6de1fd6f4efc4d8d319ca751e8b`. Apache License 2.0, Copyright 2026 Alibaba
+Cloud (LICENSE kept, identical to the one at that revision).
+
+**all-MiniLM-L6-v2** configuration and tokenizer files (`.../source/models/all-MiniLM-L6-v2/`),
+huggingface.co/sentence-transformers/all-MiniLM-L6-v2, revision
+`1110a243fdf4706b3f48f1d95db1a4f5529b4d41`, the encoder behind the FaithfulRAG
+baseline's alignment step. Apache License 2.0 (model card). The folder holds no copy of
+the license; its text is at https://www.apache.org/licenses/LICENSE-2.0 and in
+`.../source/models/Qwen3-32B-AWQ/LICENSE`.
+
+**spaCy `en_core_web_sm` 3.8.0** (`.../code/assets/en_core_web_sm/`, two copies). MIT
+License, Copyright 2021 ExplosionAI GmbH (LICENSE kept); the training-data sources are
+listed in the kept `LICENSES_SOURCES`.
+
+**NLTK data** `stopwords` and `punkt_tab` (`.../code/assets/nltk/`, in both packages),
+from github.com/nltk/nltk_data. **License unclear:** the repository as a whole is under
+the Apache License 2.0, but its `LICENSE-OVERVIEW.md` states that each data package keeps
+its own license, and its `DATASET-LICENSES.md` lists both `stopwords` and `punkt_tab`
+under "Unclarified, Unknown, Ambiguous, or Citation-Only". The `stopwords` README
+credits its word-list sources. These files are not covered by this repository's
+license.
+
+**DejaVu fonts** (`xiaoyi_2026-11-22_supplementary_code/assets/fonts/`), used for the
+results PDF. Bitstream Vera license, Copyright (c) 2003 by Bitstream, Inc. (LICENSE.txt
+kept).
+
+## Models whose outputs are in the run records (no weights in this repository)
+
+Each run record names its model and revision. Outputs of these models appear in
+`runs/`, in the supplement's archives and in `backbones/runs/` (the Hugging Face dataset
+`muhammedhunaid/conflict-aware-rag-backbone-runs`).
+
+| Model (revision) | License, as read at the source | What it asks of us |
+|---|---|---|
+| Qwen/Qwen2.5-72B-Instruct-AWQ (`698703ea`); Qwen/Qwen2.5-72B-Instruct (`495f3936`) for the optional NF4 setup | Qwen LICENSE AGREEMENT, release date September 19, 2024 | No 72B files are here. Distributing any Qwen materials would require a copy of the agreement and the notice "Qwen is licensed under the Qwen LICENSE AGREEMENT, Copyright (c) Alibaba Cloud. All Rights Reserved." (§3). "Built with Qwen" applies only to a model trained or improved with it (§5(b)). |
+| Qwen/Qwen2.5-7B-Instruct (`a09a3545`), Qwen/Qwen3-32B-AWQ (`0499c3ac`), Qwen/Qwen3.5-35B-A3B-GPTQ-Int4 (`3af5ca29`) | Apache License 2.0 | As above, under "Model files" |
+| LGAI-EXAONE/EXAONE-3.5-7.8B-Instruct-AWQ (`f2699f35`) | EXAONE AI Model License Agreement 1.1 - NC | Outputs remain the property of the licensor, LG Management Development Institute Co., Ltd., and may be distributed for research purposes only (§4.2); no commercial use, and the model and its outputs may not be used to develop or improve other models (§3.1); publications and presentations of results attribute the licensor and cite the model's name and version (§4.3). The 32B model (`2d17ab13`, same license) produced no outputs here. |
+| RedHatAI/Llama-3.3-70B-Instruct-FP8-dynamic (`f50dbad2`), an FP8 quantization of meta-llama/Llama-3.3-70B-Instruct (its model card) | Llama 3.3 Community License (version release date December 6, 2024) and its Acceptable Use Policy | No Llama materials are here. Distributing them would require the license copy, "Built with Llama" and the notice "Llama 3.3 is licensed under the Llama 3.3 Community License, Copyright © Meta Platforms, Inc. All Rights Reserved." (§1.b.i, §1.b.iii). Use follows the Acceptable Use Policy (§1.b.iv). |
+| google/gemma-4-31B-it (`842da379`) | Apache License 2.0 (model card; ai.google.dev/gemma/docs/gemma_4_license is the Apache License 2.0) | Nothing for outputs |
+| deepseek-ai/DeepSeek-V4-Flash-0731 (`7872f01b`) | MIT License, Copyright (c) 2023 DeepSeek ("This repository and the model weights are licensed under the MIT License", README line 137) | Nothing for outputs |
+| mistralai/Mistral-Small-4-119B-2603 (`a11f36be`), smoke and repeat-check records only (dropped before its full run) | Apache License 2.0 (model card at that revision) | Nothing for outputs |
+| princeton-nlp/sup-simcse-bert-base-uncased (`2d82fab1`), the TrustRAG baseline's encoder; its embeddings are kept as `.npy` files (`.../code/data/baselines/trust_embeddings/`) | The model card declares no license; the code repository github.com/princeton-nlp/SimCSE is MIT | Terms unknown; the embeddings are not covered by this repository's license |
+| sentence-transformers/all-MiniLM-L6-v2 (`1110a243`), FaithfulRAG's encoder | Apache License 2.0 | As above, under "Model files" |
+
+Installed dependencies (vLLM, transformers, openai, jsonschema, reportlab, pytest) are
+not redistributed here.
+
