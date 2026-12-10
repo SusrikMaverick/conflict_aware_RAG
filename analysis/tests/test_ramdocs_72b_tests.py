@@ -1,6 +1,7 @@
 """Tests for analysis/ramdocs_72b_tests.py: the paired tests and counts the report
 quotes about the four saved Qwen2.5-72B RAMDocs runs."""
 
+import re
 import sys
 from pathlib import Path
 
@@ -9,6 +10,35 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import ramdocs_72b_tests as tests72  # noqa: E402
+
+BODY, APPENDIX = "sec:pipeline72", "app:pipeline72"  # Section 6.1 and Appendix L
+BOTH = f"{BODY} and {APPENDIX}"
+# Where the final report states each value the script checks
+WHERE = {
+    "answer match, right only for the pipeline / only for MADAM-RAG": BODY,
+    "answer match, pipeline vs MADAM-RAG, exact McNemar p": BODY,
+    "answer match, right only for the pipeline / only for Plain RAG": BODY,
+    "answer match, pipeline vs Plain RAG, exact McNemar p": BODY,
+    "strict set, right only for the pipeline / only for MADAM-RAG": APPENDIX,
+    "strict set, pipeline vs MADAM-RAG, exact McNemar p": APPENDIX,
+    "strict set, pipeline vs MADAM-RAG, Holm-adjusted over the four tests": BOTH,
+    "strict set, right only for the pipeline / only for Plain RAG": APPENDIX,
+    "strict set, pipeline vs Plain RAG, exact McNemar p": APPENDIX,
+    "strict set, pipeline vs Plain RAG, Holm-adjusted over the four tests": BOTH,
+    "strict set match %, pipeline / MADAM-RAG / Plain RAG": BOTH,
+    "questions without answer match": APPENDIX,
+    "of those, missing a gold answer": APPENDIX,
+    "of those, listing a labeled wrong answer": BOTH,
+    "outputs that differ between the two runs": APPENDIX,
+    "adjudications in which the memory tier was tried": APPENDIX,
+    "adjudications the memory tier settled": APPENDIX,
+    "Plain RAG, over 481 parsed outputs": APPENDIX,
+    "MADAM-RAG, over 490 parsed outputs": APPENDIX,
+    "questions without / with a misinformation document": APPENDIX,
+    "answer match without one, pipeline / MADAM-RAG / Plain RAG": APPENDIX,
+    "answer match with one, pipeline / MADAM-RAG / Plain RAG": APPENDIX,
+    "first document correct / distractor / misinformation": APPENDIX,
+}
 
 
 def test_holm_adjusts_step_down_in_input_order():
@@ -20,23 +50,33 @@ def test_check_passes_on_the_saved_runs(capsys):
     assert tests72.main(["--check"]) == 0
     out = capsys.readouterr().out
     assert "MISMATCH" not in out
-    for quoted in ("108 / 53", "112 / 48", "81 / 54", "0.025", "0.016", "0.031"):
-        assert f"report, sec:results: {quoted} | equal" in out
-    for quoted in ("1.7e-05", "4.5e-07"):
-        assert f"report, sec:results and sec:conclusion: {quoted} | equal" in out
-    assert "306 | report, sec:results: 306 | equal" in out
-    assert "p < 0.001 | report, abstract: p < 0.001 | equal" in out
+    for quoted in ("108 / 53", "112 / 48", "1.7e-05", "4.5e-07"):
+        assert f"report, sec:pipeline72: {quoted} | equal" in out
+    for quoted in ("81 / 54", "0.025", "82 / 53", "0.016"):
+        assert f"report, app:pipeline72: {quoted} | equal" in out
+    assert "report, sec:pipeline72 and app:pipeline72: 0.031 | equal" in out
+    assert "306 | report, app:pipeline72: 306 | equal" in out
+
+
+def test_each_value_names_where_the_final_report_states_it(capsys):
+    # Section 6.1 quotes the answer-match tests, Appendix L the strict-set tests and
+    # the counts, and both the strict set scores, the Holm-adjusted p and the 173.
+    # The final abstract and conclusion quote no p value of these runs.
+    assert tests72.main(["--check"]) == 0
+    out = capsys.readouterr().out
+    assert dict(re.findall(r"^  (.+?): .+ \| report, (.+?): ", out, re.M)) == WHERE
+    assert "abstract" not in out and "sec:results" not in out
 
 
 def test_answers_per_parsed_output_and_the_memory_tier_equal_the_report(capsys):
     assert tests72.main(["--check"]) == 0
     out = capsys.readouterr().out
     for line in (
-        "Plain RAG, over 481 parsed outputs: 1.84 | report, sec:results: 1.84 | equal",
-        "MADAM-RAG, over 490 parsed outputs: 1.67 | report, sec:results: 1.67 | equal",
-        "outputs that differ between the two runs: 1 | report, sec:results: 1 | equal",
-        "the memory tier was tried: 45 | report, sec:results: 45 | equal",
-        "the memory tier settled: 0 | report, sec:results: 0 | equal",
+        "RAG, over 481 parsed outputs: 1.84 | report, app:pipeline72: 1.84 | equal",
+        "RAG, over 490 parsed outputs: 1.67 | report, app:pipeline72: 1.67 | equal",
+        "differ between the two runs: 1 | report, app:pipeline72: 1 | equal",
+        "the memory tier was tried: 45 | report, app:pipeline72: 45 | equal",
+        "the memory tier settled: 0 | report, app:pipeline72: 0 | equal",
     ):
         assert line in out
 
@@ -53,8 +93,8 @@ def test_without_ramdocs_its_counts_are_skipped(monkeypatch, tmp_path, capsys):
     assert tests72.main(["--check"]) == 0
     out = capsys.readouterr().out
     assert "skipped, RAMDocs not downloaded (analysis/README.md)" in out
-    assert "257 / 243" not in out.replace("report, sec:results: 257 / 243", "")
-    assert "check: 20 equal, 4 skipped, 0 mismatched" in out
+    assert "257 / 243" not in out.replace("report, app:pipeline72: 257 / 243", "")
+    assert "check: 19 equal, 4 skipped, 0 mismatched" in out
 
 
 def test_the_memory_tier_settles_only_on_its_own_basis(capsys):
@@ -75,10 +115,10 @@ def test_the_memory_tier_settles_only_on_its_own_basis(capsys):
     }
     tests72.memory(runs, tests72.Report())
     out = capsys.readouterr().out
-    assert "memory tier settled: 0 | report, sec:results: 0 | equal" in out
+    assert "memory tier settled: 0 | report, app:pipeline72: 0 | equal" in out
     adjudicated.update(basis="the model's memory")
     tests72.memory(runs, tests72.Report())
-    assert "memory tier settled: 1 | report, sec:results: 0 | MISMATCH" in (
+    assert "memory tier settled: 1 | report, app:pipeline72: 0 | MISMATCH" in (
         capsys.readouterr().out
     )
 
@@ -94,6 +134,6 @@ def test_answers_are_counted_over_the_parsed_outputs_only(capsys):
     }
     tests72.answers_per_parsed_output(scored, tests72.Report())
     out = capsys.readouterr().out
-    assert "Plain RAG, over 25 parsed outputs: 1.84 | report, sec:results: 1.84" in out
-    assert "MADAM-RAG, over 3 parsed outputs: 1.67 | report, sec:results: 1.67" in out
+    assert "RAG, over 25 parsed outputs: 1.84 | report, app:pipeline72: 1.84" in out
+    assert "RAG, over 3 parsed outputs: 1.67 | report, app:pipeline72: 1.67" in out
     assert "MISMATCH" not in out
