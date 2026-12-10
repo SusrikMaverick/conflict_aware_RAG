@@ -136,11 +136,21 @@ license.
 results PDF. Bitstream Vera license, Copyright (c) 2003 by Bitstream, Inc. (LICENSE.txt
 kept).
 
+**tiktoken `o200k_base` encoding**
+(`final_xiaoyi_implementation/engine/assets/tiktoken/fb374d419588a4632f3f557e76b4b70aebbca790`),
+the token table that the tiktoken library downloads from
+`openaipublic.blob.core.windows.net/encodings/o200k_base.tiktoken`, kept unchanged
+(sha256 `446a9538cb6c348e3516120d7c08b09f57c36495e2acfffe59a5bf8b0cfb1a2d`, the hash that
+tiktoken checks). TruthfulRAG reads it offline for its token counts. The tiktoken library
+is under the MIT License (Copyright (c) 2022 OpenAI, Shantanu Jain); no license file
+accompanies the encoding file.
+
 ## Models whose outputs are in the run records (no weights in this repository)
 
 Each run record names its model and revision. Outputs of these models appear in
-`runs/`, in the supplement's archives and in `backbones/runs/` (the Hugging Face dataset
-`muhammedhunaid/conflict-aware-rag-backbone-runs`).
+`runs/`, in the supplement's archives, in `backbones/runs/` (the Hugging Face dataset
+`muhammedhunaid/conflict-aware-rag-backbone-runs`) and in
+`final_xiaoyi_implementation/records/` (`m12.json`, `p14.json`).
 
 | Model (revision) | License, as read at the source | What it asks of us |
 |---|---|---|
@@ -151,6 +161,7 @@ Each run record names its model and revision. Outputs of these models appear in
 | google/gemma-4-31B-it (`842da379`) | Apache License 2.0 (model card; ai.google.dev/gemma/docs/gemma_4_license is the Apache License 2.0) | Nothing for outputs |
 | deepseek-ai/DeepSeek-V4-Flash-0731 (`7872f01b`) | MIT License, Copyright (c) 2023 DeepSeek ("This repository and the model weights are licensed under the MIT License", README line 137) | Nothing for outputs |
 | mistralai/Mistral-Small-4-119B-2603 (`a11f36be`), smoke and repeat-check records only (dropped before its full run) | Apache License 2.0 (model card at that revision) | Nothing for outputs |
+| mistralai/Mistral-Nemo-Instruct-2407 and microsoft/phi-4, run as GGUF files that `final_xiaoyi_implementation/configs/models.json` identifies by sha256 | Apache License 2.0 (Mistral NeMo); MIT License (Phi-4), per their model cards | Nothing for outputs |
 | princeton-nlp/sup-simcse-bert-base-uncased (`2d82fab1`), the TrustRAG baseline's encoder; its embeddings are kept as `.npy` files (`.../code/data/baselines/trust_embeddings/`) | The model card declares no license; the code repository github.com/princeton-nlp/SimCSE is MIT | Terms unknown; the embeddings are not covered by this repository's license |
 | sentence-transformers/all-MiniLM-L6-v2 (`1110a243`), FaithfulRAG's encoder | Apache License 2.0 | As above, under "Model files" |
 
