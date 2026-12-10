@@ -7,8 +7,8 @@
 | Saved scoring | NeMo/Phi main 13 plus two explicit controls | Python standard library, included separate labels | Main 78 rows and matched 24 rows, all metrics |
 | Generated-run scoring | Completed run's own model/method/ID manifest | Separate benchmark or explicit custom labels | Fixture posthoc scoring and incomplete-matrix rejection |
 | Fresh Plain/MADAM/reflection/ASTUTE/Cards/Memory/Scope/Guard | Registered model or explicit custom identity | jsonschema; vLLM local tokenizer or native embedded tokenizer | Canonical workflows and nonempty protocol fixtures; no real GPU run |
-| Fresh Faithful/Trust/Robust | Same above | Additional documented CPU NLP packages/assets/encoders | Existing algorithm source preserved; encoder boundary stubbed in new integration tests |
-| Fresh Cardinality and expanded control | Same above, same-model Faithful parents | Faithful encoder dependencies | All frozen Phi candidate bindings and saved selector outcomes matched |
+| Fresh Faithful/Trust/Robust | Same above | Additional documented CPU NLP packages/assets/encoders; Faithful and Robust also need `python3 scripts/fetch_third_party.py` (repository root) | Existing algorithm source preserved; encoder boundary stubbed in new integration tests |
+| Fresh Cardinality and expanded control | Same above, same-model Faithful parents | Faithful encoder dependencies and the fetched FaithfulRAG files | All frozen Phi candidate bindings and saved selector outcomes matched |
 | Fresh Truthful | Native or vLLM returning OpenAI-shaped top_logprobs | Truthful dependencies, pinned local encoder, --logprobs | Transport probability shape + dispatch boundary; graph/entropy internals not newly certified |
 
 No arbitrary chat-only backend, implicit downloads, model-server management, cache import/resume, fresh route graph generation or trained-checkpoint substitution is provided. Missing packages/resources cause an explicit preflight error. Request/schema failures are retained, never silently replaced with Plain or another method.
@@ -21,4 +21,4 @@ Second-audit safeguards bind default benchmark evaluation to full frozen questio
 
 ## Additional routes
 
-`generate --method quote_route,complete_routes` regenerates same-model Plain, Faithful, Cards and Memory Cards, then runs the exact extracted graph definitions and frozen selectors. Routes stay outside `--method all` (the main 13). Post-hoc scoring accepts completed route runs. Tests matched 1,089 candidate/projection inputs and 1,026 saved graph prompt/schema/cap requests, reproduced 120 historical route selector records, and exercised a nonempty graph fixture with no network. This is CPU/source/contract evidence, not live model certification.
+`generate --method quote_route,complete_routes` regenerates same-model Plain, Faithful, Cards and Memory Cards, then runs the exact extracted graph definitions and frozen selectors. Their Faithful parent needs the fetched FaithfulRAG files. Routes stay outside `--method all` (the main 13). Post-hoc scoring accepts completed route runs. Tests matched 1,089 candidate/projection inputs and 1,026 saved graph prompt/schema/cap requests, reproduced 120 historical route selector records, and exercised a nonempty graph fixture with no network. This is CPU/source/contract evidence, not live model certification.

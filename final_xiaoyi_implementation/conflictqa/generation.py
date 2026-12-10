@@ -66,6 +66,8 @@ def plan(args):
     if args.max_calls<=0:issues.append('Set finite --max-calls for fresh model requests')
     if args.wall_seconds<=0:issues.append('Set finite --wall-seconds for fresh execution')
     if missing:issues.append('Missing optional Python packages: '+','.join(missing))
+    absent=[f for n,fs in (('faithful',('FaithfulRAG/modules.py','FaithfulRAG/prompts.py')),('robust',('RobustRAG/defense.py','RobustRAG/models.py','RobustRAG/prompt_template.py'))) if n in external for f in fs if not (ROOT/'engine'/'library'/'upstream'/f).is_file()]
+    if absent:issues.append('Missing FaithfulRAG/RobustRAG files ('+','.join(absent)+'): run python3 scripts/fetch_third_party.py from the repository root')
     if args.output:fresh_output(args.output)
     return dict(mode='fresh_generation_plan',model=args.model,identity=model,methods=names,questions=len(rows),dataset=args.dataset,parent_workflows={'ours':ours,'external':external},selector_controls=sorted({'review_control'} if 'memory_guard' in names else set()),encoder_snapshots=encoders,missing_packages=missing,preflight_issues=issues,ready=not issues,new_model_calls=0,network_calls=0,scientific_quality_validation=False)
 

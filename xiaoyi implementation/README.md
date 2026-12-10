@@ -6,6 +6,10 @@ Six project methods and seven external baselines, evaluated on RAMDocs (500 ques
 
 Open a terminal in this folder. Python 3.10 or 3.12 is supported. These commands require only Python:
 
+First, once, from the repository root (network): `python3 scripts/fetch_third_party.py`
+downloads the FaithfulRAG and RobustRAG files that `verify`, `baselines generate` and
+`preprocess` need.
+
 ```bash
 python run.py verify
 python run.py score --output outputs/scores

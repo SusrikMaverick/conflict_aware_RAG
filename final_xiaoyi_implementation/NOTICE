@@ -27,19 +27,26 @@ and `answer=None`, so no reference answer reaches the method). The change is rec
 in `xiaoyi_2026-11-22_supplementary_code/source/planning/external_20261112/upstream.patch`,
 and the sha256 of every file of the copy in `protocol.json` beside it; the upstream
 commit the copy came from is not recorded.
+Its `truthfulrag/prompts.py` reproduces most of FaithfulRAG's
+`prompts.py` word for word (its system prompts and `PromptGenerator`); FaithfulRAG
+publishes no license, so TruthfulRAG's Apache-2.0 grant may not cover those lines.
 
-**FaithfulRAG** (`modules.py`, `prompts.py`), github.com/XMUDeepLIT/Faithful-RAG.
-**No license published upstream** (no license file at the repository root, none
-detected by GitHub, none in the README). Copies: `.../upstream/FaithfulRAG/` in the two
-places above, with their original content; the verified upstream git blob ids are in
-`.../Conflict_QA_Submission_v7/docs/sources/upstream_blobs.json`. These files are not
-covered by this repository's license, and no license to them is offered here.
+## Code fetched from upstream, not kept in this package
+
+`scripts/fetch_third_party.py` at the repository root downloads these files at pinned
+upstream commits into `engine/library/upstream/`, checks each file's git blob id
+before writing it, and keeps them out of commits. **No license published upstream**
+(no license file at the repository root, none detected by GitHub, none in the README):
+they are not covered by this repository's license, and no license to them is offered
+here.
+
+**FaithfulRAG** (`modules.py`, `prompts.py`), github.com/XMUDeepLIT/Faithful-RAG,
+commit `9181b1132f2f6548775e4f992a9a44fccdd018e9`, into
+`engine/library/upstream/FaithfulRAG/`.
 
 **RobustRAG** (`defense.py`, `models.py`, `prompt_template.py`),
-github.com/inspire-group/RobustRAG. **No license published upstream** (same checks).
-Copies: `.../upstream/RobustRAG/` in the two places above. As for FaithfulRAG, these
-files are not covered by this repository's license, and no license to them is offered
-here.
+github.com/inspire-group/RobustRAG, commit `9bc35b2fa5fa7d1088383b2789ec19a512d316b1`,
+into `engine/library/upstream/RobustRAG/`.
 
 ## Data kept in this repository
 

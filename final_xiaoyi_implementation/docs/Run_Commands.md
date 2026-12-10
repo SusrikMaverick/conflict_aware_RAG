@@ -2,6 +2,8 @@
 
 Run these commands from `conflict_aware_RAG/final_xiaoyi_implementation`. CPU replay/scoring needs Python 3.10+ only. Fresh inference needs a separate compatible client environment, exact local resources, and an already running server; see the root README for pinned client dependencies. The commands below are explicit launch templates, validated offline for argument parsing and dependency selection. They were not executed against real models during packaging. Paths and example ports must match your own resources/service.
 
+A fresh `generate` with `faithful`, `robust`, `cardinality_select`, `cardinality_review_control`, `quote_route`, `complete_routes` or `--method all` first needs `python3 scripts/fetch_third_party.py`, run once from the repository root: it downloads the FaithfulRAG and RobustRAG files, which publish no license and are not kept in this repository. `run.py verify` covers the packaged files; rerunning `python3 scripts/fetch_third_party.py` checks the five fetched files and exits 1 if one changed.
+
 ## CPU demo and accepted saved results
 
 ```sh
