@@ -6,10 +6,13 @@ pipeline and the RAMDocs harness that runs it, Plain RAG and MADAM-RAG on
 Qwen2.5-72B-Instruct-AWQ, with their saved runs in `runs/`. The team's methods and
 baselines, with the frozen inputs and labels of all 1,100 questions, their saved
 answers and the `answer_boundary_v2` scorer, are in `xiaoyi implementation/` and
-`xiaoyi_2026-11-22_supplementary_code/`. `backbones/` runs the pipeline on seven LLM
-backbones, with its run records in a Hugging Face dataset, and `analysis/` holds the
-analyses of the 72B runs behind Tables 28 and 29 and the numbers the text quotes about
-them.
+`xiaoyi_2026-11-22_supplementary_code/`. `final_xiaoyi_implementation/` is Xiaoyi He's
+final implementation, with the same frozen inputs and labels, the commands for its 11
+model profiles and 13 main methods, and the saved answers of Mistral NeMo 12B and
+Phi-4 14B, which its `run.py` rescores on a CPU. `backbones/` runs the pipeline on
+seven LLM backbones, with its run records in a Hugging Face dataset, and `analysis/`
+holds the analyses of the 72B runs behind Tables 28 and 29 and the numbers the text
+quotes about them.
 
 Without Sol or a GPU, go to "Reproduce the report's results": the results listed
 there are rescored from the saved outputs, offline and on a CPU.
