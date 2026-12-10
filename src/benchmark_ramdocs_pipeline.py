@@ -12,6 +12,8 @@ other fields are its gold labels. The answers of the pipeline's entries become t
 
 `--memory` lets the model's own knowledge break ties, as a last resort. Off by default.
 `--near-copy-entity-check` checks isolated cross-entity near-copies before relation labeling.
+`--verify-entities` keeps two entities apart only if a quoted detail other than the
+disputed answer tells them apart (`pipeline.verify_entity_splits`).
 `--ablate STEP` switches one step off (repeatable), to measure what it adds: verify, map,
 explain, labels or adjudicate (see `pipeline.ABLATIONS`). Ablations are run on the dev set.
 
@@ -19,9 +21,10 @@ explain, labels or adjudicate (see `pipeline.ABLATIONS`). Ablations are run on t
 report on whether the model's replies could be read. It prints no answers and no score,
 and writes nothing to the run files.
 
-    python -m src.benchmark_ramdocs_pipeline [--mode disagree] [--memory] [--shuffle] [--data dev] [--backend hf]
+    python -m src.benchmark_ramdocs_pipeline [--mode disagree] [--memory] [--verify-entities] [--shuffle] [--data dev] [--backend hf]
     python -m src.benchmark_ramdocs_pipeline --check 10 [--memory]
 """
+import argparse
 import collections
 import functools
 import hashlib
@@ -34,11 +37,11 @@ from pathlib import Path
 from src import pipeline, ramdocs
 
 
-def answer(llm, row, mode, memory, near_copy_entity_check=False, ablate=()):
+def answer(llm, row, mode, memory, near_copy_entity_check=False, ablate=(), verify_entities=False):
     # The texts, never the gold labels; and where a benchmark has them, the source and date.
     documents = [{"text": d["text"], **{k: d[k] for k in ("source", "date") if k in d}} for d in row["documents"]]
-    result = pipeline.run(llm, row["question"], documents, mode, memory,
-                          near_copy_entity_check=near_copy_entity_check, ablate=ablate)
+    result = pipeline.run(llm, row["question"], documents, mode, memory, near_copy_entity_check=near_copy_entity_check,
+                          verify_entities=verify_entities, ablate=ablate)
     listed = [a for e in result["entries"] for a in e["answers"]]
     output = f"All Correct Answers: {json.dumps(listed, ensure_ascii=False)}. Explanation: {result['response']}"
     cost = {k: result[k] for k in ("calls", "prompt_tokens", "completion_tokens", "capped")}
@@ -48,6 +51,11 @@ def answer(llm, row, mode, memory, near_copy_entity_check=False, ablate=()):
 
 def report(rows, answers):
     """Beyond the score: how the questions ended, and how the settled ones scored."""
+    if any("entity_verification" in result["trace"] for result in answers.values()):
+        checks = [r for result in answers.values() for r in result["trace"].get("entity_verification", [])]
+        joined = sum("joined_as" in r for r in checks)
+        print(f"Entity verification: {len(checks)} entity pairs checked, {joined} joined into one entity, "
+              f"in {sum(any('joined_as' in r for r in a['trace'].get('entity_verification', [])) for a in answers.values())} questions")
     if "gold_answers" not in rows[0]:  # AmbigDocs or CONFLICTS: its own score, printed by ramdocs.main
         statuses = collections.Counter(a["status"] for a in answers.values())
         print("Status: " + ", ".join(f"{status} {n}" for status, n in statuses.most_common()))
@@ -87,7 +95,8 @@ def report(rows, answers):
 
 def check(args, method):
     """The smoke test. Questions spread over the benchmark, the same server and settings as
-    a run, then one question asked again: a resumed run needs the same record back."""
+    a run, asked one at a time; then one question asked again, which must give the same
+    record back (alone, with no batch around it, decoding is deterministic)."""
     rows, _ = ramdocs.load(args.data)
     if args.shuffle:
         rows = ramdocs.shuffled(rows)
@@ -98,6 +107,7 @@ def check(args, method):
     path.parent.mkdir(exist_ok=True)
     print(f"Smoke test: {len(ids)} questions ({ramdocs.DATASETS[args.data]}), mode {args.mode}, memory {'on' if args.memory else 'off'}, "
           f"near-copy entity check {'on' if args.near_copy_entity_check else 'off'}, "
+          f"entity verification {'on' if args.verify_entities else 'off'}, "
           f"documents {'shuffled' if args.shuffle else 'in RAMDocs order'}, "
           f"backend {args.backend}.", flush=True)
     records, errors, seconds, same = [], [], [], None
@@ -152,13 +162,13 @@ def check(args, method):
     print(f"Question asked twice, same record both times: {'yes' if same else 'NO'}")
     if seconds:
         mean = statistics.mean(seconds)
-        print(f"Time: {mean:.0f} s per question, so about {mean * len(rows) / 3600:.1f} h for all {len(rows)} "
-              f"(plus model startup)")
+        print(f"Time: {mean:.0f} s per question one at a time, so about {mean * len(rows) / 3600:.1f} h for all "
+              f"{len(rows)}; a run asks {ramdocs.WORKERS} at once, roughly 3-4 times faster (plus model startup)")
     print(f"Records, for finding faults: {path}")
 
     problems = [
         f"{len(errors)} questions failed with an error" if errors else "",
-        "the repeated question came back different, so an interrupted run could not resume" if not same else "",
+        "the repeated question came back different, though asked alone" if not same else "",
         "over 3% of replies had no readable JSON" if total["unreadable"] > 0.03 * total["calls"] else "",
         "over 3% of calls hit their token cap" if total["capped"] > 0.03 * total["calls"] else "",
         "over 15% of cards were dropped" if dropped > 0.15 * max(1, kept + dropped) else "",
@@ -174,7 +184,27 @@ def check(args, method):
 def run_name(args):
     """The run's name. `ramdocs.main` adds "-shuffled" to it for --shuffle."""
     return (args.mode + "-memory" * args.memory + "-near-copy-entity" * args.near_copy_entity_check
-            + "".join(f"-no-{step}" for step in sorted(set(args.ablate))))
+            + "-verify-entities" * args.verify_entities + "".join(f"-no-{step}" for step in sorted(set(args.ablate))))
+
+
+def method(mode="forced", memory=False, near_copy_entity_check=False, verify_entities=False, ablate=()):
+    """A configuration of the pipeline, as `ramdocs.main` takes it: the run's name, its
+    title, the answer function and the fingerprint that the run file records."""
+    ablate = tuple(sorted(set(ablate)))
+    args = argparse.Namespace(mode=mode, memory=memory, near_copy_entity_check=near_copy_entity_check,
+                              verify_entities=verify_entities, ablate=ablate)
+    code = Path(pipeline.__file__).read_bytes() + Path(__file__).read_bytes()
+    title = (f"our pipeline, {mode}" + ", with memory" * memory
+             + ", with near-copy entity check" * near_copy_entity_check
+             + ", with entity verification" * verify_entities + "".join(f", without {step}" for step in ablate))
+    fingerprint = {"code_sha256": hashlib.sha256(code).hexdigest(), "mode": mode, "memory": memory,
+                   "near_copy_entity_check": near_copy_entity_check,
+                   **({"verify_entities": True} if verify_entities else {}),
+                   **({"ablate": list(ablate)} if ablate else {}),
+                   "decoding": pipeline.DECODING}  # each step's token cap is in the code
+    return (f"pipeline-{run_name(args)}", title,
+            functools.partial(answer, mode=mode, memory=memory, near_copy_entity_check=near_copy_entity_check,
+                              ablate=ablate, verify_entities=verify_entities), fingerprint)
 
 
 if __name__ == "__main__":
@@ -186,6 +216,8 @@ if __name__ == "__main__":
                         help="let the model's own knowledge break ties, as a last resort")
     parser.add_argument("--near-copy-entity-check", action="store_true",
                         help="check cross-entity pairs backed by nearly identical documents")
+    parser.add_argument("--verify-entities", action="store_true",
+                        help="keep two entities apart only if a quoted detail other than the answer tells them apart")
     parser.add_argument("--ablate", action="append", choices=list(pipeline.ABLATIONS), default=[],
                         help="switch a step off, to measure what it adds (repeatable); run these on the "
                              "dev set: " + "; ".join(f"{k}: {v}" for k, v in pipeline.ABLATIONS.items()))
@@ -193,22 +225,10 @@ if __name__ == "__main__":
                         help="smoke test before a full run: N questions, a report on whether the replies could "
                              "be read; no answers, no score, nothing written to the run files")
     args = parser.parse_args()
-    method = functools.partial(answer, mode=args.mode, memory=args.memory,
-                               near_copy_entity_check=args.near_copy_entity_check,
-                               ablate=tuple(sorted(set(args.ablate))))
+    name, title, answer_one, fingerprint = method(args.mode, args.memory, args.near_copy_entity_check,
+                                                  args.verify_entities, args.ablate)
     if args.check:
-        check(args, method)
+        check(args, answer_one)
     else:
-        code = Path(pipeline.__file__).read_bytes() + Path(__file__).read_bytes()
-        rows, answers = ramdocs.main(
-            f"pipeline-{run_name(args)}",
-            f"our pipeline, {args.mode}" + ", with memory" * args.memory
-            + ", with near-copy entity check" * args.near_copy_entity_check
-            + "".join(f", without {step}" for step in sorted(set(args.ablate))),
-            method,
-            {"code_sha256": hashlib.sha256(code).hexdigest(), "mode": args.mode, "memory": args.memory,
-             "near_copy_entity_check": args.near_copy_entity_check,
-             **({"ablate": sorted(set(args.ablate))} if args.ablate else {}),
-             "decoding": pipeline.DECODING},  # each step's token cap is in the code
-            args.backend, args.shuffle, args.data)
+        rows, answers = ramdocs.main(name, title, answer_one, fingerprint, args.backend, args.shuffle, args.data)
         report(rows, answers)

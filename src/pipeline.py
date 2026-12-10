@@ -9,6 +9,8 @@ evidence in the documents.
     3 extract     one document at a time -> fact cards
     4 verify      keep a card only if its quote is really in its document
     5 map         group the cards by entity -> sense -> answer; count independent sources
+                  (optional) keep two entities apart only if a quoted detail other than the
+                  disputed answer tells them apart (`verify_entity_splits`)
     6 explain     look for a quoted explanation before calling anything a contradiction
     7 label       each pair of answers gets one of seven relations
     8 adjudicate  contradictions only: source information, outside facts, majority, memory
@@ -17,6 +19,9 @@ evidence in the documents.
 `mode` says what happens when step 8 finds nothing that settles a contradiction:
 "disagree" reports both sides; "forced" picks the better-supported side and says so.
 
+A document's publication date ("date"), when given, is shown with every quote taken from
+it, and stands in for an as-of date that its text does not state.
+
     from src.pipeline import run
     result = run(llm, question, [{"text": ...}, ...], mode="forced")
     result["response"], result["entries"], result["status"], result["trace"]
@@ -24,7 +29,7 @@ evidence in the documents.
 Not built yet: searching a large collection (step 2), MiniCheck's check that a document
 supports a card (step 4), and the trained relation classifier (step 7 prompts the model).
 
-Try it:  python -m src.pipeline [question.json] [--mode forced] [--memory] [--trace]
+Try it:  python -m src.pipeline [question.json] [--mode forced] [--memory] [--verify-entities] [--trace]
 """
 import argparse
 import calendar
@@ -48,6 +53,7 @@ COPY = 0.8         # step 5: text similarity from which two documents count as o
 MAJORITY = True    # step 8: may a clear majority of independent sources decide? (assumes misinformation is a minority)
 CLEARLY_AHEAD = 2  # step 8: "clear" is this many times the runner-up's independent sources
 CONFIDENT = 90     # step 8: confidence, 0 to 100, that the model's memory needs to decide
+ENTITY_CHECKS = 6  # verify_entities: entity pairs checked per question, the best-supported first (bounds the cost)
 
 # Steps that can be switched off (`ablate`), each to test one claim of the design. Off
 # means replaced by the simplest thing that still gives an answer.
@@ -143,6 +149,32 @@ Use the documents as evidence. Require a shared distinctive name, the same reque
 
 If both documents support the same interpretation, reply with JSON only:
 {{"same": true, "identity": "a shared name copied from both documents", "scope_anchor": "a shared phrase identifying the requested property or event, separate from the name and answers", "evidence_a": "exact passage from A containing the name and scope phrase", "evidence_b": "exact passage from B containing the name and scope phrase", "sense": "shared sense, or not stated if neither document gives one", "reason": "how the evidence establishes identity, scope and time"}}"""
+
+DISTINGUISH = """\
+The answers below were filed under two different things that share a name. Before they are kept apart, check that the documents really describe two different things.
+
+Question: {question}
+
+Thing A: {name_a}
+Answer given for A: {answers_a}
+Documents about A:
+{documents_a}
+
+Thing B: {name_b}
+Answer given for B: {answers_b}
+Documents about B:
+{documents_b}
+
+The answers themselves do not count: the documents disagree on the answer, so the answer cannot be what shows that they are about different things. Look for something else: a detail stated in a document about A and a detail stated in a document about B that cannot both be true of one thing, such as a different kind of thing, a different year, a different place, or a different person involved. A detail that only one side mentions does not count, and neither does a difference in wording.
+
+Reply with JSON only. If there are such details:
+{{"different": true, "quote_a": "", "quote_b": "", "reason": "one sentence"}}
+"quote_a" is the sentence that states the detail of A, copied word for word from a document about A; "quote_b" likewise for B.
+If nothing but the answer tells them apart:
+{{"different": false, "name": ""}}
+"name" is the name of the one thing, without either answer.
+
+Inside a JSON string, write a double quote as \\"."""
 
 EXPLAIN = """\
 Documents give different answers about the same thing. Before this is treated as a contradiction, check whether the documents themselves explain the difference.
@@ -241,7 +273,7 @@ Reply with JSON only, in this form:
 {{"reason": "one or two sentences", "choice": "A"}}"""
 
 STEPS = {INTAKE: "intake", RECALL: "recall", EXTRACT: "extract", MAP: "map",
-         CHECK_ENTITY: "entity_check", EXPLAIN: "explain", LABEL: "label", SOURCES: "sources",
+         CHECK_ENTITY: "entity_check", DISTINGUISH: "distinguish", EXPLAIN: "explain", LABEL: "label", SOURCES: "sources",
          FACTS: "facts", CHOOSE: "choose"}  # each prompt's step, for the call log
 
 # A worked example: one question with six documents.
@@ -395,6 +427,11 @@ def show_docs(numbers, docs):
     return "\n".join(f"Document {d}: {docs[d - 1]['text']}" for d in numbers)
 
 
+def cited(card):
+    """Where a card's quote comes from: its document, and the document's publication date if known."""
+    return f"document {card['doc']}" + (f", published {card['published']}" if card.get("published") else "")
+
+
 def show_answers(sides):
     """Answer clusters as the model is shown them. `sides` maps a letter to a cluster."""
     def show(letter, c):
@@ -407,7 +444,7 @@ def show_answers(sides):
             f"  kind: {'opinion' if any(card['claim_kind'] == 'opinion' for card in c['cards']) else 'factual'}",
             *([f"  attributed to: {'; '.join(said)}"] if said else []),
             f"  independent sources: {c['independent']}",
-            "  evidence: " + "; ".join(f'"{card["evidence"]}" [document {card["doc"]}]' for card in c["cards"][:3])])
+            "  evidence: " + "; ".join(f'"{card["evidence"]}" [{cited(card)}]' for card in c["cards"][:3])])
 
     return "\n\n".join(show(letter, c) for letter, c in sides.items())
 
@@ -473,7 +510,8 @@ def extract(s, question, docs):
         for card in filter(None, map(clean, found)):
             match = find_quote(card["evidence"], doc["text"])
             if match or "verify" in s.ablate:
-                kept.append({"id": len(cards) + len(kept) + 1, "doc": d, **card, "quote": match or "not checked"})
+                kept.append({"id": len(cards) + len(kept) + 1, "doc": d, **card, "quote": match or "not checked",
+                             **({"published": str(doc["date"])} if when(str(doc.get("date") or "")) else {})})
             else:
                 dropped.append({**card, "why": "its quote is not in the document"})
         step = {"doc": d, "relevant": bool(kept) or not whole or whole.get("relevant") is not False,
@@ -512,7 +550,10 @@ def finish(c, docs):
     c["forms"] = forms([card["answer"] for card in c["cards"]])
     c["answer"] = c["forms"][0]
     dates = collections.Counter(card["as_of"] for card in c["cards"] if stated(card["as_of"]))
-    c["date"] = c.get("dated") or (dates.most_common(1)[0][0] if dates else "not stated")
+    published = [card["published"] for card in c["cards"] if card.get("published")]
+    latest = max(published, key=lambda p: when(p) or (0, 0, 0)) if published else None
+    c["date"] = c.get("dated") or (dates.most_common(1)[0][0] if dates else
+                                   f"{latest} (publication date)" if latest else "not stated")
     c["independent"] = independent(c["docs"], docs)
     return c
 
@@ -560,6 +601,18 @@ def view(c):
             "uncertain": c["uncertain"], "docs": c["docs"], "independent": c["independent"]}
 
 
+def settle_senses(clusters):
+    """A card with no stated sense joins its entity's largest sense, and is flagged."""
+    for e in dict.fromkeys(c["entity"] for c in clusters):
+        size = collections.Counter()
+        for c in clusters:
+            if c["entity"] == e and stated(c["sense"]):
+                size[c["sense"]] += len({card["doc"] for card in c["cards"]})
+        for c in clusters:
+            if c["entity"] == e and not stated(c["sense"]) and size:
+                c["sense"], c["sense_unknown"] = size.most_common(1)[0][0], True
+
+
 def build_map(s, question, cards, docs):
     """Step 5. Group the cards by entity, then sense, then answer, and count the independent
     sources behind each answer. Returns the answer clusters."""
@@ -601,16 +654,7 @@ def build_map(s, question, cards, docs):
     for card in list(left.values()):  # a card the grouping left out stands alone
         cluster(f"card {card['id']}", card["entity"], card["sense"], [card])
 
-    # A card with no stated sense joins its entity's largest sense, and is flagged.
-    for e in dict.fromkeys(c["entity"] for c in clusters):
-        size = collections.Counter()
-        for c in clusters:
-            if c["entity"] == e and stated(c["sense"]):
-                size[c["sense"]] += len({card["doc"] for card in c["cards"]})
-        for c in clusters:
-            if c["entity"] == e and not stated(c["sense"]) and size:
-                c["sense"], c["sense_unknown"] = size.most_common(1)[0][0], True
-
+    settle_senses(clusters)
     for c in clusters:
         finish(c, docs)
     regroup(clusters, docs)
@@ -674,6 +718,134 @@ def check_near_copy_entities(s, question, clusters, docs):
             c.update(entity=a["entity"], entity_name=" ".join(identity.split()), sense=scope,
                      sense_unknown=not stated(scope))
         record.update(decision="aligned entity and sense, retained both answers", aligned=[view(a), view(b)])
+
+
+def without(text, answers):
+    """`text` for matching, with every whole-word occurrence of the `answers` taken out."""
+    out = f" {plain(text)} "
+    for a in sorted({plain(a) for a in answers} - {""}, key=len, reverse=True):
+        out = out.replace(f" {a} ", "  ")
+    return " ".join(out.split())
+
+
+def unnamed(name, answers):
+    """An entity's name with the answers taken out of it, for an entity that the answers
+    must not identify. Falls back to the name as it is if nothing would be left."""
+    out = name
+    for a in sorted(set(answers), key=len, reverse=True):
+        out = re.sub(rf"(?<!\w){re.escape(a)}(?!\w)", " ", out, flags=re.I)
+    out = re.sub(r"\s+([,;:)])", r"\1", " ".join(out.split())).strip(" ,;:-(")
+    return out if plain(out) else name
+
+
+def distinguish(s, question, a, b, docs):
+    """Whether entities `a` and `b` (each a list of answer clusters) are shown to be
+    different things by something other than the answers. True: two quoted details, one
+    from each side, that differ once the answers are taken out, and that the other side's
+    documents do not also state. False: the model finds no such details, or its quotes do
+    not hold up. None: the reply can't be read. Returns the verdict and a record."""
+    def side(clusters):
+        numbers = sorted({d for c in clusters for d in c["docs"]})[:3]
+        return numbers, list(dict.fromkeys(f for c in clusters for f in c["forms"]))
+
+    docs_a, answers_a = side(a)
+    docs_b, answers_b = side(b)
+    answers = answers_a + answers_b
+    values, _ = s.ask(DISTINGUISH, 300, question=question,
+                      name_a=a[0]["entity_name"], answers_a=" / ".join(answers_a), documents_a=show_docs(docs_a, docs),
+                      name_b=b[0]["entity_name"], answers_b=" / ".join(answers_b), documents_b=show_docs(docs_b, docs))
+    data = first(values, dict) or {}
+    record = {"entities": [a[0]["entity_name"], b[0]["entity_name"]], "answers": [answers_a, answers_b],
+              "documents": [docs_a, docs_b]}
+    if data.get("different") is False:
+        record["name"] = str(data.get("name") or "")
+        return False, {**record, "decision": "no detail other than the answer tells them apart"}
+    if data.get("different") is not True:
+        return None, {**record, "decision": "reply could not be read; kept apart"}
+
+    def holds(quote, own, other):
+        """The quote is in one of its side's documents, and no document of the other side
+        states it word for word too (answers aside). A small difference, such as "Route
+        101" against "Route 102", is enough to tell two things apart."""
+        bare = without(quote, answers)
+        return (bool(bare) and any(find_quote(quote, docs[d - 1]["text"]) for d in own)
+                and not any(find_quote(bare, without(docs[d - 1]["text"], answers)) == "exact" for d in other))
+
+    quote_a, quote_b = str(data.get("quote_a") or ""), str(data.get("quote_b") or "")
+    record.update(quotes=[quote_a, quote_b], reason=str(data.get("reason") or ""))
+    if (holds(quote_a, docs_a, docs_b) and holds(quote_b, docs_b, docs_a)
+            and without(quote_a, answers) != without(quote_b, answers)):
+        return True, {**record, "decision": "kept apart: quoted details other than the answer differ"}
+    return False, {**record, "decision": "the quoted details do not hold up once the answers are taken out"}
+
+
+def verify_entity_splits(s, question, clusters, docs):
+    """Optional, after step 5. The map may file two answers under two different things
+    because the answers themselves differ: a document whose answer was swapped then looks
+    like a document about something else, and its contradiction is never seen. So two
+    entities with conflicting answers stay apart only if the documents show a difference
+    other than the answer (`distinguish`); otherwise they become one entity, and steps 6
+    to 8 treat their answers as any others about one thing. At most ENTITY_CHECKS pairs are
+    checked: those whose documents are most alike once the answers are taken out come
+    first, as the likeliest to be one thing. Text similarity only orders the checks; the
+    decision rests on quoted details. A pair the check can't settle stays apart."""
+    s.trace["entity_verification"] = []
+    entities = {}
+    for c in clusters:
+        entities.setdefault(c["entity"], []).append(c)
+    support = {e: sum(c["independent"] for c in members) for e, members in entities.items()}
+    pairs = [(x, y) for x, y in itertools.combinations(entities, 2)
+             if not any(compatible(f, g) for c in entities[x] for d in entities[y] for f in c["forms"] for g in d["forms"])]
+
+    def alike(pair):
+        """How alike the two sides' documents are, answers aside (the closest two)."""
+        answers = [f for e in pair for c in entities[e] for f in c["forms"]]
+        texts = [[without(docs[d - 1]["text"], answers).split() for d in sorted({d for c in entities[e] for d in c["docs"]})]
+                 for e in pair]
+        return max(SequenceMatcher(None, a, b, autojunk=False).ratio() for a in texts[0] for b in texts[1])
+
+    pairs.sort(key=lambda p: (alike(p), support[p[0]] + support[p[1]]), reverse=True)
+
+    group = {e: e for e in entities}  # entity -> the entity it joins
+
+    def find(e):
+        while group[e] != e:
+            e = group[e]
+        return e
+
+    apart, names = set(), {}
+    for x, y in pairs[:ENTITY_CHECKS]:
+        different, record = distinguish(s, question, entities[x], entities[y], docs)
+        s.trace["entity_verification"].append(record)
+        if different is not False:
+            apart.add((x, y))
+            continue
+        gx, gy = find(x), find(y)
+        members_x = [e for e in entities if find(e) == gx]
+        members_y = [e for e in entities if find(e) == gy]
+        if gx == gy or any((m, n) in apart or (n, m) in apart for m in members_x for n in members_y):
+            record["decision"] += "; not joined: another check kept them apart"
+            continue
+        keep, other = (gx, gy) if support[gx] >= support[gy] else (gy, gx)
+        group[other] = keep
+        answers = [f for e in members_x + members_y for c in entities[e] for f in c["forms"]]
+        name = record.get("name", "")
+        names[keep] = name if stated(name) and plain(unnamed(name, answers)) == plain(name) \
+            else unnamed(entities[keep][0]["entity_name"], answers)
+        record["joined_as"] = names[keep]
+
+    joined = [e for e in entities if find(e) != e]
+    if not joined:
+        return
+    for c in clusters:
+        root = find(c["entity"])
+        if root in names:
+            c["entity"], c["entity_name"] = root, names[root]
+    settle_senses(clusters)
+    for c in clusters:
+        finish(c, docs)
+    regroup(clusters, docs)
+    s.trace["map"]["after_verification"] = [view(c) for c in clusters]
 
 
 # ---- Step 6: explain before accusing ----
@@ -944,12 +1116,14 @@ def respond(entries):
     return "\n".join(lines) or "Cannot determine: no document gives an answer."
 
 
-def run(llm, question, documents, mode="disagree", memory=False, *, near_copy_entity_check=False, ablate=()):
+def run(llm, question, documents, mode="disagree", memory=False, *, near_copy_entity_check=False,
+        verify_entities=False, ablate=()):
     """Answer `question` from `documents`: dicts with "text", plus whatever is known about
     the source ("source", "date", "kind", ...). Returns the entries, a status (answered,
     partly answered, contested or cannot determine), the response in words, a question to
     ask back when there are several readings, the cost of the calls, and the trace: the
-    recorded output of every step. `ablate` names steps to switch off (see ABLATIONS)."""
+    recorded output of every step. `verify_entities` adds the check of entity splits
+    after the map (see `verify_entity_splits`). `ablate` names steps to switch off (see ABLATIONS)."""
     assert mode in MODES, mode
     assert set(ablate) <= set(ABLATIONS), ablate
     s = Session(llm)
@@ -960,6 +1134,8 @@ def run(llm, question, documents, mode="disagree", memory=False, *, near_copy_en
     clusters = build_map(s, question, cards, documents)
     if near_copy_entity_check:
         check_near_copy_entities(s, question, clusters, documents)
+    if verify_entities and "map" not in s.ablate:
+        verify_entity_splits(s, question, clusters, documents)
     explain(s, question, clusters, documents, relevant)
     relations = label(s, question, clusters)
     entries = resolve(s, question, clusters, relations, documents, relevant, facts, recalled, mode)
@@ -987,6 +1163,8 @@ def main():
                         help="let the model's own knowledge break ties, as a last resort")
     parser.add_argument("--near-copy-entity-check", action="store_true",
                         help="check cross-entity pairs backed by nearly identical documents")
+    parser.add_argument("--verify-entities", action="store_true",
+                        help="keep two entities apart only if a quoted detail other than the answer tells them apart")
     parser.add_argument("--ablate", action="append", choices=list(ABLATIONS), default=[],
                         help="switch a step off, to measure what it adds (repeatable): "
                              + "; ".join(f"{k}: {v}" for k, v in ABLATIONS.items()))
@@ -999,7 +1177,8 @@ def main():
             task = json.load(f)
     with LLM(args.backend) as llm:
         result = run(llm, task["question"], task["documents"], args.mode, args.memory,
-                     near_copy_entity_check=args.near_copy_entity_check, ablate=args.ablate)
+                     near_copy_entity_check=args.near_copy_entity_check,
+                     verify_entities=args.verify_entities, ablate=args.ablate)
     if args.trace:
         print(json.dumps(result["trace"], indent=2, ensure_ascii=False))
     print(f"\nQuestion: {task['question']}\n{result['response']}\nStatus: {result['status']}")

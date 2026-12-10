@@ -37,6 +37,10 @@ def answer(llm, row):
             "capped": int(reply["finish_reason"] == "length")}
 
 
+def method():
+    """The run's name, title, answer function and fingerprint, as `ramdocs.main` takes them."""
+    return "baseline", "concatenated prompt", answer, {"prompt_sha256": hashlib.sha256(PROMPT.encode()).hexdigest()}
+
+
 if __name__ == "__main__":
-    ramdocs.main("baseline", "concatenated prompt", answer,
-                 {"prompt_sha256": hashlib.sha256(PROMPT.encode()).hexdigest()})
+    ramdocs.main(*method())

@@ -44,6 +44,7 @@ import subprocess
 import sys
 import time
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from importlib.metadata import version
 from pathlib import Path
 
@@ -58,10 +59,16 @@ DATA_URL = ("https://huggingface.co/datasets/HanNight/RAMDocs/resolve/"
 # applied Qwen's default repetition penalty, so we set it too.
 DECODING = {"temperature": 0, "max_tokens": 128, "extra_body": {"repetition_penalty": 1.05}}
 
-# One sequence at a time and no reuse of cached prompt prefixes, so each answer depends
-# only on its own prompt.
-SERVE_ARGS = ["--max-num-seqs", "1", "--no-enable-prefix-caching"]
+# Questions asked at once; vLLM decodes them together in one batch, and reuses no cached
+# prompt prefixes. Generating is limited by reading the weights from GPU memory, so a batch
+# of 16 takes little longer per token than one sequence: a run is roughly 3-4 times faster.
+# The price: a batch's numerics can change a few greedy outputs, so a rerun is no longer
+# identical token for token. Runs before 2026-12-09 asked one question at a time
+# ("--max-num-seqs 1"), which is; each run file records its setting.
+WORKERS = 16
+SERVE_ARGS = ["--max-num-seqs", str(WORKERS), "--no-enable-prefix-caching"]
 CHECKS = 3  # answered questions re-asked when a run resumes
+FAILURES = 5  # questions failing in a row that stop a run (the server is likely down)
 SHUFFLE_SEED = 576  # --shuffle: each question's order comes from this seed and its index
 
 PACKAGES = {"vllm": ["vllm"], "hf": ["transformers", "torch", "bitsandbytes", "accelerate"]}
@@ -144,13 +151,15 @@ def settings(data_sha256, backend, method, data="ramdocs"):
     }))
 
 
-def read_run(path):
+def read_run(path, repair=False):
     """The run file's settings and its answers by question index; (None, {}) if there are
-    none yet. Drops a partial last line left by a kill mid-write."""
+    none yet. Ignores a partial last line (one being written, or left by a kill mid-write).
+    `repair` also removes it from the file: only for the run that is about to append to it,
+    never while another process may be writing."""
     text = path.read_text(encoding="utf-8") if path.exists() else ""
     if not text.endswith("\n"):
         text = text[: text.rfind("\n") + 1]
-        if path.exists():
+        if repair and path.exists():
             path.write_text(text, encoding="utf-8")
     if not text:
         return None, {}
@@ -158,38 +167,87 @@ def read_run(path):
     return json.loads(first)["config"], {a["id"]: a for a in map(json.loads, answers)}
 
 
+# What a method is given of a question: the question, and each document's contents (its
+# text; and its title, source and date where a benchmark has them). Gold and wrong answers,
+# document types and answers, conflict types and every other label stay out of its reach.
+CONTENTS = ("text", "title", "source", "date")
+
+
+def shown(row):
+    """The part of a benchmark row that a method may see."""
+    return {"question": row["question"],
+            "documents": [{k: d[k] for k in CONTENTS if k in d} for d in row["documents"]]}
+
+
 def ask(llm, rows, i, answer):
     """Question `i`'s line for the run file, in the form `read_run` gives back."""
-    return json.loads(json.dumps({"id": i, "question": rows[i]["question"], **answer(llm, rows[i])}))
+    return json.loads(json.dumps({"id": i, "question": rows[i]["question"], **answer(llm, shown(rows[i]))}))
 
 
-def check_reproducible(llm, rows, answers, answer, path):
-    """Re-ask a few answered questions, spread over the run. Resuming is only valid if
-    they come back identical. These calls are neither saved nor counted."""
+def check_reproducible(llm, rows, answers, answer, path, strict):
+    """Re-ask a few answered questions, spread over the run. With one question at a time
+    (`strict`), resuming is only valid if they come back identical. With batching, a few
+    greedy outputs can differ, so a difference is reported and the run goes on. These
+    calls are neither saved nor counted."""
     ids = list(answers)[:: max(1, len(answers) // CHECKS)][:CHECKS]
+    same = 0
     for i in ids:
-        if ask(llm, rows, i, answer) != answers[i]:
+        if ask(llm, rows, i, answer) == answers[i]:
+            same += 1
+        elif strict:
             sys.exit(f"Question {i} came back different after the restart, so resuming would "
                      f"mix two runs. Move {path} aside and start fresh.")
-    print(f"Reproducibility check: {len(ids)} answered questions came back identical.",
+    print(f"Reproducibility check: {same} of {len(ids)} answered questions came back identical"
+          + ("." if same == len(ids) else " (batched decoding can change a few outputs; continuing)."),
           file=sys.stderr)
 
 
-def run(llm, rows, todo, path, answer):
-    """Ask the questions in `todo` one at a time, appending each answer to `path` as it
-    arrives."""
-    start = time.time()
+def ask_missing(llm, rows, answers, todo, path, answer, workers=1):
+    """Finish a run: after a restart, first check that answers come back the same."""
+    if answers:
+        check_reproducible(llm, rows, answers, answer, path, strict=workers == 1)
+    run(llm, rows, todo, path, answer, workers)
+
+
+def run(llm, rows, todo, path, answer, workers=1):
+    """Ask the questions in `todo`, `workers` at a time, appending each answer to `path`
+    as it arrives (in the order they finish; each line has its question's id)."""
+    start, failed, finished = time.time(), 0, 0
+
+    def attempt(i):
+        try:
+            return ask(llm, rows, i, answer)
+        except Exception as e:  # left out of the file, so the next run asks it again
+            return e
+
     with open(path, "a", encoding="utf-8") as f:
-        for done, i in enumerate(todo, 1):
-            try:
-                f.write(json.dumps(ask(llm, rows, i, answer)) + "\n")
+        def save(i, result):
+            nonlocal failed, finished
+            finished += 1
+            if isinstance(result, Exception):
+                print(f"\nQuestion {i} failed: {result!r}", file=sys.stderr)
+                failed += 1
+            else:
+                f.write(json.dumps(result) + "\n")
                 f.flush()
-            except Exception as e:  # left out of the file, so the next run asks it again
-                print(f"\nQuestion {i} failed: {e!r}", file=sys.stderr)
+                failed = 0
             minutes = (time.time() - start) / 60
-            left = minutes / done * (len(todo) - done)
-            print(f"\r{done}/{len(todo)} answered, {minutes:.1f} min, ~{left:.0f} min left ",
+            left = minutes / finished * (len(todo) - finished)
+            print(f"\r{finished}/{len(todo)} answered, {minutes:.1f} min, ~{left:.0f} min left ",
                   end="", file=sys.stderr, flush=True)
+            if failed == FAILURES:
+                raise RuntimeError(f"{FAILURES} questions in a row failed; is the model server still up?")
+
+        # The first question alone: whatever a method sets up on first use is set up once.
+        for i in todo[:1]:
+            save(i, attempt(i))
+        pool = ThreadPoolExecutor(max_workers=workers)
+        try:
+            futures = {pool.submit(attempt, i): i for i in todo[1:]}
+            for future in as_completed(futures):
+                save(futures[future], future.result())
+        finally:  # on an error or Ctrl-C, questions not yet started are dropped, not waited for
+            pool.shutdown(wait=False, cancel_futures=True)
         print(file=sys.stderr)
 
 
@@ -225,24 +283,31 @@ def parser(title):
     return p
 
 
-def main(name, title, answer, fingerprint, backend=None, shuffle=False, data="ramdocs"):
+def run_path(name, backend, shuffle=False, data="ramdocs"):
+    """The run file of a method (by its `name`) on `data`."""
+    return ROOT / "runs" / f"{data}-{name}{'-shuffled' * shuffle}-{backend}.jsonl"
+
+
+def main(name, title, answer, fingerprint, backend=None, shuffle=False, data="ramdocs", llm=None):
     """Run the method `answer` over RAMDocs, or finish its interrupted run, and print the
     score. `name` goes in the run file's name, `title` in the report, and `fingerprint`
     (what fixes the method's prompts) in the run file's settings. `backend` and `shuffle`
-    (and `data`) are read from the command line unless the caller has parsed them. Returns
-    the rows (in the order the method saw the documents) and the answers."""
+    (and `data`) are read from the command line unless the caller has parsed them. `llm`:
+    a model that is already up, to share one server between runs; without it, a server is
+    started for this run and stopped after it. Returns the rows (in the order the method
+    saw the documents) and the answers."""
     if backend is None:
         args = parser(title).parse_args()
         backend, shuffle, data = args.backend, args.shuffle, args.data
+    path = run_path(name, backend, shuffle, data)
     if shuffle:
         name, title = f"{name}-shuffled", f"{title}, documents shuffled"
         fingerprint = {**fingerprint, "shuffle_seed": SHUFFLE_SEED}
-    path = ROOT / "runs" / f"{data}-{name}-{backend}.jsonl"
 
     rows, data_sha256 = load(data)
     if shuffle:
         rows = shuffled(rows)
-    config, answers = read_run(path)
+    config, answers = read_run(path, repair=True)
     todo = [i for i in range(len(rows)) if i not in answers]
     if todo:
         current = settings(data_sha256, backend, {"method": name, **fingerprint}, data)
@@ -253,10 +318,12 @@ def main(name, title, answer, fingerprint, backend=None, shuffle=False, data="ra
             sys.exit(f"{path} was made with different settings. Move it aside to start a new run.")
         print(f"{len(answers)} answers already in {path}; asking the other {len(todo)}.",
               file=sys.stderr)
-        with LLM(backend, serve_args=SERVE_ARGS) as llm:
-            if answers:
-                check_reproducible(llm, rows, answers, answer, path)
-            run(llm, rows, todo, path, answer)
+        workers = WORKERS if backend == "vllm" else 1  # transformers answers one prompt at a time
+        if llm is None:
+            with LLM(backend, serve_args=SERVE_ARGS) as own:
+                ask_missing(own, rows, answers, todo, path, answer, workers)
+        else:
+            ask_missing(llm, rows, answers, todo, path, answer, workers)
         _, answers = read_run(path)
 
     if len(answers) < len(rows):

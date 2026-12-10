@@ -1,15 +1,37 @@
 # secrets
 .env
 
-# local only: plan, notes, downloaded data, outputs
+# local only: plan, notes, journals, downloaded data, outputs
 plan/
 notes/
-journal*.md
+*journal*.md
+*journal*.txt
 benchmarks/
 runs/*
-!runs/ramdocs-*-vllm.jsonl
+!runs/*-vllm.jsonl
+runs/check-*
+!runs/selection.json
+!runs/results.md
+!runs/results.tex
 logs/
 
-# python build files
+# model weights and caches (models/ and cache/ may be links to larger storage)
+/models
+/cache
+
+# python and editor files
 __pycache__/
 *.egg-info/
+.venv/
+pyrightconfig.json
+
+# coding-assistant instructions and settings (any folder)
+CLAUDE.md
+CLAUDE.local.md
+.claude/
+AGENTS.md
+GEMINI.md
+.cursor/
+.cursorrules
+.aider*
+.github/copilot-instructions.md

@@ -63,11 +63,15 @@ def answer(llm, row):
             "capped": int(reply["finish_reason"] == "length")}
 
 
+def method():
+    """The run's name, title, answer function and fingerprint, as `ramdocs.main` takes them."""
+    return ("typing-prompt", "the paper's typing prompt", answer,
+            {"prompt_sha256": hashlib.sha256(PROMPT.encode()).hexdigest(), "decoding": DECODING})
+
+
 if __name__ == "__main__":
     parser = ramdocs.parser("the paper's typing prompt")
     args = parser.parse_args()
     if args.data != "ramdocs":
         parser.error("this baseline runs on CONFLICTS only; --data does not apply")
-    ramdocs.main("typing-prompt", "the paper's typing prompt", answer,
-                 {"prompt_sha256": hashlib.sha256(PROMPT.encode()).hexdigest(), "decoding": DECODING},
-                 args.backend, args.shuffle, "conflicts")
+    ramdocs.main(*method(), args.backend, args.shuffle, "conflicts")

@@ -31,11 +31,15 @@ import time
 import urllib.request
 from pathlib import Path
 
-MODELS = {  # the weights each backend loads
-    "vllm": os.environ.get("RAG_MODEL_DIR", "/scratch/smukhe61/conflict_aware_RAG/models/Qwen2.5-72B-Instruct-AWQ"),
-    "hf": "/scratch/smukhe61/conflict_aware_RAG/models/Qwen2.5-72B-Instruct",
+ROOT = Path(__file__).resolve().parents[1]
+# The weights each backend loads: models/ in the project (it may be a link to larger
+# storage), or the path in RAG_MODEL_DIR / RAG_HF_MODEL_DIR. Resolved, so that a run file
+# records the same path whichever way the weights were found.
+MODELS = {
+    "vllm": str(Path(os.environ.get("RAG_MODEL_DIR", ROOT / "models" / "Qwen2.5-72B-Instruct-AWQ")).resolve()),
+    "hf": str(Path(os.environ.get("RAG_HF_MODEL_DIR", ROOT / "models" / "Qwen2.5-72B-Instruct")).resolve()),
 }
-LOG_FILE = Path(os.environ.get("LLM_LOG_FILE", Path(__file__).resolve().parents[1] / "logs" / "vllm.log"))
+LOG_FILE = Path(os.environ.get("LLM_LOG_FILE", ROOT / "logs" / "vllm.log"))
 
 # ~/.local has leftovers of an old torch install. Keep them out of this process, as
 # PYTHONNOUSERSITE does for the server.
@@ -63,7 +67,7 @@ class LLM:
              "--max-model-len", str(max_model_len),
              "--gpu-memory-utilization", str(gpu_memory_utilization), *serve_args],
             env={**os.environ, "VLLM_API_KEY": key, "VLLM_NO_USAGE_STATS": "1",
-                 "VLLM_CACHE_ROOT": os.environ.get("VLLM_CACHE_ROOT", "/scratch/smukhe61/conflict_aware_RAG/cache/vllm"),
+                 "VLLM_CACHE_ROOT": os.environ.get("VLLM_CACHE_ROOT", str(ROOT / "cache" / "vllm")),
                  "PYTHONNOUSERSITE": "1",  # ~/.local has an old torch that breaks vllm
                  "VLLM_USE_FLASHINFER_SAMPLER": "0"},  # it JIT-compiles with nvcc, which this node lacks
             stdout=self._log, stderr=subprocess.STDOUT,

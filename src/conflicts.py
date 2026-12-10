@@ -17,9 +17,11 @@ snippet, publication date (if any) and the 512-token text window, one after anot
 pipeline reads the same text, and also gets the URL and date as the document's source
 information.
 
-The pipeline names one kind per question: the most serious relation it found between
-answers (relation labelling, step 7), mapped as in TYPE_OF; with no two answers to
-relate, "no conflict". This mapping was fixed before any result was seen.
+The pipeline names one kind per question from the relations it found between answers
+(relation labelling, step 7): each relation is mapped to a kind as in TYPE_OF, and the
+question takes the highest of these kinds in the paper's own order (1 to 5, from no
+conflict to misinformation), which ranks the kinds by how much the answer has to change.
+With no two answers to relate, "no conflict". Fixed before any result was seen.
 """
 import collections
 import hashlib
@@ -27,7 +29,8 @@ import json
 import urllib.request
 from pathlib import Path
 
-from src import pipeline
+from src.pipeline import when
+
 
 ROOT = Path(__file__).resolve().parents[1]
 COMMIT = "81ba921dd684a93db41a7e9dda6b6a7c67348a88"
@@ -48,11 +51,19 @@ TYPE_OF = {  # our relation -> the CONFLICTS kind it is
 }
 
 
+def dated(result):
+    """The result's publication date, or None. About half the results have none: their date
+    is "NA", empty, or relative ("4 days ago") with no date to count from."""
+    date = str(result.get("date") or "")
+    return date if when(date) else None
+
+
 def show(result):
-    """A search result as the paper gives it to a model: URL, title, snippet, date, text."""
+    """A search result as the paper gives it to a model: URL, title, snippet, publication
+    date (if available) and text."""
     parts = [f"URL: {result['url']}", f"Title: {result['title']}", f"Snippet: {result['snippet']}"]
-    if result.get("date"):
-        parts.append(f"Date: {result['date']}")
+    if dated(result):
+        parts.append(f"Date: {dated(result)}")
     parts.append(f"Text: {result.get('short_text') or ''}")
     return "\n".join(parts)
 
@@ -69,20 +80,18 @@ def load():
         q = json.loads(line)
         rows.append({"question": q["question"], "conflict_type": q["conflict_type"], "origin": q["source"],
                      "correct_answer": q["correct_answer"],
-                     "documents": [{"text": show(r), "source": r["url"], **({"date": r["date"]} if r.get("date") else {})}
+                     "documents": [{"text": show(r), "source": r["url"], **({"date": dated(r)} if dated(r) else {})}
                                    for r in q["search_results"]]})
     return rows, hashlib.sha256(raw).hexdigest()
 
 
 def predicted(answer):
     """The kind of conflict a run's record names: the "predicted" field a typing baseline
-    writes, or, for our pipeline, the most serious relation in its trace."""
+    writes, or, for our pipeline, the highest kind among the relations in its trace."""
     if "predicted" in answer:
         return answer["predicted"]
-    relations = [x["relation"] for x in answer["trace"]["label"]]
-    if not relations:
-        return TYPES[0]
-    return TYPE_OF[max(relations, key=pipeline.RELATIONS.index)]
+    kinds = [TYPE_OF[x["relation"]] for x in answer["trace"]["label"]]
+    return max(kinds, key=TYPES.index) if kinds else TYPES[0]
 
 
 def report(rows, answers, title, path):

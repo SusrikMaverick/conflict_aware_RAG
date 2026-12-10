@@ -24,11 +24,15 @@ def answer(llm, row):
             "capped": int(reply["finish_reason"] == "length")}
 
 
+def method():
+    """The run's name, title, answer function and fingerprint, as `ramdocs.main` takes them."""
+    return ("baseline", "the paper's prompt", answer,
+            {"prompt_sha256": hashlib.sha256(INSTRUCTION.encode()).hexdigest(), "decoding": DECODING})
+
+
 if __name__ == "__main__":
     parser = ramdocs.parser("the AmbigDocs prompt")
     args = parser.parse_args()
     if args.data != "ramdocs":
         parser.error("this baseline runs on AmbigDocs only; --data does not apply")
-    ramdocs.main("baseline", "the paper's prompt", answer,
-                 {"prompt_sha256": hashlib.sha256(INSTRUCTION.encode()).hexdigest(), "decoding": DECODING},
-                 args.backend, args.shuffle, "ambigdocs")
+    ramdocs.main(*method(), args.backend, args.shuffle, "ambigdocs")

@@ -73,7 +73,11 @@ def answer(llm, row):
     return {"output": debate["final_aggregation"], **generator.cost, "debate": debate}
 
 
-if __name__ == "__main__":
+def method():
+    """The run's name, title, answer function and fingerprint, as `ramdocs.main` takes them."""
     fetch_reference()
-    ramdocs.main("madam", "MADAM-RAG", answer,
-                 {"reference_sha256": REFERENCE_SHA256, "rounds": ROUNDS})
+    return "madam", "MADAM-RAG", answer, {"reference_sha256": REFERENCE_SHA256, "rounds": ROUNDS}
+
+
+if __name__ == "__main__":
+    ramdocs.main(*method())
